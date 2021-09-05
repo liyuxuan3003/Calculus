@@ -1,0 +1,77 @@
+\documentclass[UTF8,a4paper]{ctexbook}
+
+\usepackage{geometry}
+\geometry
+{
+    left=1.25in,
+    right=1.25in,
+    top=1in,
+    bottom=1in
+}
+
+\usepackage{amsmath}        %引入更多的数学环境
+\usepackage{amsthm}         %引入定理环境
+\usepackage{amssymb}        %引入特殊的数学符号
+\usepackage{mathpazo}       %使用另一种数学字体
+
+\usepackage{ulem}           %波浪线和删除线
+
+\usepackage[hidelinks]{hyperref}    %目录和引用的超链接
+
+%英文字体
+\setmainfont{Times New Roman}   %衬线字体
+\setsansfont{Arial}             %无衬线体
+\setmonofont{Consolas}          %等宽字体
+
+%中文字体
+\setCJKmainfont[AutoFakeBold=true,AutoFakeSlant=true]{宋体}     %衬线字体
+\setCJKsansfont[AutoFakeBold=true,AutoFakeSlant=true]{黑体}     %无衬线体
+\setCJKmonofont[AutoFakeBold=true,AutoFakeSlant=true]{等线}     %等宽字体
+
+%----基于proof改造的数学环境----
+\newenvironment{Proof}                      %证明
+{\begin{proof}[\indent\bf 证明]}            
+{\end{proof}}
+\newenvironment{Solution}                   %求解
+{\begin{proof}[\indent\bf 解]}              
+{\end{proof}}
+
+%----基于theorem改造的数学环境----
+%设定环境格式为：标题粗体，内容正常
+\theoremstyle{definition}       
+%设定编号格式为：X.X.Y
+%其中X.X是section的编号
+%其中Y是该数学环境自身的编号
+\newtheorem{definition}{\indent 定义}[section]      %定义 独立编号
+\newtheorem{theorem}{\indent 定理}[section]         %定理 独立编号
+\newtheorem{lemma}[theorem]{\indent 引理}           %引理 和定理共用编号体系
+\newtheorem{corollary}[theorem]{\indent 推论}       %推论 和定理共用编号体系
+\newtheorem{proposition}[theorem]{\indent 命题}     %命题 和定理共用编号体系
+%以下是最终使用的环境，添加了可供引用的标签。
+\newenvironment{Definition}[1][]            %定义
+{\begin{definition}[#1]\label{定义:#1}}
+{\end{definition}}
+\newenvironment{Theorem}[1][]               %定理
+{\begin{theorem}[#1]\label{定理:#1}}
+{\end{theorem}}
+\newenvironment{Lemma}[1][]                 %引理
+{\begin{lemma}[#1]\label{引理:#1}}
+{\end{lemma}}
+\newenvironment{Corollary}[1][]             %推论
+{\begin{corollary}[#1]\label{推论:#1}}
+{\end{corollary}}
+\newenvironment{Proposition}[1][]           %命题
+{\begin{proposition}[#1]\label{命题:#1}}
+{\end{proposition}}
+%以下是用于引用上述自定义环境的“引用”
+\newcommand{\Refx}[2]{[\textbf{#1 \ref{#1:#2}} #2]}
+
+%文档初始化（用在\begin{document}后）
+\newcommand{\DocumentInit}
+{
+    \maketitle                          %创建封面标题页
+    \tableofcontents                    %创建目录
+    \setlength{\parindent}{0pt}         %设置段首不缩进
+    \setlength{\parskip}{6pt}           %设置段间距
+    \setcounter{secnumdepth}{4}         %设置编号至四级（chapter,section,subsection,subsubsection）
+}

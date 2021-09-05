@@ -1,0 +1,26 @@
+PROJECT:=Calculus
+
+BUILD_DIR:=build
+
+OUTPUT:=${BUILD_DIR}/${PROJECT}.pdf
+
+FLAGS:=-xelatex -synctex=1 -interaction=nonstopmode -file-line-error -output-directory=${BUILD_DIR}
+
+TEXS:=\
+	${PROJECT}.tex \
+	Chapter01.tex
+
+default: ${BUILD_DIR} ${OUTPUT}
+	@echo Makefile: Done!
+
+${OUTPUT}: ${TEXS}
+	latexmk ${FLAGS} ${PROJECT}.tex 
+
+${BUILD_DIR}:
+	mkdir -p ${BUILD_DIR}
+
+clean:
+	rm ${BUILD_DIR}/${PROJECT}.*
+
+output:
+	@echo ${OUTPUT}
