@@ -1,1 +1,162 @@
-\chapter{}
+\chapter{函数与极限}
+
+函数是微积分学的基本研究对象，微积分学是高等数学的核心内容。
+
+函数在高等数学中，主要使用极限的方法进行研究。
+
+微积分的两个基本概念——微分和积分，都是利用极限定义的。
+
+\section{常用符号}
+
+\subsection{集合符号}
+
+\subsubsection{集合与元素之间}
+符号$\in$表示“属于”，符号$\notin$表示“不属于”。
+
+例如，设$A$是集合，设$x$是元素，则
+\begin{itemize}
+    \item $x\in A$表示：元素$x$属于集合$A$。
+    \item $x\notin A$表示：元素$x$不属于集合$A$。
+\end{itemize}
+
+\subsubsection{集合与集合之间}
+符号$\subseteq$表示“包含于”，符号$=$表示“等于”，符号$\emptyset$表示“空集”。
+
+符号$\cup$表示“并”，符号$\cap$表示“交”，符号$-$表示“差”。
+
+例如，设$A,B$是两个集合，则
+\begin{itemize}
+    \item $A\subseteq B$表示：$A$中的任意元素$x$都是$B$中的元素，或$A$是$B$的子集，或$A$被$B$包含。
+    \item $A\subset B$表示：$A$是$B$的真子集，即$A\subseteq B$且$A\neq B$。
+    \item $A=B$表示：$A$与$B$相等，即$A\subseteq B$且$B\subseteq A$。
+    \item $A\cup B$表示：$A$与$B$的并集，即$A\cup B=\{x\mid x\in A\text{或}x\in B\}$。
+    \item $A\cap B$表示：$A$与$B$的交集，即$A\cap B=\{x\mid x\in A\text{且}x\in B\}$。
+    \item $A-B$表示：$A$与$B$的差集，即$A-B=\{x\mid x\in A\text{且}x\notin B\}$。
+\end{itemize}
+
+交集和并集满足交换律，差集则不满足。
+
+子集与之真子集，相当于小于等于与之小于（符号也具有相似性）：
+\begin{itemize}
+    \item $a\leq b$代表$a$比$b$小，可以相等，$A\subseteq B$代表$A$的范围比B小，可以相等。
+    \item $a< b$代表$a$比$b$小，不能相等，$A\subset B$代表$A$的范围比B小，不能相等。
+\end{itemize}
+
+设$A_1,A_2,\cdots,A_n,\cdots$是一系列集合，则
+\begin{equation*}
+    \bigcup_{n=1}^{\infty}A_n=\{x\mid\text{存在某个自然数}k\text{，使得}x\in A_k\}
+\end{equation*}
+\begin{equation*}
+    \bigcap_{n=1}^{\infty}A_n=\{x\mid\text{对于任意自然数}k\text{，均有}x\in A_k\}  
+\end{equation*}
+
+\subsection{数集符号}
+通常说的“数”默认指代“实数”，\textbf{实数集}通常用$\sr$表示。
+
+由于实数集$\sr$和实数轴上的点集可以一一对应：
+\begin{itemize}
+    \item 常将实数集$\sr$称为\textbf{实直线}。
+    \item 常将“数$a$”称为“点$a$”，反之亦然。
+\end{itemize}
+
+此外实数集$\sr$还有一些重要的子集：
+\begin{itemize}
+    \item 使用$\sn$表示\textbf{自然数集}。
+    \item 使用$\sz$表示\textbf{整数集}。
+    \item 使用$\sq$表示\textbf{有理数集}。
+\end{itemize}
+
+显然满足关系
+\begin{equation*}
+    \sn\subset\sz\subset\sq\subset\sr
+\end{equation*}
+
+\begin{definition}[区间]
+    设$a,b\in\sr$，满足$a<b$。
+    
+    常用的有限区间有
+    \begin{itemize}
+        \item 开区间$(a,b)=\{x\mid a<x<b\}$
+        \item 闭区间$[a,b]=\{x\mid a\leq x\leq b\}$
+        \item 左开右闭区间$(a,b]=\{x\mid a<x\leq b\}$
+        \item 左闭右开区间$[a,b)=\{x\mid a\leq x<b\}$
+    \end{itemize}
+
+    常用的无限区间有
+    \begin{equation*}
+        (a,+\infty)=\{x\mid x>a\}\quad[a,+\infty)=\{x\mid x\geq a\}
+    \end{equation*}
+    \begin{equation*}
+        (-\infty,a)=\{x\mid x<a\}\quad(-\infty,a]=\{x\mid x\leq a\}
+    \end{equation*}
+\end{definition}
+
+\begin{definition}[邻域]
+    设$a\in\sr$，对任意$\delta>0$
+
+    记数集
+    \begin{equation*}
+        U(a,\delta)=\set{x}{|x-a|<\delta}=(a-\delta,a+\delta)
+    \end{equation*}
+    称作以$a$为中心、以$\delta$为半径的邻域，或\textbf{$a$的$\delta$邻域}。
+    
+    当不需要注明邻域半径$\delta$时，常将它表示为$U(a)$，简称为$a$的邻域。
+
+    记数集
+    \begin{equation*}
+        \Ur(a,\delta)=\set{x}{0<|x-a|<\delta}=(a-\delta,a+\delta)-\{a\}
+    \end{equation*}
+    称作以$a$为中心、以$\delta$为半径的去心邻域，或\textbf{$a$的$\delta$去心邻域}。
+    
+    当不需要注明邻域半径$\delta$时，常将它表示为$\Ur(a)$，简称为$a$的去心邻域。
+\end{definition}
+
+\subsection{逻辑符号}
+高等数学中有些符号来自于数理逻辑，可以使定义和定理的表述更为简洁准确。
+
+数学语言的符号化是现代数学的一大特点。
+
+\subsubsection{连词符号}
+符号$\Rightarrow$表示“推得”，或“充分”。
+
+符号$\Leftrightarrow$表示“等价”，或“充分必要”。
+
+\subsubsection{量词符号}
+符号$\forall$表示“任意”，或“对任意”。
+
+符号$\exists$表示“存在”，或“能找到”。
+
+\subsection{其他符号}
+符号$\max$表示“最大”，符号$\min$表示“最小”。
+\begin{itemize}
+    \item $\cmax{a_1,a_2,\cdots,a_n}$表示$n$个数$a_1,a_2,\cdots,a_n$中的最大数。
+    \item $\cmin{a_1,a_2,\cdots,a_n}$表示$n$个数$a_1,a_2,\cdots,a_n$中的最小数。
+\end{itemize}
+
+符号$n!$表示“不超过$n$的所有正整数的连乘积”，即
+\begin{equation*}
+    n!=n\cdot(n-1)\cdot~\cdots~\cdot 3\cdot 2\cdot 1
+\end{equation*}
+读作“$n$的阶乘”，规定$0!=1$。
+
+符号$n!!$表示“不超过$n$并与$n$有相同奇偶性的正整数的连乘积”，即
+\begin{equation*}
+    (2k-1)!!=(2k-1)\cdot(2k-3)\cdot~\cdots~\cdot 5\cdot 3\cdot 1
+\end{equation*}
+\begin{equation*}
+    (2k)!!=(2k)\cdot(2k-2)\cdot~\cdots~\cdot 6\cdot 4\cdot 2
+\end{equation*}
+读作“$n$的双阶乘”，规定$0!!=1$。
+
+符号$\Cmn^m_n~(m,n\in\sn,m\leq n)$表示“从$n$个不同元素中取出$m$个元素的组合数目”，即
+\begin{equation*}
+    \Cmn^m_n=\frac{n(n-1)\cdots(n-m+1)}{m!}=\frac{n!}{m!(n-m)!}
+\end{equation*}
+
+满足公式
+\begin{equation*}
+    \Cmn^m_n=C^{n-m}_{n}
+\end{equation*}
+\begin{equation*}
+    \Cmn^m_{n+1}=C^{m}_{n}+C^{m-1}_n
+\end{equation*}
