@@ -51,19 +51,19 @@
 \end{equation*}
 
 \subsection{数集符号}
-通常说的“数”默认指代“实数”，\textbf{实数集}通常用$\sr$表示。
+通常说的“数”默认指代“实数”，\uwave{实数集}通常用$\sr$表示。
 
 由于实数集$\sr$和实数轴上的点集可以一一对应：
 \begin{itemize}
-    \item 常将实数集$\sr$称为\textbf{实直线}。
+    \item 常将实数集$\sr$称为\uwave{实直线}。
     \item 常将“数$a$”称为“点$a$”，反之亦然。
 \end{itemize}
 
 此外实数集$\sr$还有一些重要的子集：
 \begin{itemize}
-    \item 使用$\sn$表示\textbf{自然数集}。
-    \item 使用$\sz$表示\textbf{整数集}。
-    \item 使用$\sq$表示\textbf{有理数集}。
+    \item 使用$\sn$表示\uwave{自然数集}。
+    \item 使用$\sz$表示\uwave{整数集}。
+    \item 使用$\sq$表示\uwave{有理数集}。
 \end{itemize}
 
 显然满足关系
@@ -98,7 +98,7 @@
     \begin{equation*}
         U(a,\delta)=\set{x}{|x-a|<\delta}=(a-\delta,a+\delta)
     \end{equation*}
-    称作以$a$为中心、以$\delta$为半径的邻域，或\textbf{$a$的$\delta$邻域}。
+    称作以$a$为中心、以$\delta$为半径的邻域，或$a$的$\delta$邻域。
     
     当不需要注明邻域半径$\delta$时，常将它表示为$U(a)$，简称为$a$的邻域。
 
@@ -106,7 +106,7 @@
     \begin{equation*}
         \Ur(a,\delta)=\set{x}{0<|x-a|<\delta}=(a-\delta,a+\delta)-\{a\}
     \end{equation*}
-    称作以$a$为中心、以$\delta$为半径的去心邻域，或\textbf{$a$的$\delta$去心邻域}。
+    称作以$a$为中心、以$\delta$为半径的去心邻域，或$a$的$\delta$去心邻域。
     
     当不需要注明邻域半径$\delta$时，常将它表示为$\Ur(a)$，简称为$a$的去心邻域。
 \end{definition}
@@ -160,3 +160,299 @@
 \begin{equation*}
     \Cmn^m_{n+1}=C^{m}_{n}+C^{m-1}_n
 \end{equation*}
+
+\section{映射}
+
+\subsection{映射的定义}
+
+\begin{Definition}[映射]
+    设$X,Y$是两个非空集合，如果存在一个法则$f$，使得对$X$中每个元素$x$，按照法则$f$，在$Y$中有唯一确定的元素$y$与之对应，那么称$f$为从$X$到$Y$的\uwave{映射}，记作
+    \begin{equation*}
+        f:X\rightarrow Y
+    \end{equation*}
+    其中$y$称为元素$x$（在映射$f$下）的\uwave{像}，并记作$f(x)$，即
+    \begin{equation*}
+        y=f(x)
+    \end{equation*}
+    而元素$x$称为元素$y$（在映射$f$下）的一个\uwave{原像}。
+
+    集合$X$称为映射$f$的\uwave{定义域}，记作$D_f$，即
+    \begin{equation*}
+        D_f=X
+    \end{equation*}
+    集合$X$中所有元素的像所组成的集合称为映射$f$的\uwave{值域}，记作$R_f$或$f(X)$，即
+    \begin{equation*}
+        R_f=f(X)=\{f(x)\mid x\in X\}
+    \end{equation*}
+\end{Definition}
+在上述映射的定义中，需要注意的是：
+\begin{enumerate}
+    \item 构成一个映射的集合必须具备以下三个要素：
+    \begin{enumerate}
+        \item 集合$X$，即定义域$D_f=X$。
+        \item 集合$Y$，即值域的范围$R_f\subseteq Y$。
+        \item 对应法则$f$，使对每个$x\in X$，有唯一确定的$y=f(x)$与之对应。
+    \end{enumerate}
+    \item 对每个$x\in X$，元素$x$的像$y$是唯一的。
+    \item 对每个$y\in R_f$，元素$y$的原像不一定是唯一的。
+    \item 映射$f$的值域$R_f$是$Y$的一个子集，即$R_f\subseteq Y$，不一定$R_f=Y$
+\end{enumerate}
+
+\begin{Definition}[满射]
+    设$f$是集合$X$到集合$Y$的映射，若$R_f=Y$，即$Y$中任一元素$y$都是$X$中某个元素的像，则称$f$为$X$到$Y$上的\uwave{满射}。
+\end{Definition}
+
+\begin{Definition}[单射]
+    设$f$是集合$X$到集合$Y$的映射，若对任意两个不同元素$x_1,x_2\in X$且$x_1\neq x_2$，它们的像$f(x_1)\neq f(x_2)$，则称$f$为$X$到$Y$上的\uwave{单射}。\label{单射}
+\end{Definition}
+
+\begin{Definition}[双射]
+    若映射$f$即是满射又是单射，则称$f$为\uwave{双射}或\uwave{一一映射}。
+\end{Definition}
+
+映射也称为\uwave{算子}，根据集合$X,Y$的不同情形，映射在不同的数学分支中有不同惯用名称：
+\begin{itemize}
+    \item 从非空集合$X$到数集$Y$的映射，称为$X$上的\uwave{泛函}。
+    \item 从非空集合$X$到它自身的映射，称为$X$上的\uwave{变换}。
+    \item 从实数集或其子集到实数集$Y$的映射，称为定义在$X$上的\uwave{函数}。
+\end{itemize}
+
+\subsection{逆映射和复合映射}
+\begin{Definition}[逆映射]
+    设$f$是$X$到$Y$的单射，根据\Refx{定义}{单射}，对每个$y\in R_f$，有唯一的$x\in X$，适合$f(x)=y$，于是，我们可以定义一个从$R_f$到$X$的新映射$g$，即
+    \begin{equation*}
+        g:R_f\rightarrow X
+    \end{equation*}
+    对每个$y\in R_f$，规定$g(y)=x$，其中这$x$满足$f(x)=y$。
+
+    这个映射$g$称为$f$的\uwave{逆映射}，记作$f^{-1}$，定义域$D_{f^{-1}}=R_f$，值域$R_{f^{-1}}=X$。
+\end{Definition}
+根据\Refx{定义}{逆映射}的定义，只有单射才存在逆映射。
+
+\begin{Definition}[复合映射]
+    设有两个映射
+    \begin{equation*}
+        g:X\rightarrow Y_1,\quad f:Y_2\rightarrow Z
+    \end{equation*}
+    其中$Y_1\in Y_2$，则由映射$g$和$f$可以定义一个从$X$到$Z$的对应法则，它将每个$x\in X$映为$f[g(x)]\in Z$，这个对应法则确定了一个从$X$到$Z$的映射。
+    
+    这个映射称为映射$g$和$f$构成的\uwave{复合映射}，记作$f\circ g$，即
+    \begin{equation*}
+        f\circ g:X\rightarrow Z,\quad (f\circ g)(x)=f[g(x)], x\in X
+    \end{equation*}
+\end{Definition}
+由\Refx{定义}{复合映射}可知，映射$g$和$f$可以构成复合映射的条件是：$g$的值域$R_g$必须包含在$f$的定义域$D_f$内，即$R_g\subseteq D_f$。否则不能构成复合映射。
+
+由此可以得知，映射$g$和$f$的复合是有顺序的：
+\begin{itemize}
+    \item $f\circ g$有意义，并不标识$g\circ f$也有意义。
+    \item $f\circ g$和$g\circ f$都有意义，代表的复合映射不一定相同。
+\end{itemize}
+
+\textbf{注意！}$f\circ g$代表的是“映射$g$和$f$构成的复合映射”（而不是相反）。
+
+\section{函数}
+
+\subsection{函数的定义}
+\begin{Definition}[函数]
+    设$D$是非空数集，若存在对应关系$f$，对$D$中任意数$x$，按照对应关系$f$，存在唯一一个$y\in R$与之对应，则称$f$是定义在$D$上的函数，表示为
+    \begin{equation*}
+        f:D\rightarrow\sr
+    \end{equation*}
+    与数$x$对应的数$y$称为$x$的\uwave{函数值}，记作$y=f(x)$，$x$称为\uwave{自变量}，$y$称为\uwave{因变量}。
+
+    将数集$D$称为函数$f$的\uwave{定义域}。
+    
+    将函数值的集合$f(D)=\set{f(x)}{x\in D}$称为函数$f$的\uwave{值域}。
+\end{Definition}
+
+函数也常使用以下的表达方式呈现
+\begin{equation*}
+    y=f(x), x\in D
+\end{equation*}
+
+函数可以视为一个从非空数集$D$到$\sr$的映射，由于对于函数来说，其值域的范围是固定的实数集$\sr$，因此函数只有两要素：定义域$D$和对应关系$f$。
+
+由此，当我们说明两个函数相同，是指它们有相同的定义域和相同的对应关系。如果两个函数仅仅具有相同的对应关系而没有相同的定义域，两个函数仍然是不同的。反之两个相同的函数可以具有不同的表达形式，例如$f(x)=|x|$和$f(x)=\sqrt{x^2}$事实上是相同的函数。
+
+有时，我们并不明确指出函数的定义域，这时通常认为函数的定义域是自明的，即使得函数$y=f(x)$有意义的实数$x$的集合，具有实际意义的函数的定义域还要受到实际意义的约束，例如圆的面积和半径的函数$S=\pi r^2$中，由于半径不能为负，应有定义域$[0,+\infty)$。
+
+\subsection{函数的表示}
+设函数$y=f(x)$定义在数集$D$上，称坐标平面上的点集
+\begin{equation*}
+    G(f)=\set{(x,y)}{x\in D, y=f(x)}
+\end{equation*}
+为函数$y=f(x)$在数集$D$上的\uwave{图形}，简称为函数$y=f(x)$的图形。
+
+定义\uwave{符号函数}
+\begin{equation*}
+    y=\sgn x=
+    \begin{cases}
+        1, &x>0\\
+        0, &x=0\\
+        -1, &x<0
+    \end{cases}
+\end{equation*}
+
+定义\uwave{绝对值函数}
+\begin{equation*}
+    y=|x|=x\sgn x
+\end{equation*}
+
+定义\uwave{取整函数}
+\begin{equation*}
+    y=[x]=\cmax{n\mid n\in\sz \text{且} n\leq x}
+\end{equation*}
+取值函数的定义也可以表述为“$\forall x\in R$，对应的$y$是不大于$x$的最大整数”。
+
+取整函数不能理解为简单的去尾，因为存在负数：$[1.73]=1$，$[-2.45]=-3$。
+
+定义狄利克雷函数
+\begin{equation*}
+    y=D(x)=
+    \begin{cases}
+        1, &x\text{是有理数}\\
+        0, &x\text{是无理数}
+    \end{cases}, x\in\sr
+\end{equation*}
+
+定义黎曼函数
+\begin{equation*}
+    y=R(x)=
+    \begin{cases}
+        \dfrac{1}{q}, &x=\dfrac{p}{q}\left(p,q\in \sz, \dfrac{p}{q}\text{是既约分数}\right)\\
+        0, &x=0,1\text{和}(0,1)\text{内的无理数}
+    \end{cases}
+\end{equation*}
+
+这两个函数均无法用图像表达，通常在举反例时使用。
+
+\subsection{函数的性质}
+
+\subsubsection{有界函数}
+\begin{Definition}[有界函数]
+    设$f$是定义在$D$上的函数，若存在$M>0$，对于$\forall x\in D$，均有
+    \begin{equation*}
+        |f(x)|\leq M
+    \end{equation*}
+    则称$f$是$D$上的\uwave{有界函数}，反之则是$D$上的\uwave{无界函数}。
+
+    类似的如果满足
+    \begin{equation*}
+        f(x)\leq M\qquad f(x)\geq M
+    \end{equation*}
+    则为\uwave{上有界函数}和\uwave{下有界函数}，不满足时则为\uwave{上无界函数}和\uwave{下无界函数}。
+\end{Definition}
+
+有界函数的几何意义是，若$f$是$D$上的有界函数，则$f$的图形完全落在以直线$y=\pm M$为边界的带状区域之内的，例如$\sin x$和$\cos x$的图像都落在$y=\pm 1$之内。
+
+\subsubsection{单调函数}
+\begin{Definition}[单调函数]
+    设$f$是定义在$D$上的函数
+    
+    若$\forall x_1,x_2\in D$，且$x_2>x_1$，均有
+    \begin{equation*}
+        f(x_2)>f(x_1)\quad(f(x_2)<f(x_1))
+    \end{equation*}
+    则称函数$f(x)$在$D$上是\uwave{严格单调增加}（\uwave{严格单调减少}）的。
+
+    若$\forall x_1,x_2\in D$，且$x_2>x_1$，均有
+    \begin{equation*}
+        f(x_2)\geq f(x_1)\quad(f(x_2)\leq f(x_1))
+    \end{equation*}
+    则称函数$f(x)$在$D$上是\uwave{单调增加}（\uwave{单调减少}）的。
+\end{Definition}
+例如$y=[x]$和$y=\sgn x$均是$\sr$上的单调增加函数，但不是严格单调增加函数。
+
+使用\uwave{严格单调函数}统称严格单调增加和严格单调递减函数。
+
+使用\uwave{单调函数}统称为单调增加和单调递减函数。
+
+如果$D$是区间，则称$D$为$f(x)$的\uwave{单调区间}。
+
+\subsubsection{奇偶函数}
+\begin{Definition}[奇函数]
+    设$f$是定义在$D$上的函数，若$\forall x\in D$，有$-x \in D$，且
+    \begin{equation*}
+        f(x)=-f(-x)
+    \end{equation*}
+    则称$f$是$D$上的奇函数。
+\end{Definition}
+\begin{Definition}[偶函数]
+    设$f$是定义在$D$上的函数，若$\forall x\in D$，有$-x \in D$，且
+    \begin{equation*}
+        f(x)=f(-x)
+    \end{equation*}
+    则称$f$是$D$上的偶函数。
+\end{Definition}
+奇函数的特征是函数图形关于原点呈中心对称，例如正弦函数$y=\sin x$。
+
+偶函数的特征是函数图形关于纵轴呈轴对称，例如余弦函数$y=\cos x$。
+
+\subsubsection{周期函数}
+\begin{Definition}[周期函数]
+    若$f$是定义在$D$上的函数，若$\exists l>0$，对$\forall x\in A$，有$x\pm l\in A$，且
+    \begin{equation*}
+        f(x\pm l)=f(x)
+    \end{equation*}
+    则称函数$f(x)$是\uwave{周期函数}，而$l$称为函数$f(x)$的一个\uwave{周期}。
+\end{Definition}
+
+若$l$是函数$f(x)$的一个周期，则$2l,3l,4l,\cdots$也是$f(x)$的周期。
+
+若函数$f(x)$有最小的周期，通常将这个最小的周期称为\uwave{基本周期}，通常简称为\uwave{周期}。
+
+例如$f(x)=\sin x$的周期是$2\pi$，而$f(x)=c$的周期可以是任意正数，没有最小周期。
+
+\subsection{函数的四则运算}
+函数的定义中包含两个要素：定义域和对应关系。故定义函数的四则运算要同时考虑两者。
+\begin{Definition}[函数的四则运算]
+    设两个函数$f$和$g$分别定义在数集$A$与数集$B$上
+
+    若$A\cap B\neq\emptyset$，定义\uwave{函数的和差积}
+    \begin{equation*}
+        (f+g)(x)=f(x)+g(x),\quad x\in A\cap B
+    \end{equation*}
+    \begin{equation*}
+        (f-g)(x)=f(x)-g(x),\quad x\in A\cap B
+    \end{equation*}
+    \begin{equation*}
+        (f\cdot g)(x)=f(x)\cdot g(x),\quad x\in A\cap B
+    \end{equation*}
+
+    若$(A\cap B)-\set{x}{g(x)=0}\neq\emptyset$，定义\uwave{函数的商}
+    \begin{equation*}
+        \left(\frac{f}{g}\right)(x)=\frac{f(x)}{g(x)},\quad x\in(A\cap B)-\set{x}{g(x)=0}
+    \end{equation*}
+\end{Definition}
+函数的商需要特殊处理的原因是我们需要保证分母的函数值不为$0$。
+
+函数$y=x$自乘$n$次的结果称为幂函数$f(x)=x^n$，其定义域为$\sr$，我们将有限多个幂函数的线性组合称为\uwave{多项式函数}（按照降幂排列）
+\begin{equation*}
+    P_n(x)=a_0x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_{n-1}x+a_n,\quad x\in\sr
+\end{equation*}
+其中$n\in\sn$，$a_0,a_1,\cdots,a_n$都是常数，$a_0\neq 0$。
+
+\subsection{复合函数和反函数}
+\begin{Definition}[复合函数]
+    设有两个函数
+    \begin{equation*}
+        z=f(y), y\in B\qquad y=g(x), x\in A
+    \end{equation*}
+
+    集合$G$是$A$中所有使得$y=g(x)\in B$的$x$非空子集，即
+    \begin{equation*}
+        G=\set{x}{x\in A,g(x)\in B}\neq\emptyset
+    \end{equation*}
+    根据\Refx{定义}{函数}，可以$\forall x\in G$，先按照对应关系$g$对应唯一的$y\in B$，再按照对应关系$f$对应唯一的$z$，即$\forall x\in G$对应唯一一个$z$，于是我们可以定义一个在$G$上的函数
+    \begin{equation*}
+        z=(f\circ g)(x)=f[g(x)],\quad x\in\set{x}{x\in A,g(x)\in B}
+    \end{equation*}
+    称为$y=g(x)$和$z=f(y)$的\uwave{复合函数}，称$y$为\uwave{中间变量}。
+\end{Definition}
+
+我们可以将$f\circ g$看作函数$g$和函数$f$在四则运算的另外一种运算——复合运算。
+
+复合运算不满足交换律，即$f\circ g\neq g\circ f$。
+
+复合运算满足结合律，即$f\circ(g\circ h)=(f\circ g)\circ h$。
