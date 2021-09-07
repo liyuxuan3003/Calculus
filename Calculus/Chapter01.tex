@@ -456,3 +456,98 @@
 复合运算不满足交换律，即$f\circ g\neq g\circ f$。
 
 复合运算满足结合律，即$f\circ(g\circ h)=(f\circ g)\circ h$。
+
+\begin{Definition}[反函数]
+    设函数$f(x), x\in D$是一个单射，则根据\Refx{定义}{单射}，对$\forall y\in f(D)$，存在唯一的$x\in D$，使$f(x)=y$，于是我们可以定义一个从$f(D)$到$D$的新函数，即
+    \begin{equation*}
+        x=f^{-1}(y),\quad x\in f(A)
+    \end{equation*}
+    对每个$y\in f(D)$，规定$f^{-1}(y)=x$，其中这$x$满足$f(x)=y$。
+
+    这个函数$f^{-1}$称为$f$的\uwave{反函数}，定义域为$f(D)$，值域为$D$。
+\end{Definition}
+根据\Refx{定义}{反函数}，只有当函数为单射时才具有反函数。
+
+根据\Refx{定义}{反函数}有
+\begin{equation*}
+    f^{-1}[f(x)]=x,\quad x\in D
+\end{equation*}
+\begin{equation*}
+    f[f^{-1}(y)]=y,\quad y\in f(D)
+\end{equation*}
+
+即函数和反函数可以相互抵消。
+
+\begin{Theorem}[反函数和严格单调性]
+    若函数$y=f(x)$在定义域$D$上严格单调增加（减少），则函数$y=f(x)$存在反函数，且其反函数$x=f^{-1}(y)$在$f(D)$上也严格单调增加（减少）。
+\end{Theorem}
+\begin{Proof}
+    由于严格单调增加和严格单调减少十分相似，我们仅以前者为例予以证明。
+
+    由于$y=f(x)$在定义域$D$上严格单调增加，根据\Refx{定义}{单调函数}
+
+    $\forall x_1,x_2\in D$，且$x_2>x_1$，均有$f(x_2)>f(x_1)$，此时$x_1,x_2$是两个不同的元素$x_1\neq x_2$，而它们的像$f(x_1)\neq f(x_2)$，满足\Refx{定义}{单射}，故函数$f(x)$是一个单射。
+    
+    根据\Refx{定义}{反函数}，函数$f(x)$存在反函数。
+
+    $\forall y_1,y_2\in f(D)$，且$y_2>y_1$，根据\Refx{定义}{反函数}，存在$x_2=f^{-1}(y_2),x_1=f^{-1}(y_1)\in D$，根据\Refx{定义}{单调函数}中关于严格单调增加的部分，如果$x_2\leq x_1$，则有$y_2\leq y_1$，矛盾，故应有$x_2>x_1$，因此函数$f^{-1}$满足\Refx{定义}{单调函数}中对严格单调增加的要求。
+\end{Proof}
+
+函数的严格单调性是它存在反函数的充分条件，但不是必要条件，最为典型的例子是存在跳跃点的分段函数，它们并不严格单调，但是仍然是单射，所以也存在反函数。
+
+在平面直角坐标系中，函数$y=f(x)$和反函数$x=f^{-1}(y)$的图形事实上是相同的，这里反函数的自变量是$y$，但习惯上用$x$表示自变量，这在表达和描绘函数图形时较为方便。
+
+调换反函数$x=f^{-1}(y)$中$x$和$y$的位置后
+\begin{equation*}
+    y=f^{-1}(x)
+\end{equation*}
+此时两者的图形就显得不同了，若$P(a,b)$落在$y=f(x)上$，则$P^{'}(a,b)$落在$y=f^{-1}(x)$上，反之亦然，而$P(a,b)$和$P^{'}(a,b)$关于$y=x$对称，因此函数$y=f(x)$和反函数$y=f^{-1}(x)$的图形也关于$y=x$对称，这也是反函数的一个重要的特性。
+
+\subsection{初等函数}
+
+在数学的发展中，形成了六类最基本的初等函数，统称为\uwave{基本初等函数}。
+\begin{description}
+    \item[常函数] $y=c, c\in R$
+    \item[幂函数] $y=x^a, a\in R$
+    \item[指数函数] $y=a^x, (a>0,a\neq 1)$
+    \item[对数函数] $y=\log_ax, (a>0,a\neq 1)$
+    \item[三角函数] $y=\sin x$\quad$y=\cos x$\quad$y=\tan x$
+    \item[反三角函数] $y=\arcsin x$\quad$y=\arccos x$\quad$y=\arctan x$ 
+\end{description}
+
+\begin{Definition}[初等函数]
+    由基本初等函数经过\textbf{有限次}的\textbf{四则运算}或\textbf{复合运算}所得的的且\textbf{可以用一个式子表示}的函数，称为\uwave{初等函数}，否则为\uwave{非初等函数}。
+\end{Definition}
+
+例如狄利克雷函数$D(x)$，绝对值函数$|x|$，取值函数$[x]$，均是非初等函数。
+
+\subsubsection{双曲函数}
+
+在工程技术中，经常需要用到一类\uwave{双曲函数}，定义如下
+\begin{description}
+    \item[双曲正弦] $\sinh x=\dfrac{e^x-e^{-x}}{2}, x\in\sr$
+    \item[双曲余弦] $\cosh x=\dfrac{e^x+e^{-x}}{2}, x\in\sr$
+    \item[双曲正切] $\tanh x=\dfrac{\sinh x}{\cosh x}=\dfrac{e^x-e^{-x}}{e^x+e^{-x}}, x\in\sr$  
+    \item[双曲余切] $\coth x=\dfrac{\cosh x}{\sinh x}=\dfrac{e^x+e^{-x}}{e^x-e^{-x}},x\in\sr-\{0\}$   
+\end{description}
+
+双曲余切的定义域是由于当$x=0$时有$e^x-e^{-x}=0$导致分母为$0$造成的。
+
+双曲函数均有指数函数和常函数复合而来，因此属于初等函数。
+
+双曲函数有以下常用公式
+\begin{equation*}
+    \cosh^2 x-\sinh^2 x=1
+\end{equation*}
+\begin{align*}
+    &\cosh x+\sinh x=e^x\\
+    &\cosh x-\sinh x=e^{-x}
+\end{align*}
+\begin{align*}
+    &\sinh(x\pm y)=\sinh x\cosh y\pm\cosh x\sinh y\\
+    &\cosh(x\pm y)=\cosh x\cosh y\pm\sinh x\sinh y
+\end{align*}
+\begin{align*}
+    &\tanh(x\pm y)=\frac{\tanh x\pm\tanh y}{1\pm\tanh x\tanh y}\\[3mm]
+    &\coth(x\pm y)=\frac{1\pm\coth x\coth y}{\coth x\pm\coth y}
+\end{align*}
