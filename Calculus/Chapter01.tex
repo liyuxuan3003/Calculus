@@ -331,11 +331,11 @@
 
 \subsubsection{有界函数}
 \begin{Definition}[有界函数]
-    设$f$是定义在$D$上的函数，若存在$M>0$，对于$\forall x\in D$，均有
+    设$f$是定义在$D$上的函数，$X\subseteq D$，若存在$M>0$，$\forall x\in X$，有
     \begin{equation*}
         |f(x)|\leq M
     \end{equation*}
-    则称$f$是$D$上的\uwave{有界函数}，反之则是$D$上的\uwave{无界函数}。
+    则称$f$是$X$上的\uwave{有界函数}，反之则是$X$上的\uwave{无界函数}。
 
     类似的如果满足
     \begin{equation*}
@@ -348,19 +348,19 @@
 
 \subsubsection{单调函数}
 \begin{Definition}[单调函数]
-    设$f$是定义在$D$上的函数
+    设$f$是定义在$D$上的函数，区间$I\subseteq D$
     
-    若$\forall x_1,x_2\in D$，且$x_2>x_1$，均有
+    若$\forall x_1,x_2\in I$，且$x_2>x_1$，均有
     \begin{equation*}
         f(x_2)>f(x_1)\quad(f(x_2)<f(x_1))
     \end{equation*}
-    则称函数$f(x)$在$D$上是\uwave{严格单调增加}（\uwave{严格单调减少}）的。
+    则称函数$f(x)$在$I$上是\uwave{严格单调增加}（\uwave{严格单调减少}）的。
 
-    若$\forall x_1,x_2\in D$，且$x_2>x_1$，均有
+    若$\forall x_1,x_2\in I$，且$x_2>x_1$，均有
     \begin{equation*}
         f(x_2)\geq f(x_1)\quad(f(x_2)\leq f(x_1))
     \end{equation*}
-    则称函数$f(x)$在$D$上是\uwave{单调增加}（\uwave{单调减少}）的。
+    则称函数$f(x)$在$I$上是\uwave{单调增加}（\uwave{单调减少}）的。
 \end{Definition}
 例如$y=[x]$和$y=\sgn x$均是$\sr$上的单调增加函数，但不是严格单调增加函数。
 
@@ -551,3 +551,184 @@
     &\tanh(x\pm y)=\frac{\tanh x\pm\tanh y}{1\pm\tanh x\tanh y}\\[3mm]
     &\coth(x\pm y)=\frac{1\pm\coth x\coth y}{\coth x\pm\coth y}
 \end{align*}
+
+\section{数列的极限}
+数列$\{a_n\}$可以看作自变量$n\in\sn$的函数：
+\begin{equation*}
+    a_n=f(n),\quad n\in\sn
+\end{equation*}
+将对应的函数值依次排列，可以排列为
+\begin{equation*}
+    a_1,a_2,\cdots,a_n,\cdots
+\end{equation*}
+其中称$a_n$为数列的\uwave{通项}。
+
+\subsection{数列极限的概念}
+\begin{Definition}[数列极限]
+    设数列$\cub{a_n}$，设$A$是常数。
+    
+    若对任意$\varepsilon>0$，总存在自然数$N$，对任意的自然数$n>N$，有
+    \begin{equation*}
+        |a_n-A|<\varepsilon
+    \end{equation*}
+    则称数列$\cub{a_n}$的\uwave{极限}是$A$，或数列$\cub{a_n}$\uwave{收敛}于$A$，表示为
+    \begin{equation*}
+        \Lim{n}{\infty}{a_n}=a\qquad a_n\rightarrow a(n\rightarrow\infty)
+    \end{equation*}
+    如果数列$\cub{a_n}$不存在极限，则可以称数列$\cub{a_n}$\uwave{发散}。
+\end{Definition}
+
+上述数列极限的定义可以等价的用数学语言表达为
+\begin{equation*}
+    \Lim{n}{\infty}{a_n}=A \Leftrightarrow \forall\varepsilon>0, \exists N\in\sn,\forall n>N, \text{使得}|a_n-A|<\varepsilon.
+\end{equation*}
+这就是\uwave{数列极限的$\varepsilon-N$定义}。
+
+由于
+\begin{equation*}
+    |a_n-A|<\varepsilon \Leftrightarrow A-\varepsilon<a_n<A+\varepsilon
+\end{equation*}
+因此数列$\cub{a_n}$的极限是$A$的几何意义是：对数轴上以$A$为中心，以任意$\varepsilon$为半径的开区间$(A-\varepsilon,A+\varepsilon)$，在数列$\cub{a_n}$中总存在一项$a_N$，使得此项后的所有项$a_{N+1},a_{N+2},\cdots$都分布在这一开区间内，至多只能有$N$个点$a_1,a_2,\cdots,a_N$位于此区间外。
+
+由于$\varepsilon$可以任意小，所以可以说，在$A$的
+多么小的邻域上都包含数列$\cub{a_n}$的几乎所有项。
+
+\subsection{收敛数列的性质}
+\begin{Lemma}[相等的等价形式]
+    对于$\forall\varepsilon>0$，有$|a-b|<\varepsilon \Leftrightarrow a=b$。
+\end{Lemma}
+\begin{Proof}
+    将从必要性和充分性两方面分别证明。
+    \begin{description}
+        \item[必要性] 由于$|a-b|=0$，显然满足$|a-b|<\varepsilon$。
+        \item[充分性] 假设$a\neq b$，则当$\varepsilon=\dfrac{a-b}{2}$时，有$|a-b|>\varepsilon$，矛盾，故$a=b$。
+    \end{description}
+\end{Proof}
+
+\begin{Theorem}[收敛数列的唯一性]
+    若数列$\cub{a_n}$收敛，则它的极限是唯一的。
+\end{Theorem}
+\begin{Proof}
+    设$\Lim{n}{\infty}{a_n}=a$与$\Lim{n}{\infty}{a_n}=b$，根据\Refx{定义}{数列极限}，有
+    \begin{equation*}
+        \forall\varepsilon>0,\quad
+        \begin{cases}
+            \exists N_1\in N, \forall n>N_1, |a_n-a|<\varepsilon\\
+            \exists N_2\in N, \forall n>N_2, |a_n-a|<\varepsilon
+        \end{cases}
+    \end{equation*}
+    取$N=\cmax{N_1,N_2}$，$\forall n>N$，则同时有
+    \begin{equation*}
+        |a_n-a|<\varepsilon\quad\text{与}\quad|a_n-b|<\varepsilon
+    \end{equation*}
+    于是，$\forall n>N$，则有
+    \begin{equation*}
+        |a-b|=|a-a_n+a_n-b|\leq|a_n-a|+|a_n-b|<2\varepsilon
+    \end{equation*}
+    根据\Refx{引理}{相等的等价形式}，上式可以导出$a=b$，即收敛数列的极限唯一。
+\end{Proof}
+
+\begin{Theorem}[收敛数列的有界性]
+    若数列$\cub{a_n}$收敛，则数列$a_n$有界。
+    
+    所谓数列有界，即$\exists M>0$，$\forall n\in\sn$，均有$|a_n|\leq M$。
+\end{Theorem}
+\begin{Proof}
+    设$\Lim{n}{\infty}{a_n}=a$，根据\Refx{定义}{数列极限}
+
+    不妨取定$\varepsilon=1$，$\exists N\in\sn$，$\forall n>N$，有
+    \begin{equation*}
+        |a_n-a|<1
+    \end{equation*}
+
+    从而，$\forall n>N$，有
+    \begin{equation*}
+        |a_n|=|a_n-a+a|\leq|a_n-a|+|a|<1+|a|
+    \end{equation*}
+
+    取$M=\cmax{|a_1|,|a_2|,|a_3|,\cdots,|a_N|,1+|a|}$，于是
+    \begin{equation*}
+        \forall n\in\sn, \text{有}|a_n|\leq M
+    \end{equation*}
+    即收敛数列$\cub{a_n}$有界。
+\end{Proof}
+容易得到\Refx{定理}{收敛数列的有界性}的等价命题：若数列$\cub{a_n}$无界，则数列$\cub{a_n}$发散。
+
+需要注意，数列有界仅是数列收敛的必要条件，不是充分条件，即有界数列不一定收敛，最为典型的例子是数列$a_n=(-1)^n$，它的项分布于$[-1,1]$之间，是有界数列，但它是发散的。
+
+\begin{Theorem}[收敛数列的保序性]
+    若$\Lim{n}{\infty}{a_n}=a$与$\Lim{n}{\infty}{b_n}=b$，且$a<b$，则$\exists N\in\sn$，$\forall n>N$，有$a_n<b_n$。即在某一项之后，两个数列项的大小关系，和数列极限的关系相同。
+\end{Theorem}
+\begin{Proof}
+    已知$\Lim{n}{\infty}{a_n}=a$与$\Lim{n}{\infty}{b_n}=b$。
+
+    根据\Refx{定义}{数列极限}，取定$\varepsilon=\dfrac{b-a}{2}>0$，分别有
+
+    \begin{itemize}
+        \item $\forall N_1\in\sn$，$\forall n>N_1$，有$|a_n-a|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<a_n-a<\dfrac{b-a}{2}$
+        \item 取其右侧不等式，移项得$a_n<\dfrac{a+b}{2}$
+        \item $\forall N_2\in\sn$，$\forall n>N_2$，有$|b_n-b|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<b_n-b<\dfrac{b-a}{2}$
+        \item 取其左侧不等式，移项得$b_n>\dfrac{a+b}{2}$
+    \end{itemize}
+
+    取$N=\cmax{N_1,N_2}$，$\forall n>\sn$，有
+    \begin{equation*}
+        a_n<\frac{a+b}{2}<b_n
+    \end{equation*}
+    即$a_n<b_n$在$\forall n>N$时成立。
+\end{Proof}
+
+\begin{Corollary}[收敛数列的保序性的推论1]
+    若$\Lim{n}{\infty}{a_n}=a$与$\Lim{n}{\infty}{b_n}=b$
+    
+    且$\exists N\in\sn$，$\forall n>N$，$a_n\leq b_n$，则$a\leq b$。
+\end{Corollary}
+\begin{Proof}
+    使用反证法，假设$a>b$，根据\Refx{定理}{收敛数列的保序性}，$\exists N_1\in\sn$（使得$N_1>N$），$\forall n>N_1$，有$a_n>b_n$，与条件中的$a_n\leq b_n$矛盾。
+\end{Proof}
+
+\Refx{定理}{收敛数列的保序性}是从数列极限的大小关系，导出数列项的大小关系。
+
+\Refx{推论}{收敛数列的保序性的推论1}是从数列项的大小关系，导出数列极限的大小关系。
+
+\Refx{推论}{收敛数列的保序性的推论1}中应注意，即便可以证明更强的条件$a_n<b_n$，也不能由其导出$a<b$的结论，例如两个收敛数列$\cub{-\dfrac{1}{n}}$和$\cub{\dfrac{1}{n}}$，$\forall\in\sn$，均有$-\dfrac{1}{n}<\dfrac{1}{n}$
+
+然而
+\begin{equation*}
+    \Lim{n}{\infty}{\left(-\frac{1}{n}\right)}=\Lim{n}{\infty}{\left(\frac{1}{n}\right)}=0
+\end{equation*}
+事实上这一结果也很容易理解，因为该推论是利用反证法由其定理导出的。
+
+\begin{Corollary}[收敛数列的保序性的推论2]
+    若$\Lim{n}{\infty}{a_n}=a$，满足$a<b$（$b$为常数）
+
+    且$\exists N\in\sn$，$\forall n>N$，则$a_n<b$。
+\end{Corollary}
+\begin{Proof}
+    在\Refx{定理}{收敛数列的保序性}中，取$b_n=b$，有$\Lim{n}{\infty}{b_n}=b$。
+
+    从而，$\exists N\in\sn$，$\forall n>N$，有
+    \begin{equation*}
+        a_n<b
+    \end{equation*}
+\end{Proof}
+
+\begin{Theorem}[四则运算法则]
+    若$\cub{a_n}$和$\cub{b_n}$是收敛数列，则
+    \begin{equation*}
+        \Limb{n}{\infty}{a_n+b_n}=\Lim{n}{\infty}{a_n}+\Lim{n}{\infty}{b_n}
+    \end{equation*}
+    \begin{equation*}
+        \Limb{n}{\infty}{a_n-b_n}=\Lim{n}{\infty}{a_n}-\Lim{n}{\infty}{b_n}
+    \end{equation*}
+    \begin{equation*}
+        \Limb{n}{\infty}{a_nb_n}=\Lim{n}{\infty}{a_n}\cdot\Lim{n}{\infty}{b_n}
+    \end{equation*}
+    如果还有$b_n\neq 0$，且$\Lim{n}{\infty}{b_n}\neq 0$，则还有
+    \begin{equation*}
+        \LimS{\frac{a_n}{b_n}}=\frac{\LimS{a_n}}{\LimS{b_n}}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    
+\end{Proof}
