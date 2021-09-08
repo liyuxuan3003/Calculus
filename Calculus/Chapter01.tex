@@ -565,32 +565,39 @@
 
 \subsection{数列极限的概念}
 \begin{Definition}[数列极限]
-    设数列$\cub{a_n}$，设$A$是常数。
-    
-    若对任意$\varepsilon>0$，总存在自然数$N$，对任意的自然数$n>N$，有
+    设数列$\cub{a_n}$，设$a$是常数，若对任意给定的$\varepsilon>0$（无论多么的小），总存在自然数$N$，使得对于$n>N$时的一切$a_n$，有
     \begin{equation*}
-        |a_n-A|<\varepsilon
+        |a_n-a|<\varepsilon
     \end{equation*}
-    则称数列$\cub{a_n}$的\uwave{极限}是$A$，或数列$\cub{a_n}$\uwave{收敛}于$A$，表示为
+    则称数列$\cub{a_n}$的\uwave{极限}是$a$，或数列$\cub{a_n}$\uwave{收敛}于$a$，表示为
     \begin{equation*}
         \Lim{n}{\infty}{a_n}=a\qquad a_n\rightarrow a(n\rightarrow\infty)
     \end{equation*}
     如果数列$\cub{a_n}$不存在极限，则可以称数列$\cub{a_n}$\uwave{发散}。
+
+    上述数列极限的定义可以等价的用数学语言表达为
+    \begin{equation*}
+        \Lim{n}{\infty}{a_n}=a \Leftrightarrow \forall\varepsilon>0, \exists N\in\sn,\forall n>N, \text{使得}|a_n-a|<\varepsilon.
+    \end{equation*}
+    这就是\uwave{数列极限的$\varepsilon-N$定义}。
 \end{Definition}
 
-上述数列极限的定义可以等价的用数学语言表达为
-\begin{equation*}
-    \Lim{n}{\infty}{a_n}=A \Leftrightarrow \forall\varepsilon>0, \exists N\in\sn,\forall n>N, \text{使得}|a_n-A|<\varepsilon.
-\end{equation*}
-这就是\uwave{数列极限的$\varepsilon-N$定义}。
+这一定义使用$\varepsilon$和$N$两个动态指标刻画了极限的实质：
+\begin{itemize}
+    \item 变量$\varepsilon$通过$|x_n-a|<\varepsilon$定量地刻画了$x_n$与$a$的距离\textbf{任意小}。
+    \item 变量$N$通过$n>N$表现了$n$可以\textbf{充分大}。
+\end{itemize}
+定义中的$\varepsilon$具有二重性：一是$\varepsilon$的\textbf{任意性}，二是$\varepsilon$的\textbf{相对固定性}，$\varepsilon$在逼近极限$a$时要经历一个无限过程，这个无限过程由$\varepsilon$的任意性实现，然而无限过程又需要一步步实现，而且每一步的变化是有限的，这个有限变化由$\varepsilon$的相对固定性实现。
+
+定义中的$N$是一个特定的项数，与给定的$\varepsilon$有关，它是在$\varepsilon$相对固定后才确定的（当然例如常数列的一些特殊的数列的$N$可以与$\varepsilon$无关），且由对$|x_n-a|<\varepsilon$的满足来选定，一般来说，$\varepsilon$越小，$N$则越大，但须注意的是合乎一个相对固定的$\varepsilon$的$N$\textbf{不是唯一的}，重要的是它对于不断变化的$\varepsilon$可以始终保持\textbf{存在性}，使得不等式可以始终成立。
 
 由于
 \begin{equation*}
-    |a_n-A|<\varepsilon \Leftrightarrow A-\varepsilon<a_n<A+\varepsilon
+    |a_n-a|<\varepsilon \Leftrightarrow a-\varepsilon<a_n<a+\varepsilon
 \end{equation*}
-因此数列$\cub{a_n}$的极限是$A$的几何意义是：对数轴上以$A$为中心，以任意$\varepsilon$为半径的开区间$(A-\varepsilon,A+\varepsilon)$，在数列$\cub{a_n}$中总存在一项$a_N$，使得此项后的所有项$a_{N+1},a_{N+2},\cdots$都分布在这一开区间内，至多只能有$N$个点$a_1,a_2,\cdots,a_N$位于此区间外。
+因此数列$\cub{a_n}$的极限是$a$的几何意义是：对数轴上以$a$为中心，以任意$\varepsilon$为半径的开区间$(a-\varepsilon,a+\varepsilon)$，在数列$\cub{a_n}$中总存在一项$a_N$，使得此项后的所有项$a_{N+1},a_{N+2},\cdots$都分布在这一开区间内，至多只能有$N$个点$a_1,a_2,\cdots,a_N$位于此区间外。
 
-由于$\varepsilon$可以任意小，所以可以说，在$A$的
+由于$\varepsilon$可以任意小，所以可以说，在$a$的
 多么小的邻域上都包含数列$\cub{a_n}$的几乎所有项。
 
 \subsection{收敛数列的性质}
@@ -713,7 +720,7 @@
     \end{equation*}
 \end{Proof}
 
-\begin{Theorem}[四则运算法则]
+\begin{Theorem}[极限的四则运算法则]
     若$\cub{a_n}$和$\cub{b_n}$是收敛数列，则
     \begin{equation*}
         \Limb{n}{\infty}{a_n+b_n}=\Lim{n}{\infty}{a_n}+\Lim{n}{\infty}{b_n}
@@ -730,5 +737,73 @@
     \end{equation*}
 \end{Theorem}
 \begin{Proof}
-    
+    设$\LimS{a_n}=a$与$\LimS{b_n}=b$，根据\Refx{定义}{数列极限}
+    \begin{equation*}
+        \forall\varepsilon>0,\quad
+        \begin{cases}
+            \exists N_1\in\sn, \forall n>N_1, |a_n-a|<\varepsilon\\
+            \exists N_2\in\sn, \forall n>N_2, |b_n-b|<\varepsilon
+        \end{cases}
+    \end{equation*}
+    取$N=\cmax{N_1,N_2}$，$\forall n>N$，同时有
+    \begin{equation*}
+        |a_n-a|<\varepsilon\quad\text{与}\quad|b_n-b|<\varepsilon
+    \end{equation*}
+    于是有
+    \begin{equation}
+        \label{推导加法的中间式}
+        |(a_n+b_n)-(a+b)|=|(a_n-a)+(b_n-b)|\leq|a_n-a|+|b_n-b|<2\varepsilon
+    \end{equation}
+    \begin{equation}
+        \label{推导乘法的中间式}
+        |a_nb_n-ab|=|(a_n-a)b_n+a(b_n-b)|\leq|a_n-a||b_n|+|a||b_n-b|\leq(|b_n|+|a|)\varepsilon
+    \end{equation}
+    根据式\ref{推导加法的中间式}和\Refx{定义}{数列极限}可以证得
+    \begin{equation*}
+        \LimbS{a_n+b_n}=a+b
+    \end{equation*}
+    \begin{flushright}
+        极限的加法法则得证。
+    \end{flushright}
+    根据\Refx{定理}{收敛数列的有界性}，$\exists M>0$，$\forall n\in\sn$，有
+    \begin{equation*}
+        |b_n|<M        
+    \end{equation*}
+    根据式\ref{推导乘法的中间式}，当$n>N$时，代入得
+    \begin{equation*}
+        |a_nb_n-ab|<(M+|a|)\varepsilon
+    \end{equation*}
+    根据\Refx{定义}{数列极限}和$\varepsilon$的任意性可以证得
+    \begin{equation*}
+        \Limb{n}{\infty}{a_nb_n}=\Lim{n}{\infty}{a_n}\cdot\Lim{n}{\infty}{b_n}
+    \end{equation*}
+    \begin{flushright}
+        极限的乘法法则得证。
+    \end{flushright}
+    通过加法和乘法可以容易的证明减法
+    \begin{equation*}
+        \Limb{n}{\infty}{a_n-b_n}=\Limb{n}{\infty}{a_n+(-1)\cdot b_n}=\LimS{a_n}-\LimS{b_n}
+    \end{equation*}
+    \begin{flushright}
+        极限的减法法则得证。
+    \end{flushright}
+    希望证明极限的除法法则，需首先证明极限的倒数法则，现引入附加条件$\LimS{b_n}=b\neq 0$，根据\Refx{推论}{收敛数列的保序性的推论2}，$\exists N_0\in\sn$，同时不妨取$k=\frac{|b|}{2}$，对$\forall n>N_0$，由于$|b|>k$（即当$b>0$时$b>\dfrac{b}{2}$，而当$b<0$时$b<\dfrac{b}{2}$），于是推得$|b_n|>k$。
+
+    进而取$N^{'}=\cmax{N_0,N_2}$，对$\forall n>N^{'}$，有
+    \begin{equation*}
+        \left|\frac{1}{b_n}-\frac{1}{b}\right|=\left|\frac{b_n-b}{b_nb}\right|<\frac{|b_n-b|}{k|b|}<\frac{\varepsilon}{k|b|}
+    \end{equation*}
+
+    根据\Refx{定义}{数列极限}和$\varepsilon$的任意性可以证得
+    \begin{equation*}
+        \LimS{\frac{1}{b_n}}=\frac{1}{b}
+    \end{equation*}
+
+    通过乘法和倒数法则可以容易的证明除法
+    \begin{equation*}
+        \LimS{\frac{a_n}{b_n}}=\LimS{a_n}\cdots\LimS{\frac{1}{b_n}}=\frac{\LimS{a_n}}{\LimS{b_n}}
+    \end{equation*}
+    \begin{flushright}
+        极限的除法法则得证。
+    \end{flushright}
 \end{Proof}
