@@ -635,10 +635,12 @@
     根据\Refx{引理}{相等的等价形式}，上式可以导出$a=b$，即收敛数列的极限唯一。
 \end{Proof}
 
+\begin{Definition}[有界数列]
+    若$\exists M>0$，$\forall n\in\sn$，均有$|a_n|\leq M$，则为有界数列。
+\end{Definition}
+
 \begin{Theorem}[收敛数列的有界性]
     若数列$\cub{a_n}$收敛，则数列$a_n$有界。
-    
-    所谓数列有界，即$\exists M>0$，$\forall n\in\sn$，均有$|a_n|\leq M$。
 \end{Theorem}
 \begin{Proof}
     设$\Lim{n}{\infty}{a_n}=a$，根据\Refx{定义}{数列极限}
@@ -806,4 +808,271 @@
     \begin{flushright}
         极限的除法法则得证。
     \end{flushright}
+\end{Proof}
+
+\subsection{数列的收敛判别法}
+一个数列不是收敛就是发散，怎么判断数列的敛散性（即收敛或发散）？
+
+\begin{Theorem}[数列的夹逼定理]
+    设$\cub{a_n},\cub{b_n},\cub{c_n}$是三个数列，若$\exists N\in\sn$，$\forall n>N$，有
+    \begin{equation*}
+        a_n\leq b_n\leq c_n
+    \end{equation*}
+    且满足
+    \begin{equation*}
+        \LimS{a_n}=\LimS{c_n}=l
+    \end{equation*}
+    则有
+    \begin{equation*}
+        \LimS{b_n}=l
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    已知$\LimS{a_n}=\LimS{c_n}=l$，即
+    \begin{equation*}
+        \forall\varepsilon>0,\quad
+        \begin{cases}
+            \exists N_1\in\sn, \forall n>N_1, |a_n-l|<\varepsilon \Rightarrow a_n>l-\varepsilon\\
+            \exists N_2\in\sn, \forall n>N_2, |c_n-l|<\varepsilon \Rightarrow c_n>l-\varepsilon
+        \end{cases}
+    \end{equation*}
+    取$N_0=\cmax{N_1,N_2,N}$，$\forall n>N_0$，同时有
+    \begin{equation*}
+        a_n>l-\varepsilon\quad b_n>l+\varepsilon\quad a_n\leq b_n\leq c_n
+    \end{equation*}
+    于是，$\forall n>N_0$，有
+    \begin{equation*}
+        l-\varepsilon<a_n\leq b_n\leq c_n<l+\varepsilon
+    \end{equation*}
+    从而
+    \begin{equation*}
+        l-\varepsilon<b_n<l+\varepsilon
+    \end{equation*}
+    或
+    \begin{equation*}
+        |b_n-l|<\varepsilon
+    \end{equation*}
+    根据\Refx{引理}{相等的等价形式}
+    \begin{equation*}
+        \LimS{b_n}=l
+    \end{equation*}
+\end{Proof}
+
+\begin{Definition}[单调数列]
+    设数列$\cub{a_n}$，若$\forall n\in\sn$，有$a_n\leq a_{n+1}$或$a_n\geq a_{n+1}$，则称数列$\cub{a_n}$为\uwave{单调增加数列}或\uwave{单调递减数列}，两者统称为\uwave{单调数列}。
+
+    将上述定义中的$\leq$和$\geq$分别换为$<$和$>$，则得到对应的\uwave{严格单调数列}。
+\end{Definition}
+
+\begin{Theorem}[数列的单调有界定理]
+    单调有界的数列必有极限。
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
+
+虽然对\Refx{定理}{数列的单调有界定理}不作证明，但几何意义是十分明显的，以数列$\cub{a_n}$单调增加为例，当$n$无限增加时，点$a_n$在数轴上沿其正方向单向移动，由于数列$a_n$有界，所以这些点必须无限趋近于某个定点$a$（无法逾越上界），则$a$就是数列的极限。
+
+作为对\Refx{定理}{数列的单调有界定理}的应用，证明以下数列收敛
+\begin{equation*}
+    a_n=\left(1+\frac{1}{n}\right)^n
+\end{equation*}
+\begin{Proof}
+    根据二项式定理，有
+    \begin{equation*}
+        a_n=\left(1+\frac{1}{n}\right)=\Cmn^0_n\cdot 1+\Cmn^1_n\cdot\frac{1}{n}+\Cmn^2_n\cdot\frac{1}{n^2}+\cdots+\Cmn^n_n\cdot\frac{1}{n^2}
+    \end{equation*}
+    考量其中的一般项（事实上为第$i+1$项）
+    \begin{equation*}
+        \Cmn^i_n\cdot\frac{1}{n^i}=\frac{n(n-1)(n-2)\cdots(n-i+1)}{i!}\cdot\frac{1}{n^i}
+    \end{equation*}
+    将$n^i$拆分为$i$个$n$相乘并分配至每一项$n,(n-1),(n-2),\cdots,(n-i+1)$
+    \begin{equation*}
+        \Cmn^i_n\cdot\frac{1}{n^i}=\frac{1}{i!}\cdot\left[1\cdot\left(1-\frac{1}{n}\right)\cdot\left(1-\frac{2}{n}\right)\cdots\left(1-\frac{i-1}{n}\right)\right]
+    \end{equation*}
+    于是
+    \begin{align*}
+        a_n&=1+\frac{1}{1!}\\
+        &+\frac{1}{2!}\cdot\left[\left(1-\frac{1}{n}\right)\right]\\
+        &+\frac{1}{3!}\cdot\left[\left(1-\frac{1}{n}\right)\left(1-\frac{2}{n}\right)\right]\\
+        &+\cdots\\
+        &+\frac{1}{n!}\cdot\left[\left(1-\frac{1}{n}\right)\left(1-\frac{2}{n}\right)\cdots\left(1-\frac{n-1}{n}\right)\right]
+    \end{align*}
+    同理
+    \begin{align*}
+        a_{n+1}&=1+\frac{1}{1!}\\
+        &+\frac{1}{2!}\cdot\left[\left(1-\frac{1}{n+1}\right)\right]\\
+        &+\frac{1}{3!}\cdot\left[\left(1-\frac{1}{n+1}\right)\left(1-\frac{2}{n+1}\right)\right]\\
+        &+\cdots\\
+        &+\frac{1}{(n+1)!}\cdot\left[\left(1-\frac{1}{n+1}\right)\left(1-\frac{2}{n+1}\right)\cdots\left(1-\frac{n}{n+1}\right)\right]
+    \end{align*}
+    关注到$a_n$的展开式共$n+1$项，而$a_{n+1}$的展开式共$n+2$项，且均为正数。
+
+    因为总是有
+    \begin{equation*}
+        1-\frac{i}{n}<1-\frac{i}{n+1}\qquad i=1,2,\cdots n-1
+    \end{equation*}
+    所以$a_n$的第$i+1$项小于$a_{n+1}$的第$i+1$项。
+
+    此外$a_{n+1}$比$a_n$多了一个正数项（即展开式的最后一项），所以有
+    \begin{equation*}
+        \forall n\in\sn, a_n<a_{n+1}
+    \end{equation*} 
+    由此证明了数列$\cub{a_n}$的单调性。
+
+    由于$1-\dfrac{i}{n}<1$，$i=1,2,\cdots,n-1$，运用放缩思想
+    \begin{align*}
+        a_n&<1+1+\frac{1}{2!}+\frac{1}{3!}+\cdots+\frac{1}{n!}\\
+        &<1+\frac{1}{2}+\frac{1}{2^2}+\frac{1}{2^3}+\cdots+\frac{1}{2^{n-1}}\\
+        &=2+\frac{\frac{1}{2}\cdot\left[1-\left(\frac{1}{2}\right)^{n-1}\right]}{1-\frac{1}{2}}\\
+        &=2+\frac{\frac{1}{2}-\frac{1}{2^n}}{1-\frac{1}{2}}\\
+        &=3-\frac{1}{2^{n-1}}\\
+        &<3
+    \end{align*}
+    易知$an>0$，则有
+    \begin{equation*}
+        \forall n\in\sn, |a_n|\leq 3
+    \end{equation*}
+    由此证明了数列$\cub{a_n}$的有界性。
+
+    根据\Refx{定理}{数列的单调有界定理}，数列$\cub{a_n}$存在极限。
+\end{Proof}
+
+\begin{Definition}[自然常数]
+    定义以下数列的极限为\uwave{自然常数}
+    \begin{equation*}
+        \LimbS{1+\frac{1}{n}}^n=e
+    \end{equation*}
+    其中实数$e$也称为欧拉数，它的值大约是$e=2.718281828\cdots$。
+\end{Definition}
+
+\Refx{定理}{数列的单调有界定理}只是数列收敛的充分条件，下面给出数列收敛的充要条件。
+\begin{Theorem}[数列的柯西收敛准则]
+    数列$\cub{a_n}$收敛的充分必要条件是
+    
+    任取$\varepsilon>0$，存在$N\in\sn$，对于任取的$n,m>N$，有
+    \begin{equation*}
+        |a_n-a_m|<\varepsilon
+    \end{equation*}
+    上述准则也可以等价的用数学语言表达为
+    \begin{equation*}
+        \forall\varepsilon>0, \exists N\in\sn, \forall n,m>N, \text{有}|a_n-a_m|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{收敛}
+    \end{equation*}
+\end{Theorem}
+
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 若数列$\cub{a_n}$收敛，设$\LimS{a_n}=a$，根据\Refx{定义}{数列极限}
+
+    $\forall \varepsilon >0$，$\exists N\in\sn$，$\forall n,m>N$，有
+    \begin{equation*}
+        |a_n-a|<\varepsilon\qquad|a_m-a|<\varepsilon
+    \end{equation*}
+    于是有
+    \begin{equation*}
+        |a_n-a_m|=|a_n-a+a-a_m|\leq|a_n-a|+|a_m-a|<2\varepsilon
+    \end{equation*}
+    \textbf{充分性}\quad 不予证明。
+\end{Proof}
+
+\Refx{定理}{数列的柯西收敛准则}指出：数列收敛等价于数列中充分远之后的两项间的距离能够任意小，形象的说，这些数列的项越到后面越是在数轴上挤在一起了。
+
+\Refx{定理}{数列的柯西收敛准则}的优点在于只需根据数列自身项的特点就能判断敛散性。
+
+证明数列发散可以使用\Refx{定理}{数列的柯西收敛准则}的否定表述，现将两者对比
+\begin{equation*}
+    \forall\varepsilon>0, \exists N\in\sn, \forall n,m>N, \text{有}|a_n-a_m|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{收敛}
+\end{equation*}
+\begin{equation*}
+    \exists\varepsilon_0>0, \forall N\in\sn, \exists n_0,m_0>N, \text{有}|a_{n_0}-a_{m_0}|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{发散}
+\end{equation*}
+
+\subsection{子数列}
+讨论数列的敛散性，经常要涉及到子数列。
+
+\begin{Definition}[子数列]
+    设有数列$\cub{a_n}$，若$n_k$是一列自然数且严格单调增加，即$n_1<n_2<n_3<\cdots<n_k<\cdots\in\sn$，则称数列$\cub{a_{n_k}}$为数列$\cub{a_n}$的一个\uwave{子数列}。
+\end{Definition}
+
+在数列中任意选取无限多项并保持这些项在原数列中的先后次序，便得到一个子数列。
+
+数列$\cub{a_{n_k}}$中，一般项$a_{n_k}$是第$k$项，在原数列中是第$n_k$项，显然$n_k\geq k$。
+
+数列$\cub{a_{n_k}}$只是一个名称，应注意其下标为$k$而不是$n_k$，这样的写法来自于子数列的定义，如果令$b_k=a_{n_k}$，数列$a_{n_1},a_{n_2},\cdots,a_{n_k},\cdots$和数列$b_1,b_2,\cdots,b_k,\cdots$是完全相同的。
+
+\begin{Definition}[奇子数列]
+    选取$n_k=2k-1$得到的子数列称为奇子数列，即
+    \begin{equation*}
+        \cub{a_{2k-1}}: a_1,a_3,a_5,\cdots,a_{2k-1},\cdots
+    \end{equation*}
+\end{Definition}
+
+\begin{Definition}[偶子数列]
+    选取$n_k=2k$得到的子数列称为偶子数列，即
+    \begin{equation*}
+        \cub{a_{2k}}: a_2,a_4,a_6,\cdots,a_{2k},\cdots
+    \end{equation*}
+\end{Definition}
+
+\begin{Theorem}[收敛数列和子数列的关系]
+    若数列$\cub{a_n}$收敛于$a$，则其任意子数列也收敛于$a$。
+\end{Theorem}
+\begin{Proof}
+    已知$\LimS{a_n}=a$，即$\forall\varepsilon>0$，$\exists N\in\sn$，$\forall n>N$，有
+    \begin{equation}
+        \label{收敛数列和子数列的关系的中间式}
+        |a_n-a|<\varepsilon
+    \end{equation}
+    因为数列$\cub{a_n}$的子数列$\cub{a_{n_k}}$的下标$n_k$关于$k$严格增加且为自然数，所以有$n_k\geq k$。而$N$为一有限值，所以必定存在$K$满足$K>N$，此时也有$n_{K}>N$成立。
+
+    那么对于$\forall k>K$，有$n_k>n_{K}>N$成立，由式\ref{收敛数列和子数列的关系的中间式}得
+    \begin{equation*}
+        |a_{n_k}-a|<\varepsilon
+    \end{equation*}
+    从子数列的下标$k$的角度完整表述
+    \begin{equation*}
+        \forall\varepsilon>0, \exists K\in\sn, \forall k>K, \text{使得}|a_{n_k}-a|<\varepsilon
+    \end{equation*}
+    根据\Refx{定义}{数列极限}得
+    \begin{equation*}
+        \Lim{k}{\infty}{a_{n_k}}=a
+    \end{equation*}
+\end{Proof}
+在这个证明中有几个要点：
+\begin{enumerate}
+    \item 最初的关注点在$n_k$上，因为需要利用式\ref{收敛数列和子数列的关系的中间式}的结论得到$|a_{n_k}-a|<\varepsilon$。
+    \item 最后得出结论时的关注点在$k$上，因为子数列的下标是$k$，这是证明极限所需的。
+    \item 其中$K$发挥的作用其实相当于通常情况下的$N$的作用。
+\end{enumerate}
+
+\Refx{定理}{收敛数列和子数列的关系}有两个等价命题：
+\begin{itemize}
+    \item 如果数列$\cub{a_n}$的存在一个发散子数列，则数列$\cub{a_n}$发散。
+    \item 如果数列$\cub{a_n}$的存在两个极限不相等的收敛子数列，则数列$\cub{a_n}$发散。
+\end{itemize}
+
+例如$a_n=(-1)^n$，奇子数列收敛于$-1$，偶子数列收敛于$1$，则数列$\cub{a_n}$发散。
+
+\begin{Theorem}[收敛数列和奇偶子数列]
+    数列$\cub{a_n}$收敛的充分必要条件是，奇子数列$\cub{a_{2k-1}}$和偶子数列$\cub{a_{2k}}$均收敛，且两者的极限相等。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 由\Refx{定理}{收敛数列和子数列的关系}立即得到。
+
+    \textbf{充分性}\quad 设$\Lim{k}{\infty}{a_{2k-1}}=\Lim{k}{\infty}{a_{2k}}=a$，根据\Refx{定义}{数列极限}
+    \begin{equation*}
+        \forall\varepsilon>0,\quad
+        \begin{cases}
+            \exists K_1\in\sn,\forall k>K_1, \text{有}|a_{2k-1}-a|<\varepsilon\\
+            \exists K_2\in\sn,\forall k>K_2, \text{有}|a_{2k}-a|<\varepsilon
+        \end{cases}
+    \end{equation*}
+    取$N=\cmax{2K_1,2K_2}$，则$\forall n>N$，有
+    \begin{equation*}
+        |a_n-a|<\varepsilon
+    \end{equation*}
+    根据\Refx{定义}{数列极限}，数列$\cub{a_n}$收敛。
 \end{Proof}
