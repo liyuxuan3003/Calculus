@@ -47,6 +47,7 @@
 \newtheorem{lemma}[theorem]{\indent 引理}           %引理 和定理共用编号体系
 \newtheorem{corollary}[theorem]{\indent 推论}       %推论 和定理共用编号体系
 \newtheorem{proposition}[theorem]{\indent 命题}     %命题 和定理共用编号体系
+\newtheorem{example}{\indent 例}[section]          %示例 独立编号
 %以下是最终使用的环境，添加了可供引用的标签。
 \newenvironment{Definition}[1][]            %定义
 {\begin{definition}[#1]\label{定义:#1}}
@@ -63,6 +64,9 @@
 \newenvironment{Proposition}[1][]           %命题
 {\begin{proposition}[#1]\label{命题:#1}}
 {\end{proposition}}
+\newenvironment{Example}[1][]               %示例
+{\begin{example}[#1]\label{例:#1}}
+{\end{example}}
 %以下是用于引用上述自定义环境的“引用”
 \newcommand{\Refx}[2]{[\textbf{#1 \ref{#1:#2}} #2]}
 
@@ -73,5 +77,5 @@
     \tableofcontents                    %创建目录
     \setlength{\parindent}{0pt}         %设置段首不缩进
     \setlength{\parskip}{6pt}           %设置段间距
-    \setcounter{secnumdepth}{4}         %设置编号至四级（chapter,section,subsection,subsubsection）
+    \setcounter{secnumdepth}{3}         %设置编号至三级（section,subsection,subsubsection）
 }

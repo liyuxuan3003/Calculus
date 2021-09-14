@@ -1,0 +1,512 @@
+\section{函数的极限}
+
+\subsection{函数极限的定义}
+
+\subsubsection{自变量趋向于无穷时的函数极限}
+
+\begin{Definition}[自变量趋向于无穷时的函数极限]
+    设函数$f(x)$是定义在$\set{x}{|x|>a}$上的函数，$A$是常数，若$\forall\varepsilon>0$，$\exists X>0$，$\forall x:|x|>X$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x\rightarrow\infty$时\uwave{存在极限}或\uwave{收敛}，极限是$A$或收敛于$A$，记作
+    \begin{equation*}
+        \LimFI{f(x)}=A\qquad f(x)\rightarrow A(x\rightarrow\infty)
+    \end{equation*}
+    该定义也被称为函数极限的$\varepsilon-X$定义。
+
+    可以定义另外两种趋向无穷的极限：
+
+    设函数$f(x)$是定义在$(a,+\infty)$上的函数，$A$是常数，若$\forall\varepsilon>0$，$\exists X>0$，$\forall x>X$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x\rightarrow+\infty$时的极限为$A$，记作
+    \begin{equation*}
+        \lim_{x\rightarrow+\infty}{f(x)}=A\qquad f(x)\rightarrow A(x\rightarrow+\infty)
+    \end{equation*}
+
+    设函数$f(x)$是定义在$(-\infty,a)$上的函数，$A$是常数，若$\forall\varepsilon>0$，$\exists X>0$，$\forall x<-X$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x\rightarrow-\infty$时的极限为$A$，记作
+    \begin{equation*}
+        \lim_{x\rightarrow-\infty}{f(x)}=A\qquad f(x)\rightarrow A(x\rightarrow-\infty)
+    \end{equation*}
+\end{Definition}
+
+\Refx{定义}{自变量趋向于无穷时的函数极限}的几何意义如下：
+
+对于某一正数$\varepsilon$，绘制两条平行于$x$轴的直线$y=A+\varepsilon$和$y=A-\varepsilon$，两者组成了一个宽为$\varepsilon$的带形区域，而曲线$y=f(x)$中在直线$x=X$右侧和在$x=-X$左侧的部分必定落在这个带形区域中，如果选取一个更小的$\varepsilon$，带形区域会更窄，对应的$X$会更大即$x=\pm X$的两条直线会向两侧平移，但是无论如何这样的$X$总是存在的。
+
+应当注意，符号$\infty$和符号$+\infty$的意义是完全不同的，前者表达的是自变量同时趋向于正无穷和负无穷时的极限，后者表达的是自变量趋向于正无穷的极限。
+
+\begin{Theorem}[趋向于无穷时的函数极限关系]
+    \begin{equation*}
+        \LimFI{f(x)}=A\quad\Leftrightarrow\quad\Lim{x}{-\infty}{f(x)}=\Lim{x}{+\infty}{f(x)}=A
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    由\Refx{定义}{自变量趋向于无穷时的函数极限}可以立即得到。
+\end{Proof}
+
+\begin{Definition}[水平渐近线]
+    如果$\LimFI{f(x)}=c$，则称直线$y=c$是函数$f(x)$的\uwave{水平渐近线}。
+\end{Definition}
+例如函数$f(x)=\dfrac{1}{x}$的水平渐近线为$y=0$。
+
+\subsubsection{自变量趋向于定值时的函数极限}
+\begin{Definition}[自变量趋向于定值时的函数极限]
+    \label{定义:函数极限}
+    设函数$f(x)$在点$x_0$的某个去心邻域$\Ur(x_0)$内有定义，$A$是常数，若$\forall\varepsilon>0$，$\exists\delta>0$，对于$\forall x:0<|x-x_0|<\delta$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x\rightarrow x_0$时存在极限，极限是$A$，记作
+    \begin{equation*}
+        \LimFX f(x)=A\qquad f(x)\rightarrow A(x\rightarrow x_0)
+    \end{equation*}
+    该定义也被称为函数极限的$\varepsilon-\delta$定义。
+
+    类似的可以定义两个\uwave{单侧极限}：
+
+    设函数$f(x)$在$x_0$右侧，即在区间$(x_0,+\infty)$上有定义，$A$是常数，若$\forall\varepsilon>0$，$\exists\delta>0$，对于$\forall x\in(x_0,
+    x_0+\delta)$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x_0$存在\uwave{左极限}，记作
+    \begin{equation*}
+        \Lim{x}{x_0^{+}} f(x)=A
+    \end{equation*}
+
+    设函数$f(x)$在$x_0$右侧，即在区间$(-\infty,x_0)$上有定义，$A$是常数，若$\forall\varepsilon>0$，$\exists\delta>0$，对于$\forall x\in(
+    x_0-\delta,x_0)$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x_0$存在\uwave{右极限}，记作
+    \begin{equation*}
+        \Lim{x}{x_0^{-}} f(x)=A
+    \end{equation*}
+\end{Definition}
+
+\Refx{定义}{自变量趋向于定值时的函数极限}的几何意义如下：
+\begin{itemize}
+    \item 绘制一条平行于$x$轴的直线$y=A$，以其为中心线构建宽为$2\varepsilon$的横带区域。
+    \item 绘制一条平行于$y$轴的直线$x=x_0$，以其为中心线构建宽为$2\delta$的竖带区域。
+    \item 函数$f(x)$在竖带区域内的图形应全部落在横带区域内，但点$(x_0,f(x_0))$可以例外。
+\end{itemize}
+
+\Refx{定义}{自变量趋向于定值时的函数极限}中，只要求函数在$x_0$的去心邻域上有定义，这意味着函数$f(x)$在$x_0$处的极限和它在$x_0$的状态和取值无关，这包含两层含义：
+\begin{enumerate}
+    \item $f(x)$可以在$x_0$处没有定义，但仍然存在极限。
+    \item $f(x)$可以在$x_0$处的极限和在$x_0$处的函数值不相同。
+\end{enumerate}
+例如以下三个函数
+\begin{equation*}
+    f_1(x)=x\qquad f_2(x)=x(x\neq 1)\qquad f_3(x)=
+    \begin{cases}
+        x, &x\neq 1\\
+        3, &x=1    
+    \end{cases}
+\end{equation*}
+在$x_0=1$处的极限均为$1$，$f_2(x)$和$f_3(x)$分别对应上述的第一种和第二种情况。
+
+\Refx{定义}{自变量趋向于定值时的函数极限}中的单侧极限是用于处理两类情况：
+\begin{enumerate}
+    \item $f(x)$是一个分段函数，在$x_0$左侧和右侧具有不同的解析式。
+    \item $f(x)$定义在一个闭区间，当需要考察的$x_0$位于其区间端点上时。
+\end{enumerate}
+例如以下两个函数
+\begin{equation*}
+    f_1(x)=
+    \begin{cases}
+        x^2, &x\geq 5\\
+        x^3, &x<5    
+    \end{cases}\qquad
+    \Lim{x}{5^+}f_1(x)=25\qquad
+    \Lim{x}{5^-}f_1(x)=125
+\end{equation*}
+
+\begin{equation*}
+    f_2(x)=2^x, x\in [1,3]\qquad
+    \Lim{x}{1^+}=2\qquad
+    \Lim{x}{3^-}=8
+\end{equation*}
+
+右极限$x\rightarrow x_0^+$中的$+$的意思是从位于$x_0$右侧的$x$\textbf{正半轴}无穷远处向$x_0$逼近。
+
+左极限$x\rightarrow x_0^-$中的$-$的意思是从位于$x_0$右侧的$x$\textbf{负半轴}无穷远处向$x_0$逼近。
+
+\begin{Theorem}[趋向于定值时的函数极限关系]
+    \begin{equation*}
+        \LimFX{f(x)}=A\quad\Leftrightarrow\quad\Lim{x}{x_0^-}{f(x)}=\Lim{x}{x_0^+}{f(x)}=A
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    由\Refx{定义}{自变量趋向于定值时的函数极限}可以立即得到。
+\end{Proof}
+
+\subsection{函数极限的性质}
+\begin{Theorem}[函数极限的唯一性]
+    若极限$\LimFX{f(x)}$存在，则该极限是唯一的。
+\end{Theorem}
+\begin{Proof}
+    设$\LimFX{f(x)}=A$与$\LimFX{f(x)}=B$，根据\Refx{定义}{函数极限}，有
+    \begin{equation*}
+        \forall\varepsilon>0,\quad
+        \begin{cases}
+            \exists\delta_1>0, \forall x:0<|x-x_0|<\delta_1, |f(x)-A|<\varepsilon\\
+            \exists\delta_2>0, \forall x:0<|x-x_0|<\delta_2, |f(x)-B|<\varepsilon\\
+        \end{cases}
+    \end{equation*}
+    取$\delta=\cmin{\delta_1,\delta_2}$，$\forall x:0<|x-x_0|<\delta$，则同时有
+    \begin{equation*}
+        |f(x)-A|<\varepsilon\quad\text{与}\quad|f(x)-B|<\varepsilon
+    \end{equation*}
+    于是，$\forall x:0<|x-x_0|<\delta$，则有
+    \begin{equation*}
+        |A-B|=|A-f(x)+f(x)-B|\leq|f(x)-A|+|f(x)-B|<2\varepsilon
+    \end{equation*}
+    根据\Refx{引理}{相等的等价形式}，上式可以导出$A=B$，即函数的极限唯一。
+\end{Proof}
+
+\begin{Theorem}[函数极限的局部有界性]
+    若$\LimFX{f(x)}=A$
+
+    则$\exists M>0$，$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有
+    \begin{equation*}
+        |f(x)|\leq M
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    已知$\LimFX{f(x)}=A$，即可以取定$\varepsilon_0>0$，$\exists \delta_0$，使得$\forall x\in\Ur(x_0,\delta_0)$，有
+    \begin{equation*}
+        |f(x)-A|<\varepsilon_0
+    \end{equation*}
+    从而$\forall x\in\Ur(x_0,\delta_0)$，有
+    \begin{equation*}
+        |f(x)|=|f(x)-A+A|\leq|f(x)-A|+|A|<\varepsilon_0+|A|
+    \end{equation*}
+    于是$\exists M=\varepsilon_0+|A|>0$，有
+    \begin{equation*}
+        |f(x)|\leq M
+    \end{equation*}
+    根据\Refx{定义}{有界函数}，函数$f(x)$在$\Ur(x_0,\delta_0)$上有界。
+\end{Proof}
+
+\begin{Theorem}[函数极限的局部保序性]
+    若$\LimFX{f(x)}=A$，且$\LimFX{g(x)}=B$
+
+    则$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有
+    \begin{equation*}
+        f(x)<g(x)
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    已知$\LimFX{f(x)}=A,\LimFX{g(x)}=B$，则对$\varepsilon_0=\dfrac{B-A}{2}>0$，分别
+    \begin{itemize}
+        \item $\forall\delta_1>0$，$\forall x\in\Ur(x_0,\delta_1)$，有$|f(x)-A|<\dfrac{B-A}{2}$，取右侧得$f(x)<\dfrac{A+B}{2}$
+        \item $\forall\delta_2>0$，$\forall x\in\Ur(x_0,\delta_2)$，有$|g(x)-B|<\dfrac{B-A}{2}$，取左侧得$g(x)>\dfrac{A+B}{2}$
+    \end{itemize}
+    于是$\exists\delta_0=\cmin{\delta_1,\delta_2}$，$\forall\in\Ur(x_0,\delta_0)$，有
+    \begin{equation*}
+        f(x)<\frac{A+B}{2}<g(x)
+    \end{equation*}
+    即$f(x)<g(x)$在$\forall\in\Ur(x_0,\delta_0)$时成立。
+\end{Proof}
+\begin{itemize}
+    \item 收敛数列的有界性和保序性，是从数列某一项$a_N$之后始终成立。
+    \item 函数极限的有界性和保序性，是在函数极限附近的区域（$x_0$的去心邻域）中成立，由于这一区域是相对有限的，因此称为“局部有界性”和“局部保序性”。
+\end{itemize}
+
+\begin{Corollary}[函数极限的局部保序性的推论1]
+    若$\LimFX{f(x)}=A$，且$\LimFX{g(x)}=B$
+
+    且$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，$f(x)\leq g(x)$，则$A\leq B$。
+\end{Corollary}
+\begin{Proof}
+    使用反证法，假设$A>B$，根据\Refx{定理}{函数极限的局部保序性}，$\exists\delta_0^{'}>0$（使得$\delta_0^{'}<\delta_0$），$\forall x\in\Ur(x_0,\delta_0^{'})$，有$f(x)>g(x)$，与条件中的$f(x)\leq g(x)$矛盾。
+\end{Proof}
+
+\begin{Corollary}[函数极限的局部保序性的推论2]
+    若$\LimFX{f(x)}=A$，且$A<B$（$A>B$），其中$B$为常数，且$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有$f(x)<B$（$f(x)>B$）。
+\end{Corollary}
+\begin{Proof}
+    在\Refx{定理}{函数极限的局部保序性}中，取$g(x)=B$，有$\LimFX{g(x)}=B$。
+
+    从而，$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有
+    \begin{equation*}
+        f(x)<B
+    \end{equation*}
+    类似的也可以证明当$A>B$时有$f(x)>B$。
+\end{Proof}
+当$B=0$时，\Refx{推论}{函数极限的局部保序性的推论2}也称为\uwave{函数极限的局部保号性}。
+
+\begin{Theorem}[函数极限的四则运算法则]
+    若$f(x)$和$g(x)$在$x_0$处存在极限，则
+    \begin{equation*}
+        \LimbFX{f(x)+g(x)}=\LimFX{f(x)}+\LimFX{g(x)}
+    \end{equation*}
+    \begin{equation*}
+        \LimbFX{f(x)-g(x)}=\LimFX{f(x)}-\LimFX{g(x)}
+    \end{equation*}
+    \begin{equation*}
+        \LimbFX{f(x)g(x)}=\LimFX{f(x)}\cdot\LimFX{g(x)}
+    \end{equation*}
+    如果还有$\LimFX{g(x)}\neq 0$，则还有
+    \begin{equation*}
+        \LimbFX{\frac{f(x)}{g(x)}}=\frac{\LimFX{f(x)}}{\LimFX{g(x)}}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    可以参考\Refx{定理}{数列极限的四则运算法则}，此处证明从略。
+\end{Proof}
+
+\begin{Theorem}[复合函数的极限]
+    设有复合函数$f[g(x)]$，其中$y=f(u),u=g(x)$
+
+    若$\LimFX{g(x)}=u_0$，且$\Lim{u}{u_0}{f(u)}=A$，同时
+    \begin{equation}
+        \label{复合函数的极限的条件}
+        \forall x\in\Ur(x_0), \exists u=g(x)\in\Ur(u_0)
+    \end{equation}
+    即在$x_0$的去心邻域上的点对应的函数值均存在于$u_0$的去心邻域。
+
+    则有
+    \begin{equation*}
+        \LimFX{f[g(x)]}=A
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    记$\LimFX{g(x)}=u_0$为条件(1)，记$\Lim{u}{u_0}{f(u)}=A$为条件(2)。
+
+    根据条件(2)，知$\forall\varepsilon>0$，$\exists\eta>0$，$\forall u\in\Ur(u_0,\eta)$，有
+    \begin{equation}
+        \label{复合函数的极限的推导过程条件2}
+        |f(u)-A|<\varepsilon
+    \end{equation}
+    根据条件(1)，对于上述的$\eta>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
+    \begin{equation}
+        \label{复合函数的极限的推导过程条件1}
+        |g(x)-u_0|<\eta
+    \end{equation}
+    由式\ref{复合函数的极限的条件}，因为$\forall x\in\Ur(x_0)$，对应的$u=g(x)$均满足$u\in\Ur(u_0)$，即$g(x)$位于$u_0$的去心邻域上（不包含$u_0$），故有$g(x)\neq u_0$，与上式结合得
+    \begin{equation}
+        \label{复合函数的极限的推导过程附加条件}
+        0<|g(x)-u_0|=|u-u_0|<\eta
+    \end{equation}
+    因此，对于$\forall\varepsilon>0$，$\exists\eta>0$，从而$\exists\delta>0$，使得$\forall x\in\Ur(x_0,\delta)$，有$0<|g(x)-u_0|<\eta$，即$0<|u-u_0|<\eta$，或$u\in\Ur(u_0,\eta)$，根据式\ref{复合函数的极限的推导过程条件2}的推导结果进而得到$|f(u)-A|<\varepsilon$或$|f[g(x)]-A|<\varepsilon$成立，根据\Refx{定义}{函数极限}有
+    \begin{equation*}
+        \LimFX{f[g(x)]}=A
+    \end{equation*}
+\end{Proof}
+
+\Refx{定理}{复合函数的极限}是利用换元方法求极限的理论依据。
+
+\Refx{定理}{复合函数的极限}的论述较为复杂：
+\begin{itemize}
+    \item 条件(1)和式\ref{复合函数的极限的推导过程条件1}构建了如下的逻辑
+    \begin{equation*}
+        0<|x-x_0|<\delta \Rightarrow |g(x)-u_0|<\eta
+    \end{equation*}
+    \item 条件(2)和式\ref{复合函数的极限的推导过程条件2}构建了如下的逻辑
+    \begin{equation*}
+        0<|u-u_0|<\eta \Rightarrow |f(u)-A|<\varepsilon
+    \end{equation*}
+    \item 式\ref{复合函数的极限的条件}导出的式\ref{复合函数的极限的推导过程附加条件}的意义在于实现了
+    \begin{equation*}
+        |g(x)-u_0|<\eta
+    \end{equation*}
+    \begin{equation*}
+        \Downarrow
+    \end{equation*}
+    \begin{equation*}
+        0<|u-u_0|<\eta
+    \end{equation*}
+\end{itemize}
+即补上了关键的$0<$，使得两组逻辑可以恰当的串联起来。
+
+但同时虽然式\ref{复合函数的极限的推导过程条件1}的逻辑是更底层的，但是由于其用到的$\eta$需要通过式\ref{复合函数的极限的推导过程条件2}中的前置条件所创造的变量$\eta$，所以最终论述时，是顺着“式\ref{复合函数的极限的推导过程条件2}$\rightarrow$式\ref{复合函数的极限的推导过程条件1}$\rightarrow$式\ref{复合函数的极限的推导过程条件2}”的顺序表达的。
+
+\begin{Theorem}[函数极限与数列极限的关系]
+    \label{定理:海涅定理}
+    $\LimFX{f(x)}=A$的充分必要条件是，对数列值含于$f(x)$定义域的任意数列$\cub{x_n}$，且总有$x_n\neq x_0$，同时$\LimS{x_n}=x_0$，有
+    \begin{equation*}
+        \LimS{f(x_n)}=A
+    \end{equation*}
+    该定理也称为\Refx{定理}{海涅定理}。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知$\LimFX{f(x)}=A$，即$\forall\varepsilon>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
+    \begin{equation*}
+        |f(x)-A|<\varepsilon
+    \end{equation*}
+    对数列$\cub{x_n}$，由于$x_n\neq x_0$，且$\LimS{x_n}=x_0$，根据\Refx{定义}{数列极限}
+    
+    对于上述$\delta>0$，$\exists N\in\sn$，$\forall n>N$，有
+    \begin{equation*}
+        0<|x_n-x_0|<\delta
+    \end{equation*}
+    即$x_n\in\Ur(x_0,\delta)$，从而$\forall n>N$，有
+    \begin{equation*}
+        |f(x_n)-A|<\epsilon
+    \end{equation*}
+    即$\LimS{f(x_n)}=A$。
+
+    \textbf{充分性}\quad 不予证明。
+\end{Proof}
+
+\Refx{定理}{海涅定理}提出了一种不同的趋近方式：在\Refx{定义}{函数极限}是通过连续方式趋近极限，在\Refx{定理}{海涅定理}中通过离散乱序的方式趋近极限，但应当关注到其中的“含于$f(x)$定义域的\textbf{任意}数列”，从充分性视角意味着需要保证任何可能的离散趋近方式都能成立，才能等价于基于连续趋近方式定义的函数极限，离散是连续的抽样，离散的全体又重新组成了连续，这也是\Refx{定理}{海涅定理}可以成立的原因。
+
+\Refx{定理}{海涅定理}的充分性方向难以使用（需要证明所有可能的数列），但其否命题（即必要性方向的逆否命题，因此是真命题）是常常被使用的，可以直接导出两个推论。
+
+\begin{Corollary}[海涅定理的推论1]
+    若存在某个数列$\cub{x_n}$，$x_n\neq x_0$，且$
+    \LimS{x_n}=x_0$，而它的函数值数列的极限$\LimS{f(x_n)}$不存在，则函数$f(x)$在$x_0$处也不存在极限。
+\end{Corollary}
+
+\begin{Corollary}[海涅定理的推论2]
+    若存在两个数列$\cub{a_n},\cub{b_n}$，满足$a_n\neq x_0,b_n\neq x_0$，同时两数列的极限$\LimS{a_n}=\LimS{b_n}=x_0$，且有$\LimS{f(a_n)}=a$和$\LimS{f(b_n)}=b$，满足$a\neq b$，则函数$f(x)$在$x_0$处不存在极限。
+\end{Corollary}
+
+\subsection{函数极限存在的判别法和两个重要极限}
+\begin{Theorem}[函数的夹逼定理]
+    若$\forall x\in\Ur(x_0)$，有$f(x)\leq g(x)\leq h(x)$，且
+    \begin{equation*}
+        \LimFX{f(x)}=\LimFX{h(x)}=A
+    \end{equation*}
+    则有
+    \begin{equation*}
+        \LimFX{g(x)}=A
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    已知$\LimS{f(x)}=\LimS{h(x)}=A$，根据\Refx{定理}{海涅定理}的必要性，对$\Ur(x_0)$内的任意数列$\cub{x_n}$，若$x_n\neq x_0$，且$\LimS{x_n}=x_0$，则有
+    \begin{equation*}
+        \LimS{f(x_n)}=\LimS{h(x_n)}=A
+    \end{equation*}
+    根据已知条件，对于$\forall n\in N$，有
+    \begin{equation*}
+        f(x_n)\leq g(x_n)\leq h(x_n)
+    \end{equation*}
+    由\Refx{定理}{数列的夹逼定理}，得
+    \begin{equation*}
+        \LimS{g(x_n)}=A
+    \end{equation*}
+    由于先前的$\cub{x_n}$是任意的数列，满足\Refx{定理}{海涅定理}的充分性，故有
+    \begin{equation*}
+        \LimFX{g(x)}=A
+    \end{equation*}
+\end{Proof}
+
+\begin{Example}[函数的第一个重要极限]
+    证明
+    \begin{equation*}
+        \Lim{x}{0}{\frac{\sin x}{x}}=1
+    \end{equation*}
+\end{Example}
+\begin{Proof}
+    首先考虑$x>0$的情况，证明$\Lim{x}{0^+}{\dfrac{\sin x}{x}}=1$
+
+    如图\ref{函数的重要极限图1}所示，设$\wideparen{AB}$是以点$O$为圆心，半径为$1$的圆弧。
+    
+    过$A$作圆弧的切线与$OB$的延长线交于点$D$，连接$AB$。
+    \begin{figure}[H]
+        \label{函数的重要极限图1}
+        \begin{center}
+            \scriptsize
+            \begin{tikzpicture}
+                \coordinate[label=left:$O$] (O) at (0,0);
+                \coordinate[label=right:$A$] (A) at ([shift={+(0:2)}] O);
+                \coordinate[label=above:$B$] (B) at ([shift={+(60:2)}] O);
+                \coordinate[label=below:$C$] (C) at ($(O)!(B)!(A)$);
+                \coordinate[label=right:$D$] (D) at ([shift={+(60:4)}] O);
+                \node[draw] at (O) [circle through={(B)}]{};
+                \draw (O)--(A)--(B)--cycle;
+                \draw (A)--(D)--(B)--(C);
+            \end{tikzpicture}
+        \end{center}
+        \caption{$\dfrac{\sin x}{x}$的极限}
+    \end{figure}
+
+    设$\angle AOB=x\in\left(0,\dfrac{\pi}{2}\right)$，显然
+    \begin{equation*}
+        S_{\text{三角形} AOB}<S_{\text{扇形} AOB}<S_{\text{三角形} AOD}
+    \end{equation*}
+    即
+    \begin{equation*}
+        \frac{1}{2}\sin x<\frac{1}{2}x<\frac{1}{2}\tan x
+    \end{equation*}
+    或
+    \begin{equation*}
+        \sin x<x<\tan x
+    \end{equation*}
+    同时除以$\sin x$（因为$x\neq 0$时有$\sin x\neq 0$），得
+    \begin{equation*}
+        1<\frac{x}{\sin x}<\frac{1}{\cos x}
+    \end{equation*}
+    同时取倒数，不等式的方向翻转，得
+    \begin{equation*}
+        \cos x<\frac{\sin x}{x}< 1
+    \end{equation*}
+    可以证明$\Lim{x}{0^+}{\cos x}=1$和$\Lim{x}{0^+}=1$，根据\Refx{定理}{函数的夹逼定理}，得
+    \begin{equation}
+        \label{函数的第一个重要极限的右极限式}
+        \Lim{x}{0^+}{\frac{\sin x}{x}}=1
+    \end{equation}
+    对于$x<0$的情况，设$x=-y$，则$x\rightarrow 0^- \Leftrightarrow y\rightarrow 0^+$，所以
+    \begin{equation}
+        \label{函数的第一个重要极限的左极限式}
+        \Lim{x}{0^-}{\frac{\sin x}{x}}=\Lim{y}{0^+}{\frac{\sin (-y)}{-y}}=\Lim{y}{0^+}{\frac{\sin y}{y}}=1
+    \end{equation}
+    由式\ref{函数的第一个重要极限的右极限式}和式\ref{函数的第一个重要极限的左极限式}，函数$\dfrac{\sin x}{x}$在$0$处的左右极限均存在并相等。
+    
+    根据\Refx{定理}{趋向于定值时的函数极限关系}，得
+    \begin{equation*}
+        \Lim{x}{0}{\frac{\sin x}{x}}=1
+    \end{equation*}
+\end{Proof}
+
+\begin{Example}[函数的第二个重要极限]
+    证明
+    \begin{equation*}
+        \LimbFI{1+\frac{1}{x}}^x=e
+    \end{equation*}
+\end{Example}
+\begin{Proof}
+    先证$x\rightarrow +\infty$的情况，$\forall x>1$，有$[x]\leq x<[x]+1$，从而
+    \begin{equation*}
+        1+\frac{1}{[x]+1}<1+\frac{1}{x}\leq 1+\frac{1}{[x]}
+    \end{equation*}
+    由于幂函数（底数大于$1$）严格增加，可得
+    \begin{equation*}
+        \left(1+\frac{1}{[x]+1}\right)^{[x]}<\left(1+\frac{1}{x}\right)^{x}\leq\left(1+\frac{1}{[x]}\right)^{[x]+1}
+    \end{equation*}
+    根据\Refx{定义}{自然常数}，分别换元（令$n=[x]$和$n=[x]+1$），得
+    \begin{equation*}
+        \Limb{x}{+\infty}{1+\frac{1}{[x]}}^{[x]+1}=\LimbS{1+\frac{1}{n}}^{n+1}=\LimbS{1+\frac{1}{n}}^n\cdot\left(1+\frac{1}{n}\right)=e
+    \end{equation*}
+    \begin{equation*}
+        \Limb{x}{+\infty}{1+\frac{1}{[x]+1}}^{[x]}=\LimbS{1+\frac{1}{n}}^{n-1}=\LimbS{1+\frac{1}{n}}^n\cdot\left(1+\frac{1}{n}\right)^{-1}=e
+    \end{equation*}
+    根据\Refx{定理}{函数的夹逼定理}，可得
+    \begin{equation}
+        \label{函数的第二个重要极限的正无穷极限式}
+        \Limb{x}{+\infty}{1+\frac{1}{x}}^x=e
+    \end{equation}
+    再证$x\rightarrow -\infty$的情况，设$x=-y$，则$x\rightarrow -\infty \Leftrightarrow y\rightarrow +\infty$，于是
+    \begin{align*}
+        \Limb{x}{-\infty}{1+\frac{1}{x}}^x
+        &=\Limb{y}{+\infty}{1-\frac{1}{y}}^{-y}\\
+        &=\Limb{y}{+\infty}{\frac{y}{y-1}}^y\\
+        &=\Limb{y}{+\infty}{1+\frac{1}{y-1}}^{y-1}\cdot\left(1+\frac{1}{y-1}\right)
+    \end{align*}
+    根据\Refx{定义}{自然常数}，得
+    \begin{equation}
+        \label{函数的第二个重要极限的负无穷极限式}
+        \Limb{x}{-\infty}{1+\frac{1}{x}}^x=e
+    \end{equation}
+    由式\ref{函数的第二个重要极限的正无穷极限式}和\ref{函数的第二个重要极限的负无穷极限式}，函数$\left(1+\dfrac{1}{x}\right)^x$趋向于正负无穷的极限均存在并相等。
+
+    根据\Refx{定理}{趋向于无穷时的函数极限关系}，得
+    \begin{equation*}
+        \LimbFI{1+\frac{1}{x}}^x=e
+    \end{equation*}
+
+    \Refx{例}{函数的第二个重要极限}具有一个等价形式。
+    
+    设$x=\dfrac{1}{a}$，则$x\rightarrow\infty \Leftrightarrow a\rightarrow 0$，有
+    \begin{equation*}
+        \LimbFI{1+\frac{1}{x}}^x=e\quad\Leftrightarrow\quad \Limb{a}{0}{1+a}^{\frac{1}{a}}=e
+    \end{equation*}
+\end{Proof}
+
+\begin{Theorem}[函数的柯西收敛准则]
+    极限$\LimFX{f(x)}$存在的充分必要条件是
+    
+    $\forall\varepsilon>0$，$\exists\delta>0$，$\forall x^{'},x^{''}\in\Ur(x_0,\delta)$，有$|f(x^{'})-f(x^{''})|<\varepsilon$
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
