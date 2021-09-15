@@ -798,6 +798,7 @@
         \item 根据\Refx{定义}{同阶无穷小}，$f(x)=2x$是$g(x)=x$在$x\rightarrow 0$时的同阶无穷小。
         \item 根据\Refx{定义}{等价无穷小}，$f(x)=x+1$是$g(x)=x$在$x\rightarrow 0$时的等价无穷小。
     \end{itemize}
+\end{Definition}
 无穷小的关系可以形象的理解为对趋近于零的速度的严格化描述，高阶无穷小即速度较快，低阶无穷小即速度较慢，同阶无穷小即快慢相仿，等价无穷小即速度一致。
 
 接下来将证明三个重要的无穷小关系。
@@ -853,4 +854,108 @@
 \end{Proof}
 注意在使用\Refx{定理}{等价无穷小的代换}时，切不可用于相加和相减的部分。
 
+\section{连续函数}
+
+\subsection{连续函数的概念}
+粗略的说，如果函数是连续的，它的几何图像表现为一条连绵不绝的曲线。我们知道，如果函数$f(x)$在$x_0$存在极限$A$，即$\LimFX{f(x)}=A$，$x_0$可能属于函数$f(x)$的定义域，$x_0$也可能不属于函数$f(x)$的定义域。即使定义域包含$x_0$函数值$f(x_0)$也不一定等于$A$。
+
+但是特别的，当$f(x_0)=A$时，有着特殊的意义，这意味着当$x\rightarrow x_0$时，不断趋近极限的$f(x)$最终连接到了$f(x_0)$上，就像建造中的大桥最终在一点收拢。
+
+\begin{Definition}[连续和连续点]
+    设函数$f(x)$在$x_0$的某一邻域$U(x_0)$上有定义，若函数$f(x)$在$x_0$处存在极限，且
+    \begin{equation}
+        \label{连续的定义式}
+        \LimFX{f(x)}=f(x_0)
+    \end{equation}
+    即极限恰为$f(x_0)$，则称函数$f(x)$在$x_0$\uwave{连续}，而$x_0$称为函数$f(x)$的\uwave{连续点}。
+    
+    由\Refx{定义}{函数极限}，函数$f(x)$在$x_0$处连续的充分必要条件是
+    \begin{equation*}
+        \forall\varepsilon>0, \exists\delta>0, \forall x\in U(x_0,\delta), \text{有}|f(x)-f(x_0)|<\varepsilon
+    \end{equation*}
+    类似的，我们可以定义左极限和右极限的概念。
+
+    若函数$f(x)$在$x_0$及其右侧附近有定义，且$\Lim{x}{x_0^+}{f(x)}=f(x_0)$，则称$f(x)$在$x_0$右连续。
+
+    若函数$f(x)$在$x_0$及其左侧附近有定义，且$\Lim{x}{x_0^-}{f(x)}=f(x_0)$，则称$f(x)$在$x_0$左连续。
+\end{Definition}
+
+由\Refx{定义}{连续和连续点}可知，函数$f(x)$在$x_0$连续有着比函数$f(x)$在$x_0$处存在极限更高的要求，不仅要求$x_0$属于$f(x)$的定义域，而且在$x_0$的极限刚好等于$f(x_0)$。
+
+\begin{Theorem}[连续和左右连续的关系]
+    $f(x_0)$在$x_0$连续的充分必要条件是，$f(x)$在$x_0$同时满足左连续和右连续，这可以用数学语言表达为
+    \begin{equation*}
+        \LimFX{f(x)}=f(x_0) \Leftrightarrow \Lim{x}{x_0^+}{f(x)}=\Lim{x}{x_0^-}{f(x)}=f(x_0)
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{连续和连续点}可以立即得到。
+\end{Proof}
+
+\begin{Definition}[改变量]
+    设$\Delta x,\Delta y$分别为
+    \begin{equation*}
+        \Delta x=x-x_0
+    \end{equation*}
+    \begin{equation*}
+        \Delta y=f(x)-f(x_0)=f(x_0+\Delta x)-f(x_0)
+    \end{equation*}
+    称$\Delta x$为自变量$x$在$x_0$处的\uwave{改变量}。
+
+    称$\Delta y$为函数值$y$在$x_0$处的\uwave{改变量}。
+\end{Definition}
+
+使用\Refx{定义}{改变量}可以简洁的表述连续的概念，对式\ref{连续的定义式}变形
+\begin{equation*}
+    \LimFX{[f(x)-f(x_0)]}=0
+\end{equation*}
+由于$x\rightarrow x_0$和$\Delta x\rightarrow 0$等价
+\begin{equation*}
+    \Lim{\Delta x}{0}{\Delta y}=0
+\end{equation*}
+这也可以作为函数$f(x)$在$x_0$连续的充分必要条件。
+
+\begin{Definition}[连续函数]
+    如果函数$f(x)$在区间$I$上的每一点都连续（特别的，如果区间的左端点为闭则只要求左端点满足右连续，如果区间的右端点为闭则只要求右端点满足左连续），那么称函数$f(x)$在\uwave{区间$I$上连续}。
+\end{Definition}
+在\Refx{定义}{连续函数}中，关注到对闭区间的端点做了特殊的处理，这是合理的，例如在左端点左侧，可能函数没有定义，可能函数发生了突跃，但并不妨碍这个闭区间的连续性。
+
+\subsection{间断点及其分类}
+\begin{Definition}[间断点]
+    若函数$f(x)$在点$x_0$不满足\Refx{定义}{连续和连续点}，则称函数$f(x)$在点$x_0$是\uwave{间断}或\uwave{不连续}的，并称$x_0$是函数$f(x)$的\uwave{间断点}或\uwave{不连续点}。
+\end{Definition}
+
+根据\Refx{定义}{间断点}，间断点通常有以下三种情况：
+\begin{enumerate}
+    \item $f(x)$在$x_0$的某一去心邻域$\Ur(x_0)$内有定义，但在$x_0$未定义。
+    \item $f(x)$在$x_0$的某一去心邻域$\Ur(x_0)$内有定义，但极限$\LimFX{f(x)}$不存在。
+    \item $f(x)$在$x_0$的某一邻域$U(x_0)$内有定义且极限$\LimFX{f(x)}$存在，但$\LimFX{f(x)}\neq f(x_0)$。
+\end{enumerate}
+
+\begin{Definition}[第一类间断点]
+    若$x_0$是函数$f(x)$的间断点，且$f(x)$在$x_0$处的左右极限都存在，则称$x_0$是函数$f(x)$的\uwave{第一类间断点}。
+
+    如果$x_0$是$f(x)$的第一类间断点
+    \begin{enumerate}
+        \item 若$f(x)$在$x_0$处的左右极限不等，则称$x_0$是$f(x)$的\uwave{跳跃间断点}。
+        \item 若$f(x)$在$x_0$处的左右极限相等，则称$x_0$是$f(x)$的\uwave{可去间断点}。
+    \end{enumerate}
+\end{Definition}
+根据\Refx{定义}{第一类间断点}，通常有两种情况，第一是$\LimFX{f(x)}\neq f(x_0)$，第二是$x_0$不属于函数$f(x)$的定义域，但事实上，我们只要适当的修改这个函数，就可以使其重新变为连续函数（这恰是可去的含义），为此我们给出如下的定义。
+\begin{Definition}[连续开拓]
+    设$x_0$是函数$f(x)$的第一类可取间断点，定义新函数
+    \begin{equation*}
+        F(x)=
+        \begin{cases}
+            f(x) &,x\neq x_0\\
+            \LimFX{f(x)} &,x=x_0
+        \end{cases}
+    \end{equation*}
+    显然函数$F(x)$在$x_0$连续，称函数$F(x)$是函数$f(x)$在$x_0$的\uwave{连续开拓}。
+\end{Definition}
+
+\begin{Definition}[第二类间断点]
+    若$x_0$是函数$f(x)$的间断点，且$f(x)$在$x_0$处的左右极限至少有一个不存在，则称$x_0$是函数$f(x)$的\uwave{第二类间断点}。
+
+    第二类间断点可以根据具体情况分为\uwave{无穷间断点}和\uwave{振荡间断点}。
 \end{Definition}
