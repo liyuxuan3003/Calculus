@@ -459,7 +459,7 @@
     \begin{equation*}
         1+\frac{1}{[x]+1}<1+\frac{1}{x}\leq 1+\frac{1}{[x]}
     \end{equation*}
-    由于幂函数（底数大于$1$）严格增加，可得
+    由于从左到右底数和指数都在递增，因此以下不等式成立
     \begin{equation*}
         \left(1+\frac{1}{[x]+1}\right)^{[x]}<\left(1+\frac{1}{x}\right)^{x}\leq\left(1+\frac{1}{[x]}\right)^{[x]+1}
     \end{equation*}
@@ -502,6 +502,17 @@
     \end{equation*}
 \end{Proof}
 
+\begin{Theorem}[函数的单调有界定理]
+    设函数$f(x)$在点$x_0$的某个右邻域（左邻域）内单调并且有界，则$f(x)$在点$x_0$处的右极限$\Lim{x}{x_0^+}{f(x)}$（左极限$\Lim{x}{x_0^-}{f(x)}$）必定存在。
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
+
+\Refx{定理}{函数的单调有界定理}中，并不要求严格单调，同时所给的有界的更强的条件，事实上，单调增加只需要保证函数有上界，单调递减只需要保证函数有下界。
+
+\Refx{定理}{函数的单调有界定理}对$x\rightarrow +\infty$和$x\rightarrow -\infty$也有类似结论。
+
 \begin{Theorem}[函数的柯西收敛准则]
     极限$\LimFX{f(x)}$存在的充分必要条件是
     
@@ -510,3 +521,336 @@
 \begin{Proof}
     不予证明。
 \end{Proof}
+
+\section{无穷小与无穷大}
+
+\subsection{无穷小}
+
+\begin{Definition}[无穷小]
+    若$\LimFX{f(x)}=0$，则称函数$f(x)$是当$x\rightarrow x_0$时的\uwave{无穷小}。
+
+    无穷小的变化趋势（$x\rightarrow x_0$）也可以使用极限六种形式中的任何一种，均有类似的定义。
+\end{Definition}
+无穷小并不是一个数，无穷小是一个具有某种特定特征的函数，或者说，当$x\rightarrow x_0$的无穷小事实上是对一系列在$x_0$处极限为$0$的函数$f(x)$的统称。
+
+无穷小必须关乎一个自变量的变化趋势，或者说无穷小只有在指明自变量的变化趋势时才有具体意义，显然$x\rightarrow x_1$和$x\rightarrow x_2$时的无穷小是完全不同的。
+
+\begin{Theorem}[无穷小的运算]
+    若函数$f(x)$与$g(x)$均为$x\rightarrow x_0$的无穷小，则
+    \begin{equation*}
+        f(x)+g(x)\qquad f(x)-g(x)\qquad f(x)g(x)
+    \end{equation*}
+    即两个函数的和差积也是$x\rightarrow x_0$时的无穷小（也适用于有限次运算）。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{函数极限的四则运算法则}可以立即证明。
+\end{Proof}
+
+\begin{Corollary}[无穷小和常数的乘积]
+    无穷小和常数的乘积也是无穷小
+\end{Corollary}
+\begin{Corollary}[有限个无穷小的和]
+    在同一过程中，有限个无穷小的和仍然是无穷小。
+\end{Corollary}
+\begin{Corollary}[有限个无穷小的积]
+    在同一过程中，有限个无穷小的积仍然是无穷小。
+\end{Corollary}
+容易关注到上述推论中强调了必须是\textbf{有限个}，这是因为其最终依赖的\Refx{定理}{函数极限的四则运算法则}只能成立于有限次的四则运算。
+
+\begin{Theorem}[无穷小和有界函数的积]
+    若函数$f(x)$是$x\rightarrow x_0$的无穷小，而函数$g(x)$在$x_0$的某去心邻域$\Ur(x_0,\eta)$内有界，则函数$f(x)g(x)$是$x\rightarrow x_0$时的无穷小。
+\end{Theorem}
+\begin{Proof}
+    由于$f(x)$是$x\rightarrow  0$的无穷小，根据\Refx{定义}{无穷小}。
+    
+    即$\LimFX{f(x)}=0$，故$\forall\varepsilon>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有$|f(x)|<\varepsilon$。
+    
+    而$g(x)$在$\Ur(x_0,\eta)$内有界，即$\forall x\in\Ur(x_0,\eta)$，$\exists M>0$，有$|g(x)|\leq M$
+
+    则取$\delta^{'}=\cmin{\delta,\eta}$，$\forall x\in\Ur(x_0,\delta^{'})$，同时有
+    \begin{equation*}
+        |f(x)|<\varepsilon\qquad|g(x)|\leq M
+    \end{equation*}
+    故有
+    \begin{equation*}
+        |f(x)\cdot g(x)|<M\cdot\varepsilon
+    \end{equation*}
+    即$\LimFX{f(x)g(x)}=0$，根据\Refx{定义}{无穷小}，函数$f(x)g(x)$是$x\rightarrow x_0$时的无穷小。
+\end{Proof}
+
+\begin{Theorem}[无穷小和极限的等价形式]
+    $\LimFX{f(x)}=A$的充分必要条件是
+    
+    $f(x)=A+\alpha(x)$，其中$\alpha(x)$是$x\rightarrow x_0$的无穷小。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 设$\LimFX{f(x)}=A$，则$\forall\varepsilon>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
+    \begin{equation*}
+        |f(x)-A|<\varepsilon
+    \end{equation*}
+    令$\alpha(x)=f(x)-A$，则根据\Refx{定义}{无穷小}，$\alpha(x)$是$x\rightarrow x_0$时的无穷小。
+    
+    且$\alpha(x)$显然满足
+    \begin{equation*}
+        f(x)=A+\alpha(x)
+    \end{equation*}
+    这就证明了$f(x)$等于它的极限$A$与一个无穷小$\alpha(x)$之和。
+
+
+    \textbf{充分性}\quad 设$f(x)+\alpha(x)$，其中$A$是常数，而$\alpha(x)$是$x\rightarrow x_0$的无穷小，于是
+    \begin{equation*}
+        |f(x)-A|=|\alpha(x)|
+    \end{equation*}
+    因为$\alpha(x)$是$x\rightarrow x_0$时的无穷小，根据\Refx{定义}{无穷小}
+
+    对于$\forall \varepsilon>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
+    \begin{equation*}
+        |\alpha(x)|<\varepsilon
+    \end{equation*}
+    即
+    \begin{equation*}
+        |f(x)-A|<\varepsilon
+    \end{equation*}
+    这就证明了$A$是$f(x)$当$x\rightarrow x_0$时的极限（根据\Refx{定义}{函数极限}）。
+\end{Proof}
+
+\Refx{定理}{无穷小和极限的等价形式}指出：任何形式的函数极限，总是可以将函数表示为函数极限和无穷小的和，反之亦然，这常常用于在论证时将极限符号去除。
+
+\subsection{无穷大}
+\begin{Definition}[无穷大]
+    设函数$f(x)$在$x_0$的某去心邻域$\Ur(x_0)$内有定义，若$\forall M>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有$|f(x)|>M$，则称函数$f(x)$是$x\rightarrow x_0$的的\uwave{无穷大}，表示为
+    \begin{equation*}
+        \LimFX{f(x)}=\infty\qquad f(x)\rightarrow\infty (x\rightarrow x_0)
+    \end{equation*}
+    若将上述定义中的不等式$|f(x)|>M$分别换成
+    \begin{equation*}
+        f(x)>M\qquad f(x)<-M
+    \end{equation*}
+    则分别称函数$f(x)$是$x\rightarrow x_0$时的\uwave{正无穷大}和\uwave{负无穷大}，记作
+    \begin{equation*}
+        \LimFX{f(x)}=+\infty\qquad f(x)\rightarrow+\infty (x\rightarrow x_0)
+    \end{equation*}
+    \begin{equation*}
+        \LimFX{f(x)}=-\infty\qquad f(x)\rightarrow-\infty (x\rightarrow x_0)
+    \end{equation*}
+    无穷大的变化趋势（$x\rightarrow x_0$）也可以使用极限六种形式中的任何一种，均有类似的定义。
+\end{Definition}
+
+\Refx{定义}{无穷大}和\Refx{定义}{自变量趋向于无穷时的函数极限}中，$\infty$的含义是不同的。
+\begin{itemize}
+    \item 前者表达的是因变量只要趋向于$+\infty$或$-\infty$中的一个即可，是\textbf{或}的关系。
+    \item 后者表达的是自变量同时趋向于$+\infty$和$-\infty$的趋近方式，是\textbf{与}的关系。
+\end{itemize}
+
+例如对于函数$f(x)=\dfrac{1}{x}$
+\begin{itemize}
+    \item $f(x)$是$x\rightarrow 0$时的无穷大。
+    \item $f(x)$是$x\rightarrow 0^+$时的无穷大和正无穷大。
+    \item $f(x)$是$x\rightarrow 0^-$时的无穷大和负无穷大。
+\end{itemize}
+
+\Refx{定义}{无穷大}中，我们虽然使用了极限的符号$\LimFX{f(x)}=\infty$来表达无穷大，有时也称$f(x)$在$x_0$处的极限是无穷大，但是应当明确，$f(x)$在$x_0$处的极限仍然是不存在的，因为其不符合\Refx{定义}{函数极限}的要求（当然并非所有极限不存在都一定是无穷大）。
+
+从表述上“$\LimFX{f(x)}=\infty$”和“$\LimFX{f(x)}$”不存在也是不矛盾的，因为无穷大并不是数，或者说无穷大本身就可以视为极限不存在的一种特殊情况。
+
+无穷大和无穷小一样也不是数，而是具有一类特征的函数的统称。
+
+无穷大也必须和一个自变量的变化趋势相关，否则没有意义。
+
+此外我们应当注意以下两者的差异
+\begin{equation*}
+    \LimFX{f(x)}=\infty\qquad\LimFI{f(x)}=0
+\end{equation*}
+\begin{itemize}
+    \item 前者表明$f(x)$是一个在$x_0$处的无穷大（无穷大和因变量有关）。
+    \item 后者表明$f(x)$在自变量趋向于无穷大时极限为$0$（无穷大和自变量有关）。
+\end{itemize}
+
+\begin{Theorem}[无穷大和有界函数的和]
+    若函数$f(x)$是$x\rightarrow x_0$的无穷大，而函数$g(x)$在$x_0$的某去心邻域$\Ur(x_0,\eta)$有界，则函数$f(x)+g(x)$也是$x\rightarrow x_0$的无穷大。
+\end{Theorem}
+\begin{Proof}
+    由于$g(x)$为$\Ur(x_0,\eta)$上的有界函数，即$\forall x\in\Ur(x_0,
+    \eta)$，$\exists M_2>0$，有
+    \begin{equation*}
+        |g(x)|\leq M_2
+    \end{equation*}
+
+    由于$f(x)$为$x\rightarrow x_0$的无穷大，根据\Refx{定义}{无穷大}
+
+    对于$\forall M_1>M_2$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
+    \begin{equation*}
+        |f(x)|>M_1
+    \end{equation*}
+    故令$\delta^{'}=\cmax{\delta,\eta}$，同时有
+    \begin{equation*}
+        |f(x)|>M_1\qquad |g(x)|\leq M_2
+    \end{equation*}
+    或有
+    \begin{equation*}
+        |f(x)|>M_1\qquad -|g(x)|\geq -M_2
+    \end{equation*}
+    因此
+    \begin{equation*}
+        |f(x)+g(x)|\geq||f(x)|-|g(x)||=|f(x)|-|g(x)|>M_1-M_2
+    \end{equation*}
+    考虑到$M_1-M_2>0$，且$M_2$为一常数，因此$M_1-M_2$仍然可以表达任意大的正数。
+    
+    根据\Refx{定义}{无穷大}，$|f(x)+g(x)|$为$x\rightarrow x_0$时的无穷大。
+
+\end{Proof}
+
+\begin{Theorem}[无穷大的积]
+    若函数$f(x)$和函数$g(x)$均为$x\rightarrow x_0$时的无穷大，那么这两个函数的积$f(x)\cdot g(x)$也是$x\rightarrow 0$时的无穷大。
+\end{Theorem}
+\begin{Proof}
+    由于$f(x),g(x)$均为$x\rightarrow x_0$时的无穷大，根据\Refx{定义}{无穷大}
+
+    对于$\forall M_1>0$，$\exists\delta_1>0$，$\forall x\in\Ur(x_0,\delta_1)$，有
+    \begin{equation*}
+        |f(x)|>M_1
+    \end{equation*}
+    对于$\forall M_2>0$，$\exists\delta_2>0$，$\forall x\in\Ur(x_0,\delta_2)$，有
+    \begin{equation*}
+        |g(x)|>M_2
+    \end{equation*}
+    取$\delta=\cmin{\delta_1,\delta_2}$，则$\forall x\in\Ur(x_0,\delta)$，同时有
+    \begin{equation*}
+        |f(x)|>M_1\qquad |g(x)|>M_2
+    \end{equation*}
+    则有
+    \begin{equation*}
+        |f(x)\cdot g(x)|>M_1\cdot M_2
+    \end{equation*}
+    根据\Refx{定义}{无穷大}，$|f(x)\cdot g(x)|$为$x\rightarrow x_0$时的无穷大。
+\end{Proof}
+
+\Refx{定理}{无穷大的积}中应注意，无穷大的积仍然是无穷大，无穷大的和则不一定，例如指数函数$a^x$和$-a^{x}$均为$x\rightarrow+\infty$时的无穷大，但两者的和为$0$，恰为$x\rightarrow+\infty$的无穷小。
+
+\begin{Theorem}[无穷大和无穷小的关系]
+    若函数$f(x)$是$x\rightarrow x_0$的无穷小（无穷大），且$x\in\Ur(x_0)$时有$f(x)\neq 0 x$，则函数$\dfrac{1}{f(x)}$是$x\rightarrow x_0$时的无穷大（无穷小）。
+\end{Theorem}
+\begin{Proof}
+    已知函数$f(x)$是$x\rightarrow x_0$时的无穷小，根据\Refx{定义}{无穷小}
+
+    即$\forall\varepsilon>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
+    \begin{equation*}
+        |f(x)|<\varepsilon
+    \end{equation*}
+    或
+    \begin{equation*}
+        \left|\frac{1}{f(x)}\right|>\frac{1}{\varepsilon}
+    \end{equation*}
+    于是$\forall M>0$，均能以$M=\frac{1}{\varepsilon}$使其与$\varepsilon$相对应
+
+    此时$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
+    \begin{equation*}
+        \left|\frac{1}{f(x)}\right|>M
+    \end{equation*}
+    即函数$\dfrac{1}{f(x)}$是$x\rightarrow\infty$的无穷大。
+
+    类似的也可以证明另外一种情况。
+\end{Proof}
+\Refx{定理}{无穷大和无穷小的关系}可以通俗的理解为，无穷大和无穷小互为彼此的倒数。
+
+\Refx{定理}{无穷大和无穷小的关系}指出，对无穷大的研究可以转化为对无穷小的研究。
+
+\subsection{无穷小的比较}
+对于无穷小，例如$\cub{\frac{1}{n}},\cub{\frac{1}{n^2}},\cub{\frac{1}{n^3}}{}$都是$x\rightarrow\infty$时的无穷小，但是很明显，在这一过程中，$\cub{\frac{1}{n}}$的趋近速度较慢，$\cub{\frac{1}{n^3}}$的趋近速度较快，为了恰当的描述这一特征，给出以下定义。
+
+\begin{Definition}[高阶无穷小]
+    设$\alpha,\beta$都是自变量在同一变化过程中的无穷小，若
+    \begin{equation*}
+        \lim\frac{\alpha}{\beta}=0
+    \end{equation*}
+    则称$\alpha$是$\beta$的\uwave{高阶无穷小}，记作
+    \begin{equation*}
+        \alpha=o(\beta)
+    \end{equation*}
+\end{Definition}
+\begin{Definition}[低阶无穷小]
+    设$\alpha,\beta$都是自变量在同一变化过程中的无穷小，若
+    \begin{equation*}
+        \lim\frac{\alpha}{\beta}=\infty
+    \end{equation*}
+    则称$\alpha$是$\beta$的\uwave{低阶无穷小}。
+\end{Definition}
+\begin{Definition}[同阶无穷小]
+    设$\alpha,\beta$都是自变量在同一变化过程中的无穷小，若
+    \begin{equation*}
+        \lim\frac{\alpha}{\beta}=c
+    \end{equation*}
+    则称$\alpha$与$\beta$是\uwave{同阶无穷小}。
+\end{Definition}
+\begin{Definition}[等价无穷小]
+    设$\alpha,\beta$都是自变量在同一变化过程中的无穷小，若
+    \begin{equation*}
+        \lim\frac{\alpha}{\beta}=1
+    \end{equation*}
+    则称$\alpha$与$\beta$是\uwave{等价无穷小}，记作
+    \begin{equation*}
+        \alpha\sim\beta
+    \end{equation*}
+    \begin{itemize}
+        \item 根据\Refx{定义}{高阶无穷小}，$f(x)=x^2$是$g(x)=x$在$x\rightarrow 0$时的高阶无穷小。
+        \item 根据\Refx{定义}{同阶无穷小}，$f(x)=2x$是$g(x)=x$在$x\rightarrow 0$时的同阶无穷小。
+        \item 根据\Refx{定义}{等价无穷小}，$f(x)=x+1$是$g(x)=x$在$x\rightarrow 0$时的等价无穷小。
+    \end{itemize}
+无穷小的关系可以形象的理解为对趋近于零的速度的严格化描述，高阶无穷小即速度较快，低阶无穷小即速度较慢，同阶无穷小即快慢相仿，等价无穷小即速度一致。
+
+接下来将证明三个重要的无穷小关系。
+\begin{Example}
+    证明$x\rightarrow 0$时有$\sin x\sim x$，即$\sin x$是$x$在$x\rightarrow 0$时的等价无穷小。
+\end{Example}
+\begin{Proof}
+    \begin{equation*}
+        \Lim{x}{0}{\frac{\sin x}{x}}=1
+    \end{equation*}
+\end{Proof}
+\begin{Example}
+    证明$x\rightarrow 0$时有$\tan x\sim x$，即$\tan x$是$x$在$x\rightarrow 0$时的等价无穷小。
+\end{Example}
+\begin{Proof}
+    \begin{equation*}
+        \Lim{x}{0}{\frac{\tan x}{x}}=\Limb{x}{0}{\frac{\sin x}{x}\cdot\frac{1}{\cos x}}=1
+    \end{equation*}
+\end{Proof}
+\begin{Example}
+    证明$x\rightarrow 0$时有$1-\cos x\sim \dfrac{1}{2}x^2$，即$1-\cos x$是$x$在$x\rightarrow 0$时的二阶无穷小。
+\end{Example}
+\begin{Proof}
+    \begin{equation*}
+        \Lim{x}{0}{\frac{1-\cos x}{x^2}}=
+        \Lim{x}{0}{\frac{\sin^2\frac{x}{2}}{x^2}}=
+        \Lim{x}{0}{\frac{1}{2}\cdot\frac{\sin^2\frac{x}{2}}{\left(\frac{x}{2}\right)^2}}=
+        \frac{1}{2}
+    \end{equation*}
+\end{Proof}
+
+\begin{Definition}[$n$阶无穷小]
+    以$x$为$x\rightarrow 0$的标准无穷小，若函数$f(x)$是$x^n$的同阶无穷小（其中$n$为正常数），则称$f(x)$是关于$x$的在$x\rightarrow 0$时的$n$阶无穷小。
+\end{Definition}
+例如$x^2$和$x^3$分别是$x\rightarrow 0$时关于$x$的二阶无穷小和三阶无穷小。
+
+\begin{Theorem}[等价无穷小的代换]
+    设函数$f(x),g(x),\varphi(x)$在$\Ur(x_0)$有定义，且$f(x)$和$g(x)$是$x\rightarrow x_0$时的等价无穷小，即$f(x)\sim g(x)\quad(x\rightarrow x_0)$，此时
+    \begin{itemize}
+        \item 若$\lim\limits_{x\rightarrow x_0}{f(x)\cdot\varphi(x)}=A$，则$\lim\limits_{x\rightarrow x_0}{g(x)\cdot\varphi(x)}=A$
+        \item 若$\lim\limits_{x\rightarrow x_0}{\dfrac{\varphi(x)}{f(x)}}=B$，则$\lim\limits_{x\rightarrow x_0}{\dfrac{\varphi(x)}{g(x)}}=B$
+    \end{itemize}
+    即可以用等价无穷小替换极限式中相乘或相除的因式。
+\end{Theorem}
+\begin{Proof}
+    从结论出发得（利用$f(x)\sim g(x)$）
+    \begin{equation*}
+        \LimFX{g(x)\cdot\varphi(x)}=\LimFX{f(x)\cdot\varphi(x)\cdot\frac{g(x)}{f(x)}}=A
+    \end{equation*}
+    \begin{equation*}
+        \LimFX{\frac{\varphi(x)}{g(x)}}=\LimFX{\frac{\varphi(x)}{f(x)}\cdot\frac{f(x)}{g(x)}}=B
+    \end{equation*}
+\end{Proof}
+注意在使用\Refx{定理}{等价无穷小的代换}时，切不可用于相加和相减的部分。
+
+\end{Definition}
