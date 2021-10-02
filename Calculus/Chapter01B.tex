@@ -856,6 +856,7 @@
 \end{Proof}
 接下来我们将不加证明的给出许多常用的等价无穷小（均为$x\rightarrow 0$，其中$m,n\in\sn$）
 \begin{table}[H]
+    \small
     \caption{常用的等价无穷小}
     \begin{center}
         \begin{tabular}{l|l}
@@ -984,6 +985,12 @@
 
 \begin{Definition}[连续函数]
     如果函数$f(x)$在开区间$I$上的每一点都连续，那么我们称函数$f(x)$在\uwave{区间$I$上连续}，同时，如果函数$f(x)$在开区间$(a,b)$内连续，在左端点$a$右连续，在右端点$b$左连续，那么称函数$f(x)$在闭区间$[a,b]$上连续。
+
+    函数$f(x)$在区间$(a,b)$上连续，记为
+    \begin{equation*}
+        f(x)\in C(a,b)
+    \end{equation*}
+    其中$C(a,b)$代表区间$(a,b)$上的全体连续函数构成的集合（\textbf{C}ontinuous）。
 \end{Definition}
 在\Refx{定义}{连续函数}中，关注到对闭区间的端点做了特殊的处理，这是合理的，例如在左端点左侧，可能函数没有定义，可能函数发生了突跃，但并不妨碍这个闭区间的连续性。
 
@@ -997,7 +1004,7 @@
         \qquad
         \left|\cos\frac{x+x_0}{2}\right|\leq 1
     \end{equation*}
-    $\forall\varepsilon>0$，要使不等式（利用和差话积公式$\sin\alpha-\sin\beta=2\sin\dfrac{\alpha-\beta}{2}\cos\dfrac{\alpha+\beta}{2}$）
+    $\forall\varepsilon>0$，要使不等式（利用和差化积公式$\sin\alpha-\sin\beta=2\sin\dfrac{\alpha-\beta}{2}\cos\dfrac{\alpha+\beta}{2}$）
     \begin{equation*}
         |\sin x-\sin x_0|
         =2\cdot\left|\sin\frac{x-x_0}{2}\right|\cdot\left|\cos\frac{x-x_0}{2}\right|
@@ -1024,7 +1031,7 @@
         \qquad
         \left|\sin\frac{x+x_0}{2}\right|\leq 1
     \end{equation*}
-    $\forall\varepsilon>0$，要使不等式（利用和差话积公式$\cos\alpha-\cos\beta=2\sin\dfrac{\alpha-\beta}{2}\sin\dfrac{\alpha+\beta}{2}$）
+    $\forall\varepsilon>0$，要使不等式（利用和差化积公式$\cos\alpha-\cos\beta=2\sin\dfrac{\alpha-\beta}{2}\sin\dfrac{\alpha+\beta}{2}$）
     \begin{equation*}
         |\cos x-\cos x_0|
         =2\cdot\left|\sin\frac{x-x_0}{2}\right|\cdot\left|\sin\frac{x-x_0}{2}\right|
@@ -1039,6 +1046,36 @@
         \LimFX{\cos x}=\cos x_0
     \end{equation*}
     即余弦函数$\cos x$在$x_0$处连续，考虑到$x_0$任取自$\sr$，故余弦函数在$\sr$上连续。
+\end{Proof}
+
+\begin{Theorem}[连续函数的保号性]
+    设$f(x)$在$x_0$连续，且$f(x)>0$（$f(x)<0$）
+
+    则存在$x_0$的一个邻域，使得在此邻域内（其中$a\in[0,1)$）
+    \begin{equation*}
+        f(x)>a\cdot f(x_0)\qquad\left(f(x)<a\cdot f(x_0)\right)
+    \end{equation*}
+    较为常用的，当$a=\dfrac{1}{2}$时有
+    \begin{equation*}
+        f(x)>\frac{f(x_0)}{2}\qquad\left(f(x)<\frac{f(x_0)}{2}\right)
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    考虑$f(x)>0$的情况，由于$f(x)$在$x_0$处连续，根据\Refx{定义}{连续和连续点}
+
+    取定$\varepsilon=f(x_0)-a\cdot f(x_0)>0$，$\exists\delta>0$，$\forall x\in U(x_0,\delta)$，有
+    \begin{equation*}
+        |f(x)-f(x_0)|<f(x_0)-a\cdot f(x_0)
+    \end{equation*}
+    绝对值不等式展开后取左侧
+    \begin{equation*}
+        f(x)-f(x_0)>a\cdot f(x_0)-f(x_0)
+    \end{equation*}
+    约去$-f(x_0)$得
+    \begin{equation*}
+        f(x)>a\cdot f(x_0)
+    \end{equation*}
+    对于$f(x)<0$的情况，只要取$\varepsilon=-f(x_0)+a\cdot f(x_0)>0$，也可以类似的证明。
 \end{Proof}
 
 \subsection{间断点及其分类}
@@ -1096,6 +1133,25 @@
 由于三角函数都可以由$\sin x$和$\cos x$通过四则运算得到，且已经证明了\Refx{例}{正弦函数的连续性}和\Refx{例}{余弦函数的连续性}，因此三角函数在其定义域内连续。
 
 \subsection{复合函数与反函数的连续性}
+\begin{Theorem}[复合连续函数时的极限法则]
+    若函数$g(x)$满足$\LimFX{g(x)}=u_0$，而函数$f(u)$在$u_0$连续，则有$\LimFX{f[g(x)]}=f[\LimFX{g(x)}]$
+\end{Theorem}
+\begin{Proof}
+    由于$f(x)$在$u_0$连续，根据\Refx{定义}{连续和连续点}
+    \begin{equation*}
+        \Lim{u}{u_0}{f(u)}=f(u_0)=f[\LimFX{g(x)}]
+    \end{equation*}
+\end{Proof}
+根据\Refx{定理}{复合函数的极限}，对于一般的复合函数，有
+\begin{equation*}
+    \LimFX{\sin x^2}=\Lim{t}{t_0}{\sin t}
+\end{equation*}
+根据\Refx{定理}{复合连续函数时的极限法则}，对于外函数为连续函数的情况，有
+\begin{equation*}
+    \LimFX{\sin x^2}=\sin\left[\LimFX{x^2}\right]
+\end{equation*}
+这意味着当外函数是连续函数时，可以交换函数符号和极限符号的位置。
+
 \begin{Theorem}[复合函数的连续性]
     若函数$u=g(x)$在$x_0$连续，而函数$y=f(u)$在$u_0=g(x)$连续，则复合函数$y=f[g(x)]$在$x_0$连续。
 \end{Theorem}
@@ -1173,6 +1229,21 @@
 \end{Theorem}
 通常来说，定义在开区间或半开区间内的连续函数不一定有界，例如在半开区间$(0,1]$上的连续函数$f(x)=\dfrac{1}{x}$无界（是$x\rightarrow 0^+$的无穷大）。
 
+\begin{Definition}[最大值和最小值]
+    设$f(x)$在集合$X$上有定义，若存在$\xi\in I$，
+
+    使得当$x\in I$时，恒有
+    \begin{equation*}
+        f(\xi)\leq f(x)\quad\text{或}\quad f(\xi)\geq f(x)
+    \end{equation*}
+    则分别称$f(\xi)$为函数$f(x)$在集合$X$上的最小值或最大值。
+
+    记为
+    \begin{equation*}
+        f(\xi)=\min_{x\in X}f(x)\qquad f(\xi)=\max_{x\in X}f(x)
+    \end{equation*}
+\end{Definition}
+
 \begin{Theorem}[闭区间上的连续函数的最值性]
     若函数$f(x)$在闭区间$[a,b]$上连续
 
@@ -1230,4 +1301,10 @@
         f(c)=\xi
     \end{equation*}
 \end{Proof}
-在\Refx{定理}{介值定理}的证明中，辅助函数$\varphi(x)$的就是将函数$f(x)$的图形沿着$y$轴向下平移了一段距离$\xi$，这样就将一般情况转化为了可以用\Refx{定理}{零点定理}的特殊情况。
+\Refx{定理}{介值定理}的证明中，辅助函数$\varphi(x)$的就是将函数$f(x)$的图形沿着$y$轴向下平移了一段距离$\xi$，这样就将一般情况转化为了可以用\Refx{定理}{零点定理}的特殊情况。
+
+\Refx{定理}{介值定理}指出，对于闭区间$[a,b]$上的函数$f(x)$和$x\in[a,b]$，方程
+\begin{equation*}
+    f(x)=\xi
+\end{equation*}
+必定有解（其中$\xi$是最小值$m_1$和最大值$m_2$间的任意数）。

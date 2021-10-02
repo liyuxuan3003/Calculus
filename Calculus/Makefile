@@ -8,7 +8,12 @@ FLAGS:=-xelatex -synctex=1 -interaction=nonstopmode -file-line-error -output-dir
 
 TEXS:=\
 	${PROJECT}.tex \
-	Chapter01.tex
+	Chapter01.tex \
+	Chapter01A.tex \
+	Chapter01B.tex \
+	Chapter02.tex \
+	Chapter02A.tex \
+	Chapter02B.tex \
 
 default: ${BUILD_DIR} ${OUTPUT}
 	@echo Makefile: Done!
