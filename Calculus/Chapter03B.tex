@@ -1,0 +1,278 @@
+\section{泰勒公式}
+在微分的应用中，我们已经知道，如果$f(x)$在$x_0$处可导，当$|x-x_0|$很小时，有
+\begin{equation*}
+    f(x)\approx f(x_0)+f'(x_0)(x-x_0)
+\end{equation*}
+即可以用$x-x_0$的多项式来近似表达函数$f(x)$，我们关注到$f(x)$和其一阶导数与近似式$f(x_0)+f'(x_0)(x-x_0)$和其一阶导数在$x_0$处的函数值相同，但是这样的近似精度有限，误差为$x-x_0$的高阶无穷小，同时两者在二阶导数以上便不再相等。
+
+因此，为了提高精度，我们自然想到采取更高次的多项式来近似。
+
+历史上泰勒公式的出现，事实上是源于这样的思路：我们知道两个相同的函数的任意阶导数都是相等的，那么假设两个不同的函数直到$n$阶以上的导数（在某一点处的导数）才不相同，容易推想两个函数是比较相似的，且$n$越大（导数越晚开始不相同）越相似，那么我们能否找到一种通用的方法，使得为任意的一般函数$f(x)$，找到一个对应的近似函数，使得两者在$n$阶及以内的导数都相同。顺着这样一个思路，通过多项式近似的方式构成了今天的\uwave{泰勒展开}，通过三角函数近似的方式则构成了今天的\uwave{傅里叶展开}。
+
+因此，近似程度越高，和更高阶内的导数相同密不可分。
+
+\subsection{泰勒公式}
+\begin{Theorem}[带有佩亚诺余项的泰勒公式]
+    如果函数$f(x)$在$x_0$处具有$n$阶导数
+
+    那么存在$x_0$的一个邻域$U(x_0)$，对于$\forall x\in U(x_0)$，有
+    \begin{equation*}
+        f(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot(x-x_0)^1+\frac{f''(x_0)}{2!}\cdot(x-x_0)^2+\cdots+\frac{f^{(n)}}{n!}\cdot(x-x_0)^n+R_n(x)
+    \end{equation*}
+    \begin{equation*}
+        f(x)=R_n(x)+\sum_{i=0}^{n}\frac{f^{(i)}}{i!}\cdot(x-x_0)^i
+    \end{equation*}
+    其中
+    \begin{equation*}
+        R_n(x)=o[(x-x_0)^n]\qquad(x\rightarrow x_0)
+    \end{equation*}
+    该公式称为$f(x)$在$x_0$处\uwave{带有佩亚诺型余项的$n$阶泰勒公式}。
+\end{Theorem}
+\begin{Proof}
+    设$f(x)$在$x_0$具有$n$阶导数，试找出一个关于$(x-x_0)$的$n$次多项式
+    \begin{equation}
+        \label{泰勒公式的中间式1}
+        p_n(x)=a_0+a_1(x-x_0)^1+a_2(x-x_0)^2+\cdots+a_n(x-x_0)^n
+    \end{equation}
+    \begin{equation}
+        \label{泰勒公式的中间式2}
+        p_n(x)=\sum_{i=0}^{n}a_i\cdot(x-x_0)^i
+    \end{equation}
+    使得$p_n(x)$与$f(x)$的差是$x-x_0$时$(x-x_0)^n$的高阶无穷小，即
+    \begin{equation}
+        \label{泰勒公式的中间式3}
+        p_n(x)-f(x)=o[(x-x_0)^n]
+    \end{equation}
+    由前序的论述，我们不禁有这样的设想，虽然我们尚且不知道$p_n(x)$的具体表达式，但是满足要求的$p_n(x)$应该具有这样的特征，$p_n(x)$作为一个$n$次多项式拟合的式子，$p_n(x)$的小于等于$n$阶导数都应该与$f(x)$的对应阶导数相同（此处的导数指在$x_0$处的导数），即
+    \begin{align*}
+        p_n(x_0)&=f(x_0)\\
+        p_n'(x_0)&=f'(x_0)\\
+        p_n''(x_0)&=f''(x_0)\\
+        &\vdots\\
+        p_n^{(n)}(x_0)&=f^{(n)}(x_0)
+    \end{align*}
+    我们首先找到一个满足这样要求的$p_n(x)$，注意到
+    \begin{align*}
+        &p_n(x)=a_0+a_1(x-x_0)^1+a_2(x-x_0)^2+\cdots+a_n(x-x_0)^n\\
+        &p_n'(x)=1\cdot a_1+2\cdot a_2(x-x_0)^1+3\cdot a_3(x-x_0)^2+\cdots+n\cdot a_n(x-x_0)^{n-1}\\
+        &p_n''(x)=2\cdot 1\cdot a_2+3\cdot 2\cdot a_3(x-x_0)^1+4\cdot 3\cdot a_3(x-x_0)^2+\cdots+n\cdot(n-1)\cdot a_n(x-x_0)^{n-2}
+    \end{align*}
+    代入$x=x_0$时，一般的，我们关注到，对于$p_n(x)$的$i$阶导数$p_n^{(i)}(x)$，根据\Refx{例}{幂函数的高阶导数}，下标低于$i$的项均在求导过程中消失，下标高于$i$的项均包含$(x-x_0)$会在代入$x_0$过程中变为$0$而消失，因此只有下标等于$i$的项会保留，即
+    \begin{equation*}
+        p_n^{(i)}(x_0)=i!\cdot a_i
+    \end{equation*}
+    而我们期望
+    \begin{equation*}
+        p_n^{(i)}(x_0)=f^{(i)}(x_0)
+    \end{equation*}
+    为满足期望
+    \begin{equation*}
+        a_i=\frac{f^{(i)}(x_0)}{i!}
+    \end{equation*}
+    代入式\ref{泰勒公式的中间式1}和式\ref{泰勒公式的中间式2}得
+    \begin{equation}
+        \label{泰勒公式的中间式4}
+        p_n(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot(x-x_0)^1+\frac{f''(x_0)}{2!}\cdot(x-x_0)^2+\cdots+\frac{f^{(n)}}{n!}\cdot(x-x_0)^n
+    \end{equation}
+    \begin{equation}
+        \label{泰勒公式的中间式5}
+        p_n(x)=\sum_{i=0}^{n}\frac{f^{(i)}}{i!}\cdot(x-x_0)^i
+    \end{equation}
+    下面将证明，式\ref{泰勒公式的中间式4}和式\ref{泰勒公式的中间式5}给出的$p_n(x)$满足式\ref{泰勒公式的中间式3}。
+
+    记
+    \begin{equation*}
+        R_n(x)=f(x)-p_n(x)
+    \end{equation*}
+    由于
+    \begin{align*}
+        p_n(x_0)=f(x_0)\quad
+        p_n'(x_0)=f'(x_0)\quad
+        p_n''(x_0)=f''(x_0)\quad
+        \cdots\quad
+        p_n^{(n)}(x_0)=f^{(n)}(x_0)
+    \end{align*}
+    因此
+    \begin{equation}
+        \label{泰勒公式的中间式6}
+        R_n(x_0)=R_n'(x_0)=R_n''(x_0)=\cdots=R_n^{(n)}(x_0)=0
+    \end{equation}
+    由于$f(x)$在$x_0$有$n$阶导数，因此$f(x)$必在$x_0$的某邻域内存在$(n-1)$阶导数，而$p_n(x)$作为多项式函数在该邻域内显然也存在$(n-1)$阶导数，因而两者的差$R_n(x)$也在该邻域$(n-1)$阶可导，反复运用\Refx{定理}{洛必达法则}，得到
+    \begin{align*}
+        \LimFX{\frac{R_n(x)}{(x-x_0)^n}}
+        &=\LimFX{\frac{R_n'(x)}{n\cdot(x-x_0)^{n-1}}}\\
+        &=\LimFX{\frac{R_n''(x)}{n\cdot(n-1)\cdot(x-x_0)^{n-2}}}\\
+        &=\LimFX{\frac{R_n'''(x)}{n\cdot(n-1)\cdot(n-2)\cdot(x-x_0)^{n-2}}}\\
+        &\quad\vdots\\
+        &=\LimFX{\frac{R_n^{(n)}(x)}{n\cdot(n-1)\cdot(n-2)\cdots 3\cdot 2\cdot(x-x_0)^{1}}}\\
+        &=\frac{1}{n!}\cdot\LimFX{\frac{R_n^{(n-1)}(x)}{x-x_0}}\\
+        &=\frac{1}{n!}\cdot\LimFX{\frac{R_n^{(n-1)(x)}-R_n^{(n-1)}(x_0)}{x-x_0}}\\
+        &=\frac{1}{n!}\cdot R_n^{(n)}(x_0)\\
+        &=0
+    \end{align*}
+    其中在最后的步骤中，首先是引入了一个值为$0$的项$R_n^{(n-1)}(x_0)$，随后极限表达式刚好构成了$R_n^{(n-1)}(x)$在$x_0$处的导数，因而得到更高一阶导数$R_n^{(n)}(x_0)$，根据式 \ref{泰勒公式的中间式6}可知其值为$0$。
+
+    根据\Refx{定义}{高阶无穷小}，有
+    \begin{equation*}
+        R_n(x)=o[(x-x_0)^n]\qquad(x\rightarrow x_0)
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{带有佩亚诺余项的泰勒公式}只是简单的指出误差是$(x-x_0)^n$的高阶无穷小，我们无法据此定量的计算近似公式的误差范围，为此我们引入带有另一种形式的泰勒公式。
+
+\begin{Theorem}[带有拉格朗日余项的泰勒公式]
+    如果函数$f(x)$在$x_0$处具有$(n+1)$阶导数
+
+    那么存在$x_0$的一个邻域$U(x_0)$，对于$\forall x\in U(x_0)$，有
+    \begin{equation*}
+        f(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot(x-x_0)^1+\frac{f''(x_0)}{2!}\cdot(x-x_0)^2+\cdots+\frac{f^{(n)}}{n!}\cdot(x-x_0)^n+R_n(x)
+    \end{equation*}
+    \begin{equation*}
+        f(x)=R_n(x)+\sum_{i=0}^{n}\frac{f^{(i)}}{i!}\cdot(x-x_0)^i
+    \end{equation*}
+    其中
+    \begin{equation*}
+        R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\qquad \xi\in(x_0,x)
+    \end{equation*}
+    此处为了便于区间的书写假定$x>x_0$，在下面的证明中也做这样的假定。
+
+    该公式称为$f(x)$在$x_0$处\uwave{带有拉格朗日余项的$n$阶泰勒公式}。
+\end{Theorem}
+\begin{Proof}
+    记$R_n(x)=f(x)-p_n(x)$，我们只需证明
+    \begin{equation*}
+        R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\qquad \xi\in(x_0,x)
+    \end{equation*}
+    由式\ref{泰勒公式的中间式6}
+    \begin{equation*}
+        R_n(x_0)=R_n'(x_0)=R_n''(x_0)=\cdots=R_n^{(n)}(x_0)=0
+    \end{equation*}
+    对于两个函数$R_n(x)$和$(x-x_0)^{n+1}$，显然它们在开区间$(x_0,x)$可导且$(x-x_0)^{n+1}$的导数不为零，同时在闭区间$[x_0,x]$连续，根据\Refx{定理}{柯西中值定理}，得
+    \begin{equation}
+        \label{泰勒公式的中间式7}
+        \exists\xi_1\in(x_0,x)\qquad
+        \frac{R_n(x)}{(x-x_0)^{n+1}}=\frac{R_n(x)-R_n(x_0)}{(x-x_0)^{n+1}-0}=\frac{R_n'(\xi_1)}{(n+1)(\xi_1-x_0)^n}
+    \end{equation}
+    类似的，对所得的式子循环的运用\Refx{定理}{柯西中值定理}
+    \begin{equation*}
+        \exists\xi_2\in(x_0,\xi_1)\qquad\frac{R_n'(\xi_1)}{(n+1)(\xi_1-x_0)^n}=\frac{R_n''(\xi_2)}{(n+1)(n)(\xi_2-x_0)^{n-1}}
+    \end{equation*}
+    \begin{equation*}
+        \exists\xi_3\in(x_0,\xi_2)\qquad\frac{R_n''(\xi_2)}{(n+1)(n)(\xi_1-x_0)^{n-1}}=\frac{R_n'''(\xi_3)}{(n+1)(n)(n-1)(\xi_3-x_0)^{n-2}}
+    \end{equation*}
+    经历$n+1$的\Refx{定理}{柯西中值定理}的运用，在最后一次求导（第$n+1$次）时分母上的$(\xi_n-x_0)$最终消失，将所有等式依次首尾相接可以最终得到
+    \begin{equation*}
+        \exists\xi_{n+1}\in(x_0,\xi_n)\qquad\frac{R_n(x)}{(x-x_0)^{n+1}}=\frac{R_n^{(n+1)}(\xi_{n+1})}{(n+1)!}
+    \end{equation*}
+    令$\xi=\xi_{n+1}$，显然$\xi\in(x_0,x)$，关注到$n$次的多项式函数$p_n(x)$的$n+1$阶导数$p_n^{(n+1)}(x)=0$，因而有$R_n^{(n+1)}(x)=f^{(n+1)}(x)$，代入上式并移项可以得到
+    \begin{equation*}
+        \exists\xi\in(x_0,x)\qquad R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\cdot(x-x_0)^{n+1}
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{带有拉格朗日余项的泰勒公式}相较于\Refx{定理}{带有佩亚诺余项的泰勒公式}，在获得同样的$n$阶泰勒公式时，前者需要额外的$n+1$阶导数以得出定量表示的余项。
+
+\Refx{定理}{带有拉格朗日余项的泰勒公式}虽然我们是使用了更一般的\Refx{定理}{柯西中值定理}证明，但事实上这最初是由拉格朗日通过它自己的\Refx{定理}{拉格朗日中值定理}证明。事实上$0$阶的带有拉格朗日余项的泰勒公式
+\begin{equation*}
+    f(x)=f(x_0)+f'(\xi)(x-x_0)\qquad\xi\in(x_0,x)
+\end{equation*}
+即为拉格朗日中值定理，因此泰勒公式也被称为泰勒中值定理。
+
+特别的，当$x_0=0$时，泰勒公式也被称为\uwave{麦克劳林公式}。
+\begin{equation*}
+    f(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot x^1+\frac{f''(x_0)}{2!}\cdot x^2+\cdots+\frac{f^{(n)}}{n!}\cdot x^n+R_n(x)
+\end{equation*}
+\begin{equation*}
+    f(x)=R_n(x)+\sum_{i=0}^{n}\frac{f^{(i)}}{i!}\cdot x^i
+\end{equation*}
+对于带有拉格朗日余项的麦克劳林公式，其余项也可以记为
+\begin{equation*}
+    \exists\theta\in(0,1)\qquad R_n(x)=\frac{f^{(n+1)}(\theta x)}{(n+1)!}\cdot(x-x_0)^{n+1}
+\end{equation*}
+这是因为我们可以令$\xi=\theta x$，而$\xi\in(0,x)$，故$\theta\in(0,1)$
+\begin{Example}[指数函数的麦克劳林公式]
+    写出$f(x)=e^x$的$n$阶麦克劳林公式。
+\end{Example}
+\begin{Solution}
+    对$f(x)$求$n$阶导数
+    \begin{equation*}
+        f^{(k)}(x)=e^x
+    \end{equation*}
+    因此
+    \begin{equation*}
+        f(0)=f'(0)=f''(0)=\cdots=f^{(n)}(0)=1
+    \end{equation*}
+    代入麦克劳林公式得
+    \begin{equation*}
+        e^x=1+\frac{1}{1!}x+\frac{1}{2!}x^2+\cdots+\frac{1}{n!}x^n+R_n(x)
+    \end{equation*}
+    \begin{equation*}
+        e^x=R_n(x)+\sum_{k=0}^n\frac{1}{k!}x^{k}
+    \end{equation*}
+    其中拉格朗日余项为
+    \begin{equation*}
+        R_n(x)=\frac{e^{\theta x}}{(n+1)!}x^{n+1}
+    \end{equation*}
+    而误差可以表达为
+    \begin{equation*}
+        |R_n(x)|\leq\frac{e^{|x|}}{(n+1)!}|x|^{n+1}
+    \end{equation*}
+\end{Solution}
+现将五个重要的麦克劳林公式整理如下
+\begin{table}[H]
+    \caption{五个重要的麦克劳林公式}
+    \begin{center}
+        \small
+        \begin{tabular}{lll}
+            \hline
+            麦克劳林公式&拉格朗日余项&误差上限\\ \hline
+            \tspc$e^x=1+\dfrac{1}{1!}x+\dfrac{1}{2!}x^2+\cdots+\dfrac{1}{n!}x^n+R_n(x)$&
+            \multirow{2}{*}{$\dfrac{e^{\theta x}}{(n+1)!}x^{n+1}$}&
+            \multirow{2}{*}{$\dfrac{e^{|x|}}{(n+1)!}|x|^{n+1}$}\\
+            \tspc$e^x=R_n(x)+\sum\limits_{k=0}^n\dfrac{1}{k!}x^{k}$&&\\
+            \tspc$\sin x=x-\dfrac{1}{3!}x^3+\dfrac{1}{5!}x^5-\cdots+\dfrac{(-1)^{m-1}}{(2m-1)!}x^{2m-1}+R_{2m}(x)$&
+            \multirow{2}{*}{$\dfrac{\sin[\theta x+\frac{(2m+1)\pi}{2}]}{(2m+1)!}x^{2m+1}$}&
+            \multirow{2}{*}{$\dfrac{|x|^{2m+1}}{(2m+1)!}$}\\
+            \tspc$\sin x=R_{2m}(x)+\sum\limits_{t=0}^{m}\dfrac{(-1)^{t-1}}{(2t-1)!}x^{2t-1}$&&\\
+            \tspc$\cos x=1-\dfrac{1}{2!}x^2+\dfrac{1}{4!}x^4-\cdots+\dfrac{(-1)^{m}}{(2m)!}x^{2m}+R_{2m}(x)$&
+            \multirow{2}{*}{$\dfrac{\cos[\theta x+\frac{(2m+1)\pi}{2}]}{(2m+1)!}x^{2m+1}$}&
+            \multirow{2}{*}{$\dfrac{|x|^{2m+1}}{(2m+1)!}$}\\
+            \tspc$\cos x=R_{2m}(x)+\sum\limits_{t=0}^{m}\dfrac{(-1)^{t}}{(2t)!}x^{2t}$&&\\
+            \tspc$\ln(1+x)=x-\dfrac{1}{2}x^2+\dfrac{1}{3}x^3-\cdots+\dfrac{(-1)^{n-1}}{n}x^n+R_n(x)$&
+            \multirow{2}{*}{$\dfrac{(-1)^{n}x^{n+1}}{(n+1)(1+\theta x)^{n+1}}$}&
+            \multirow{2}{*}{$\dfrac{|x|^{n+1}}{n+1}$}\\
+            \tspc$\ln(1+x)=R_n(x)+\sum\limits_{k=0}^n\frac{(-1)^{k-1}}{k}x^k$&&\\
+            \hline
+        \end{tabular}
+    \end{center}
+\end{table}
+
+% \begin{Example}[正弦函数的麦克劳林公式]
+%     写出$f(x)=\sin^x$的$n$阶麦克劳林公式。
+% \end{Example}
+% \begin{Solution}
+%     对$f(x)$求$n$阶导数
+%     \begin{equation*}
+%         f^{(k)}(x)=\sin(x+\frac{k\pi}{2})
+%     \end{equation*}
+%     因此
+%     \begin{equation*}
+%         f^{(k)}(0)=\begin{cases}
+%             0, &k=2m\\
+%             (-1)^{m}, &k=2m+1
+%         \end{cases}\quad m\in\sn^{+}
+%     \end{equation*}
+%     代入麦克劳林公式得（其中$n=2m-1$）
+%     \begin{equation*}
+%         \sin x=x-\frac{1}{3!}x^3+\frac{1}{5!}x^5+\cdots+\frac{(-1)^{m-1}}{(2m-1)!}x^{2m-1}+R_n(x)
+%     \end{equation*}
+%     \begin{equation*}
+%         \sin x=R_n(x)+\sum_{k=0}^{m}\frac{(-1)^{k-1}}{(2k-1)!}x^{2k-1}
+%     \end{equation*}
+%     其中拉格朗日
+%     余项为
+%     \begin{equation*}
+%         R_n(x)=\frac{\sin[\theta x+\frac{n\pi}{2}]}{(n+1)!}x^{n+1}
+%     \end{equation*}
+%     而误差可以表达为
+%     \begin{equation*}
+%         |R_n(x)|\leq\frac{e^{|x|}}{(n+1)!}|x|^{n+1}
+%     \end{equation*}

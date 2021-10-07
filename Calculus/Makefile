@@ -14,6 +14,9 @@ TEXS:=\
 	Chapter02.tex \
 	Chapter02A.tex \
 	Chapter02B.tex \
+	Chapter03.tex \
+	Chapter03A.tex \
+	Chapter03B.tex \
 
 default: ${BUILD_DIR} ${OUTPUT}
 	@echo Makefile: Done!
