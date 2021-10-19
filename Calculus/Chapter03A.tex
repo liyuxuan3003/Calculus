@@ -27,7 +27,16 @@
     \begin{equation*}
         f(\xi+\delt{x})-f(\xi)\leq 0
     \end{equation*}
-    由于$f(x)$在开区间$(a,b)$内可导，因此$f(x)$在$\xi$点可导，根据\Refx{定理}{导数和单侧导数的关系}，函数$f(x)$在$\xi$点的存在左导数和右导数，分别可以推得
+    那么当$\delt{x}<0$和$\delt{x}>0$分别有
+    \begin{equation*}
+        \delt{x}<0\qquad\frac{f(\xi+\delt{x})-f(\xi)}{\delt{x}}\geq 0
+    \end{equation*}
+    \begin{equation*}
+        \delt{x}<0\qquad\frac{f(\xi+\delt{x})-f(\xi)}{\delt{x}}\leq 0
+    \end{equation*}
+    由于$f(x)$在开区间$(a,b)$内可导，因此$f(x)$在$\xi$点可导，根据\Refx{定理}{导数和单侧导数的关系}，函数$f(x)$在$\xi$点的存在左导数和右导数。
+
+    故根据\Refx{推论}{函数极限的局部保号性}
     \begin{equation*}
         f'_{-}(\xi)=\LimDX{\frac{f(\xi+\delt{x})-f(\xi)}{\delt{x}}}\geq 0
     \end{equation*}
@@ -256,7 +265,7 @@
 
 \subsection{洛必达法则}
 \begin{Theorem}[洛必达法则]
-    设函数$f(x)$和$g(x)$在点$x_0$的某一去心领域$\Ur(x_0)$内有定义，且
+    设$f(x)$和$g(x)$在点$x_0$的某一去心领域$\Ur(x_0)$内有定义，且
     \begin{enumerate}
         \item 当$x\rightarrow x_0$时，$\LimFX{f(x)}=0$，$\LimFX{g(x)}=0$
         \item 当$x\in\Ur(x_0)$时，$f'(x)$和$g'(x)$都存在，且$g'(x)\neq 0$
@@ -307,7 +316,134 @@
 
 在\Refx{定理}{洛必达法则}中，事实上自变量$x$的变化方式可以为六种中的任意一种，当然对应的定义域（例如当$x\rightarrow x_0$时为$\Ur(x_0)$）也要对应的予以变化。
 
-在\Refx{定理}{洛必达法则}中，虽然我们只证明了$\LimFX{f(x)}=0,\LimFX{g(x)}=0$的情形，但事实上对于$\LimFX{f(x)}=\infty,\LimFX{g(x)}=\infty$，洛必达法则仍然是成立的，因此无论是$\uzz$还是$\uii$的未定式，都可以使用洛必达法则，\textbf{但不能在不是未定式的情况下使用}。
+\begin{Theorem}[洛必达法则的扩展]
+    设$f(x)$和$g(x)$在点$x_0$的某一去心领域$\Ur(x_0)$内有定义，且
+    \begin{enumerate}
+        \item 当$x\rightarrow x_0$时，$\LimFX{f(x)}=\infty$，$\LimFX{g(x)}=\infty$
+        \item 当$x\in\Ur(x_0)$时，$f'(x)$和$g'(x)$都存在，且$g'(x)\neq 0$
+        \item 当$x\rightarrow x_0$时，$\lim\limits_{x\rightarrow x_0}{\dfrac{f'(x)}{g'(x)}}=A$
+    \end{enumerate}
+    则必有
+    \begin{equation*}
+        \LimFX{\frac{f(x)}{g(x)}}=A
+    \end{equation*}
+    即对于未定式$\uii$，函数比的极限等于导数比的极限。
+\end{Theorem}
+\begin{Proof}
+    欲证$\LimFX{\dfrac{f(x)}{g(x)}}=A$，我们先证$\Lim{x}{x_0^{-}}{\dfrac{f(x)}{g(x)}}=A$
+
+    根据\Refx{定理}{趋向于定值时的函数极限关系}，由$\LimFX{\dfrac{f'(x)}{g'(x)}}=A$，得$\Lim{x}{x_0^-}{\dfrac{f'(x)}{g'(x)}}=A$，进而由\Refx{定义}{自变量趋向于定值时的函数极限}，可知
+    \begin{equation}
+        \label{洛必达法则扩展式一}
+        \forall\varepsilon>0, \exists\delta>0, \forall t\in(x_0-\delta,x_0), \left|\frac{f'(t)}{g'(t)}-A\right|<\varepsilon
+    \end{equation}
+    由于$f(x)$和$g(x)$均在$\Ur(x_0)$可导，那么对于上式给出的$\delta$，对于$\forall x\in(x_0-\delta,x_0 )$（我们假定$\delta$满足$[x_0-\delta,x_0)\subset \Ur(x_0)$），显然其也在$(x_0-\delta,x)$可导，并在$[x_0-\delta,x]$连续，同时由条件知$g'(x)\neq 0$，满足\Refx{定理}{柯西中值定理}的条件，因此
+    \begin{equation}
+        \label{洛必达法则扩展式二}
+        \exists\xi\in(x_0-\delta,x)\quad\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0-\delta)}=\frac{f'(\xi)}{g'(\xi)}
+    \end{equation}
+    由于式\ref{洛必达法则扩展式一}是对于$\forall t\in(x_0-\delta,x_0)$成立，而$\xi\in(x_0-\delta,x)\subset(x_0-\delta,x_0)$，那么对于式\ref{洛必达法则扩展式二}中的每一$\xi$，我们都可以在式\ref{洛必达法则扩展式一}中取定$t=\xi$，即
+    \begin{equation}
+        \label{洛必达法则扩展式三}
+        \left|\frac{f'(\xi)}{g'(\xi)}-A\right|<\varepsilon
+    \end{equation}
+    在式\ref{洛必达法则扩展式三}中代入式\ref{洛必达法则扩展式一}，得
+    \begin{equation}
+        \label{洛必达法则扩展式四}
+        \left|\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0-\delta)}-A\right|<\varepsilon
+    \end{equation}
+    更为完整的
+    \begin{equation}
+        \label{洛必达法则扩展式五}
+        \forall\varepsilon>0, \exists\delta>0, \forall x\in(x_0-\delta,x_0), \left|\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0-\delta)}-A\right|<\varepsilon
+    \end{equation}
+    现在我们要证明
+    \begin{equation}
+        \label{洛必达法则扩展式六}
+        \LimbFX{\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0)-\delta}-\frac{f(x)}{g(x)}}=0
+    \end{equation}
+    关注到
+    \begin{align*}
+        &\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0)-\delta}-\frac{f(x)}{g(x)}\\[3mm]
+        =&\frac{f(x)\cdot g(x)-f(x_0-\delta)\cdot g(x)-f(x)\cdot g(x)+f(x)\cdot g(x_0-\delta)}{g(x)\cdot[g(x)-g(x_0-\delta)]}\\[3mm]
+        =&\frac{f(x)\cdot g(x_0-\delta)-f(x_0-\delta)\cdot g(x)}{g(x)\cdot[g(x)-g(x_0-\delta)]}\\[3mm]
+        =&\frac{f(x)\cdot g(x_0-\delta)}{g(x)\cdot[g(x)-g(x_0-\delta)]}-\frac{f(x_0-\delta)}{g(x)-g(x_0-\delta)}
+    \end{align*}
+    下面我们分别证明，第一项和第二项在$x\rightarrow x_0$时的极限均为$0$。
+
+    第二项的证明是容易的，当$x\rightarrow x_0$时，有$g(x)\rightarrow\infty$，而$f(x_0-\delta)$和$g(x_0-\delta)$均为有限值
+    \begin{equation*}
+        \LimFX{\frac{f(x_0-\delta)}{g(x)-g(x_0-\delta)}}=0
+    \end{equation*}
+    第一项的证明较为复杂，将式\ref{洛必达法则扩展式四}的绝对值展开并取右侧不等号
+    \begin{equation*}
+        \frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0-\delta)}<A+\varepsilon
+    \end{equation*}
+    移项并两侧取绝对值
+    \begin{equation*}
+        f(x)-f(x_0-\delta)<(A+\varepsilon)\cdot[g(x)-g(x_0-\delta)]
+    \end{equation*}
+    \begin{equation}
+        \label{洛必达法则扩展式七}
+        |f(x)-f(x_0-\delta)|<|A+\varepsilon|\cdot|g(x)-g(x_0-\delta)|
+    \end{equation}
+    同时根据绝对值不等式
+    \begin{equation*}
+        |f(x)|-|f(x_0-\delta)|\leq|f(x)-f(x_0-\delta)|
+    \end{equation*}
+    \begin{equation}
+        \label{洛必达法则扩展式八}
+        |f(x)|\leq|f(x_0-\delta)|+|f(x)-f(x_0-\delta)|
+    \end{equation}
+    由式\ref{洛必达法则扩展式七}和式\ref{洛必达法则扩展式八}可得
+    \begin{equation*}
+        |f(x)|\leq|A+\varepsilon|\cdot|g(x)-g(x_0-\delta)|+|f(x_0-\delta)|
+    \end{equation*}
+    因而
+    \begin{align*}
+        0\leq&\left|\frac{f(x)\cdot g(x_0-\delta)}{g(x)\cdot[g(x)-g(x_0-\delta)]}\right|=\frac{|f(x)|\cdot|g(x_0-\delta)|}{|g(x)|\cdot|g(x)-g(x_0-\delta)|}\\[3mm]
+        \leq&\frac{|A+\varepsilon|}{|g(x)|}+\frac{|f(x_0-\delta)|\cdot|g(x_0-\delta)|}{|g(x)|\cdot|g(x)-g(x_0-\delta)|}
+    \end{align*}
+    关注到不等式最左侧的极限为$0$，而不等式最右侧：
+    \begin{enumerate}
+        \item 第一项的分子$|A+\varepsilon|$是定值，且分母在$x\rightarrow x_0$时有$|g(x)|\rightarrow\infty$，极限为$0$。
+        \item 第二项的分子$|f(x_0-\delta)|\cdot|g(x_0-\delta)|$为两个定值的乘积，分母$|g(x)|\cdot|g(x)-g(x_0-\delta)|$为两个$x\rightarrow x_0$时的无穷大的乘积，极限为$0$。
+    \end{enumerate}
+    故根据\Refx{定理}{函数的夹逼定理}
+    \begin{equation*}
+        \LimFX{\left|\frac{f(x)\cdot g(x_0-\delta)}{g(x)\cdot[g(x)-g(x_0-\delta)]}\right|}=0
+    \end{equation*}
+    由于绝对值函数$|x|=\sqrt{x^2}$，是初等函数，可以与极限符号交换顺序，故
+    \begin{equation*}
+        \LimFX{\frac{f(x)\cdot g(x_0-\delta)}{g(x)\cdot[g(x)-g(x_0-\delta)]}}=0
+    \end{equation*}
+    由此证明了第一项和第二项的极限均为$0$，故式\ref{洛必达法则扩展式六}成立。
+
+    即有
+    \begin{equation}
+        \label{洛必达法则扩展式九}
+        \forall\varepsilon>0, \exists\delta'>0, \forall x\in(x_0-\delta,x_0), \left|\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0)-\delta}-\frac{f(x)}{g(x)}\right|<\varepsilon
+    \end{equation}
+    取$\delta_{\min}=\cmin{\delta,\delta'}$，则$\forall x\in(x_0-\delta_{\min},x_0)$，有式\ref{洛必达法则扩展式五}和式\ref{洛必达法则扩展式九}同时成立
+
+    因此$\forall\varepsilon>0$，$\exists\delta_{\min}>0$，$\forall x\in(x_0-\delta_{\min})$有
+    \begin{align*}
+        \left|\frac{f(x)}{g(x)}-A\right|&=\left|\left(\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0-\delta)}-A\right)-\left(\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0-\delta)}-\frac{f(x)}{g(x)}\right)\right|\\
+        &\leq\left|\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0-\delta)}-A\right|+\left|\frac{f(x)-f(x_0-\delta)}{g(x)-g(x_0-\delta)}-\frac{f(x)}{g(x)}\right|<2\varepsilon
+    \end{align*}
+    根据\Refx{定义}{自变量趋向于定值时的函数极限}，有
+    \begin{equation*}
+        \Lim{x}{x_0^{-}}{\frac{f(x)}{g(x)}-A}=0
+    \end{equation*}
+    类似可以证明$\lim\limits_{x\rightarrow x_0^{+}}\dfrac{f(x)}{g(x)}-A=0$，由\Refx{定理}{导数和单侧导数的关系}，定理得证。
+\end{Proof}
+在\Refx{定理}{洛必达法则的扩展}的证明中，一种典型的错误思路便是尝试通过\Refx{定理}{无穷大和无穷小的关系}将$\uii$转化为$\uzz$并化归至\Refx{定理}{洛必达法则}，例如令
+\begin{equation*}
+    F(x)=\frac{1}{f(x)}\qquad G(x)=\frac{1}{g(x)}
+\end{equation*}
+那么由$\dfrac{G(x)}{F(x)}$构造$\uzz$未定式，为了运用\Refx{定理}{洛必达法则}，求其导数的极限$$\LimFX{\dfrac{G'(x)}{F'(x)}}=\LimFX{\dfrac{g'(x)}{f'(x)}\cdot\dfrac{f^2(x)}{g^2(x)}}$$但是关注到其导数存在的前提是$\LimFX{\dfrac{f(x)}{g(x)}}$，我们必须要假设其存在才能继续推导，但是条件中并不包含这一点（我只需要说明导数比的极限为$A$即可，而不需要说明函数比的极限存在，就可以推出后者的极限是$A$），因此这样的证明是不成立的。
+
+由\Refx{定理}{洛必达法则}和\Refx{定理}{洛必达法则的扩展}可知，洛必达法则对$\uzz$还是$\uii$的未定式都是成立的，\textbf{但不能在不是未定式的情况下使用}。
 
 在\Refx{定理}{洛必达法则}的运用中，常常可能遇到导函数的比仍然是未定式的情况，一般的，只要导函数仍然满足洛必达法则的条件，就可以继续使用洛必达法则，直到确定极限
 \begin{equation*}

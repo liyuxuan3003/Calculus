@@ -17,10 +17,10 @@
 
     那么存在$x_0$的一个邻域$U(x_0)$，对于$\forall x\in U(x_0)$，有
     \begin{equation*}
-        f(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot(x-x_0)^1+\frac{f''(x_0)}{2!}\cdot(x-x_0)^2+\cdots+\frac{f^{(n)}}{n!}\cdot(x-x_0)^n+R_n(x)
+        f(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot(x-x_0)^1+\frac{f''(x_0)}{2!}\cdot(x-x_0)^2+\cdots+\frac{f^{(n)}(x_0)}{n!}\cdot(x-x_0)^n+R_n(x)
     \end{equation*}
     \begin{equation*}
-        f(x)=R_n(x)+\sum_{i=0}^{n}\frac{f^{(i)}}{i!}\cdot(x-x_0)^i
+        f(x)=R_n(x)+\sum_{i=0}^{n}\frac{f^{(i)}(x)}{i!}\cdot(x-x_0)^i
     \end{equation*}
     其中
     \begin{equation*}
@@ -124,10 +124,10 @@
 
     那么存在$x_0$的一个邻域$U(x_0)$，对于$\forall x\in U(x_0)$，有
     \begin{equation*}
-        f(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot(x-x_0)^1+\frac{f''(x_0)}{2!}\cdot(x-x_0)^2+\cdots+\frac{f^{(n)}}{n!}\cdot(x-x_0)^n+R_n(x)
+        f(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot(x-x_0)^1+\frac{f''(x_0)}{2!}\cdot(x-x_0)^2+\cdots+\frac{f^{(n)}(x)}{n!}\cdot(x-x_0)^n+R_n(x)
     \end{equation*}
     \begin{equation*}
-        f(x)=R_n(x)+\sum_{i=0}^{n}\frac{f^{(i)}}{i!}\cdot(x-x_0)^i
+        f(x)=R_n(x)+\sum_{i=0}^{n}\frac{f^{(i)}(x)}{i!}\cdot(x-x_0)^i
     \end{equation*}
     其中
     \begin{equation*}
@@ -185,40 +185,13 @@
 \end{equation*}
 对于带有拉格朗日余项的麦克劳林公式，其余项也可以记为
 \begin{equation*}
-    \exists\theta\in(0,1)\qquad R_n(x)=\frac{f^{(n+1)}(\theta x)}{(n+1)!}\cdot(x-x_0)^{n+1}
+    \exists\theta\in(0,1)\qquad R_n(x)=\frac{f^{(n+1)}(\theta x)}{(n+1)!}\cdot x^{n+1}
 \end{equation*}
 这是因为我们可以令$\xi=\theta x$，而$\xi\in(0,x)$，故$\theta\in(0,1)$
-\begin{Example}[指数函数的麦克劳林公式]
-    写出$f(x)=e^x$的$n$阶麦克劳林公式。
-\end{Example}
-\begin{Solution}
-    对$f(x)$求$n$阶导数
-    \begin{equation*}
-        f^{(k)}(x)=e^x
-    \end{equation*}
-    因此
-    \begin{equation*}
-        f(0)=f'(0)=f''(0)=\cdots=f^{(n)}(0)=1
-    \end{equation*}
-    代入麦克劳林公式得
-    \begin{equation*}
-        e^x=1+\frac{1}{1!}x+\frac{1}{2!}x^2+\cdots+\frac{1}{n!}x^n+R_n(x)
-    \end{equation*}
-    \begin{equation*}
-        e^x=R_n(x)+\sum_{k=0}^n\frac{1}{k!}x^{k}
-    \end{equation*}
-    其中拉格朗日余项为
-    \begin{equation*}
-        R_n(x)=\frac{e^{\theta x}}{(n+1)!}x^{n+1}
-    \end{equation*}
-    而误差可以表达为
-    \begin{equation*}
-        |R_n(x)|\leq\frac{e^{|x|}}{(n+1)!}|x|^{n+1}
-    \end{equation*}
-\end{Solution}
-现将五个重要的麦克劳林公式整理如下
+
+现将重要的麦克劳林公式整理如下
 \begin{table}[H]
-    \caption{五个重要的麦克劳林公式}
+    \caption{重要的麦克劳林公式}
     \begin{center}
         \small
         \begin{tabular}{lll}
@@ -239,40 +212,480 @@
             \tspc$\ln(1+x)=x-\dfrac{1}{2}x^2+\dfrac{1}{3}x^3-\cdots+\dfrac{(-1)^{n-1}}{n}x^n+R_n(x)$&
             \multirow{2}{*}{$\dfrac{(-1)^{n}x^{n+1}}{(n+1)(1+\theta x)^{n+1}}$}&
             \multirow{2}{*}{$\dfrac{|x|^{n+1}}{n+1}$}\\
-            \tspc$\ln(1+x)=R_n(x)+\sum\limits_{k=0}^n\frac{(-1)^{k-1}}{k}x^k$&&\\
+            \tspc$\ln(1+x)=R_n(x)+\sum\limits_{k=0}^n\dfrac{(-1)^{k-1}}{k}x^k$&&\\
+            \hline
+            \multicolumn{3}{l}{\tspc$(1+x)^{\alpha}=1+\dfrac{\alpha}{1!}x+\dfrac{\alpha\cdot(\alpha-1)}{2!}+\cdots+\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+R_n(x)$}\\
+            \multicolumn{3}{l}{\tspc$\sqrt{1+x^2}=1+\dfrac{x^2}{2}-\dfrac{x^4}{8}+\dfrac{x^6}{16}+o(x^4)$}\\
+            \multicolumn{3}{l}{\tspc$\sqrt{1-x^2}=1-\dfrac{x^2}{2}-\dfrac{x^4}{8}-\dfrac{x^6}{16}+o(x^4)$}\\
+            \multicolumn{3}{l}{\tspc$\dfrac{1}{1+x}=1-x+x^2-x^3+\cdots+(-1)^nx^n+R_n(x)$}\\
+            \multicolumn{3}{l}{\tspc$\dfrac{1}{1-x}=1+x+x^2+x^3+\cdots+x^n+R_n(x)$}\\
             \hline
         \end{tabular}
     \end{center}
 \end{table}
+在$\sin x$和$\cos x$的麦克劳林公式中，均有$n=2m$（$\sin x$的第$n$项空缺）。
 
-% \begin{Example}[正弦函数的麦克劳林公式]
-%     写出$f(x)=\sin^x$的$n$阶麦克劳林公式。
-% \end{Example}
-% \begin{Solution}
-%     对$f(x)$求$n$阶导数
-%     \begin{equation*}
-%         f^{(k)}(x)=\sin(x+\frac{k\pi}{2})
-%     \end{equation*}
-%     因此
-%     \begin{equation*}
-%         f^{(k)}(0)=\begin{cases}
-%             0, &k=2m\\
-%             (-1)^{m}, &k=2m+1
-%         \end{cases}\quad m\in\sn^{+}
-%     \end{equation*}
-%     代入麦克劳林公式得（其中$n=2m-1$）
-%     \begin{equation*}
-%         \sin x=x-\frac{1}{3!}x^3+\frac{1}{5!}x^5+\cdots+\frac{(-1)^{m-1}}{(2m-1)!}x^{2m-1}+R_n(x)
-%     \end{equation*}
-%     \begin{equation*}
-%         \sin x=R_n(x)+\sum_{k=0}^{m}\frac{(-1)^{k-1}}{(2k-1)!}x^{2k-1}
-%     \end{equation*}
-%     其中拉格朗日
-%     余项为
-%     \begin{equation*}
-%         R_n(x)=\frac{\sin[\theta x+\frac{n\pi}{2}]}{(n+1)!}x^{n+1}
-%     \end{equation*}
-%     而误差可以表达为
-%     \begin{equation*}
-%         |R_n(x)|\leq\frac{e^{|x|}}{(n+1)!}|x|^{n+1}
-%     \end{equation*}
+在$(1+x)^\alpha$中，$\alpha\in\sr$，因此后续的连乘不能用阶乘表达。
+
+\section{函数的单调性与凹凸性}
+函数的一阶和二阶导数可以获得确定函数图形的形状所需的信息。
+
+\subsection{函数的单调性}
+\begin{Theorem}[单调性判定定理]
+    设$f(x)$在$[a,b]$上连续，在$(a,b)$内可导，那么
+    \begin{enumerate}
+        \item 如果$x\in(a,b)$时，$f'(x)>0$，则函数$f(x)$在$[a,b]$上严格单调增加。
+        \item 如果$x\in(a,b)$时，$f'(x)<0$，则函数$f(x)$在$[a,b]$上严格单调减小。
+    \end{enumerate}
+\end{Theorem}
+\begin{Proof}
+    以1.的情况为例证明，另一种情况可以类似的予以证明。
+
+    任取$x_1,x_2\in[a,b]$，不妨设$x_2>x_1$。
+    
+    由于闭区间$[x_1,x_2]\subseteq[a,b]$，因此函数$f(x)$在$[x_1,x_2]$上连续。
+
+    由于开区间$(x_1,x_2)\subseteq(a,b)$，因此函数$f(x)$在$(x_1,x_2)$上可导。
+
+    符合\Refx{定理}{拉格朗日中值定理}的条件，因此
+    \begin{equation*}
+        \exists\xi\in(x_1,x_2)\subset(a,b)\quad f(x_2)-f(x_1)=f'(\xi)(x_2-x_1)
+    \end{equation*}
+    由于$x\in(a,b)$时，有$f'(x)>0$，那么$f'(\xi)>0$，即
+    \begin{equation*}
+        \forall x_1,x_2\in[a,b]\quad f(x_2)-f(x_1)>0
+    \end{equation*}
+    根据\Refx{定义}{单调函数}，函数$f(x)$在$[a,b]$上严格单调增加。
+\end{Proof}
+事实上，将定理中“在$[a,b]$上连续”改为任何以$a,b$为区间端点的区间（或在无限区间上连续且可导），定理都是成立的，这不会妨碍拉格朗日中值定理的使用，因为如果$f(x)$在区间$I$连续，无论$I$是开区间还是闭区间，对于$x_1,x_2\in I$总是能构成闭区间，最终导出$f(x)$在区间$I$上严格单调（即$f(x)$连续的区间和推出的严格单调的区间是一致的）。
+
+更进一步的，如果条件中的$f'(x)>0$改为$f'(x)\geq 0$（或$f'(x)<0$改为$f'(x)\leq 0$），只要我们能证明等号成立的点（即$f'(x)=0$的点）在考察的区间中只有有限个，那么结论同样是成立的，为了证明这一点，我们需要给出以下两个引理。
+
+% 以$f'(x)\geq 0$的情况为例，我们可以将$f'(x)=0$为间隔将函数的定义域划分为若干个开区间，考察开区间$(a,b)$，根据\Refx{定理}{单调性判定定理}，可知函数在$(a,b)$上是严格单调的，且函数又在闭区间$[a,b]$连续，根据后文中的\Refx{引理}{单调性和连续性的关系1}，可以证明函数在闭区间$[a,b]$也是严格单调的，进而可以证明函数在定义域都是严格单调的。
+
+\begin{Lemma}[单调性和连续性的关系1]
+    如果函数$f(x)$在$(a,b)$上严格单调增加（或减小），且在$[a,b]$上连续，那么在$[a,b]$上函数$f(x)$也是严格单调增加（或减小）。
+\end{Lemma}
+\begin{Proof}
+    我们仅以严格单调增加的例子为例证明。
+
+    运用反证法，我们假设$\exists \xi\in(a,b)$，使得$f(\xi)\geq f(b)$，那么对于$\forall x\in(\xi,b)$，由\Refx{定义}{单调函数}可知均有$f(x)>f(\xi)$，即有$f(x)>f(b)$
+
+    根据\Refx{定义}{连续和连续点}和\Refx{定义}{连续函数}，$f(x)$在$[a,b]$连续代表在$b$左连续
+    $$\Lim{x}{0^{-}}{f(x)}=f(b)$$
+
+    根据\Refx{推论}{函数极限的局部保序性的推论2}，由于$\forall x\in(\xi,b)$有$f(x)>f(b)$ 
+    $$\Lim{x}{0^{-}}{f(x)}>f(b)$$
+    矛盾，故假设不成立，因此$\forall x\in(a,b)$，均有$f(\xi)<f(b)$，类似也可以证明$f(\xi)>f(a)$，同时条件已知$f(x)$在$(a,b)$上严格单调增加，因而$f(x)$也在$[a,b]$上严格单调增加。
+\end{Proof}
+
+\begin{Lemma}[单调性和连续性的关系2]
+    如果函数$f(x)$在$(a,x_0)$和$(x_0,b)$上分别严格单调增加（或减小），且在$x_0$处连续，那么在$(a,b)$上函数$f(x)$也是严格单调增加（或减小）。
+\end{Lemma}
+\begin{Proof}
+    我们仅以严格单调增加的例子为例证明。
+
+    运用反证法，我们假设$\exists \xi\in(a,x_0)$，使得$f(\xi)\geq f(x_0)$，那么对于$\forall x\in(\xi,x_0)$，由\Refx{定义}{单调函数}可知均有$f(x)>f(\xi)$，即有$f(x)>f(x_0)$
+
+    根据\Refx{定义}{连续和连续点}和\Refx{定义}{连续函数}，$f(x)$在$x_0$连续代表在$x_0$左连续
+    $$\Lim{x}{0^{-}}{f(x)}=f(x_0)$$
+
+    根据\Refx{推论}{函数极限的局部保序性的推论2}，由于$\forall x\in(\xi,x_0)$有$f(x)>f(x_0)$ 
+    $$\Lim{x}{0^{+}}{f(x)}>f(x_0)$$
+    矛盾，故假设不成立，因此$\forall x\in(a,x_0)$，均有$f(x)<f(x_0)$，类似也可以证明$\forall x\in(x_0,b)$时，均有$f(x)>f(x_0)$，因而$f(x)$也在$(a,b)$上严格单调增加。
+\end{Proof}
+在\Refx{引理}{单调性和连续性的关系1}的证明过程易知
+\begin{itemize}
+    \item 如果改为在$(a,b]$上连续，则推出$(a,b]$上严格单调。
+    \item 如果改为在$[a,b)$上连续，则推出$[a,b)$上严格单调。
+\end{itemize}
+由\Refx{引理}{单调性和连续性的关系1}可知，函数在开区间内的严格单调性，在区间端点连续时可以延拓至闭区间，即区间端点不影响严格单调性。
+
+由\Refx{引理}{单调性和连续性的关系2}可知，函数在一点的左侧和右侧的开区间内都严格单调，且在该点连续，那么该点不会影响函数的严格单调性。
+
+因此如果等号成立的点在闭区间$[a,b]$上只有有限个，那么我们可以以端点$a,b$和使得等号成立的点$\xi_1,\xi_2,\cdots,\xi_n$划分出若干开区间$(a,\xi_1),(\xi_1,\xi_2),\cdots,(\xi_n,b)$，在每一开区间上均可以用\Refx{定理}{单调性判定定理}证明严格单调性。随后从左至右迭代的使用\Refx{引理}{单调性和连续性的关系2}（即依次证明其在$(a,\xi_2),(a,\xi_3),\cdots$严格单调），最终证明其在$(a,b)$上严格单调，然后由\Refx{引理}{单调性和连续性的关系1}证明其在$[a,b]$上严格单调。
+
+通过两个例子验证它的正确性
+\begin{equation*}
+    f(x)=x^3\qquad
+    g(x)=\begin{cases}
+        (x+1)^3, &x<-1\\
+        0, &x\in[-1,1]\\
+        (x-1)^3, &x>1
+    \end{cases}
+\end{equation*}
+
+函数$f(x)$在$(-\infty,+\infty)$连续且可导，关注到其导数$f'(x)=3x^2\geq 0$，其中$f'(x)$在$x=0$处取到$f'(x)=0$，但事实上我们知道，$f(x)=x^3$是一个$(-\infty,+\infty)$上的严格单调增加函数。
+
+函数$g(x)$事实上是在$x^3$的基础上，在$x=0$处“插入”了一段$y=0$且长度为$2$的水平线段而构成的分段函数，容易验证$g(x)$在$(-\infty,+\infty)$上也是连续且可导，同时$g(x)$的导函数显然在$x\in[-1,1]$时有$g'(x)=0$，即存在无限个点使得$g'(x)=0$，按照理论$g(x)$不是严格单调增加的，而事实上也可以从图像上观察到$g(x)$在$x\in[-1,1]$出现了一个“平台”，确实不符合严格单调增加的定义（仍然是单调增加的）。
+
+综上，总结出判断函数$f(x)$的单调性的一般步骤：
+\begin{enumerate}
+    \item 确定函数$f(x)$的定义域。
+    \item 求出函数$f(x)$的一阶导数$f'(x)$，并考察$f'(x)$的定义域。
+    \item 找到所有使得$f'(x)=0$或$f'(x)$不存在的点（临界点），这是单调区间的分割点。
+    \item 按照上一步找到的临界点将$f(x)$的定义域分割为若干区间，并逐一考察函数$f'(x)$在这些区间上的正负性，从而导出$f(x)$在这些区间上的单调性。
+\end{enumerate}
+
+\subsection{函数的凹凸性}
+研究函数的图形时，仅仅了解函数的单调性是不够的，例如
+\begin{equation*}
+    f(x)=x^2\qquad g(x)=\sqrt{x}
+\end{equation*}
+显然$f(x)$和$g(x)$在$x\in[0,1]$上都是严格单调增加的，但是图形上可以看出，函数$f(x)$的图形是“凹”的，函数$g(x)$的图形是“凸”的，下面给出凹凸的严格定义。
+\begin{Definition}[凹凸函数]
+    设函数$f(x)$在区间$I$上连续
+
+    如果对于$I$上任意两点$x_1,x_2$，恒有
+    \begin{equation*}
+        f\left(\frac{x_1+x_2}{2}\right)<\frac{f(x_1)+f(x_2)}{2}
+    \end{equation*}
+    那么称$f(x)$在区间$I$上是\uwave{凹函数}，或称其图形是“\uwave{凹的}”或“\uwave{凹弧}”，$I$称为$f(x)$的\uwave{凹区间}。
+
+    如果对于$I$上任意两点$x_1,x_2$，恒有
+    \begin{equation*}
+        f\left(\frac{x_1+x_2}{2}\right)>\frac{f(x_1)+f(x_2)}{2}
+    \end{equation*}
+    那么称$f(x)$在区间$I$上是\uwave{凸函数}，或称其图形是“\uwave{凸的}”或“\uwave{凸弧}”，$I$称为$f(x)$的\uwave{凸区间}。
+\end{Definition}
+\Refx{定义}{凹凸函数}以数学语言描绘了我们对图形凹凸的感受，即在一个区间上
+\begin{itemize}
+    \item 所谓凹，即代表区间上任意两点间的弧线总是在这两点的连续之下。
+    \item 所谓凸，即代表区间上任意两点间的弧线总是在这两点的连线之上。
+\end{itemize}
+\Refx{定义}{凹凸函数}事实上上有若干等价或更一般的形式，例如在数学分析中，凹凸函数的定义甚至不要求函数是连续的，可以证明这些定义的等价和子集关系。此处给出的这一形式的定义的优势在于，其具有明确的几何意义，易于理解。
+
+由于翻译的缘故，有时不同的教材对于凹凸有相反的定义，为了消除歧义，此处给出的凹凸分别应为“上凹”和“上凸”，即从上往下看函数是凹的或凸的。
+
+\begin{Theorem}[凹凸性和一阶导数的关系]
+    设$f(x)$在$[a,b]$上连续，在$(a,b)$内可导，那么
+    \begin{enumerate}
+        \item 如果在开区间$(a,b)$内$f'(x)$是严格单调增加的，则曲线$y=f(x)$在$[a,b]$是凹的。
+        \item 如果在开区间$(a,b)$内$f'(x)$是严格单调减少的，则曲线$y=f(x)$在$[a,b]$是凸的。
+    \end{enumerate}
+\end{Theorem}
+\begin{Proof}
+    以1.的情况为例证明，另一种情况可以类似的予以证明。
+
+    任取$x_1,x_2\in[a,b]$，不妨设$x_2>x_1$，令$x_0=\dfrac{x_1+x_2}{2}$。
+
+    由于闭区间$[x_1,x_0],[x_0,x_2]\subseteq[a,b]$，因此函数$f(x)$在$[x_1,x_0],[x_0,x_2]$上连续。
+
+    由于开区间$(x_1,x_0),(x_0,x_2)\subseteq(a,b)$，因此函数$f(x)$在$(x_1,x_0),(x_0,x_2)$上可导。
+
+    符合\Refx{定理}{拉格朗日中值定理}的条件，因此
+    \begin{equation}
+        \label{凹凸性和一阶导数的关系中间式1}
+        \exists \xi_1\in(x_1,x_0)\quad f(x_0)-f(x_1)=f'(\xi_1)(x_0-x_1)=f'(\xi_1)\cdot\frac{x_2-x_1}{2}
+    \end{equation}
+    \begin{equation}
+        \label{凹凸性和一阶导数的关系中间式2}
+        \exists \xi_2\in(x_0,x_2)\quad f(x_2)-f(x_0)=f'(\xi_2)(x_2-x_0)=f'(\xi_2)\cdot\frac{x_2-x_1}{2}
+    \end{equation}
+    将式\ref{凹凸性和一阶导数的关系中间式2}和式\ref{凹凸性和一阶导数的关系中间式1}相减，得
+    \begin{equation}
+        \label{凹凸性和一阶导数的关系中间式3}
+        f(x_1)+f(x_2)-2f(x_0)=[f'(\xi_2)-f'(\xi_1)]\cdot\frac{x_2-x_1}{2}
+    \end{equation}
+    由条件，导函数$f'(x)$在开区间$(a,b)$内严格单调增加，因此$f'(\xi_2)>f'(\xi_1)$，则
+    \begin{equation*}
+        f(x_1)+f(x_2)-2f(x_0)>0
+    \end{equation*}
+    即
+    \begin{equation*}
+        f(x_0)<\frac{f(x_1)+f(x_2)}{2}
+    \end{equation*}
+    或
+    \begin{equation*}
+        f\left(\frac{x_1+x_2}{2}\right)<\frac{f(x_1)+f(x_2)}{2}
+    \end{equation*}
+    根据\Refx{定义}{凹凸函数}，函数$f(x)$在$[a,b]$上是凹的。
+\end{Proof}
+我们可以从图形上思考\Refx{定理}{凹凸性和一阶导数的关系}的合理性：
+\begin{itemize}
+    \item 想象两个函数$f(x)$和$g(x)$，分别为圆的下半部分（凹函数）和上半部分（凸函数）。
+    \item 对于函数$f(x)$，图像为圆的下半部分，在左端处的切线是向右下倾斜的，随着点向右移动，切线渐渐变平，并转向向右下倾斜，即导数由一个较大的正值，逐渐减小至零，进而继续减小至一个较大的负值，即导数是严格单调减小的。
+    \item 对于函数$g(x)$，图像为圆的上半部分，在左端处的切线是向右上倾斜的，随着点向右移动，切线渐渐变平，并转向向右下倾斜，即导数由一个较大的正值，逐渐减小至零，进而继续减小至一个较大的负值，即导数是严格单调减小的。
+\end{itemize}
+进而由\Refx{定理}{单调性判定定理}，我们可以推导出函数的凹凸性和二阶导数的关系。
+
+\begin{Theorem}[凹凸性和二阶导数的关系]
+    设$f(x)$在$[a,b]$上连续，在$(a,b)$内二阶可导，那么
+    \begin{enumerate}
+        \item 如果在开区间$(a,b)$内恒有$f''(x)>0$，则曲线$y=f(x)$在$[a,b]$是凹的。
+        \item 如果在开区间$(a,b)$内恒有$f''(x)<0$，则曲线$y=f(x)$在$[a,b]$是凸的。
+    \end{enumerate}
+\end{Theorem}
+\begin{Proof}
+    以1.的情况为例证明，另一种情况可以类似的予以证明。
+
+    由于$f(x)$在$(a,b)$内二阶可导，因此$f'(x)$在$(a,b)$内可导且连续，同时$f'(x)$的导数$f''(x)>0$，根据\Refx{定理}{单调性判定定理}，有$f'(x)$在$(a,b)$上严格单调增加，进而由\Refx{定理}{凹凸性和一阶导数的关系}可知，有$f(x)$在$[a,b]$上是凹的。
+\end{Proof}
+由\Refx{定理}{单调性判定定理}和\Refx{定理}{凹凸性和二阶导数的关系}可知，所谓单调性和凹凸性，事实上都是更高阶函数的正负性在更低阶函数上的具体表现，即
+\begin{enumerate}
+    \item 函数$f'(x)$的正负性，在$f(x)$上表现为单调性（一阶的正负性）。
+    \item 函数$f''(x)$的正负性，在$f(x)$上表现为凹凸性（二阶的正负性）。
+\end{enumerate}
+事实上我们也可以依次类推，为“更高阶”的正负性赋予对应的名称，但这是没有必要的，因为这样的性质在图像上已经没有明确的特征了。
+
+\begin{Definition}[拐点]
+    设函数$f(x)$在点$x_0$的某邻域$U(x_0,\delta)$连续，若$f(x)$在$x_0$处的凹凸性发生改变，即$f(x)$在$(x_0-\delta,x_0)$和$(x_0,x_0+\delta)$上的凹凸性相反，那么称$x_0$为$f(x)$的\uwave{拐点}。
+\end{Definition}
+根据\Refx{定义}{拐点}，拐点在图形上表现为凹弧和凸弧的交界点。
+
+根据\Refx{定理}{凹凸性和二阶导数的关系}，凹函数要求$f''(x)>0$，凸函数要求$f''(x)<0$，那么我们可以想象，$f''(x_0)=0$和$f''(x_0)$不存在是两种可能使得$x_0$为拐点的情形。
+
+综上，总结出判断函数$f(x)$的凹凸性的一般步骤：
+\begin{enumerate}
+    \item 确定函数$f(x)$的定义域。
+    \item 求出函数$f(x)$的二阶导数，并考察$f''(x)$的定义域。
+    \item 找到所有使得$f''(x)=0$或$f''(x)$不存在的点（临界点），这是凹凸区间可能的分割点。
+    \item 按照上一步找到的临界点将$f(x)$分割为若干区间，并注意考察函数$f''(x)$在这些区间上的正负性，从而导出$f(x)$在这些区间上的凹凸性。
+\end{enumerate}
+关注到判断凹凸性的方式和判断严格单调性的方式非常相似，差别仅在于$f''(x)$和$f'(x)$上，因此也存在一些共性的需要注意的问题，例如以下两种情形
+\begin{enumerate}
+    \item 找到的临界点所分割的左右两个区间上，函数可能具有相同的属性，同时如果将临界点和其左右两个区间组成一个新的区间，在这个新的区间上函数仍具有有那样的属性
+    
+    例如
+    \begin{equation*}
+        \varphi_1(x)=x^3\qquad\varphi_2(x)=x^4
+    \end{equation*}
+    分别求其一阶和二阶导数，即有$\varphi_1'(x)=3x^2$，以及$\varphi_2''(x)=12x^2$
+    
+    关注到，当$x\neq 0$时有$\varphi_1'(x),\varphi_2''(x)>0$，当$x=0$时有$\varphi_1'(x)=\varphi_2'(x)=0$，根据\Refx{定理}{单调性判定定理}和\Refx{定理}{凹凸性和二阶导数的关系}可知
+    
+    $\varphi_1(x)$在$x<0$和$x>0$上分别是严格单调增加函数，但事实上其在$\sr$上也是如此
+    
+    $\varphi_2(x)$在$x<0$和$x>0$上分别是凹函数，但事实上其在$\sr$也是如此。
+
+    而按照所总结的一般步骤，此处$x=0$的点会被作为临界点找到，但这样的点是不必要的，因为这样的临界点完全可以和其左右的区间合成为一个完整的区间。
+
+    \item 找到的临界点所分割的左右两个区间上，函数可能具有相同的属性，但是如果将临界点和其左右两个区间组成一个新的区间，在这个新的区间上函数不具有有那样的属性
+    
+    例如
+    \begin{equation*}
+        \varphi_1(x)=-\frac{1}{x}\qquad\varphi_2(x)=\frac{1}{x^2}
+    \end{equation*}
+    分别求其一阶和二阶导数，即有$\varphi_1'(x)=\dfrac{1}{x^2}$，以及$\varphi_2''(x)=\dfrac{6}{x^4}$。
+
+    关注到，当$x\neq 0$时有$\varphi_1'(x),\varphi_2''(x)>0$，当$x=0$时有$\varphi_1'(x),\varphi_2'(x)$均不存在，根据\Refx{定理}{单调性判定定理}和\Refx{定理}{凹凸性和二阶导数的关系}可知
+
+    $\varphi_1(x)$在$x<0$和$x>0$上分别是严格单调增加函数，但这在$\sr$上是不成立的。
+    
+    $\varphi_2(x)$在$x<0$和$x>0$上分别是凹函数，但这在$\sr$上是不成立的。
+
+    而按照所总结的一般步骤，此处$x=0$的点会被作为临界点找到，不过这样的点是必要的，因为虽然临界点左右的属性相同，但不能将临界点置于其中。
+\end{enumerate}
+此外，对于判断凹凸性的一般方法，应当指出，并不是所有找到的临界点都是拐点，因为临界点左右的凹凸性可能是一致的，上述两种情形中的$\varphi_2(x)$分别为$f''(x)=0$和$f''(x)$不存在的情况提供了临界点不一定是拐点的依据。
+
+同时，根据\Refx{定义}{拐点}，拐点被定义为左右两侧凹凸性不同的点，拐点和$f''(x)=0$的关系是即非充分也非必要，非充分性可以由$f''(x)$不存在但两侧的凹凸性不同的情形给出，非必要性已经在上一段中举出\textbf{（那么拐点是否为$f''(x)=0$或$f''(x)$不存在的充分条件？）}。
+
+\section{函数的极值与最值}
+
+\subsection{函数的极值}
+在讨论函数的增减性时，常常会遇到这样的情形，首先函数是递增的，到达某点后函数变为递减的，或是相反的情形，于是我们发现在函数的增减性发生变化的位置，出现了这样的函数值，虽然其可能不是定义域上的最大或最小值，但其和附近的函数值相比是最大或最小的，我们将这样的点称为函数的极值点，下面给出严格定义。
+
+\begin{Definition}[极值和极值点]
+    设函数$f(x)$在点$x_0$的某邻域内有定义，如果对于该邻域内任意一个异于$x_0$的点$x$，恒有$f(x)<f(x_0)$或$f(x)>f(x_0)$，则分别称$f(x_0)$为函数$f(x)$的\uwave{极大值}或\uwave{极小值}，而点$x_0$则称为\uwave{极大值点}和\uwave{极小值点}。
+
+    极大值和极小值统称为\uwave{极值}，极大值点和极小值点统称为\uwave{极值点}。
+\end{Definition}
+极值是函数的局部性概念，它只是在一个局部范围（可能是极小的邻域）内的最大值和最小值，未必是定义域上的最大值和最小值，例如
+\begin{equation*}
+    f(x)=\begin{cases}
+        \dfrac{1}{|x|}, &x\neq 0\\
+        a, &x=0
+    \end{cases}
+\end{equation*}
+其中$a$为任意的正常数，此时（无论$a$多么大），函数$f(x)$在$0$处均是极小值。
+
+在对可导函数的极值点的研究中，我们发现某一点的导数为$0$和该点是极值点有密切联系（例如$f(x)=x^2$在$x=0$处），为此，我们先给予导数为$0$的点一个特殊的称呼。
+\begin{Definition}[驻点]
+    如果$f(x)$在$x_0$处的导数存在且为$0$，即$f'(x_0)=0$
+    
+    那么称点$x_0$为函数$f(x)$的\uwave{驻点}。
+\end{Definition}
+驻点在函数图形上表现为，函数值在靠近驻点时看上去渐渐不再变化（即“驻留了”）。
+
+驻点即导数为零的点，这两者的充要关系是由定义保证的。
+
+\begin{Theorem}[可导函数在一点取极值的必要条件]
+    \label{引理:费马引理}
+    如果函数$f(x)$在点$x_0$可导，且在$x_0$处取极值，则点$x_0$必为函数$f(x)$的驻点，即必有$f'(x_0)=0$
+\end{Theorem}
+\begin{Proof}
+    现假设$f(x)$在$x_0$处取极大值，对于极小值的情况也可以类似证明。
+
+    那么由于$f(x)$在$x_0$处取极大值，那么存在一个$x_0$的邻域$U(x_0)$
+    \begin{equation*}
+        \forall\Delta x:x+\Delta x\in U(x_0)\qquad f(x_0+\Delta x)<f(x_0)
+    \end{equation*}
+    那么当$\delt{x}<0$和$\delt{x}>0$分别有
+    \begin{equation*}
+        \delt{x}<0\qquad\frac{f(x_0+\delt{x})-f(x_0)}{\delt{x}}\geq 0
+    \end{equation*}
+    \begin{equation*}
+        \delt{x}<0\qquad\frac{f(x_0+\delt{x})-f(x_0)}{\delt{x}}\leq 0
+    \end{equation*}
+    由于$f(x)$在开区间$(a,b)$内可导，因此$f(x)$在$x_0$点可导，根据\Refx{定理}{导数和单侧导数的关系}，函数$f(x)$在$_0$点的存在左导数和右导数。
+
+    因而根据\Refx{推论}{函数极限的局部保号性}
+    \begin{equation*}
+        f'_{-}(x_0)=\LimDX{\frac{f(x_0+\delt{x})-f(x_0)}{\delt{x}}}\geq 0
+    \end{equation*}
+    \begin{equation*}
+        f'_{+}(x_0)=\LimDX{\frac{f(x_0+\delt{x})-f(x_0)}{\delt{x}}}\leq 0
+    \end{equation*}
+    然而\Refx{定理}{导数和单侧导数的关系}也指出，如果$f'(x_0)$存在，则
+    \begin{equation*}
+        f'(x_0)=f'_{-}(x_0)=f'_{+}(x_0)
+    \end{equation*}
+    因此
+    \begin{equation*}
+        f'(x_0)=0
+    \end{equation*}
+    根据\Refx{定义}{驻点}可知，点$x_0$是函数$f(x)$的一个驻点。
+\end{Proof}
+\Refx{定理}{可导函数在一点取极值的必要条件}也称为\Refx{引理}{费马引理}，事实上在之前证明\Refx{定理}{罗尔中值定理}时已经嵌入了\Refx{引理}{费马引理}的证明过程。
+
+应当注意，对于可导函数，驻点只是极值点的必要条件，或者说，\textbf{极值点一定是驻点，驻点不一定是极值点}，例如对于以下的两个可导函数
+\begin{equation*}
+    \varphi_1(x)=x^2\qquad\varphi_2(x)=x^3
+\end{equation*}
+两者在$x=0$处均是驻点，但对于$\varphi_1(x)$来说$0$是极小值点，而$\varphi_2(x)$来说$0$不是极值点。
+
+同时，对于一般的函数，其极值也有可能在不可导点取到，例如
+\begin{equation*}
+    \varphi(x)=|x|
+\end{equation*}
+其在$x=0$处取到极小值，但显然$\varphi(x)$在$x=0$处不可导。
+
+以上给出的仅仅是取到极值的必要条件，下面给出必要条件。
+
+\begin{Theorem}[函数在一点取到极值的第一充分条件]
+    设函数$f(x)$在$x_0$的某邻域$U(x_0,\delta)$连续，且同时在与之对应的去心邻域$\Ur(x_0,\delta)$可导，则
+    \begin{enumerate}
+        \item 如果$x\in(x_0-\delta,x_0)$时$f'(x)>0$，而当$x\in(x_0,x_0+\delta)$时$f'(x)<0$，即左侧导数为正右侧导数为负时，那么函数$f(x)$在点$x_0$取得极大值$f(x_0)$。
+        \item 如果$x\in(x_0-\delta,x_0)$时$f'(x)<0$，而当$x\in(x_0,x_0+\delta)$时$f'(x)>0$，即左侧导数为负右侧导数为正时，那么函数$f(x)$在点$x_0$取得极小值$f(x_0)$。
+        \item 若$x\in(x_0-\delta,x_0)$和$x\in(x_0,x_0+\delta)$时$f'(x)$具有相同的正负性，那么$x_0$不是极值点。
+    \end{enumerate}
+\end{Theorem}
+\begin{Proof}
+    以1.的情况为例证明，而2.的情况可以类似的予以证明。
+
+    根据\Refx{定理}{单调性判定定理}，函数$f(x)$在$(x_0-\delta,x_0)$内严格单调增加，在$(x_0,x_0+\delta)$内严格单调减小，由于$f(x)$在$U(x_0,\delta)$内连续，即$f(x)$在$(x_0-\delta,x_0]$和$[x_0,x_0+\delta)$内连续，因此根据\Refx{引理}{单调性和连续性的关系1}，可以将上述严格单调增加和严格单调减小成立的区间延拓至$(x_0-\delta,x_0]$和$[x_0,x_0+\delta)$，因此根据\Refx{定义}{单调函数}
+    \begin{equation*}
+        \forall x\in\Ur(x_0,\delta)\quad f(x_0)>f(x)
+    \end{equation*}
+    根据\Refx{定义}{极值和极值点}，$x_0$是函数$f(x)$的一个极大值点。
+
+    而3.的情况我们以两侧$f'(x)>0$为例证明，可以使用和以上证明类似的方法得出，函数$f(x)$在$(x_0-\delta,x_0]$和$[x_0,x_0+\delta)$上均是严格单调增加的。
+    
+    因此任意取定$\xi_1\in(x_0-\delta,x_0]$和$\xi_2\in[x_0,x_0+\delta)$，有
+    \begin{equation*}
+        f(x_0)>f(\xi_1)\qquad f(x_0)<f(\xi_2)
+    \end{equation*}
+    显然$\xi_1,\xi_2\in\Ur(x_0,\delta)$，根据\Refx{定义}{极值和极值点}，这既不满足极大值点的定义，也不满足极小值点的定义，因此$x_0$不是函数$f(x)$的极值点。
+\end{Proof}
+
+\begin{Theorem}[函数在一点取到极值的第二充分条件]
+    设$f(x)$在点$x_0$处具有一阶导数$f'(x_0)$和二阶导数$f''(x_0)$，同时$x_0$是$f(x)$的一个驻点，即有$f'(x_0)=0$，且有$f''(x_0)\neq 0$，那么
+    \begin{itemize}
+        \item 当$f''(x_0)<0$时，函数$f(x)$在$x_0$处取到极大值。
+        \item 当$f''(x_0)>0$时，函数$f(x)$在$x_0$处取到极小值。
+    \end{itemize}
+\end{Theorem}
+\begin{Proof}
+    以1.的情况为例证明。
+
+    由于$f''(x_0)<0$，根据\Refx{定义}{高阶导数}，有
+    \begin{equation*}
+        f''(x_0)=\LimFX{\frac{f'(x)-f'(x_0)}{x-x_0}}<0
+    \end{equation*}
+    根据\Refx{推论}{函数极限的局部保号性}，存在某个$\Ur(x_0,\delta)$使得当$x\in\Ur(x_0,\delta)$时有
+    \begin{equation*}
+        \frac{f'(x)-f'(x_0)}{x-x_0}<0
+    \end{equation*}
+    由条件$f'(x_0)=0$，上式即
+    \begin{equation*}
+        \frac{f'(x)}{x-x_0}<0
+    \end{equation*}
+    因而
+    \begin{itemize}
+        \item 当$x\in(x_0-\delta,x_0)$时，有$x-x_0<0$，由上式$f'(x)>0$
+        \item 当$x\in(x_0,x_0+\delta)$时，有$x-x_0>0$，由上式$f'(x)<0$
+    \end{itemize}
+    根据\Refx{定理}{函数在一点取到极值的第一充分条件}，$x_0$是$f(x)$的极大值。
+\end{Proof}
+\Refx{定理}{函数在一点取到极值的第二充分条件}的证明中，二阶导数$f''(x_0)$的正负起到的作用便是给出了一阶导数$f'(x_0)$和$x-x_0$的正负关系，进而得到一阶导数在左右区间分别具有不同的正负性，由此将情况化归至\Refx{定理}{函数在一点取到极值的第一充分条件}。
+
+\Refx{定理}{函数在一点取到极值的第二充分条件}中，如果出现$f''(x_0)=0$的情况，则定理失效，此时必须退回至\Refx{定理}{函数在一点取到极值的第一充分条件}来判断极值情况。
+
+两个充分条件给予了我们不同的极值判定方法：
+\begin{enumerate}
+    \item \Refx{定理}{函数在一点取到极值的第一充分条件}指出，如果点$x_0$是驻点或不可导点，那么可以根据$x_0$左右区间内的$f'(x_0)$的正负情况来判断$x_0$是否为极值点。
+    \item \Refx{定理}{函数在一点取到极值的第二充分条件}指出，如果点$x_0$是驻点，且在$x_0$处二阶可导，那么可以根据$f''(x_0)$的正负情况来判断$x_0$是否为极值点。
+\end{enumerate}
+\begin{Theorem}[函数在一点取到极值的第三充分条件]
+    设$f(x)$在点$x_0$处具有$n$阶导数，且
+    \begin{equation*}
+        f'(x_0)=f''(x_0)=\cdots=f^{(n-1)}(x_0)=0\qquad f^{(n)}(x)=0
+    \end{equation*}
+    同时$f^{(n)}(x)$在$x_0$连续，那么，如果$n$为偶数，则
+    \begin{itemize}
+        \item 当$f^{(n)}(x)<0$时，函数$f(x)$在$x_0$处取到极大值。
+        \item 当$f^{(n)}(x)>0$时，函数$f(x)$在$x_0$处取到极小值。
+    \end{itemize}
+    如果$n$为奇数，则$f(x)$在$x_0$处不取极值。
+\end{Theorem}
+\begin{Proof}
+    由于$f(x)$在$x_0$处$n$阶可导，运用\Refx{定理}{带有佩亚诺余项的泰勒公式}
+    \begin{equation*}
+        f(x)=f(x_0)+\frac{f'(x_0)}{1!}\cdot(x-x_0)^1+\frac{f''(x_0)}{2!}\cdot(x-x_0)^2+\cdots+\frac{f^{(n)}(x_0)}{n!}\cdot(x-x_0)^n+o[(x-x_0)^n]
+    \end{equation*}
+    考虑到
+    \begin{equation*}
+        f'(x_0)=f''(x_0)=\cdots=f^{(n-1)}(x_0)=0
+    \end{equation*}
+    即有
+    \begin{equation*}
+        f(x)-f(x_0)=\frac{f^{(n)}(x)}{n!}\cdot(x-x_0)^n+o[(x-x_0)^n]
+    \end{equation*}
+    或有
+    \begin{equation*}
+        f(x)-f(x_0)=\frac{1}{(x-x_0)^n}\cdot\left[\frac{f^{(n)}(x)}{n!}+\frac{o[(x-x_0)^n]}{(x-x_0)^n}\right]
+    \end{equation*}
+    当$x\rightarrow x_0$时，根据\Refx{定义}{高阶无穷小}
+    \begin{equation*}
+        \LimFX{f^{(n)}(x)}=f^{(n)}(x_0)\qquad\LimFX{\frac{o[(x-x_0)^n]}{(x-x_0)^n}}=0
+    \end{equation*}
+    即
+    \begin{equation*}
+        \LimFX{f^{(n)}(x)+\frac{o[(x-x_0)]^n}{(x-x_0)^n}}=f^{(n)}(x_0)
+    \end{equation*}
+    根据\Refx{推论}{函数极限的局部保号性}：
+    \begin{itemize}
+        \item 若$f^{(n)}(x_0)>0$，则$\exists\delta>0$使得$\forall x\in\Ur(x_0,\delta)$，有$\left[\dfrac{f^{(n)}(x)}{n!}+\dfrac{o[(x-x_0)^n]}{(x-x_0)^n}\right]>0$
+        \item 若$f^{(n)}(x_0)<0$，则$\exists\delta>0$使得$\forall x\in\Ur(x_0,\delta)$，有$\left[\dfrac{f^{(n)}(x)}{n!}+\dfrac{o[(x-x_0)^n]}{(x-x_0)^n}\right]<0$
+    \end{itemize}
+    故当$n$为偶数时，当$x\in\Ur(x_0,\delta)$，总有$(x-x_0)^n>0$，使得
+    \begin{itemize}
+        \item 当$f^{(n)}(x_0)>0$，有$f(x)-f(x_0)>0$，故此时$x_0$是$f(x)$的极小值。
+        \item 当$f^{(n)}(x_0)<0$，有$f(x)-f(x_0)<0$，故此时$x_0$是$f(x)$的极大值。
+    \end{itemize}
+    而当$n$为奇数时，当$x\in(x_0-\delta,x_0)$时有$(x-x_0)^n<0$，当$x\in(x_0,x_0+\delta)$时有$(x-x_0)^n>0$，这使得$f(x)-f(x_0)$在$x_0$两侧异号，不满足\Refx{定义}{极值和极值点}，故不取极值。
+\end{Proof}
+
+\subsection{最值问题}
+函数的最值是一个全局性的概念，考虑的是函数定义域中全部函数值中的最大值或最小值，函数的极值是某点的邻域内的最大值和最小值，所以极值有时也被称为“局部最值”。
+
+函数$f(x)$如果在闭区间$[a,b]$上连续，那么根据\Refx{定理}{闭区间上的连续函数的最值性}，在闭区间$[a,b]$上一定存在最大值和最小值，可能在端点$a,b$处取，可能在开区间$(a,b)$上的极值点取。
+
+由此可以总结出求函数$f(x)$在闭区间$[a,b]$上的最值的步骤：
+\begin{enumerate}
+    \item 求出$f(x)$的导数$f'(x)$，找出所有$f'(x)=0$或$f'(x)$不存在的点。
+    \item 讨论每个驻点和不存在的点左右$f'(x)$的正负，或者当驻点处存在非零的二阶导数讨论$f''(x)$的正负，在驻点和不存在的点找出所有的极大值点和极小值点。
+    \item 所有极大值和端点的函数值进行比较，最大者为函数的最大值。
+    \item 所有极小值和端点的函数值进行比较，最小者为函数的最小值。
+\end{enumerate}
+此外，在实际问题中可以有一些简化方法，例如，根据问题背景，可以断定函数$f(x)$确实有最大者和最小值且一定在开区间内取得，同时在开区间内只有唯一的驻点$x_0$，那么不需要判定驻点是否为最值点，就可以立即断定$f(x_0)$为最大者或最小值。

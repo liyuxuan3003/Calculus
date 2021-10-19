@@ -543,14 +543,23 @@
     
     而此时关于$\delt{u}$在$0$处的无穷小$\alpha$也有$\alpha\rightarrow 0$，因此
     \begin{equation*}
-        \LimDX{\fdetx}=\LimDX{\left[f'(u)\cdot\fdet{u}{x}+\alpha\cdot\fdet{u}{x}\right]}=\LimbDX{f'(u)+\alpha}+\LimDX{\fdet{u}{x}}=f'(u)\cdot g'(u)
+        \LimDX{\fdetx}=\LimDX{\left[f'(u)\cdot\fdet{u}{x}+\alpha\cdot\fdet{u}{x}\right]}=\LimbDX{f'(u)+\alpha}+\LimDX{\fdet{u}{x}}=f'(u)\cdot g'(x)
     \end{equation*}
-    既
+    即
     \begin{equation*}
-        f[g(x)]'=f'(u)\cdot g'(u)
+        \fdifx=f'(u)\cdot g'(x)
     \end{equation*}
 \end{Proof}
 \Refx{定理}{复合函数的求导法则}也称为复合函数求导的链式法则。
+
+对于上述给出的$f(u)$和$g(x)$，我们有必要辨析符号
+\begin{equation*}
+    \fdifx=[f[g(x)]]'\qquad f'[g(x)]
+\end{equation*}
+\begin{itemize}
+    \item 前者代表$g(x)$与$f(x)$的复合函数的导数，即$(f\circ g)'(x)$
+    \item 后者代表$g(x)$与$f'(x)$的复合函数，即$(f'\circ g)(x)$
+\end{itemize}
 
 \begin{Example}[幂函数的导数]
     求幂函数$y=x^\alpha$的导数
@@ -594,7 +603,7 @@
             \vphantom{$\Biggl(\Biggr)$}$f(x)=\arcsin x$&$f'(x)=\dfrac{1}{\sqrt{1-x^2}}$&\multirow{2}{*}{\Refx{例}{反正弦函数的导数}}\\
             \vphantom{$\Biggl(\Biggr)$}$f(x)=\arccos x$&$f'(x)=\dfrac{-1}{\sqrt{1-x^2}}$&\\
             \vphantom{$\Biggl(\Biggr)$}$f(x)=\arctan x$&$f'(x)=\dfrac{1}{1+x^2}$&\multirow{2}{*}{\Refx{例}{反正切函数的导数}}\\
-            \vphantom{$\Biggl(\Biggr)$}$f(x)=\arccot x$&$f'(x)=\dfrac{-1}{{1-x^2}}$&\\
+            \vphantom{$\Biggl(\Biggr)$}$f(x)=\arccot x$&$f'(x)=\dfrac{-1}{{1+x^2}}$&\\
             \hline
         \end{tabular}
     \end{center}

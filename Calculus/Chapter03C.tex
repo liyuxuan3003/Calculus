@@ -1,0 +1,343 @@
+\section{函数图形的描绘}
+通过函数的一阶导数，可以求得函数的单调区间及极值。
+
+通过函数的二阶导数，可以求得函数的凹凸区间及拐点。
+
+为了更精确的描绘函数的图形，还需要讨论函数的渐近线。
+
+\subsection{曲线的渐近线}
+\begin{Definition}[曲线的渐近线]
+    如果曲线上一点沿曲线无限远离坐标原点时，该点与某直线的距离无限趋于零，则称此直线为该曲线的一条渐近线。
+\end{Definition}
+
+我们已经定义了\Refx{定义}{水平渐近线}和\Refx{定义}{铅直渐近线}，下面给出斜渐近线。
+
+\begin{Definition}[斜渐近线]
+    如果满足$$\Lim{x}{-\infty}{[f(x)-(ax+b)]}=0\quad\text{或}\quad\Lim{x}{+\infty}{[f(x)-(ax+b)]}=0$$则称直线$y=ax+b$是函数$f(x)$的斜渐近线。
+\end{Definition}
+例如函数$f(x)=x+\dfrac{1}{x}$的斜渐近线为$y=x$。
+
+\begin{Theorem}[斜渐近线存在定理]
+    如果分别存在极限
+    \begin{equation*}
+        \begin{cases}
+            a_1=\Lim{x}{-\infty}{\dfrac{f(x)}{x}}\\
+            b_1=\Lim{x}{-\infty}{[f(x)-ax]}
+        \end{cases}
+        \quad\text{或}\qquad
+        \begin{cases}
+            a_2=\Lim{x}{+\infty}{\dfrac{f(x)}{x}}\\
+            b_2=\Lim{x}{+\infty}{[f(x)-ax]}
+        \end{cases}
+    \end{equation*}
+    则直线$y=a_1x+b_1$和$y=a_2x+b_2$是函数$f(x)$的斜渐近线，
+\end{Theorem}
+\begin{Proof}
+    由\Refx{定理}{函数极限的四则运算法则}可以立即证明。
+\end{Proof}
+\Refx{定理}{斜渐近线存在定理}指出，一个函数的斜渐近线至多有两条。
+
+\subsection{函数图形的描绘}
+根据本节和前三节的内容，总结出描绘函数图形的一般步骤：
+\begin{enumerate}
+    \item 确定函数$y=f(x)$的定义域，找到连续区间和间断点，考察奇偶性和周期性。
+    \item 在定义域内求出$f'(x)$，找到$f'(x)=0$和$f'(x)$不存在的点，确定其函数值。
+    \item 在定义域内求出$f''(x)$，找到$f''(x)=0$和$f''(x)$不存在的点，确定其函数值。
+    \item 将间断点和上述通过一阶导数和二阶导数找到的分界点从小到大排列，将划分为若干子区间，逐个区间的，根据一阶导数的正负讨论严格单调性，根据二阶导数的正负讨论凹凸性，正负可以通过带点确定，同时由此确定临界点是否为极值点和拐点。
+    \item 确定函数的渐近线，包括水平渐近线，铅直渐近线，斜渐近线。
+    \item 确定一些重要点的函数值，例如和横轴或纵轴的交点。
+    \item 将重要点和上方找到的分界点在图中标定，绘制渐近线，根据每一子区间内的单调性和凹凸性用一条连续曲线依次连接这些点，从而得到函数$f(x)$的图形。
+\end{enumerate}
+\begin{Example}[函数图形的描绘]
+    描绘函数$f(x)=x^3-x^2-x+1$的图像。
+\end{Example}
+\begin{Solution}
+    函数$f(x)$的定义域为$(-\infty,\infty)$
+
+    求一阶导数$f'(x)$
+    \begin{equation*}
+        f'(x)=3x^2-2x-1
+    \end{equation*}
+    没有使得$f'(x)$不存在的点，使得$f'(x)=0$的$x$包含$(-\frac{1}{3},\frac{32}{27})$和$(1,0)$
+
+    求二阶导数$f''(x)$
+    \begin{equation*}
+        f''(x)=6x-2
+    \end{equation*}
+    没有使得$f''(x)$不存在的点，使得$f''(x)=0$的$x$包含$(\frac{1}{3},\frac{16}{27})$
+
+    列表分析
+    \begin{table}[H]
+        \small
+        \caption{函数图像的描绘}
+        \begin{center}
+            \begin{tabular}{r|ccccc}
+                \hline
+                $x$&$f(x)$&$f'(x)$&$f''(x)$&单调性&凹凸性\\ \hline
+                $(-\infty,-\frac{1}{3})$&&$+$&$-$&增&凸\\
+                $-\frac{1}{3}$&$\frac{32}{27}$&$0$&&\multicolumn{2}{c}{极大值点}\\
+                $(-\frac{1}{3},\frac{1}{3})$&&$-$&$-$&减&凸\\
+                $\frac{1}{3}$&$\frac{16}{27}$&&$0$&\multicolumn{2}{c}{拐点}\\      
+                $(\frac{1}{3},1)$&&$-$&$+$&减&凹\\
+                $1$&$0$&$0$&&\multicolumn{2}{c}{极小值点}\\
+                $(1,+\infty)$&&$+$&$+$&增&凹\\
+                \hline
+            \end{tabular}
+        \end{center}
+    \end{table}
+    计算特殊点：$f(0)=1$，$f(-1)=0$
+\end{Solution}
+
+\section{曲率}
+
+\subsection{弧微分}
+\begin{Definition}[弧微分]
+    设函数$f(x)$在区间$(a,b)$内具有导数，且导函数连续，在曲线$y=f(x)$上取固定点$M(x,y)$作为度量弧长的基点，并规定依$x$增大的方向作为曲线的正向。
+
+    对曲线上任意点$A(x,y)$，规定有向弧段$\wideparen{MA}$的值$s$（简称为弧$s$）如下：
+    \begin{itemize}
+        \item $s$的绝对值等于弧的长度。
+        \item 当有向线段$\wideparen{MA}$的方向与曲线的正向一致时，有$s>0$
+        \item 当有向线段$\wideparen{MA}$的方向与曲线的正向相反时，有$s<0$
+    \end{itemize}
+    不引起歧义时，符号$\wideparen{MA}$和$s$可以混用，既能表示\uwave{有向弧段}，也能表示\uwave{有向弧段的值}。
+
+    显然，弧$s$与自变量$x$间存在函数关系$s=s(x)$，且$s(x)$是$x$的严格单调增加函数，尽管我们尚且无法求出$s(x)$，但我们可以求出$s'(x)$，其中弧$s$的微分$\dif s$称为\uwave{弧微分}。
+\end{Definition}
+
+下面我们将给出弧长函数的导数和弧微分的计算公式。
+\begin{Theorem}[弧微分的计算公式]
+    函数$y=f(x)$在区间$(a,b)$内具有导数，且导函数连续，那么，对于$\forall x\in(a,b)$，其在$x$处的弧微分$\dif s$均有以下公式
+    \begin{equation*}
+        \label{弧微分公式}
+        \dif s=\sqrt{1+(y')^2}\difx{x}
+    \end{equation*}
+    该公式称为\uwave{弧微分公式}。
+\end{Theorem}
+\begin{Proof}
+    由条件和\Refx{定义}{弧微分}可知，对于$\forall x\in(a,b)$，其在$x$处弧微分$\dif s$是存在的。
+
+    设$x$和$x+\delt{x}$均是区间$(a,b)$上的点，它们在曲线$y=f(x)$上的对应点为$A$和$B$
+    
+    设弧$s$的增量$\delt{s}$为
+    \begin{equation*}
+        \delt{s}=s(x+\delt{x})-s(x)=\wideparen{MB}-\wideparen{MA}=\wideparen{AB}
+    \end{equation*}
+    于是（乘除$|AB|^2=(\delt{x})^2+(\delt{y})^2$）
+    \begin{align*}
+        \left(\fdet{s}{x}\right)^2
+        &=\left(\frac{\delt{s}}{\sqrt{(\delt{x})^2+(\delt{y})^2}}\right)^2\cdot\frac{(\delt{x})^2+(\delt{y})^2}{(\delt{x})^2}\\
+        &=\left(\frac{\delt{s}}{\sqrt{(\delt{x})^2+(\delt{y})^2}}\right)^2\cdot\left[1+\left(\fdetx\right)\right]\\
+        &=\left(\frac{\wideparen{AB}}{|AB|}\right)^2\cdot\left[1+\left(\fdetx\right)\right]
+    \end{align*}
+    等式两侧同时开根号可得
+    \begin{equation}
+        \label{弧微分计算公式式一}
+        \fdet{s}{x}=\pm\sqrt{\left(\frac{\wideparen{AB}}{|AB|}\right)^2\cdot\left[1+\left(\fdetx\right)\right]}
+    \end{equation}
+    当$\delt{x}\rightarrow 0$，弧长$\wideparen{AB}$和弦长$|AB|$应等长，即
+    \begin{equation*}
+        \LimDX{\frac{|\wideparen{AB}|}{|AB|}}=1
+    \end{equation*}
+    当$\delt{x}\rightarrow 0$，根据\Refx{定义}{导函数}
+    \begin{equation*}
+        \LimDX{\fdetx}=y'\qquad\LimDX{\fdet{s}{x}}=\fdif{s}{x}
+    \end{equation*}
+    因此两侧同时取极限得
+    \begin{equation*}
+        \fdif{s}{x}=\pm\sqrt{1+(y')^2}
+    \end{equation*}
+    由于$s(x)$是关于$x$的严格单调增加函数，应有$\fdif{s}{x}>0$，故上式舍负。
+
+    根据\Refx{定理}{函数在一点的微分和导数的关系}
+    \begin{equation*}
+        \difx{s}=\sqrt{1+(y')^2}\difx{x}
+    \end{equation*}
+\end{Proof}
+
+\subsection{曲率及其计算公式}
+曲率的概念，来自于对曲线弯曲程度的描绘，例如我们直觉的认识到：直线不弯曲，抛物线在顶点处相较于远离顶点处弯曲的要厉害些，较小的圆相较于较大的圆更弯曲（如果不能理解这一点，试想骑一辆自行车，环绕着一个较小的圆和一个较大的圆时的感受，显然在环绕较小的圆时我们要更为频繁的变换方向，即所谓的更为弯曲）。
+
+\begin{Definition}[曲率]
+    设曲线$C$是光滑的（所谓光滑，即曲线上每一点都具有切线，且切线随着点的移动而连续转动），在曲线$C$上选取一点$M$作为度量起点。
+    
+    假定曲线$C$所在平面已经建立了直角坐标系，那么
+    \begin{itemize}
+        \item 设点$A$对应弧$s$，且曲线$C$在点$A$处的切线倾角为$\alpha$
+        \item 设点$B$对应弧$s+\delt{s}$，且曲线$C$在点$A$处的切线倾角为$\alpha+\delt{\alpha}$
+    \end{itemize}
+    因此，弧段$\wideparen{AB}$的长度为$|\delt{s}|$，弧段$\wideparen{AB}$上的切线由点$A$至点$B$转过的弧度为$|\delt{\alpha}|$。
+
+    我们使用“单位弧长下切线转过的弧度”表示曲线的弯曲程度，定义\uwave{平均曲率}
+    \begin{equation*}
+        \overline{K}=\left|\fdet{\alpha}{s}\right|
+    \end{equation*}
+    进而当$\delt{s}\rightarrow 0$时（即点$B$无限贴近点$A$时），如果上述平均曲率$\overline{K}$的极限$\lim\limits_{\delt{s}\rightarrow 0}\left|\fdet{\alpha}{s}\right|$存在，称该极限为曲线$C$在点$A$处的\uwave{曲率}，记作$K$，即有
+    \begin{equation}
+        \label{曲率的定义式}
+        K=\left|\fdif{\alpha}{s}\right|
+    \end{equation}
+\end{Definition}
+由\Refx{定义}{曲率}可知，\underline{所谓曲率，即为\textbf{单位弧长下切线转过的弧度}}。
+
+在\Refx{定义}{曲率}中，关注到表达式中的绝对值，这是因为在\Refx{定义}{曲率}中研究的是“弧段”，而在\Refx{定义}{弧微分}中研究的是“有向弧段”，该差异导致了曲率的非负性。
+
+对直线来说，切线与直线自身重合，当点沿直线移动时，切线倾角$\alpha$不变，即$\delt{\alpha}=0$，因此直线的曲率$K$处处为零，这和我们直觉下的“直线不弯曲”相一致。
+
+对圆来说，圆上的点$A$和点$B$间的切线夹角$\delt{\alpha}$显然与其圆心角$\angle AOB$，同时我们知道，对于圆心角有$\angle AOB=\dfrac{\delt{s}}{r}$成立，其中$r$为圆的半径，因而
+\begin{equation*}
+    \fdet{\alpha}{s}=\frac{\frac{\delt{s}}{r}}{\delt{s}}=\frac{1}{r}
+\end{equation*}
+故圆的曲率
+\begin{equation}
+    \label{圆的曲率}
+    K=\frac{1}{r}
+\end{equation}
+即圆的曲率处处相等，为半径的倒数，半径越小的圆曲率越大，半径越大的圆曲率越小。
+
+然而根据\Refx{定义}{曲率}计算曲率较为困难，下面给出曲率的计算方法。
+\begin{Theorem}[曲率的计算公式]
+    设曲线$C$是光滑的
+
+    如果曲线是由直角坐标方程$y=f(x)$确定，且$f(x)$具有二阶导数，那么
+    \begin{equation}
+        \label{曲率的计算公式函数}
+        K=\frac{|y''|}{[1+(y')^2]^{\frac{3}{2}}}
+    \end{equation}
+    如果曲线是由参数方程$x=\varphi(t),y=\psi(t)$确定，且$\varphi(t),\psi(t)$的二阶导数都存在，那么
+    \begin{equation}
+        \label{曲率的计算公式参数方程}
+        K=\frac{|x_t'\cdot y_t''-x_t''\cdot y_t'|}{[(x_t')^2+(y_t')^2]^{\frac{3}{2}}}
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    如果曲线$C$由直角坐标方程$y=f(x)$确定，且$f(x)$具有二阶导数，此时$f'(x)$是连续的，根据\Refx{定义}{曲率}可知，$f(x)$是可求曲率的。
+
+    根据导数的几何意义
+    \begin{equation*}
+        \tan\alpha=y'
+    \end{equation*}
+    两侧对$x$求导可以得到
+    \begin{equation*}
+        \sec^2\alpha\cdot\fdif{\alpha}{x}=y''
+    \end{equation*}
+    进而计算微分$\difx{\alpha}$
+    \begin{equation*}
+        \difx{\alpha}=\frac{y''}{\sec^2{\alpha}}\difx{x}=\frac{y''}{1+\tan^2{\alpha}}\difx{x}=\frac{y''}{1+(y')^2}\difx{x}
+    \end{equation*}
+    根据\Refx{定理}{弧微分的计算公式}中的式\ref{弧微分公式}
+    \begin{equation*}
+        \difx{s}=\sqrt{1+(y')^2}\difx{x}=[1+(y')^2]^{\frac{1}{2}}\cdot\difx{x}
+    \end{equation*}
+    代入\Refx{定义}{曲率}中的式\ref{曲率的定义式}
+    \begin{equation*}
+        K=\left|\fdif{\alpha}{s}\right|=\frac{|y''|}{[1+(y')^2]^{\frac{3}{2}}}
+    \end{equation*}
+    如果曲线$C$由参数方程确定
+    \begin{equation*}
+        \begin{cases}
+            x=\varphi(t)\\
+            y=\psi(t)
+        \end{cases}
+    \end{equation*}
+    由\Refx{定理}{参数方程确定的函数的导数}分别求出$\fdifx$和$\dfrac{\dif^2 y}{\difx{x^2}}$
+    \begin{equation*}
+        y'=\fdifx=\frac{\psi'(t)}{\varphi'(t)}\qquad y''=\dfrac{\dif^2 y}{\difx{x^2}}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}
+    \end{equation*}
+    代入上式可得
+    \begin{align*}
+        K
+        &=\frac{|y''|}{[1+(y')^2]^{\frac{3}{2}}}\\
+        &=\left|\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}\right|\cdot\left[1+\left(\frac{\psi'(t)}{\varphi'(t)}\right)^2\right]^{-\frac{3}{2}}\\
+        &=\left|\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)\right|\cdot\left[[\varphi'(t)]^2\cdot\left(1+\frac{[\psi'(t)]^2}{[\varphi'(t)]^2}\right)\right]^{-\frac{3}{2}}\\
+        &=\left|\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)\right|\cdot\left([\varphi'(t)]^2+[\psi'(t)]^2\right)^{-\frac{3}{2}}\\[3mm]
+        &=\frac{\left|\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)\right|}{\left([\varphi'(t)]^2+[\psi'(t)]^2\right)^{\frac{3}{2}}}
+    \end{align*}
+    即
+    \begin{equation*}
+        K=\frac{|x_t'\cdot y_t''-x_t''\cdot y_t'|}{[(x_t')^2+(y_t')^2]^{\frac{3}{2}}}
+    \end{equation*}
+\end{Proof}
+在\Refx{定理}{曲率的计算公式}，容易看出式\ref{曲率的计算公式函数}实际上是式\ref{曲率的计算公式参数方程}的特殊情况。
+
+\subsection{曲率圆与曲率半径}
+\begin{Definition}[曲率半径]
+    设曲线$C$是光滑的，且在点$M(x,y)$处的曲率为$K$，在点$M$处曲线的法线上，在曲线$C$凹的一侧取一点$D$，使得$$|DM|=\rho=\frac{1}{K}$$以$D$为圆心，以$\rho$为半径做圆，那么
+    \begin{itemize}
+        \item 所做的圆称为曲线$C$在点$M$处的\uwave{曲率圆}或\uwave{密切圆}。
+        \item 曲率圆的圆心称为曲线$C$在点$M$处的\uwave{曲率中心}。
+        \item 曲率圆的半径称为曲线$C$在点$M$处的\uwave{曲率半径}。
+    \end{itemize}
+\end{Definition}
+根据\Refx{定义}{曲率半径}，曲率圆与曲线在点$M$处具有相同的切线和曲率（式\ref{圆的曲率}），且在点$M$附近具有相同的凹向，因此实际问题中，可以使用曲率圆的在点$M$附近的一段圆弧近似代替曲线弧，使得问题简化，相较于用一小段直线近似精度更高。
+
+根据\Refx{定义}{曲率半径}中，曲率半径$\rho$和曲率$K$互为倒数。
+
+曲率半径的概念在工程上也有应用，例如，使用砂轮磨削工件的内表面时，选用的砂轮的半径不应该超过这工件内表面截线上各点处曲率半径中的最小值（否则会磨去太多工件）。
+
+\subsection{曲率中心的计算公式}
+\begin{Theorem}[曲率中心的计算公式]
+    设已知的曲线方程为$y=f(x)$，其二阶导数存在且在点$x$处不为零，那么曲线在点$M(x,y)$对应的曲率中心$D(\alpha,\beta)$的坐标是
+    \begin{equation*}
+        \begin{cases}
+            \alpha=x-\dfrac{1+(y')^2}{y''}\cdot y'\\
+            \beta=y+\dfrac{1+(y')^2}{y''}
+        \end{cases}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{曲率半径}和\Refx{定理}{曲率的计算公式}
+    \begin{equation}
+        \label{曲率中心的计算公式中间式零}
+        \rho^2=\frac{1}{K^2}=\frac{[1+(y')^2]^3}{(y'')^2}
+    \end{equation}
+    由于点$M$在曲率圆上，所以
+    \begin{equation}
+        \label{曲率中心的计算公式中间式一}
+        (x-\alpha)^2+(y-\beta)^2=\rho^2
+    \end{equation}
+    由于点$M$处的切线与曲率圆的半径$DM$相垂直（斜率互为负倒数）
+    \begin{equation*}
+        y'=-\frac{x-\alpha}{y-\beta}
+    \end{equation*}
+    即有
+    \begin{equation}
+        \label{曲率中心的计算公式中间式二}
+        (x-\alpha)=-y'(y-\beta)
+    \end{equation}
+    将式\ref{曲率中心的计算公式中间式二}代入\ref{曲率中心的计算公式中间式一}，消去$x-\alpha$，得
+    \begin{equation*}
+        [(y')^2+1]\cdot(y-\beta)^2=\rho^2
+    \end{equation*}
+    移项并代入式\ref{曲率中心的计算公式中间式零}
+    \begin{equation*}
+        (y-\beta)^2=\frac{\rho^2}{1+(y')^2}
+    \end{equation*}
+    \begin{equation*}
+        (y-\beta)^2=\frac{[1+(y')^2]^2}{(y'')^2}
+    \end{equation*}
+    根据\Refx{定理}{凹凸性和二阶导数的关系}
+    \begin{itemize}
+        \item 当$y''>0$时曲线为凹弧，此时点D$(\alpha,\beta)$在曲线上方，因此$y-\beta<0$
+        \item 当$y''<0$时曲线为凸弧，此时点D$(\alpha,\beta)$在曲线下方，因此$y-\beta>0$
+    \end{itemize}
+    总之$y''$和$(y-\beta)$总是具有相反的符号，因此开根号时取负值
+    \begin{equation*}
+        y-\beta=-\frac{1+(y')}{y''}
+    \end{equation*}
+    上式子中代入式\ref{曲率中心的计算公式中间式二}得到
+    \begin{equation*}
+        x-\alpha=\frac{1+(y')}{y''}\cdot y'
+    \end{equation*}
+    将上两式移项即可得到$\alpha$和$\beta$的表达式。
+\end{Proof}
+\begin{Definition}[渐屈线和渐伸线]
+    设已知的曲线方程为$y=f(x)$，当其上一点$M(x,y)$沿着曲线$C$移动时，其相应的曲率中心$D(\alpha,\beta)$也随之移动，若将点$D$构成的轨迹称为曲线$G$，则
+    \begin{itemize}
+        \item 称曲线$G$为曲线$C$的\uwave{渐屈线}。
+        \item 称曲线$C$为曲线$G$的\uwave{渐伸线}。
+    \end{itemize}
+\end{Definition}
+例如摆线的渐曲线仍然是一个与原摆线全等（仅有平移）的摆线。

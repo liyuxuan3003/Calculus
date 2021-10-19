@@ -40,7 +40,7 @@
 \end{Proof}
 
 \begin{Definition}[水平渐近线]
-    如果$\LimFI{f(x)}=c$，则称直线$y=c$是函数$f(x)$的\uwave{水平渐近线}。
+    如果满足$$\Lim{x}{-\infty}{f(x)}=c\quad\text{或}\quad \Lim{x}{+\infty}{f(x)}=c$$则称直线$y=c$是函数$f(x)$的\uwave{水平渐近线}。
 \end{Definition}
 例如函数$f(x)=\dfrac{1}{x}$的水平渐近线为$y=0$。
 
@@ -206,20 +206,16 @@
 \begin{Proof}
     使用反证法，假设$A>B$，根据\Refx{定理}{函数极限的局部保序性}，$\exists\delta_0^{'}>0$（使得$\delta_0^{'}<\delta_0$），$\forall x\in\Ur(x_0,\delta_0^{'})$，有$f(x)>g(x)$，与条件中的$f(x)\leq g(x)$矛盾。
 \end{Proof}
+\Refx{定理}{函数极限的局部保序性}指出，$x_0$处极限的大小关系可以判断$x_0$去心邻域内函数值的大小关系，\Refx{推论}{函数极限的局部保序性的推论1}指出，$x_0$去心邻域内函数值的大小关系可以判断$x_0$处极限的大小关系，后者事实上为前者的逆命题。
 
 \begin{Corollary}[函数极限的局部保序性的推论2]
-    若$\LimFX{f(x)}=A$，且$A<B$（$A>B$），其中$B$为常数，且$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有$f(x)<B$（$f(x)>B$）。
+    \label{推论:函数极限的局部保号性}
+    若$\LimFX{f(x)}=A$，且$A<B$（$A>B$），其中$B$为常数，且$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有$f(x)<B$（$f(x)>B$），反之亦然。
 \end{Corollary}
 \begin{Proof}
-    在\Refx{定理}{函数极限的局部保序性}中，取$g(x)=B$，有$\LimFX{g(x)}=B$。
-
-    从而，$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有
-    \begin{equation*}
-        f(x)<B
-    \end{equation*}
-    类似的也可以证明当$A>B$时有$f(x)>B$。
+    在\Refx{定理}{函数极限的局部保序性}和\Refx{推论}{函数极限的局部保序性的推论1}中，分别令$g(x)$为常值函数，即令$g(x)=B$即可得到这一推论。
 \end{Proof}
-当$B=0$时，\Refx{推论}{函数极限的局部保序性的推论2}也称为\uwave{函数极限的局部保号性}。
+\Refx{推论}{函数极限的局部保序性的推论2}事实上是前两者在$g(x)$为常值函数时的一种特殊情况，更为特殊的，当$B=0$时，\Refx{推论}{函数极限的局部保序性的推论2}也称为\Refx{推论}{函数极限的局部保号性}（即极限的符号和去心邻域内函数值的极限符号相同）。
 
 \begin{Theorem}[函数极限的四则运算法则]
     若$f(x)$和$g(x)$在$x_0$处存在极限，则
@@ -753,7 +749,7 @@
     \begin{equation*}
         \left|\frac{1}{f(x)}\right|>\frac{1}{\varepsilon}
     \end{equation*}
-    于是$\forall M>0$，均能以$M=\frac{1}{\varepsilon}$使其与$\varepsilon$相对应
+    于是$\forall M>0$，均能以$M=\dfrac{1}{\varepsilon}$使其与$\varepsilon$相对应
 
     此时$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
     \begin{equation*}
@@ -766,6 +762,11 @@
 \Refx{定理}{无穷大和无穷小的关系}可以通俗的理解为，无穷大和无穷小互为彼此的倒数。
 
 \Refx{定理}{无穷大和无穷小的关系}指出，对无穷大的研究可以转化为对无穷小的研究。
+
+\begin{Definition}[铅直渐近线]
+    如果满足$$\Lim{x}{a^{-}}{f(x)}=\infty\quad\text{或}\quad\Lim{x}{a^{+}}{f(x)}=\infty$$则称直线$x=a$是函数$f(x)$的铅直渐近线。
+\end{Definition}
+例如函数$f(x)=\dfrac{1}{x}$的铅直渐近线为$x=0$。
 
 \subsection{无穷小的比较}
 对于无穷小，例如$\cub{\frac{1}{n}},\cub{\frac{1}{n^2}},\cub{\frac{1}{n^3}}{}$都是$x\rightarrow\infty$时的无穷小，但是很明显，在这一过程中，$\cub{\frac{1}{n}}$的趋近速度较慢，$\cub{\frac{1}{n^3}}$的趋近速度较快，为了恰当的描述这一特征，给出以下定义。
