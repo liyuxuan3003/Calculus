@@ -1,0 +1,175 @@
+\section{不定积分的概念与性质}
+
+\subsection{原函数和不定积分}
+通过导数和微分，我们已经知道如何求给定函数的变化率，例如我们可以在已知速度$v$的情况下求出加速度$a$，然而我们常常还需要在已知加速度$a$的情况下求出速度$v$。
+
+一般的说，我们不仅要解决“$f(x)$的导数是\textbf{谁}”的问题，还要解决“$f(x)$是\textbf{谁}的导数”，为了解决导数的反问题，我们需要引出原函数和不定积分的概念。
+
+\begin{Definition}[原函数]
+    设函数$f(x)$在某区间$I$上有定义，如果存在函数$F(x)$，使得其导数$F'(x)$
+    \begin{equation*}
+        \forall x\in I\quad f(x)=F'(x)
+    \end{equation*}
+    或使得其微分$\difx{F(x)}$
+    \begin{equation*}
+        \forall x\in I\quad f(x)\difx{x}=\difx{F(x)}
+    \end{equation*}
+    那么就称函数$F(x)$为$f(x)$在区间$I$上的一个\uwave{原函数}。
+\end{Definition}
+
+例如$x^2$的导数为$2x$，如果令$f(x)=2x$，那么$x^2$是$f(x)$的一个原函数，但考虑到常数的导数为零，与$x^2$相差任意一个常数的函数$x^2+C$也都是$f(x)$的原函数。因此，对于一个给定函数$f(x)$，其\textbf{导函数是唯一的}，其\textbf{原函数则不一定是唯一的}，且有无穷多个。
+
+\begin{Theorem}[原函数的全体]
+    设$F(x)$是$f(x)$的一个原函数，那么$F(x)+C$也是$f(x)$的原函数（其中$C$为任意的常数），且$F(x)+C$包含了$f(x)$所有的原函数。
+\end{Theorem}
+\begin{Proof}
+    这是因为，如果$F(x)$是$f(x)$的一个原函数，根据\Refx{定义}{原函数}，有$F'(x)=f(x)$，那么根据求导法则可知$$[F(x)+C]'=F'(x)=f(x)$$因而，根据\Refx{定义}{原函数}，$F(x)+C$是$f(x)$的原函数。
+
+    同时，设$F(x)$和$G(x)$分别是$f(x)$的两个原函数，则根据\Refx{定义}{原函数}
+    \begin{equation*}
+        F'(x)=f(x)\qquad G(x)=f(x)
+    \end{equation*}
+    因此
+    \begin{equation*}
+        [G(x)-F(x)]'=G'(x)-F'(x)=f(x)-f(x)=0
+    \end{equation*}
+    根据\Refx{推论}{拉格朗日中值定理的推论2}
+    \begin{equation*}
+        G(x)-F(x)=C
+    \end{equation*}
+    其中$C$为任意常数，故$G(x)=F(x)+C$，这表明$F(x)+C$即可表示全体原函数。
+\end{Proof}
+
+% 由\Refx{定义}{原函数}很难判定一个函数是否有原函数存在，下面给出一个判定方法。
+% \begin{Theorem}[原函数存在定理]
+%     如果函数$f(x)$在区间$I$上连续，则在区间$I$上存在这样一个可导函数$F(x)$，使得$F(x)$为$f(x)$的原函数，即
+%     \begin{equation*}
+%         \forall x\in I\quad F'(x)=f(x)
+%     \end{equation*}
+%     即连续函数一定存在原函数。
+% \end{Theorem}
+% \begin{Proof}
+%     证明将在下一章给出。
+% \end{Proof}
+
+由\Refx{定理}{原函数的全体}，我们掌握了全体原函数的表示方法，下面引入不定积分。
+\begin{Definition}[不定积分]
+    函数$f(x)$在区间$I$上的带有任意常数项$C$的全体原函数，称为$f(x)\dx$在该区间$I$上的\uwave{不定积分}，求不定积分的过程称为\uwave{积分运算}，记作
+    \begin{equation*}
+        \int f(x)\dx=F(x)+C
+    \end{equation*}
+    其中，符号$\int$称为\uwave{积分号}，$f(x)$称为\uwave{被积函数}，$f(x)\dx$称为\uwave{被积表达式}，$x$称为\uwave{积分变量}。
+\end{Definition}
+在\Refx{定义}{不定积分}中，积分号$\int$可以视为一种运算符号，代表不定积分运算，即对被积函数$f(x)$求全体原函数，而由\Refx{定理}{原函数的全体}我们知道全体原函数是$F(x)+C$，因此欲求$f(x)\dx$的不定积分，只需求出$f(x)$一个原函数，再加上任意常数$C$即可。
+
+我们将函数$f(x)$的原函数的图形称为$f(x)$的\uwave{积分曲线}，由\Refx{定理}{原函数的全体}可知，积分曲线有无数条，且总是可以由另一条积分曲线沿纵轴平移得来。
+
+我们假定$a_2(x)=a_1'(x)$，那么
+\begin{align*}
+    &a_1(x)+C_1\\
+    &\vdots\\
+    a_2(x)\dx=\difx{a_1(x)}\ce{<=>T[求积分][求微分]}&a_1(x)\ce{<=>T[求导函数~更高阶][求原函数~更低阶]}a_2(x)\\
+    &\vdots\\
+    &a_(x)+C_2
+\end{align*}
+
+将相关概念整理如下，以便理解
+\begin{table}[H]
+    \caption{微分和积分的关系}
+    \small
+    \begin{center}
+        \begin{tabular}{cccll}
+            \hline
+            运算组&运算名&运算符&运算对象&运算结果\\ \hline
+            \multirow{2}{*}{第一组互逆运算}&
+            \tspc 求导函数&$\fdif{}{x}\square$&函数$a_1(x)$&函数$a_2(x)$\\
+            &
+            \tspc 求原函数&$\mathlarger{\int\limits\square\dx}$&函数$a_2(x)$&函数$a_1(x)+C$\\
+            \multirow{2}{*}{第二组互逆运算}&
+            \tspc 求微分&$\dif{~\square}$&函数$a_1(x)$&微分$a_2(x)\dx$\\
+            &
+            \tspc 求积分&$\int\square$&微分$a_2(x)\dx$&函数$a_1(x)+C$\\
+            \hline
+        \end{tabular}
+    \end{center}
+\end{table}
+在此我们辨析“求原函数”和“求不定积分”的差异，例如
+\begin{equation}
+    \label{原函数和不定积分的差异辨析}
+    \int a_2(x)\dx=a_1(x)
+\end{equation}
+既可以表达“求$a_2(x)$的原函数”，也可以表达“求$a_2(x)\dx$的不定积分”，两者的差异在于，将哪些部分视作运算符，将哪些部分视作运算符的参数。
+\begin{itemize}
+    \item 求原函数的运算中，运算符的参数是函数$a_2(x)$，运算符是式\ref{原函数和不定积分的差异辨析}中的$\mathlarger{\int\square\dx}$
+    \item 求不定积分的运算中，运算符的参数是微分$a_2(x)\dx$，运算符只包含式\ref{原函数和不定积分的差异辨析}中的$\mathlarger{\int\square}$
+\end{itemize}
+因此，求原函数是由函数得到函数的运算，求不定积分是由微分得到函数的运算，严格意义上，我们只能求$f(x)\dx$的不定积分，而不能求$f(x)$的不定积分。
+
+然而，由于求原函数和求不定积分在形式上完全相同，在不会引起误解的情况下，我们常常将“求$f(x)\dx$的不定积分”简单的称为“求$f(x)$的不定积分”，尽管这样称呼，我们要时刻牢记，真正参与不定积分运算的一定是微分（而不是函数）。
+
+我们将\textbf{求导函数}和\textbf{求原函数}称为一对互逆运算，这是因为
+\begin{equation}
+    \label{导原}
+    \fdif{}{x}\Bigl[\int\underline{a_2(x)}\dx\Bigr]=\fdif{}{x}a_1(x)+C=\underline{a_2(x)}
+\end{equation}
+\begin{equation}
+    \label{原导}
+    \int\Bigl[\dvt\underline{a_1(x)}\Bigr]\dx=\int a_2(x)\dx=\underline{a_1(x)+C}
+\end{equation}
+
+我们将\textbf{求微分}和\textbf{求积分}称为一对互逆运算，这是因为
+\begin{equation}
+    \label{微积}
+    \dif\Bigl[\int\underline{a_2(x)\dx}\Bigr]=\difx{a_1(x)}=\underline{a_2(x)\dx}
+\end{equation}
+\begin{equation}
+    \label{积微}
+    \int\Bigl[\dif\underline{a_1(x)}\Bigr]=\int a_2(x)\dx=\underline{a_1(x)+C}
+\end{equation}
+上述四式中，运算符的参数和运算的结果都已用下划线表示。
+
+然而，事实上此处称其为逆运算是不甚严谨的，因为逆运算要求唯一性，而在式\ref{原导}（求导函数和求原函数的复合）和式\ref{积微}（求微分和求积分的复合），运算的参数是函数$a_1(x)$，运算的结果是函数集合$a_1(x)+C$，两者不对等，因此只能算作不完全的逆运算。
+
+再将概念总结如下
+\begin{enumerate}
+    \item 所谓求导函数，就是由一个函数，求出高一阶的函数。
+    \item 所谓求原函数，就是由一个函数，求出低一阶的函数。
+    \item 所谓求微分，就是由一个函数，求出该函数的微分（或高一阶函数和自变量微分的积）。
+    \item 所谓求积分，就是由一个函数的微分（或高一阶函数和自变量微分的积），求出该函数。
+\end{enumerate}
+
+
+% \begin{Theorem}[积分和微分的互逆性]
+%     不定积分和微分互为逆运算。
+
+%     当符号$\int$和符号$\dif$前后相接时，两者可以完全抵消
+%     \begin{equation}
+%         \dif\int f(x)\dx=f(x)\dx
+%     \end{equation}
+
+%     当符号$\dif$和符号$\int$前后相接时，两者抵消后相差一个常数
+%     \begin{equation}
+%         \int\difx{f(x)}=f(x)+C
+%     \end{equation}
+% \end{Theorem}
+% \begin{Proof}
+%     ~
+
+%     由于$\int f(x)\dx$是$f(x)$的原函数，根据\Refx{定义}{原函数}
+%     \begin{equation*}
+%         \left(\int f(x)\dx\right)'=f(x)
+%     \end{equation*}
+%     在两侧同乘以$\dx$可得
+%     \begin{equation*}
+%         \dif\left(\int f(x)\dx\right)=f(x)\dx
+%     \end{equation*}
+
+%     由于$f(x)$是$f'(x)$的原函数，根据\Refx{定义}{原函数}
+%     \begin{equation*}
+%         \int f'(x)\dx=f(x)+C
+%     \end{equation*}
+%     根据$f'(x)\dx=\difx{f(x)}$可得
+%     \begin{equation*}
+%         \int \difx{f(x)}=f(x)+C
+%     \end{equation*}
+% \end{Proof}
