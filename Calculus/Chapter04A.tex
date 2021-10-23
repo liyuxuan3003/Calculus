@@ -19,6 +19,10 @@
 
 例如$x^2$的导数为$2x$，如果令$f(x)=2x$，那么$x^2$是$f(x)$的一个原函数，但考虑到常数的导数为零，与$x^2$相差任意一个常数的函数$x^2+C$也都是$f(x)$的原函数。因此，对于一个给定函数$f(x)$，其\textbf{导函数是唯一的}，其\textbf{原函数则不一定是唯一的}，且有无穷多个。
 
+\Refx{定义}{原函数}中，微分形式和导数形式的等价性由\Refx{定义}{函数的微分}保证。
+
+\Refx{定义}{原函数}指出，如果一个函数存在原函数，那么原函数的导数等于该函数。
+
 \begin{Theorem}[原函数的全体]
     设$F(x)$是$f(x)$的一个原函数，那么$F(x)+C$也是$f(x)$的原函数（其中$C$为任意的常数），且$F(x)+C$包含了$f(x)$所有的原函数。
 \end{Theorem}
@@ -60,11 +64,11 @@
     \end{equation*}
     其中，符号$\int$称为\uwave{积分号}，$f(x)$称为\uwave{被积函数}，$f(x)\dx$称为\uwave{被积表达式}，$x$称为\uwave{积分变量}。
 \end{Definition}
-在\Refx{定义}{不定积分}中，积分号$\int$可以视为一种运算符号，代表不定积分运算，即对被积函数$f(x)$求全体原函数，而由\Refx{定理}{原函数的全体}我们知道全体原函数是$F(x)+C$，因此欲求$f(x)\dx$的不定积分，只需求出$f(x)$一个原函数，再加上任意常数$C$即可。
 
-我们将函数$f(x)$的原函数的图形称为$f(x)$的\uwave{积分曲线}，由\Refx{定理}{原函数的全体}可知，积分曲线有无数条，且总是可以由另一条积分曲线沿纵轴平移得来。
+因此，我们将函数$f(x)$的原函数的图形称为$f(x)$的\uwave{积分曲线}，由\Refx{定理}{原函数的全体}可知，积分曲线有无数条，且总是可以由另一条积分曲线沿纵轴平移得来。
 
-我们假定$a_2(x)=a_1'(x)$，那么
+\subsubsection{不定积分的相关概念辨析}
+我们设函数$a_2(x)=a_1'(x)$，那么存在以下关系
 \begin{align*}
     &a_1(x)+C_1\\
     &\vdots\\
@@ -72,8 +76,7 @@
     &\vdots\\
     &a_(x)+C_2
 \end{align*}
-
-将相关概念整理如下，以便理解
+我们将运算整理在下表中
 \begin{table}[H]
     \caption{微分和积分的关系}
     \small
@@ -93,7 +96,8 @@
         \end{tabular}
     \end{center}
 \end{table}
-在此我们辨析“求原函数”和“求不定积分”的差异，例如
+
+我们首先辨析“求原函数”和“求不定积分”的差异，例如
 \begin{equation}
     \label{原函数和不定积分的差异辨析}
     \int a_2(x)\dx=a_1(x)
@@ -107,6 +111,13 @@
 
 然而，由于求原函数和求不定积分在形式上完全相同，在不会引起误解的情况下，我们常常将“求$f(x)\dx$的不定积分”简单的称为“求$f(x)$的不定积分”，尽管这样称呼，我们要时刻牢记，真正参与不定积分运算的一定是微分（而不是函数）。
 
+例如对于速度$v(t)$和加速度$a(t)$，我们常说
+\begin{itemize}
+    \item $a(t)$是$v(t)$关于时间$t$的导数。
+    \item $v(t)$是$a(t)$关于时间$t$的积分。
+\end{itemize}
+尽管$v(t)$事实上是$a(t)\difx{t}$的积分（或$a(t)$的原函数），这常常导致了积分和导数对应的误解。
+
 我们将\textbf{求导函数}和\textbf{求原函数}称为一对互逆运算，这是因为
 \begin{equation}
     \label{导原}
@@ -114,7 +125,7 @@
 \end{equation}
 \begin{equation}
     \label{原导}
-    \int\Bigl[\dvt\underline{a_1(x)}\Bigr]\dx=\int a_2(x)\dx=\underline{a_1(x)+C}
+    \int\Bigl[\fdif{}{x}\underline{a_1(x)}\Bigr]\dx=\int a_2(x)\dx=\underline{a_1(x)+C}
 \end{equation}
 
 我们将\textbf{求微分}和\textbf{求积分}称为一对互逆运算，这是因为
@@ -126,11 +137,17 @@
     \label{积微}
     \int\Bigl[\dif\underline{a_1(x)}\Bigr]=\int a_2(x)\dx=\underline{a_1(x)+C}
 \end{equation}
-上述四式中，运算符的参数和运算的结果都已用下划线表示。
+上述四式中，内层运算符的参数和运算结果用下划线标识，外层运算符的参数用括号标识。
 
 然而，事实上此处称其为逆运算是不甚严谨的，因为逆运算要求唯一性，而在式\ref{原导}（求导函数和求原函数的复合）和式\ref{积微}（求微分和求积分的复合），运算的参数是函数$a_1(x)$，运算的结果是函数集合$a_1(x)+C$，两者不对等，因此只能算作不完全的逆运算。
 
-再将概念总结如下
+因此在运算过程中
+\begin{enumerate}
+    \item 当微分运算$\dif$和积分运算$\int$相连时，会完全抵消。
+    \item 当积分运算$\int$和微分运算$\dif$相连时，会在抵消好相差一个常数。
+\end{enumerate}
+
+我们再将概念总结如下
 \begin{enumerate}
     \item 所谓求导函数，就是由一个函数，求出高一阶的函数。
     \item 所谓求原函数，就是由一个函数，求出低一阶的函数。
@@ -138,38 +155,118 @@
     \item 所谓求积分，就是由一个函数的微分（或高一阶函数和自变量微分的积），求出该函数。
 \end{enumerate}
 
+其中第四点在实际使用时常使得我们感到困惑
+\begin{equation*}
+    \int f(x)\dx=\int\difx{F(x)}=F(x)+C
+\end{equation*}
+我们可能因为过分的习惯于对形如$f(x)\dx$的式子积分，而困惑于对$\difx{F(x)}$积分的意义，但事实上后者才是不定积分更为本质的体现，即将一个函数的微分转化为该函数，而前者可以简单的通过\Refx{定义}{原函数}的微分形式转化为后者。
 
-% \begin{Theorem}[积分和微分的互逆性]
-%     不定积分和微分互为逆运算。
+即所谓的对$f(x)$的积分\footnote{此处使用了前文讨论中提及的简单称呼，事实上指的是“对$f(x)\dx$的积分”}，其实都是对低一阶函数$F(x)$微分的积分（故结果为$F(x)$）。
 
-%     当符号$\int$和符号$\dif$前后相接时，两者可以完全抵消
-%     \begin{equation}
-%         \dif\int f(x)\dx=f(x)\dx
-%     \end{equation}
+\subsection{基本积分公式}
+既然积分运算是微分运算的逆运算，那么我们可以很容易的根据表\Refx{表}{基本初等函数的导数公式}得到与之相反的积分公式，整理为下表
+\begin{table}[H]
+    \newcommand{\tableintl}[2]{\tspc$\mathlarger{f(x)=#1}$&$\mathlarger{F(x)=#2+C}$\\}
+    \newcommand{\tableint}[2]{$\mathlarger{f(x)=#1}$&$\mathlarger{F(x)=#2+C}$\\}
+    \small
+    \label{表:基本积分公式}
+    \caption{基本积分公式}
+    \begin{center}
+        \begin{tabular}{ll}
+            \hline
+            函数&原函数\\ \hline
+            \tableint{k}{kx}
+            \tableint{\cos x}{\sin x}
+            \tableint{\sin x}{-\cos x}
+            \tableint{\sec^2 x}{\tan x}
+            \tableint{\csc^2 x}{-\cot x}
+            \tableint{\sec x\cdot\tan x}{\sec x}
+            \tableint{\csc x\cdot\cot x}{-\csc x}
+            \tableint{e^x}{e^x}
+            \tableintl{a^x}{\frac{a^x}{\ln a}}
+            \tableintl{x^\mu}{\frac{1}{\mu+1}x^{\mu+1}}
+            \tableintl{\frac{1}{x}}{\ln|x|}
+            \tableintl{\frac{1}{1+x^2}}{\arctan x}
+            \tableintl{\frac{1}{\sqrt{1-x^2}}}{\arcsin x}
+            \hline
+        \end{tabular}
+    \end{center}
+\end{table}
 
-%     当符号$\dif$和符号$\int$前后相接时，两者抵消后相差一个常数
-%     \begin{equation}
-%         \int\difx{f(x)}=f(x)+C
-%     \end{equation}
-% \end{Theorem}
-% \begin{Proof}
-%     ~
+\subsection{不定积分的性质}
+\begin{Theorem}[不定积分的倍数准则]
+    设$f(x)$在区间$I$上存在原函数，则
+    \begin{equation*}
+        \int kf(x)\dx=k\int f(x)\dx\qquad(k\neq 0)
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    设$F(x)$是$f(x)$的一个原函数，则有
+    \begin{equation*}
+        \intdx{f(x)}=F(x)+C_1
+    \end{equation*}
+    在上式两侧同乘以$k$，则有
+    \begin{equation}
+        \label{不定积分的倍数准则式一}
+        k\intdx{f(x)}=kF(x)+kC_1
+    \end{equation}
+    根据\Refx{定义}{原函数}有$F'(x)=f(x)$，那么由\Refx{推论}{导数的常数乘积法则}
+    \begin{equation*}
+        [kF(x)]'=kf(x)
+    \end{equation*}
+    根据\Refx{定义}{原函数}，上式指出$kF(x)$为$kf(x)$的原函数，则
+    \begin{equation}
+        \label{不定积分的倍数准则式二}
+        \intdx{kf(x)}=kF(x)+C_2
+    \end{equation}
+    关注到式\ref{不定积分的倍数准则式一}和\ref{不定积分的倍数准则式二}右侧唯一的差别在于，前者是$kC_1$，后者是$C_2$，然而条件已经指出$k\neq 0$，因此$kC_1$也是任意常数，与$C_2$等价，因此右侧的式子相同，故左侧的式子也相同，即
+    \begin{equation*}
+        \int kf(x)\dx=k\int f(x)\dx
+    \end{equation*}
+\end{Proof}
 
-%     由于$\int f(x)\dx$是$f(x)$的原函数，根据\Refx{定义}{原函数}
-%     \begin{equation*}
-%         \left(\int f(x)\dx\right)'=f(x)
-%     \end{equation*}
-%     在两侧同乘以$\dx$可得
-%     \begin{equation*}
-%         \dif\left(\int f(x)\dx\right)=f(x)\dx
-%     \end{equation*}
+\Refx{定理}{不定积分的倍数准则}指出，位于不定积分内部的系数可以提出至不定积分外。
 
-%     由于$f(x)$是$f'(x)$的原函数，根据\Refx{定义}{原函数}
-%     \begin{equation*}
-%         \int f'(x)\dx=f(x)+C
-%     \end{equation*}
-%     根据$f'(x)\dx=\difx{f(x)}$可得
-%     \begin{equation*}
-%         \int \difx{f(x)}=f(x)+C
-%     \end{equation*}
-% \end{Proof}
+我们知道，$(\arcsin x)'=\dfrac{1}{\sqrt{1-x^2}}$，$(\arccos x)'=\dfrac{-1}{\sqrt{1-x^2}}$，这均是在\Refx{表}{基本初等函数的导数公式}中出现的，但是其对应的积分公式在\Refx{表}{基本积分公式}中只出现了前者，这时因为后者事实上可以通过\Refx{定理}{不定积分的倍数准则}化归为前者
+\begin{equation*}
+    \intdx{\frac{-1}{\sqrt{1-x^2}}}=\arccos x+C_1
+\end{equation*}
+\begin{equation*}
+    \intdx{\frac{-1}{\sqrt{1-x^2}}}=-\intdx{\frac{1}{\sqrt{1+x^2}}}=-\arcsin x+C_2
+\end{equation*}
+关注到相同的积分表达式得出了形式不同的结果，但这是正确的，因为
+\begin{equation*}
+    \arcsin x+\arccos x=\frac{\pi}{2}
+\end{equation*}
+从而只要令$C_1=0$，而令$C_2=\dfrac{\pi}{2}$，两者就是完全相同的了，原函数间的常数的差异是无意义的，因此在已经有$\dfrac{1}{\sqrt{1-x^2}}$的积分公式的情况就没有必要再增加$\dfrac{-1}{\sqrt{1-x^2}}$的积分公式了。该例子也提醒我们，由导数公式指出的原函数相较于其他的原函数（在这里指的是由导数公式给出的原函数$\arccos x$和由不定积分性质求出的原函数$-\arcsin x$）没有优越性。
+
+\begin{Theorem}[不定积分的加法准则]
+    设$f(x)$和$g(x)$在区间$I$上存在原函数，则
+    \begin{equation*}
+        \intdx{[f(x)\pm g(x)]}=\intdx{f(x)}\pm \intdx{g(x)}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    设$F(x)$和$G(x)$分别为$f(x)$和$g(x)$的一个原函数，则根据\Refx{定义}{原函数}
+    \begin{equation*}
+        F'(x)=f(x)\qquad G'(x)=g(x)
+    \end{equation*}
+    根据\Refx{定理}{导数的四则运算法则}可得
+    \begin{equation*}
+        [F(x)+G(x)]'=f(x)+g(x)
+    \end{equation*}
+    根据\Refx{定义}{原函数}，上式指出$F(x)+G(x)$为$f(x)+g(x)$的原函数，则
+    \begin{equation*}
+        \intdx{[f(x)+g(x)]}=F(x)+G(x)+C        
+    \end{equation*}
+    同时
+    \begin{equation*}
+        \intdx{f(x)}+\intdx{g(x)}=F(x)+C_1+G(x)+C_2
+    \end{equation*}
+    而$C_1+C_2$仍然是任意常数，因此上两式的左侧相同，即
+    \begin{equation*}
+        \intdx{[f(x)+g(x)]}=\intdx{f(x)}+\intdx{g(x)}
+    \end{equation*}
+    加法的情况得证，减法的情况可以类似的予以证明，或是将$-g(x)$看作一个整体化归至加法的情况，随后使用\Refx{定理}{不定积分的倍数准则}将负号作为$-1$提出。
+\end{Proof}
+\Refx{定理}{不定积分的加法准则}指出，不定积分内的被积函数可以逐项的计算不定积分。
