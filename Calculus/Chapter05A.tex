@@ -1,0 +1,443 @@
+\section{定积分的概念}
+
+\begin{Definition}[定积分]
+    设函数$f(x)$在$[a,b]$有界，在$[a,b]$中任意插入$n+1$个分点$x_0,x_1,\cdots x_n$
+    \begin{equation*}
+        a=x_0<x_1<x_2<\cdots<x_{n-1}<x_n=b
+    \end{equation*}
+    把区间$[a,b]$分为$n$个小区间
+    \begin{equation*}
+        [x_0,x_1],[x_1,x_2],\cdots,[x_{n-1},x_{n}]
+    \end{equation*}
+    各个小区间的长度依次为
+    \begin{equation*}
+        \delt{x_1}=x_1-x_0,\delt{x_2}=x_2-x_1,\cdots,\delt{x_n}=x_n-x_{n-1}
+    \end{equation*}
+    那么对于$i\in\{1,2,\cdots,n\}$，在上述的每一小区间$[x_{i-1},x_i]$上任取一点$\xi_i\in[x_{i-1},x_i]$，作函数值$f(\xi_i)$与小区间长度$\delt{x_i}$的乘积$f(\xi_i)\delt{x_i}$，并求和，我们可以得到
+    \begin{equation*}
+        S=\sum_{i=1}^{n}f(\xi_i)\delt{x_i}
+    \end{equation*}
+    我们通常将上式中的$S$称为\uwave{黎曼积分和}，简称为\uwave{积分和}。
+
+    记$\lambda=\cmax{\delt{x_1},\delt{x_2},\cdots,\delt{x_n}}$
+    
+    如果当$\lambda\rightarrow 0$时，这和$S$的总存在极限$I$，且和闭区间$[a,b]$的分法以及点$\xi_i$的取法无关，那么称$S$在$\lambda\rightarrow 0$时的极限$I$为$f(x)\dx$在区间$[a,b]$上的\uwave{定积分}，或简称为\uwave{积分}，记作
+    \begin{equation*}
+        I=\int_a^bf(x)\dx=\Lim{\lambda}{0}{\sum_{i=1}^nf(\xi_i)\delt{x_i}}
+    \end{equation*}
+    上式中，$f(x)$称为\uwave{被积函数}，$f(x)\dx$称为\uwave{被积表达式}，$x$称为\uwave{积分变量}，同时，我们将$a,b$分别称为\uwave{积分下限}和\uwave{积分上限}，并将其构成的闭区间$[a,b]$称为\uwave{积分区间}。
+
+    上述定义也可以以$\varepsilon-\delta$的方式等价给出
+    
+    设有常数$I$，如果对于$\forall\varepsilon>0$，总是$\exists\delta>0$，使得对于区间$[a,b]$的任何分法，不论$\xi_i$如何在区间$[x_{i-1},x_i]$中怎样选取，只要$\lambda=\cmax{\delt{x_1},\delt{x_2},\cdots,\delt{x_n}}<\delta$，总有
+    \begin{equation*}
+        \left|\sum_{i=1}^{n}f(\xi_i)\delt{x_i}-I\right|<\varepsilon
+    \end{equation*}
+    那么称$I$是$f(x)\dx$在区间$[a,b]$上的定积分。
+
+    另外，若函数$f(x)\dx$的定积分存在，则称$f(x)$\uwave{黎曼可积}，简称$f(x)$\uwave{可积}，记作$$f(x)\in R[a,b]$$
+\end{Definition}
+\Refx{定义}{定积分}的本质是一种和式的极限。
+
+\Refx{定义}{定积分}较为晦涩，我们需要通过图形的角度辅助理解，先给出以下定义。
+
+\begin{Definition}[曲边梯形]
+    设函数$y=f(x)$在区间$[a,b]$上连续且非负，将曲线$y=f(x)$和直线$x=a,x=b$以及$x$轴围成的图形称为\uwave{曲边梯形}，将曲线弧$y=f(x)$称为\uwave{曲边}或\uwave{曲顶}。
+
+    曲边梯形可以用集合表示如下
+    \begin{equation*}
+        \set{~(x,y)}{x\in[a,b], y\in[0,f(x)]~}
+    \end{equation*}
+\end{Definition}
+曲边梯形的定义现已经明确，现在研究曲边梯形的面积，然而由于何为曲边梯形的面积尚未被定义，我们实际要做的是给出这样一种合理的曲边梯形的面积定义，使得其“面积”和我们认知中的“面积”相符，例如应保证曲线$y=1$在$[0,1]$上构成的曲边梯形应为$1$。
+
+矩形的面积是可以计算的（其面积也同时由下式定义）
+\begin{equation*}
+    \text{矩形面积}=\text{底}\times\text{高}
+\end{equation*}
+矩形的高是不变的，曲边梯形在底边各点处的高$f(x)$是随$x$在$[a,b]$中的不同取值变动的，因此它的面积是不能直接按照上述公式进行定义和计算。
+
+然而在\Refx{定义}{曲边梯形}中指出$f(x)$是一个连续函数，这意味着在区间$x\in[a,b]$上曲边梯形的高$f(x)$是连续变化的，换言之其高在很小的一段区间上的变化也会很小，可以近似于不变。因此如果将区间$[a,b]$划分为许多小区间，在每一个小区间上都用其中某一点的高来近似代替同一个小区间上的\textbf{窄曲边梯形}的变高，那么每个窄曲边梯形就可以近似的看作一个\textbf{窄矩形}，我们用这些窄矩形的面积和作为曲边梯形面积的近似。
+
+我们可以想见，区间的划分越精细，使用某一点处的高近似变高的精度就越高，由此得到的用于近似的窄矩形，就会有更少的部分是落在曲线外或不足于曲线内，那么其面积就会更精确的符合其所近似的窄曲边梯形。因此，将曲边梯形的面积定义为区间的划分无限细，即每一小区间的长度趋于零时的所有窄矩形面积之和的极限，是十分合理的。
+
+关注到上述所求的极限，根据\Refx{定义}{定积分}，即为$f(x)$在$[a,b]$上的定积分，因此
+\begin{Definition}[曲边梯形的面积]
+    函数$f(x)$在区间$[a,b]$上的曲边梯形的面积为$\mathlarger{\int_a^bf(x)\dx}$
+\end{Definition}
+面积的定义是随着需要逐渐演进的，过去我们曾用“底乘高”定义面积，现在我们用“定积分”定义面积，事实上为了解决一些更为复杂乃至畸形的图形的面积，还会用诸如测度论等更深层次的理论来定义面积，但通常作为一个良好的定义，它总是能向下兼容的，因此更高深的理论所给出的曲边梯形的面积会与现在用定积分方法得出的面积相同。
+
+面积定义的向下兼容性说明，无论取何种定义，曲边梯形的面积是定积分总是正确的，问题在于这是一个定义还是一个需要证明的定理，但至少在目前的体系中，我们将其作为定义。
+
+现在根据\Refx{定义}{曲边梯形}的概念来分析\Refx{定义}{定积分}。
+
+\Refx{定义}{定积分}中的一个要点，就是取$\lambda=\cmax{\delt{x_1},\delt{x_2},\cdots,\delt{x_3}}$，并使$\lambda\rightarrow 0$，这样做的原因在于，区间的划分的任意性导致小区间的长度可能是各不相同的，而上述求曲边梯形的面积中的一个重点就在于让每一小区间的长度趋于零，定积分的定义需要满足这一点才能作为曲边梯形面积的一个良好定义，定积分中使得$\lambda\rightarrow 0$，这相当于使长度最大的小区间的区间长度趋近于零，因而每一小区间的区间长度$\delt{i}$趋近于零（即划分的细），同时使得小区间的数量$n$趋近于无穷（即划分的精），从而满足求面积中对“精细”的要求。
+
+但应当指出，虽然$\lambda\rightarrow 0$可以推出$n\rightarrow 0$，反之却是不成立的，例如对$[0,2]$进行区间划分，将$[0,1]$划为$1$个小区间，将$[1,2]$划分为$n-1$个小区间，随着$n\rightarrow\infty$，小区间的数量$n$确实越来越多，小区间中最大区间$[0,1]$的长度$\lambda$却始终为$1$，故不成立。这一点从求曲边梯形的面积上也可以看出，如此划分之下，对$[1,2]$上的面积的计算是十分精确的，对$[0,1]$上的面积计算则是极为粗糙，所以定积分的定义不能仅仅要求小区间的数目趋向于无穷。
+
+\Refx{定义}{定积分}中的另一个要点，就是要求$\xi_i$可以任意的取自$[x_{i-1},x_i]$，而且需要证明对任意的取法都有相同的求和极限结构，我们可能困惑与为何需要如此繁琐的定义：“既然求极限时小区间的划分会变得无限精细，那么到底是取小区间中哪个数又有什么差别？”这样的困惑源于我们对定积分的直观认识来自于曲边梯形的面积。
+
+然而两者的条件是不同的，曲边梯形的面积要求函数$f(x)$连续，定积分只要求函数$f(x)$有界，定积分也需要面临不连续函数的问题，对于不连续函数（例如狄利克雷函数），它在一个很小的区间上也可能发生函数值的剧烈变化，这时$\xi_i$的选取就不再是无关紧要的问题，只有当任意的选取方式都能推出相同的极限，那么这个不连续函数才是具有定积分的。
+
+经由以上讨论，我们给出两个重要的定理。
+\begin{Theorem}[可积的第一充分条件]
+    若$f(x)$在$[a,b]$上连续，则$f(x)$在$[a,b]$上可积。
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
+\begin{Theorem}[可积的第二充分条件]
+    若$f(x)$在$[a,b]$上有界，且只有有限个第一类间断点（即在由间断点划分的每一子区间上均是连续的），则$f(x)$在$[a,b]$上可积。
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
+\Refx{定理}{可积的第一充分条件}的证明需要涉及到一致连续的概念，首先证明闭区间上连续即为一致连续，再通过一致连续证明可积，这涉及到数学分析的内容，因此证明略去。
+
+\Refx{定理}{可积的第一充分条件}直观上的正确性已经可以由上述讨论体现，当区间划分无限精细时，在小区间$[x_{i-1},x_i]$上取哪一$\xi_i$对$f(\xi_i)$的影响都是微不足道的，因此无论使用何种选取方法得到的$\xi_i$计算出的极限都应是相同的，所以连续函数总是可积的。
+
+\Refx{定理}{可积的第一充分条件}指出，如果我们要根据\Refx{定义}{定积分}计算一个连续函数的定积分，我们只需要选取一种较为方便的$\xi_i$的选取方式（例如中间点或区间端点）进行计算，而不需要计算每一种可能的$\xi_i$的选取方式并证明它们的极限都是相同的。
+
+\Refx{定理}{可积的第一充分条件}也确保了曲边梯形总是可求面积的。
+
+\Refx{定理}{可积的第二充分条件}可能让我们感到疑惑，例如对于这样的函数的定积分
+\begin{equation*}
+    \int_{0}^{2}f(x)\dx\qquad
+    f(x)=\begin{cases}
+        3,&x\leq 1\\
+        5,&x>1
+    \end{cases}
+\end{equation*}
+事实上这个定积分是存在的，容易想象其定积分的结果为$4$。
+
+但我们总能找到这样的区间划分方式，使得一个小区间满足$1\in[x_{i-1},x_{i}]$，那么此时对于$\xi_i$，可能有$f(\xi_i)=3$或$f(\xi_i)=5$，那么为什么定理指出它仍然是可积的呢？
+
+这是因为虽然在$[x_{i-1},x_{i}]$上的$f(\xi_i)$即便在$\lambda\rightarrow 0$的情况下仍可能取两个不同值，但当区间划分愈发精细时，这一区间上的值的权重也越低，即该区间的长度$\delt{x}_i$变得很小，因此，在有限个间断点附近由于不同取法导致的突跃，最终会被稀释于无限增多的区间数中。
+
+这一示例也向我们指出，积分和$S$与区间分法和$\xi_i$取法有关，定积分则与之无关，换言之，积分和会因为不同分法和取法的存在一定波动，但最终会收敛至定值（即为定积分）。
+
+关注到上述给出的均为充分条件，因此具有第二类间断点或具有无穷多间断点的函数是否可积，这仍然是需要讨论的问题，下面我们以处处不连续的狄利克雷函数为例
+\begin{equation*}
+    y=D(x)=
+    \begin{cases}
+        1, &x\text{是有理数}\\
+        0, &x\text{是无理数}
+    \end{cases}, x\in\sr
+\end{equation*}
+现研究$D(x)$在闭区间$[0,1]$上是否存在定积分：
+\begin{itemize}
+    \item 假定在每个区间中，我们均将$\xi_i$选取为有理数，即$f(\xi_i)=1$，那么极限$I$为$1$。
+    \item 假定在每个区间中，我们均将$\xi_i$选取为无理数，即$f(\xi_i)=0$，那么极限$I$为$0$。
+\end{itemize}
+根据\Refx{定义}{定积分}，积分和$S$的极限$I$应是无关取法$\xi_i$的常数，然而此处对于两种不同的取法，却出现了两个不同的极限，因此狄利克雷函数在$[0,1]$不可积。
+
+以上给出的是一个反例，但事实上不符合以上两个充分条件却可积的函数是存在的，这主要需要通过构造包含振荡间断点的函数来完成，较为复杂，在此不做举例。
+
+另外\Refx{定义}{定积分}中我们提到包括“黎曼积分和”和“黎曼可积”的概念，我们现在所学习的定积分其实都是\uwave{黎曼积分}，这是较为简单的积分定义，但是许多函数，包括上述提到的狄利克雷函数，包括信号处理上的冲击函数，它们都不能满足黎曼积分的条件，为此在这之后又有包括\uwave{勒贝格积分}等积分定义来解决这一类函数的积分问题。
+
+\begin{Example}[抛物线的定积分]
+    求$f(x)=x^2$在闭区间$[0,1]$上的定积分
+    \begin{equation*}
+        \int_0^1x^2\dx
+    \end{equation*}
+\end{Example}
+\begin{Solution}
+    $x^2$是一个连续函数，那么根据\Refx{定理}{可积的第一充分条件}，所求定积分存在。
+
+    我们将闭区间$[0,1]$进行$n$等分，分点为$x_i=\dfrac{i}{n}$，小区间$[x_{i-1},x_i]$的长度$\delt{x_i}=\dfrac{1}{n}$
+
+    我们将$\xi_i$总是取于每一小区间$[x_{i-1},x_i]$的右端点，即令$\xi_i=x_i$
+
+    因而有
+    \begin{equation*}
+        \sum_{i=1}^{n}f(\xi_i)\delt{x_i}=\sum_{i=1}^n\xi_i^2\delt{x_i}=\sum_{i=1}^n x_i^2\delt{x_i}=\sum_{i=1}^n\left(\frac{i}{n}\right)^2\cdot\frac{1}{n}=\frac{1}{n^3}\cdot\sum_{i=1}^ni^2
+    \end{equation*}
+    进而有
+    \begin{equation*}
+        \frac{1}{n^3}\cdot\sum_{i=1}^ni^2=\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{1}{6}\left(1+\frac{1}{n}\right)\left(2+\frac{1}{n}\right)
+    \end{equation*}
+    由于此时的区间划分为$n$等分，因此$\lambda\rightarrow 0$等价于$n\rightarrow\infty$，故
+    \begin{equation*}
+        \int_0^1x^2\dx=\LimS{\frac{1}{6}\left(1+\frac{1}{n}\right)\left(2+\frac{1}{n}\right)}=\frac{1}{3}
+    \end{equation*}
+\end{Solution}
+\Refx{例}{抛物线的定积分}也可以看作$f(x)=x^2$在区间$[0,1]$上的曲边梯形的面积，这个问题最早在古希腊时期由阿基米德使用穷竭法（类似于极限的思想）求出。
+
+\Refx{例}{抛物线的定积分}也凸显了直接由定义定积分计算的困难性，即便是最为简单的幂函数$x^2$的定积分也都需要通过一系列精确的构造（包括如何划分和取点）来完成，幸运的是，我们在本章的第三节就会获得更便捷的求解定积分的方法。
+
+最后我们指出，定积分不仅能用于曲边梯形面积的计算，也可以运用于许多物理量的定义，例如，当速度$v$恒定时，位移$s=v\delt{t}$，当速度$v$变化时，我们也可以将时间划分为若干区间，在每个小区间上将速度视为定值从而进行计算，这一过程是符合定积分的定义的，因此，位移$s$可以在速度变化时定义为$s=\int_{t_1}^{t_2}v\difx{t}$。
+
+一般的，对于物理量$A,B$，如果$B$为常数时有定义
+\begin{equation*}
+    A=B\delt{x}
+\end{equation*}
+那么，当物理量$B$为函数$B(x)$时，我们可以将$A$的定义延拓为
+\begin{equation*}
+    A=\int_{x_1}^{x_2}B(x)\dx
+\end{equation*}
+这是依赖于物理量通常都是较为良态的函数，总是连续的，因此可以求定积分。
+
+\section{定积分的性质}
+为了能进一步讨论定积分的理论和计算，现给出一些关于不定积分的附加规定。
+\begin{Definition}[定积分的附加规定]
+    目前$\mathlarger{\int_a^bf(x)\dx}$只在$a<b$时具有定义，现规定
+    \begin{enumerate}
+        \item 当$a=b$时，规定$\mathlarger{\int_a^bf(x)\dx}=0$
+        \item 当$a>b$时，规定$\mathlarger{\int_a^bf(x)\dx=-\int_b^af(x)\dx}$
+    \end{enumerate}
+\end{Definition}
+根据\Refx{定义}{定积分的附加规定}，无论$a,b$的大小关系如何，式$\mathlarger{\int_a^bf(x)\dx}$都具有意义。
+
+\begin{Theorem}[定积分的数乘性质]
+    设函数$f(x)$在$[a,b]$可积，则
+    \begin{equation}
+        \int_a^bkf(x)\dx=k\int_a^bf(x)\dx
+    \end{equation}
+    该定理对$a,b$的大小关系无要求。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{函数极限的四则运算法则}
+    \begin{align*}
+        \int_a^bkf(x)\dx
+        =\Lim{\lambda}{0}{\sum_{i=1}^{n}kf(\xi_i)\delt{x_i}}
+        =k\Lim{\lambda}{0}{\sum_{i=1}^nf(\xi_i)\delt{x_i}}
+        =k\int_a^bf(x)\dx
+    \end{align*}
+\end{Proof}
+\Refx{定理}{定积分的数乘性质}可以完成对定积分几何意义的第一次延拓，设曲线$y=f(x)$和直线$x=a,x=b$及$x$轴所围成的图形面积是$A$，那么
+\begin{itemize}
+    \item 如果在区间$[a,b]$上恒有$f(x)\geq 0$，则有$\mathlarger{\IntAB{f(x)\dx}=A}$
+    \item 如果在区间$[a,b]$上恒有$f(x)\leq 0$，则有$\mathlarger{\IntAB{f(x)\dx}=-A}$
+\end{itemize}
+其中$f(x)\geq 0$的结论由\Refx{定义}{曲边梯形的面积}给出，而$f(x)\leq 0$则可以对$f(x)$取负号化归至，由于$-f(x)\geq 0$，且$-f(x)$所围成的面积显然仍是$A$，因而
+\begin{equation*}
+    \IntAB{-f(x)\dx}=A\quad(f(x)\leq 0)
+\end{equation*}
+再利用\Refx{定理}{定积分的数乘性质}将负号提出积分外得到
+\begin{equation*}
+    \IntAB{f(x)\dx}=-A\quad(f(x)\leq 0)
+\end{equation*}
+以上讨论表明，$x$轴上方的面积对应定积分的正值，$x$轴下方的面积对应定积分的负值。
+
+\begin{Theorem}[定积分的代数和性质]
+    设函数$f(x),g(x)$在$[a,b]$（或$[b,a]$）可积，则
+    \begin{equation}
+        \IntAB{[f(x)\pm g(x)]\dx}=\IntAB{f(x)\dx}\pm\IntAB{g(x)\dx}
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{函数极限的四则运算法则}
+    \begin{align*}
+        \IntAB{[f(x)+ g(x)]\dx}
+        &=\Lim{\lambda}{0}{\SumIN{[f(\xi_i)+ g(\xi_i)]\delt{x_i}}}\\
+        &=\Lim{\lambda}{0}{\SumIN{f(\xi_i)\delt{x_i}}}+ \Lim{\lambda}{0}{\SumIN{g(\xi_i)\delt{x_i}}}\\
+        &=\IntAB{f(x)\dx}+\IntAB{g(x)\dx}
+    \end{align*}
+    类似的也可以证明减法的情况。
+\end{Proof}
+
+\begin{Theorem}[积分区间的可加性]
+    设函数$f(x)$在$[a,b]$（或$[b,a]$）可积，则对于任意的$c$，有
+    \begin{equation}
+        \IntAB{f(x)\dx}=\Int{a}{c}{f(x)\dx}+\Int{c}{b}{f(x)\dx}
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    假定$a<c<b$，因为$f(x)$在闭区间$[a,b]$上可积，那么$f(x)$对于$[a,b]$上任意的划分其积分和的极限都是不变的，考量其中$c$是一个分点的情况，此时有
+    \begin{equation*}
+        \sum_{[a,b]}f(\xi_i)\delt{x_i}=\sum_{[a,c]}f(\xi_i)\delt{x_i}+\sum_{[c,b]}f(\xi_i)\delt{x_i}
+    \end{equation*}
+    令$\lambda\rightarrow 0$，在等式两侧取极限
+    \begin{equation*}
+        \IntAB{f(x)\dx}=\Int{a}{c}{f(x)\dx}+\Int{c}{b}{f(x)\dx}
+    \end{equation*}
+    其余情况也可以类似的予以证明。
+\end{Proof}
+\Refx{定理}{积分区间的可加性}可以完成对定积分几何意义的第二次延拓，设曲线$y=f(x)$和直线$x=a,x=b$及$x$轴所围成的图形面积是$A$，那么
+\begin{itemize}
+    \item 如果在区间$[a,b]$上函数$f(x)$有正有负，那么若记定积分$\mathlarger{\IntAB{f(x)\dx}=A}$，则$A$表示函数$f(x)$位于$x$轴上方的面积减去函数$f(x)$位于$x$下方的面积。
+\end{itemize}
+这是因为，我们可以将区间$[a,b]$分为若干个区间，使得每个区间上都有$f(x)\geq 0$或$f(x)\leq 0$，函数$f(x)\geq 0$的区间的定积分为面积的正值，函数$f(x)\leq 0$的区间的定积分为面积的负值，根据\Refx{定理}{积分区间的可加性}可知每一区间的定积分相加即为$[a,b]$上的定积分，而另一侧则为$x$轴上方的面积正值与$x$轴下方的面积负值的和（即上减下）。
+
+由此，定积分对于一般的$f(x)$都具有了明确的几何意义（而不再要求$f(x)\geq 0$）。
+
+\begin{Theorem}[定积分的保号性]
+    设$f(x)$在$[a,b]$上满足$f(x)\geq 0$（或$f(x)\leq 0$），则
+    \begin{equation}
+        \IntAB{f(x)\dx}\geq 0\qquad\left(\IntAB{f(x)\dx}\leq 0\right)
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    以$f(x)\geq 0$的情况为例予以证明。
+
+    设$\Sum{i=1}{n}{f(\xi_i)\delt{x_i}}$是$f(x)$在$[a,b]$上的任意积分和，则由条件$f(x)\geq 0$可知
+    \begin{equation*}
+        f(\xi_i)\geq 0
+    \end{equation*}
+    显然$\delt{x_i}>0$，因此有
+    \begin{equation*}
+        \Sum{i=1}{n}{f(\xi_i)\delt{x_i}}\geq 0
+    \end{equation*}
+    那么令$\lambda\rightarrow 0$，对上式求极限
+    \begin{equation*}
+        \IntAB{f(x)\dx}\geq 0
+    \end{equation*}
+    类似的可以证明$f(x)\leq 0$的情况。
+\end{Proof}
+
+\begin{Corollary}[定积分的保序性]
+    设$f(x),g(x)$在$[a,b]$上满足$f(x)\geq g(x)$（或$f(x)\leq g(x)$），则
+    \begin{equation}
+        \IntAB{f(x)\dx}\geq\IntAB{g(x)\dx}\qquad\left(\IntAB{f(x)\dx}\leq\IntAB{g(x)\dx}\right)
+    \end{equation}
+\end{Corollary}
+\begin{Proof}
+    以$f(x)\geq g(x)$的情况为例予以证明。
+
+    构造辅助函数$\varphi(x)=f(x)-g(x)\geq 0$，根据\Refx{定理}{定积分的保号性}
+    \begin{equation*}
+        \IntAB{[f(x)-g(x)]\dx}=\IntAB{\varphi(x)\dx}\geq 0
+    \end{equation*}
+    运用\Refx{定理}{定积分的代数和性质}将左式拆开并移项
+    \begin{equation*}
+        \IntAB{f(x)\dx}\geq\IntAB{g(x)\dx}
+    \end{equation*}
+    类似的可以证明$f(x)\leq g(x)$的情况。
+\end{Proof}
+
+\begin{Corollary}[定积分的绝对值不等式]
+    设$f(x)$和$|f(x)|$均在$[a,b]$上可积，则
+    \begin{equation}
+        \left|\IntAB{f(x)\dx}\right|\leq\IntAB{|f(x)|\dx}
+    \end{equation}
+\end{Corollary}
+\begin{Proof}
+    显然对于$\forall x\in[a,b]$，总有
+    \begin{equation*}
+        -|f(x)|\leq f(x)\leq |f(x)|
+    \end{equation*}
+    根据\Refx{推论}{定积分的保序性}可得
+    \begin{equation*}
+        \IntAB{-|f(x)|\dx}\leq\IntAB{f(x)\dx}\leq \IntAB{|f(x)|\dx}
+    \end{equation*}
+    再由\Refx{定理}{定积分的数乘性质}提出负号
+    \begin{equation*}
+        -\IntAB{|f(x)|\dx}\leq\IntAB{f(x)\dx}\leq \IntAB{|f(x)|\dx}
+    \end{equation*}
+    这显然等价于
+    \begin{equation*}
+        \left|\IntAB{f(x)\dx}\right|\leq\IntAB{|f(x)|\dx}
+    \end{equation*}
+\end{Proof}
+\Refx{推论}{定积分的绝对值不等式}指出，函数定积分的绝对值总是小于等于函数绝对值的定积分，但应当注意成立的前提是$a<b$，否则后者是负值导致定理不成立，类似的在\Refx{推论}{定积分的保序性}和\Refx{定理}{定积分的保号性}中也都需要满足$a<b$。
+
+\begin{Lemma}[常数的定积分]
+    设$k$为一常数，则
+    \begin{equation}
+        \IntAB{k\dx}=k(b-a)
+    \end{equation}
+\end{Lemma}
+\begin{Proof}
+    设$f(x)=k$，对于任意的区间分法和$\xi_i$的取法，始终有$f(\xi_i)=k$，因而
+    \begin{equation*}
+        \IntAB{k\dx}=\Lim{\lambda}{0}{\Sum{i=1}{n}{k\delt{x_i}}}=k\Lim{\lambda}{0}{\Sum{i=1}{n}{\delt{x_i}}}=k\Lim{\lambda}{0}{b-a}=k(b-a)
+    \end{equation*}
+    其中$\Sum{i=1}{n}{\delt{x_i}}$即所有小区间的长度和，即为区间长度$b-a$。
+\end{Proof}
+\Refx{引理}{常数的定积分}指出，常数的定积分即为常数和区间长度的乘积。
+
+\begin{Theorem}[定积分估值定理]
+    设$f(x)$在区间$[a,b]$上满足$m_1\leq f(x)\leq m_2$，则
+    \begin{equation}
+        m_1(b-a)\leq\IntAB{f(x)\dx}\leq m_2(b-a)
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    由条件可知$m_1\leq f(x)\leq m_2$，如果我们将$m_1,m_2$均视作关于$x$的常值函数，那么
+
+    根据\Refx{推论}{定积分的保序性}
+    \begin{equation*}
+        \IntAB{m_1\dx}=\IntAB{f(x)\dx}=\IntAB{m_2\dx}
+    \end{equation*}
+    根据\Refx{引理}{常数的定积分}
+    \begin{equation*}
+        m_1(b-a)\leq\IntAB{f(x)\dx}\leq m_2(b-a)
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{定积分估值定理}的几何意义如下，曲边梯形的面积，总是介于同一底边$[a,b]$，高分别为函数在$[a,b]$上的最小值$m_1$和最大值$m_2$的两个矩形面积之间。
+
+\begin{Theorem}[定积分中值定理]
+    设$f(x)$在区间$[a,b]$上连续，则$\exists\xi\in[a,b]$，使得
+    \begin{equation}
+        \label{定积分中值定理}
+        \IntAB{f(x)\dx}=f(\xi)(b-a)
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    因为$f(x)$是闭区间$[a,b]$上的连续函数，由\Refx{定理}{闭区间上的连续函数的最值性}可知，在闭区间$[a,b]$上必定存在最小值$m_1$和最大值$m_2$，即
+    \begin{equation*}
+        m_1\leq f(x)\leq m_2
+    \end{equation*}
+    根据\Refx{定理}{定积分估值定理}可得
+    \begin{equation*}
+        m_1(b-a)\leq\IntAB{f(x)\dx}\leq m_2(b-a)
+    \end{equation*}
+    两侧同除以$b-a$得到
+    \begin{equation*}
+        m_1\leq\frac{1}{b-a}\IntAB{f(x)\dx}\leq m_2
+    \end{equation*}
+    根据\Refx{定理}{介值定理}可得
+    \begin{equation*}
+        \exists\xi\in[a,b]\quad f(\xi)=\frac{1}{b-a}\IntAB{f(x)\dx}
+    \end{equation*}
+    两侧同乘以$b-a$得到
+    \begin{equation*}
+        \exists\xi\in[a,b]\quad f(\xi)(b-a)=\IntAB{f(x)\dx}
+    \end{equation*}
+    上述基于$a>b$的情况，对于$a<b$的情况，只要将$[a,b]$换为$[b,a]$，式\ref{定积分中值定理}仍成立。
+\end{Proof}
+\Refx{定理}{定积分中值定理}中证明的关键在于介质定理的运用，其依据在于上一步我们已经证明了$\mathlarger{\frac{1}{b-a}\IntAB{f(x)\dx}}$位于最小值和最大值之间，那么定理指出这样的$\xi$是存在的。
+
+\Refx{定理}{定积分中值定理}的几何意义如下，我们总能找到这样的$\xi\in[a,b]$，使得曲边梯形的面积，与以$[a,b]$为底以$\xi$处的函数值$f(\xi)$为高的矩形面积相等。
+
+\begin{Definition}[函数的平均值]
+    设$f(x)$在$[a,b]$上可积，那么称
+    \begin{equation*}
+        \frac{1}{b-a}\IntAB{f(x)\dx}
+    \end{equation*}
+    为函数$f(x)$在闭区间$[a,b]$上的\uwave{平均值}。
+\end{Definition}
+\Refx{定义}{函数的平均值}事实上是对于有限个数的平均值的拓展。
+
+\Refx{定理}{定积分中值定理}也可以由此表述为，连续函数必定在$[a,b]$上取到其平均值。
+
+\section{微积分学基本定理}
+由\Refx{例}{抛物线的定积分}可知，即使像幂函数$y=x^2$这样形式如此简单函数的定积分，直接使用\Refx{定义}{定积分}计算也是
+困难的，本节将探讨并寻求定积分的计算方法。
+
+\subsection{积分变限函数}
+我们设函数$f(x)$在区间$[a,b]$上连续，并且设$x$为$[a,b]$上的一点。
+
+我们现在来考察$f(x)$在区间$[a,x]$上的定积分
+\begin{equation*}
+    \Int{a}{x}{f(x)\dx}
+\end{equation*}
+首先，由于$f(x)$在$[a,x]$上依旧连续，那么根据\Refx{定理}{可积的第一充分条件}，该定积分存在。在这里，$x$既表示定积分的上限，$x$又表示积分变量，由于定积分与积分变量的记法无关，因此为了明确起见，我们可以将积分变量改用$t$表示，则
+\begin{equation*}
+    \Int{a}{x}f(t)\dx
+\end{equation*}
+因此，如果上限$x$在区间$[a,b]$上任意变动，那么对于每一个取定的$x$值，定积分总有一个与之对应的值，因此这是一个定义在$[a,b]$上的函数，记作$\Phi(x)=\Int{a}{x}{f(t)\dt}$
+\begin{Definition}[积分变限函数]
+    设$f(x)$是$[a,b]$上的连续函数，而$x$为$[a,b]$上任意一点，那么
+
+    我们将以下函数称为\uwave{积分上限函数}或\uwave{变上限定积分}
+    \begin{equation*}
+        \Phi(x)=\Int{a}{x}{f(t)\dt}
+    \end{equation*}
+    我们将以下函数称为\uwave{积分下限函数}或\uwave{变下限定积分}
+    \begin{equation*}
+        \Phi(x)=\Int{x}{a}{f(t)\dt}
+    \end{equation*}
+    两者统称\uwave{积分变限函数}或\uwave{变限定积分}。
+\end{Definition}
+在\Refx{定义}{积分变限函数}中应当注意，定积分本质是值，变限定积分本质是由一系列的定积分的值构成的关于自变量的函数，两者的属性是完全不同的。

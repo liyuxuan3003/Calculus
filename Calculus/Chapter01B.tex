@@ -815,7 +815,7 @@
 \begin{Definition}[$k$阶无穷小]
     设$\alpha,\beta$都是自变量在同一变化过程中的无穷小，若
     \begin{equation*}
-        \lim\frac{\alpha}{\beta^k}=1
+        \lim\frac{\alpha}{\beta^k}=c
     \end{equation*}
     则称$\alpha$是$\beta$的\uwave{$k$阶无穷小}。
 
@@ -848,9 +848,10 @@
     证明$x\rightarrow 0$时有$1-\cos x\sim \dfrac{1}{2}x^2$，即$1-\cos x$是$x$在$x\rightarrow 0$时的二阶无穷小。
 \end{Example}
 \begin{Proof}
+    运用倍角公式$\cos 2\alpha=1-\sin^2 \alpha$
     \begin{equation*}
         \Lim{x}{0}{\frac{1-\cos x}{x^2}}=
-        \Lim{x}{0}{\frac{\sin^2\frac{x}{2}}{x^2}}=
+        \Lim{x}{0}{\frac{2\sin^2\frac{x}{2}}{x^2}}=
         \Lim{x}{0}{\frac{1}{2}\cdot\frac{\sin^2\frac{x}{2}}{\left(\frac{x}{2}\right)^2}}=
         \frac{1}{2}
     \end{equation*}

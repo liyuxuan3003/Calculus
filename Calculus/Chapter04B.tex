@@ -1,0 +1,459 @@
+\section{分部积分法}
+换元积分法源于对复合函数导数法则的运用，分部积分法则源于对函数乘积的导数法则的运用，分部积分法也是一个重要且非常基本的积分方法。
+
+\begin{Theorem}[分部积分法]
+    设$f(x)$具有导函数，而$g(x)$具有原函数$G(x)$，则
+    \begin{equation}
+        \label{分部积分法}
+        \intdx{f(x)\cdot g(x)}=f(x)\cdot G(x)-\intdx{f'(x)\cdot G(x)}
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    由于$g(x)$具有原函数$G(x)$，因此$G(x)$具有导数$g(x)$，而设$f(x)$的导数是$f'(x)$
+    
+    根据\Refx{定理}{导数的四则运算法则}
+    \begin{align*}
+        &[f(x)\cdot G(x)]'=f'(x)\cdot G(x)+f(x)\cdot G'(x)\\
+        &[f(x)\cdot G(x)]'=f'(x)\cdot G(x)+f(x)\cdot g(x)
+    \end{align*}
+    移项可得
+    \begin{equation*}
+        f(x)\cdot g(x)=[f(x)\cdot G(x)]'-f(x)\cdot G(x)
+    \end{equation*}
+    因而
+    \begin{equation*}
+        \intdx{f(x)\cdot g(x)}=\intdx{[f(x)\cdot G(x)]'}-\intdx{f'(x)\cdot G(x)}
+    \end{equation*}
+    由于求导数和求原函数互为逆运算
+    \begin{equation*}
+        \intdx{f(x)\cdot g(x)}=f(x)\cdot G(x)-\intdx{f'(x)\cdot G(x)}
+    \end{equation*}
+    由于此时等式右侧还包含积分项，因此不需要添加任意常数$C$
+\end{Proof}
+如果两个函数的乘积的不定积分难以求出，但是一个函数的导函数和另一个函数的原函数的乘积的不定积分容易求出，那么可以运用\Refx{定理}{分部积分法}解出。
+
+下面我们通过一些例子来理解\Refx{定理}{分部积分法}的运用。
+
+\begin{Example}[幂函数和三角函数的积]
+    证明不定积分
+    \begin{equation*}
+        \intdx{x\sin x}=-x\cos x+\sin x+C
+    \end{equation*}
+\end{Example}
+\begin{Proof}
+    取$f(x)=x, f'(x)=1$，而$g(x)=\sin x, G(x)=-\cos x$
+
+    根据\Refx{定理}{分部积分法}
+    \begin{align*}
+        \intdx{x\sin x}
+        &=-x\cos x-\intdx{-\cos x}\\
+        &=-x\cos x+\intdx{\cos x}\\
+        &=-x\cos x+\sin x+C
+    \end{align*}
+\end{Proof}
+
+\begin{Example}[幂函数和指数函数的积]
+    证明不定积分
+    \begin{equation*}
+        \intdx{xe^x}=xe^x-e^x+C
+    \end{equation*}
+\end{Example}
+\begin{Proof}
+    取$f(x)=x, f'(x)=1$，而$g(x)=e^x, G(x)=e^x$
+
+    根据\Refx{定理}{分部积分法}
+    \begin{align*}
+        \intdx{xe^x}
+        &=xe^x-\intdx{e^x}\\
+        &=xe^x-e^x+C
+    \end{align*}
+\end{Proof}
+在上面两个例子中，如果我们将正比例函数$x$更换为幂函数$x^n$，只需要迭代的使用$n$次\Refx{定理}{分部积分法}，随着反复求导逐次降低幂函数的次数即可，例如
+\begin{equation*}
+    \intdx{x^2e^x}=x^2e^x-\intdx{xe^x}
+\end{equation*}
+一般的说，幂函数和三角函数及指数函数的乘积，都可以使用换元积分法求解
+\begin{itemize}
+    \item 将幂函数视作$f(x)$（求导函数）
+    \item 将三角函数和指数函数视作$g(x)$（求原函数）
+\end{itemize}
+这是因为，幂函数随着反复的求导，次数逐次下降最终由$(x)'=1$消失，三角函数和指数函数随着反复的积分，前者是一个循环序列，后者保持不变，不会让事情变得更加复杂，最后化归至单独的三角函数或指数函数的积分，从而最终得出结论。
+
+\begin{Example}[幂函数和对数函数的积]
+    证明不定积分
+    \begin{equation*}
+        \intdx{x\ln x}=\frac{1}{2}x^2\ln x-\frac{1}{4}x^2+C
+    \end{equation*}    
+\end{Example}
+\begin{Proof}
+    取$f(x)=\ln x,f'(x)=\dfrac{1}{x}$，而$g(x)=x,G(x)=\dfrac{1}{2}x^2$
+
+    根据\Refx{定理}{分部积分法}
+    \begin{align*}
+        \intdx{x\ln x}
+        &=\frac{1}{2}x^2\ln x-\intdx{\frac{1}{x}\cdot\frac{1}{2}x^2}\\
+        &=\frac{1}{2}x^2\ln x-\intdx{\frac{1}{2}x}\\
+        &=\frac{1}{2}x^2\ln x-\frac{1}{4}x^2+C
+    \end{align*}
+\end{Proof}
+
+\begin{Example}[幂函数和反三角函数的积]
+    证明不定积分
+    \begin{equation*}
+        \intdx{x\arctan x}=\frac{1}{2}(x^2+1)\arctan x-\frac{1}{2}x+C
+    \end{equation*}   
+\end{Example}
+\begin{Proof}
+    取$f(x)=\arctan x,f'(x)=\dfrac{1}{1+x^2}$，而$g(x)=x,G(x)=\dfrac{1}{2}x^2$
+    \begin{align*}
+        \intdx{x\arctan x}
+        &=\frac{1}{2}x^2\arctan x-\intdx{\frac{1}{2}x^2\cdot\frac{1}{1+x^2}}\\
+        &=\frac{1}{2}x^2\arctan x-\frac{1}{2}\intdx{\frac{x^2}{1+x^2}}\\
+        &=\frac{1}{2}x^2\arctan x-\frac{1}{2}\intdx{\left(1-\frac{1}{1+x^2}\right)}\\
+        &=\frac{1}{2}x^2\arctan x-\frac{1}{2}x+\frac{1}{2}\arctan x+C\\
+        &=\frac{1}{2}(x^2+1)\arctan x-\frac{1}{2}x+C
+    \end{align*}
+\end{Proof}
+一般的说，幂函数和对数函数及反三角函数的乘积，都可以使用换元积分法求解
+\begin{itemize}
+    \item 将幂函数视作$g(x)$（求原函数）
+    \item 将对数函数和反三角函数视作$f(x)$（求导函数）
+\end{itemize}
+这是因为，幂函数在积分后虽然次数会上升，但是对数函数和反三角函数经过求导，均会变为多项式的比，而多项式的分式的积分通常是较为容易进行的，上述的幂函数均以$x$为例，但事实上此处若改为$x^n$只会改变最后的多项式的次数，也可以类似的求出积分。
+
+\begin{Corollary}[分部积分法的推论]
+    设$f(x)$具有导函数，则
+    \begin{equation}
+        \intdx{f(x)}=xf(x)-\intdx{xf'(x)}
+    \end{equation}
+\end{Corollary}
+\begin{Proof}
+    在\Refx{定理}{分部积分法}中令$g(x)=1$即可得到。
+\end{Proof}
+如果某一个函数的不定积分难以求出，但是其导函数和$x$的乘积的不定积分容易求出，那么可以运用\Refx{定理}{分部积分法}解出，下面我们将用这一推论证明反三角函数和对数函数的不定积分，因为它们的导数均是多项式的分数，是较容易积分的。
+
+\begin{Example}[反正弦函数的不定积分]
+    求不定积分$\mathlarger{\arcsin x}$
+\end{Example}
+\begin{Solution}
+    根据\Refx{推论}{分部积分法的推论}和\Refx{定理}{第一类换元法}
+    \begin{align*}
+        \intdx{\arcsin x}
+        &=x\arcsin x-\intdx{\frac{x}{\sqrt{1-x^2}}}\\
+        &=x\arcsin x-\frac{1}{2}\intd{\frac{1}{\sqrt{1-x^2}}}{(1-x^2)}\\
+        &=x\arcsin x+\sqrt{1-x^2}+C
+    \end{align*}
+    因而有
+    \begin{equation}
+        \intdx{\arcsin x}=x\arcsin x+\sqrt{1-x^2}+C
+    \end{equation}
+    类似有
+    \begin{equation}
+        \intdx{\arccos x}=x\arccos x-\sqrt{1-x^2}+C
+    \end{equation}
+\end{Solution}
+
+\begin{Example}[反正切函数的不定积分]
+    求不定积分$\mathlarger{\arctan x}$
+\end{Example}
+\begin{Solution}
+    根据\Refx{推论}{分部积分法的推论}
+    \begin{align*}
+        \intdx{\arctan x}
+        &=x\arctan x-\intdx{\frac{x}{1+x^2}}\\
+        &=x\arctan x-\frac{1}{2}\intd{\frac{1}{1+x^2}}{(1+x^2)}\\
+        &=x\arctan x-\frac{1}{2}\ln(1+x^2)+C
+    \end{align*}
+    因而有
+    \begin{equation}
+        \intdx{\arctan x}=x\arctan x-\frac{1}{2}\ln(1+x^2)+C
+    \end{equation}
+    类似有
+    \begin{equation}
+        \intdx{\arccot x}=x\arccot x+\frac{1}{2}\ln(1+x^2)+C
+    \end{equation}
+\end{Solution}
+
+\begin{Example}[对数函数的不定积分]
+    求不定积分$\ln x$
+\end{Example}
+\begin{Solution}
+    根据\Refx{推论}{分部积分法的推论}
+    \begin{align*}
+        \intdx{\ln x}
+        &=x\ln x-\intdx{x\frac{1}{x}}\\
+        &=x\ln x-x+C
+    \end{align*}
+    因而有
+    \begin{equation}
+        \intdx{\ln x}=x\ln x-x+C
+    \end{equation}
+\end{Solution}
+此外，\Refx{定理}{分部积分法}的一个重要应用就是证明以下的积分递推公式。
+
+\begin{Lemma}[类反正切型积分递推公式]
+    设$\mathlarger{I_n=\intdx{\frac{1}{(x^2+a^2)^n}}}$，其中$n\in\sz^{+}$，$a\neq 0$，证明
+    \begin{equation}
+        I_{n+1}=\frac{1}{2na^2}\left[\frac{x}{(x^2+a^2)^{n}+(2n-1)I_{n}}\right]
+    \end{equation}
+\end{Lemma}
+\begin{Proof}
+    关注到
+    \begin{equation*}
+        \left[\frac{1}{(x^2+a^2)^n}\right]'=\left[(x^2+a^2)^{-n}\right]'=-n(x^2+a^2)^{-n+1}\cdot 2x=\frac{-2nx}{(x^2+a^2)}
+    \end{equation*}
+    运用\Refx{推论}{分部积分法的推论}
+    \begin{align*}
+        I_n
+        &=\frac{x}{(x^2+a^2)^n}-\intdx{x\left[\frac{1}{(x^2+a^2)^n}\right]'}\\
+        &=\frac{x}{(x^2+a^2)^n}+\intdx{\frac{2nx^2}{(x^2+a^2)^{n+1}}}\\
+        &=\frac{x}{(x^2+a^2)^n}+2n\intdx{\frac{x^2}{(x^2+a^2)^{n+1}}}
+    \end{align*}
+    在分子上加减$a^2$
+    \begin{align*}
+        I_n
+        &=\frac{x}{(x^2+a^2)^n}+2n\intdx{\frac{x^2+a^2-a^2}{(x^2+a^2)^{n+1}}}\\
+        &=\frac{x}{(x^2+a^2)^n}+2n\intdx{\frac{x^2+a^2}{(x^2+a^2)^{n+1}}}-2n\intdx{\frac{a^2}{(x^2+a^2)^{n+1}}}\\
+        &=\frac{x}{(x^2+a^2)^n}+2n\intdx{\frac{1}{(x^2+a^2)^{n}}}-2na^2\intdx{\frac{1}{(x^2+a^2)^{n+1}}}
+    \end{align*}
+    即
+    \begin{equation*}
+        I_n=\frac{x}{(x^2+a^2)^n}+2nI_n-2na^2I_{n+1}
+    \end{equation*}
+    或
+    \begin{equation*}
+        I_{n+1}=\frac{1}{2na^2}\cdot\left[\frac{x}{(x^2+a^2)^n}+(2n-1)I_n\right]
+    \end{equation*}
+    因此引理得证。
+\end{Proof}
+\Refx{引理}{类反正切型积分递推公式}将稍后被用于证明一类最简分式的不定积分。
+
+\Refx{引理}{类反正切型积分递推公式}指出，形如$\dfrac{1}{(x^2+a^2)^n}$的不定积分都是可以求出的，这是因为求$I_n=\dfrac{1}{(x^2+a^2)^n}$的不定积分的问题可以通过递推化至求$I_1=\dfrac{1}{x^2+a^2}$的不定积分，而由\Refx{例}{类反正切型二次式}可知，后者具有已知的原函数$\dfrac{1}{a}\arctan\dfrac{x}{a}$
+
+\subsection{分部积分公式}
+通过分部积分法，我们也得到了许多重要的积分结论，整理为下表
+\begin{table}[H]
+    \newcommand{\tableintl}[3]{\tspc$\mathlarger{f(x)=#2}$&$\mathlarger{F(x)=#3+C}$&#1\\}
+    \newcommand{\tableint}[3]{$\mathlarger{f(x)=#2}$&$\mathlarger{F(x)=#3+C}$&#1\\}
+    \newcommand{\mrpr}[2][1]{\multirow{#1}{*}{\Refx{例}{#2}}}
+    \small
+    \label{表:分部积分公式}
+    \caption{分部积分公式}
+    \begin{center}
+        \begin{tabular}{lll}
+            \hline
+            函数&原函数&证明\\ \hline
+            \tableint{\mrpr{对数函数的不定积分}}{\ln x}{x\ln x-x}
+            \tableintl{\mrpr[2]{反正弦函数的不定积分}}{\arcsin x}{x\arcsin x+\sqrt{1-x^2}}
+            \tableintl{}{\arccos x}{x\arccos x-\sqrt{1-x^2}}
+            \tableintl{\mrpr[2]{反正切函数的不定积分}}{\arctan x}{x\arctan x-\frac{1}{2}\ln(1+x^2)}
+            \tableintl{}{\arccot x}{x\arccot x+\frac{1}{2}\ln(1+x^2)}
+            \hline
+        \end{tabular}
+    \end{center}
+\end{table}
+由此，六类基本初等函数的不定积分均被求出了。
+
+\section{有理函数的积分}
+那么，一个函数具备什么条件能保证它的原函数一定存在，现给出一个充分条件。
+
+\begin{Theorem}[原函数存在定理]
+    如果函数$f(x)$在区间$I$上连续，那么原函数$F(x)$存在。
+\end{Theorem}
+\begin{Proof}
+    证明将在下一章给出。
+\end{Proof}
+
+\Refx{定理}{原函数存在定理}指出，连续函数的原函数都是存在的，而由第一章的讨论我们知道，所有初等函数都是连续的，因此初等函数的原函数都是存在的。
+
+然而对于某些初等函数（有时表达式并不复杂），其原函数不一定能用初等函数表达，例如
+\begin{equation*}
+    \intdx{\frac{\sin x}{x}}=Si(x)+C\qquad\intdx{\frac{e^x}{x}}=Ei(x)+C
+\end{equation*}
+其中的$Si(x)$和$Ei(x)$都是直接由该积分式定义的非初等函数，通常我们说这些函数是“积不出来”的，不过应当注意，虽然我们无法写出其原函数，但是其原函数是客观存在。
+
+不过对于一些特殊类型的初等函数，其原函数总是可以用初等函数表达的。
+
+\subsection{有理函数的不定积分}
+\begin{Definition}[有理函数]
+    \uwave{有理函数}或\uwave{有理分式}指的是形如下式的函数
+    \begin{equation*}
+        R(x)=\frac{P(x)}{Q(x)}=\frac{a_0x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_n}{b_0x^m+b_1x^{m-1}+b_2x^{m-2}+\cdots+b_n}
+    \end{equation*}
+    其中$m,n\in\sz^{+}$，且有$a_0,a_1,\cdots,a_n\in\sr$和$b_0,b_1,\cdots,b_n\in\sr$，同时$a_0,b_0\neq 0$
+
+    当$n<m$时，即分子的次数小于分母时，称为\uwave{真分式}。
+
+    当$n>m$时，即分子的次数大于分母时，称为\uwave{假分式}。
+\end{Definition}
+
+利用多项式除法，可以将任意的假分数化为多项式和真分式的和，例如
+\begin{equation*}
+    \frac{x^4+3x}{x^2+2x+1}=x^2-2x+3-\frac{x+3}{x^2+2x+1}
+\end{equation*}
+其中多项式的不定积分是简单的，因此只需要考虑有理真分式的不定积分。
+
+\begin{Theorem}[有理真分式的分解式]
+    设给定的有理真分式
+    \begin{equation*}
+        \frac{P(x)}{Q(x)}
+    \end{equation*}
+    其中分母可以表达为一系列的\uwave{一次因式}以及\uwave{二次质因式}的乘幂积
+    \begin{equation}
+        \label{多项式的分解式}
+        Q(x)=b_0\cdot\left[(x-a_1)^{\lambda_1}\cdots(x-a_s)^{\lambda_s}\cdot(x^2+p_1x+q_1)^{\mu_1}\cdots(x^2+p_tx+q_t)^{\mu_t}\right]
+    \end{equation}
+    其中$\lambda_1,\cdots,\lambda_s\in\sz^{+}$及$\mu_1,\cdots,\mu_t\in\sz^{+}$，而所谓二次质因式，即为在实数范围内不可因式分解的二次因式，因而对于$\forall j\in\{1,2,\cdots,t\}$，均有$p_j^2-4q_j<0$
+
+    所求有理真分式，可以表达为一系列\uwave{最简分式}之和。
+
+    对于每一形如$(x-a)^{\lambda}$的因式，其将对应$\lambda$个最简分式的和
+    \begin{equation}
+        \label{一次因式对应的最简分式}
+        \frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\frac{A_3}{(x-a)^3}+\cdots+\frac{A_{\lambda}}{(x-a)^{\lambda}}
+    \end{equation}
+    对于每一形如$(x+px+q)^{\mu}$的因式，其将对应$\mu$个最简分式的和
+    \begin{equation}
+        \label{二次质因式对应的最简分式}
+        \frac{B_1x+C_1}{x^2+px+q}+\frac{B_2x+C_2}{(x^2+px+q)^2}+\frac{B_3x+C_3}{(x^2+px+q)^3}+\cdots+\frac{B_{\mu}x+C_{\mu}}{(x^2+px+q)^{\mu}}
+    \end{equation}
+\end{Theorem}
+将每一因式对应的若干最简分式的和，再全部加和，即为所求的有理真分式。
+\begin{Proof}
+    这一定理在代数学中有严格证明，此处不予证明。
+\end{Proof}
+\Refx{定理}{有理真分式的分解式}中的式\ref{多项式的分解式}，之所以不能仅用一次因式表达，是因为高次多项式同时具有实数根和虚数根，实数根用一次因式表达，虚数根则需要用二次质因式表达，而$\Delta<0$的二次方程的解可以覆盖所有的虚数，因此不需要更高次的因式参与表达。
+
+\Refx{定理}{有理真分式的分解式}并没有指出如何将分母上的多项式分解为形如\ref{多项式的分解式}的式子，事实上对于一般的多项式，我们是很难将其因式分解的，例如$x^3+1$和$x^4+1$，尽管如此，我们仍要相信其分解式是客观存在的，事实上$x^3+1$和$x^4+1$的分解式是
+\begin{equation*}
+    x^3+1=(x+1)\cdot(x^2-x+1)\qquad x^4+1=(x^2+\sqrt{2}x+1)\cdot(x^2-\sqrt{2}x+1)
+\end{equation*}
+由于因式分解的困难性，题目中涉及到的多项式通常已经被因式分解了。
+
+\Refx{定理}{有理真分式的分解式}中的式\ref{一次因式对应的最简分式}和\ref{二次质因式对应的最简分式}指出，有理真分式在分解后，总是可以表达为以下四类分式的和（这样的分式被称为最简分式，这就是最简分式概念的来源）
+\begin{enumerate}
+    \item $\dfrac{A}{(x-a)}$
+    \item $\dfrac{A}{(x-a)^k}$
+    \item $\dfrac{Ax+B}{(x^2+px+q)}$
+    \item $\dfrac{Ax+B}{(x^2+px+q)^k}$
+\end{enumerate}
+其中$A,B,p,q$为实常数，且$p^2-4q<0$，同时$k\geq 2$为整数。
+
+由于有理真分式总是可以表达为以上四类最简分式的和，因此只要我们可以找到四类最简分式的不定积分，那么任何一般的有理真分式的不定积分都会变得可以求解。
+
+第1和第2类的最简分式的不定积分容易求出
+\begin{equation}
+    \label{第一类最简分式的不定积分}
+    \intdx{\frac{A}{(x-a)}}=A\intd{\frac{1}{x-a}}{(x-a)}=A\cdot\ln|x-a|
+\end{equation}
+\begin{equation}
+    \label{第二类最简分式的不定积分}
+    \intdx{\frac{A}{(x-a)^k}}=A\intd{\frac{1}{(x-a)^k}}{(x-a)}=A\cdot\frac{1}{1-k}(x-a)^{1-k}
+\end{equation}
+
+第3类最简分式的不定积分推导如下（分子加减$\frac{Ap}{2}$）
+\begin{align*}
+    \intdx{\frac{Ax+B}{(x^2+px+q)}}
+    &=\intdx{\frac{\dfrac{A}{2}(2x+p)+B-\dfrac{Ap}{2}}{x^2+px+q}}\\[3mm]
+    &=\frac{A}{2}\intdx{\frac{2x+p}{x^2+px+q}}+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{x^2+px+q}}\\[3mm]
+    &=\frac{A}{2}\intd{\frac{1}{x^2+px+q}}{(x^2+px+q)}+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{x^2+px+q}}\\[3mm]
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{\left(x+\dfrac{p}{2}\right)^2+q-\dfrac{p^2}{4}}}
+\end{align*}
+我们令$t=x+\dfrac{p}{2}$换元，同时令$a^2=q-\dfrac{p^2}{4}$简化常数表达，则
+\begin{align*}
+    \intdx{\frac{Ax+B}{(x^2+px+q)}}
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{t^2+a^2}}{\left(t-\dfrac{p}{2}\right)}\\[3mm]
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{t^2+a^2}}{t}
+\end{align*}
+即
+\begin{equation}
+    \label{第三类最简分式的不定积分}
+    \intdx{\frac{Ax+B}{(x^2+px+q)}}=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\arctan\frac{t}{a}
+\end{equation}
+第4类最简分式的不定积分推导如下（分子加减$\frac{Ap}{2}$）
+\begin{align*}
+    \label{第四类最简分式的不定积分}
+    \intdx{\frac{Ax+B}{(x^2+px+q)^k}}
+    &=\intdx{\frac{\dfrac{A}{2}(2x+p)+B-\dfrac{Ap}{2}}{(x^2+px+q)^k}}\\[3mm]
+    &=\frac{A}{2}\intdx{\frac{2x+p}{x^2+px+q}}+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{(x^2+px+q)^k}}\\[3mm]
+    &=\frac{A}{2}\intd{\frac{1}{x^2+px+q}}{(x^2+px+q)}+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{(x^2+px+q)^k}}\\[3mm]
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{\left[\left(x+\dfrac{p}{2}\right)^2+q-\dfrac{p^2}{4}\right]^k}}
+\end{align*}
+我们令$t=x+\dfrac{p}{2}$换元，同时令$a^2=q-\dfrac{p^2}{4}$简化常数表达，则
+\begin{align*}
+    \intdx{\frac{Ax+B}{(x^2+px+q)^k}}
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{(t^2+a^2)^k}}{\left(t-\dfrac{p}{2}\right)}\\[3mm]
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{(t^2+a^2)^k}}{t}
+\end{align*}
+即
+\begin{equation}
+    \intdx{\frac{Ax+B}{(x^2+px+q)^k}}=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{(t^2+a^2)^k}}{t}
+\end{equation}
+上式中的不定积分可以由\Refx{引理}{类反正切型积分递推式}求出。
+
+第3类最简分式和第4类最简分式的不定积分证明实际上非常相似，均以分子加减$\dfrac{Ap}{2}$起始，唯一的差别在于经过自变量和常数换元后的积分项分别为
+\begin{equation*}
+    \intd{\frac{1}{t^2+a^2}}{t}\qquad\intd{\frac{1}{(t^2+a^2)^k}}{t}
+\end{equation*}
+第3类最简分式对应的积分项具有已知的原函数，第4类最简分式对应的积分项则需要通过递推方式求解，因此予以保留，由于递推是有限次的，因此其不定积分仍然是可以求出。
+
+根据以上讨论，以及有理假分式总是可以化为有理真分式和多项式的和，得出
+\begin{center}
+    一切有理函数的不定积分都是初等函数。
+\end{center}
+这是有理函数具有的一个非常好的性质。
+
+\begin{Example}[有理函数的不定积分示例]
+    求$\mathlarger{\intdx{\frac{x^2+1}{(x-1)(x+1)^2}}}$
+\end{Example}
+\begin{Solution}
+    被积函数为有理函数，分母包含$(x+1)^2$和$(x-1)$两项。
+    
+    根据\Refx{定理}{有理真分式的分解式}
+    \begin{equation*}
+        \frac{x^2+1}{(x-1)(x+1)^2}=\frac{A}{x-1}+\frac{B}{x+1}+\frac{C}{(x+1)^2}
+    \end{equation*}
+    将等式两边同乘以$(x-1)(x+1)^2$，得
+    \begin{align*}
+        &x^2+1=A(x+1)^2+B(x-1)(x+1)+C(x-1)\\
+        &x^2+1=(A+B)x^2+(2A+C)x+(A-B-C)
+    \end{align*}
+    比较两侧$x$的同次幂的系数，得到方程组
+    \begin{equation*}
+        \begin{cases}
+            A+B=1\\
+            2A+C=0\\
+            A-B-C=1
+        \end{cases}
+    \end{equation*}
+    解得$A=\dfrac{1}{2},B=\dfrac{1}{2},C=-1$，因此
+    \begin{align*}
+        \intdx{\frac{x^2+1}{(x-1)(x+1)^2}}
+        &=\intdx{\left[\frac{1}{2}\cdot\frac{1}{x-1}+\frac{1}{2}\cdot\frac{1}{x+1}+\frac{-1}{(x+1)^2}\right]}\\
+        &=\frac{1}{2}\ln|x-1|+\frac{1}{2}\ln|x+1|+\frac{1}{x+1}+C\\
+        &=\frac{1}{2}\ln|x^2-1|+\frac{1}{x+1}+C
+    \end{align*}
+\end{Solution}
+
+\subsection{三角有理函数的不定积分}
+\begin{Definition}[三角有理函数]
+    \uwave{三角有理函数}或\uwave{三角函数有理式}指的是正弦函数$\sin x$和余弦函数$\cos x$经过有限次的四则运算构成的函数，记为$R(\sin x,\cos x)$
+\end{Definition}
+\Refx{定义}{三角有理函数}中的$R(\sin x,\cos x)$和\Refx{定义}{有理函数}中的$R(x)$的意义是统一的，其中的$R$均代表将括号内的元素和常数进行有限次的四则运算得到的函数。
+
+\Refx{定义}{三角有理函数}的不定积分可以通过以下三角公式解出
+\begin{equation}
+    \label{万能公式}
+    \sin x=\dfrac{2\tan\dfrac{x}{2}}{1+\tan^2\dfrac{x}{2}}\qquad\cos x=\dfrac{1-\tan^2\dfrac{x}{2}}{1+\tan^2\dfrac{x}{2}}
+\end{equation}
+这是因为我们可以令$t=\tan\dfrac{x}{2}$，此时有$x=2\arctan t$，因而
+\begin{equation*}
+    \sin x=\frac{2t}{2+t^2}\qquad\cos x=\frac{1-t^2}{1+t^2}\qquad \dx=\frac{2}{1+t^2}\difx{t}
+\end{equation*}
+因而
+\begin{equation*}
+    \intdx{R(\sin x,\cos x)}=\intd{R\left(\frac{2t}{1+t^2},\frac{1-t^2}{1+t^2}\right)\cdot\frac{2}{1+t^2}}{t}
+\end{equation*}
+因此三角有理函数的不定积分总是可以转换为有理函数的不定积分。
+
+由于式\ref{万能公式}可以通用的解决三角有理函数的积分问题，因此被称作万能公式。

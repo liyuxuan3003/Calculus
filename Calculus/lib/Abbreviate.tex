@@ -47,6 +47,9 @@
 
 \newcommand{\dx}{\difx{x}}
 \newcommand{\dy}{\difx{y}}
+\newcommand{\du}{\difx{u}}
+\newcommand{\dv}{\difx{v}}
+\newcommand{\dt}{\difx{t}}
 
 \newcommand{\delt}[1]{\Delta #1}
 
@@ -63,3 +66,9 @@
 
 \newcommand{\intdx}[1]{\int #1\dx}
 \newcommand{\intd}[2]{\int #1\difx{#2}}
+
+\newcommand{\Sum}[3]{\sum_{#1}^{#2}#3}
+\newcommand{\SumIN}[1]{\Sum{i=1}{n}{#1}}
+
+\newcommand{\Int}[3]{\int_{#1}^{#2}#3}
+\newcommand{\IntAB}[1]{\Int{a}{b}{#1}}

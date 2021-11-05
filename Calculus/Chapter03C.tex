@@ -103,16 +103,26 @@
     不引起歧义时，符号$\wideparen{MA}$和$s$可以混用，既能表示\uwave{有向弧段}，也能表示\uwave{有向弧段的值}。
 
     显然，弧$s$与自变量$x$间存在函数关系$s=s(x)$，且$s(x)$是$x$的严格单调增加函数，尽管我们尚且无法求出$s(x)$，但我们可以求出$s'(x)$，其中弧$s$的微分$\dif s$称为\uwave{弧微分}。
+
+    当曲线是由参数方程或极坐标方程确定时，也可以类似的定义以上概念。
 \end{Definition}
 
 下面我们将给出弧长函数的导数和弧微分的计算公式。
 \begin{Theorem}[弧微分的计算公式]
     函数$y=f(x)$在区间$(a,b)$内具有导数，且导函数连续，那么，对于$\forall x\in(a,b)$，其在$x$处的弧微分$\dif s$均有以下公式
-    \begin{equation*}
+    \begin{equation}
         \label{弧微分公式}
         \dif s=\sqrt{1+(y')^2}\difx{x}
-    \end{equation*}
-    该公式称为\uwave{弧微分公式}。
+    \end{equation}
+    如果曲线由参数方程$x=\varphi(t), y=\psi(t)$确定，那么
+    \begin{equation}
+        \dif s=\sqrt{[\varphi'(t)]^2+[\psi'(t)]^2}\difx{t}
+    \end{equation}
+    如果曲线由极坐标方程$\rho=\rho(\theta)$确定，那么
+    \begin{equation}
+        \dif s=\sqrt{[\rho'(t)]^2+[\rho(t)]^2}\difx{\theta}
+    \end{equation}
+    该组公式称为\uwave{弧微分公式}。
 \end{Theorem}
 \begin{Proof}
     由条件和\Refx{定义}{弧微分}可知，对于$\forall x\in(a,b)$，其在$x$处弧微分$\dif s$是存在的。
@@ -153,6 +163,7 @@
     \begin{equation*}
         \difx{s}=\sqrt{1+(y')^2}\difx{x}
     \end{equation*}
+    对于由参数方程和极坐标方程给出的曲线，也可以类似的予以证明。
 \end{Proof}
 
 \subsection{曲率及其计算公式}
@@ -180,22 +191,33 @@
 \end{Definition}
 由\Refx{定义}{曲率}可知，\underline{所谓曲率，即为\textbf{单位弧长下切线转过的弧度}}。
 
-在\Refx{定义}{曲率}中，关注到表达式中的绝对值，这是因为在\Refx{定义}{曲率}中研究的是“弧段”，而在\Refx{定义}{弧微分}中研究的是“有向弧段”，该差异导致了曲率的非负性。
+在\Refx{定义}{曲率}中，关注到表达式中的绝对值，这是因为在\Refx{定义}{曲率}中研究的是“弧段”，而在\Refx{定义}{弧微分}中研究的是“有向弧段”，该差异导致了曲率的非负性，这样的定义也是为了贴合曲率的意义，其代表曲线的弯曲程度，并不关心曲线的弯曲方向。不过，曲率在更深层次的研究中有时也会被定义为带有正负的（因此有负曲率的说法）。
 
-对直线来说，切线与直线自身重合，当点沿直线移动时，切线倾角$\alpha$不变，即$\delt{\alpha}=0$，因此直线的曲率$K$处处为零，这和我们直觉下的“直线不弯曲”相一致。
+\begin{Example}[直线的曲率]
+    求直线的曲率。
+\end{Example}
+\begin{Solution}
+    对直线来说，切线与直线自身重合，当点沿直线移动时，切线倾角保持不变，因而切线倾角的变化量始终为零，即$\delt{\alpha}=0$，根据\Refx{定理}{曲率的计算公式}
+    \begin{equation*}
+        K=\left|\fdif{\alpha}{s}\right|=\Lim{\delt{s}}{0}{\left|\fdet{\alpha}{s}\right|}=\Lim{\delt{s}}{0}{\left|\frac{0}{\delt{s}}\right|}=0
+    \end{equation*}
+    即直线的曲率处处为零。
+\end{Solution}
 
-对圆来说，圆上的点$A$和点$B$间的切线夹角$\delt{\alpha}$显然与其圆心角$\angle AOB$，同时我们知道，对于圆心角有$\angle AOB=\dfrac{\delt{s}}{r}$成立，其中$r$为圆的半径，因而
-\begin{equation*}
-    \fdet{\alpha}{s}=\frac{\frac{\delt{s}}{r}}{\delt{s}}=\frac{1}{r}
-\end{equation*}
-故圆的曲率
-\begin{equation}
-    \label{圆的曲率}
-    K=\frac{1}{r}
-\end{equation}
-即圆的曲率处处相等，为半径的倒数，半径越小的圆曲率越大，半径越大的圆曲率越小。
+\begin{Example}[圆的曲率]
+    求圆的曲率。
+\end{Example}
+\begin{Solution}
+    对圆来说，圆的弧长等于半径和圆心角的乘积，且容易证明，圆心角和切线转过的角度是相同的，因而有$\delt{s}=r\cdot\delt{\alpha}$，根据\Refx{定理}{曲率的计算公式}
+    \begin{equation*}
+        K=\left|\fdif{\alpha}{s}\right|=\Lim{\delt{s}}{0}{\left|\fdet{\alpha}{s}\right|}=\Lim{\delt{\alpha}}{0}{\left|\frac{\delt{\alpha}}{r\cdot\delt{\alpha}}\right|}=\frac{1}{r}
+    \end{equation*}
+    即圆的曲率处处相等，且为半径的倒数。
+\end{Solution}
 
-然而根据\Refx{定义}{曲率}计算曲率较为困难，下面给出曲率的计算方法。
+直线的曲率为零，代表直线很不弯曲，这和直觉中“直线不弯曲”一致，圆的曲率为定值，且半径越大，其曲率越小，这和直觉中“圆每一处的弯曲程度是一致的”和“圆的半径很大时圆弧可以视作直线”一致。因而从曲率的观点看，直线可以认为是半径无穷大的圆。
+
+然而根据\Refx{定义}{曲率}可以计算的曲率是十分有限的，下面给出曲率的计算方法。
 \begin{Theorem}[曲率的计算公式]
     设曲线$C$是光滑的
 
@@ -204,15 +226,18 @@
         \label{曲率的计算公式函数}
         K=\frac{|y''|}{[1+(y')^2]^{\frac{3}{2}}}
     \end{equation}
-    如果曲线是由参数方程$x=\varphi(t),y=\psi(t)$确定，且$\varphi(t),\psi(t)$的二阶导数都存在，那么
+    如果曲线是由参数方程$x=\varphi(t),y=\psi(t)$确定，那么
     \begin{equation}
         \label{曲率的计算公式参数方程}
-        K=\frac{|x_t'\cdot y_t''-x_t''\cdot y_t'|}{[(x_t')^2+(y_t')^2]^{\frac{3}{2}}}
+        K=\frac{|\varphi'(t)\cdot \psi''(t)-\varphi''(t)\cdot \psi'(t)|}{\big[[\varphi'(t)]^2+[\psi'(t)]^2\big]^{\frac{3}{2}}}
+    \end{equation}
+    如果曲线是由极坐标方程$\rho=\rho(\theta)$确定，那么
+    \begin{equation}
+        \label{曲率的计算公式极坐标方程}
+        K=\frac{|\rho^2(\theta)+2\rho'(\theta)-\rho(\theta)\cdot \rho''(\theta)|}{\big[[\rho(\theta)]^2+[\rho'(\theta)]^2\big]^{\frac{3}{2}}}
     \end{equation}
 \end{Theorem}
 \begin{Proof}
-    ~
-
     如果曲线$C$由直角坐标方程$y=f(x)$确定，且$f(x)$具有二阶导数，此时$f'(x)$是连续的，根据\Refx{定义}{曲率}可知，$f(x)$是可求曲率的。
 
     根据导数的几何意义
@@ -235,32 +260,9 @@
     \begin{equation*}
         K=\left|\fdif{\alpha}{s}\right|=\frac{|y''|}{[1+(y')^2]^{\frac{3}{2}}}
     \end{equation*}
-    如果曲线$C$由参数方程确定
-    \begin{equation*}
-        \begin{cases}
-            x=\varphi(t)\\
-            y=\psi(t)
-        \end{cases}
-    \end{equation*}
-    由\Refx{定理}{参数方程确定的函数的导数}分别求出$\fdifx$和$\dfrac{\dif^2 y}{\difx{x^2}}$
-    \begin{equation*}
-        y'=\fdifx=\frac{\psi'(t)}{\varphi'(t)}\qquad y''=\dfrac{\dif^2 y}{\difx{x^2}}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}
-    \end{equation*}
-    代入上式可得
-    \begin{align*}
-        K
-        &=\frac{|y''|}{[1+(y')^2]^{\frac{3}{2}}}\\
-        &=\left|\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}\right|\cdot\left[1+\left(\frac{\psi'(t)}{\varphi'(t)}\right)^2\right]^{-\frac{3}{2}}\\
-        &=\left|\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)\right|\cdot\left[[\varphi'(t)]^2\cdot\left(1+\frac{[\psi'(t)]^2}{[\varphi'(t)]^2}\right)\right]^{-\frac{3}{2}}\\
-        &=\left|\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)\right|\cdot\left([\varphi'(t)]^2+[\psi'(t)]^2\right)^{-\frac{3}{2}}\\[3mm]
-        &=\frac{\left|\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)\right|}{\left([\varphi'(t)]^2+[\psi'(t)]^2\right)^{\frac{3}{2}}}
-    \end{align*}
-    即
-    \begin{equation*}
-        K=\frac{|x_t'\cdot y_t''-x_t''\cdot y_t'|}{[(x_t')^2+(y_t')^2]^{\frac{3}{2}}}
-    \end{equation*}
+    如果曲线$C$由参数方程确定，
+    那么我们可以由\Refx{定理}{参数方程确定的函数的导数}分别求出$y'$和$y''$，代入式\ref{曲率的计算公式函数}得到式\ref{曲率的计算公式参数方程}，如果曲线$C$由极坐标方程确定，那么可以先将极坐标方程转化为参数方程（$x=\rho(\theta)\cos\theta, y=\rho(\theta)\sin\theta$），再由式\ref{曲率的计算公式参数方程}得到式\ref{曲率的计算公式极坐标方程}。
 \end{Proof}
-在\Refx{定理}{曲率的计算公式}，容易看出式\ref{曲率的计算公式函数}实际上是式\ref{曲率的计算公式参数方程}的特殊情况。
 
 \subsection{曲率圆与曲率半径}
 \begin{Definition}[曲率半径]
@@ -271,7 +273,7 @@
         \item 曲率圆的半径称为曲线$C$在点$M$处的\uwave{曲率半径}。
     \end{itemize}
 \end{Definition}
-根据\Refx{定义}{曲率半径}，曲率圆与曲线在点$M$处具有相同的切线和曲率（式\ref{圆的曲率}），且在点$M$附近具有相同的凹向，因此实际问题中，可以使用曲率圆的在点$M$附近的一段圆弧近似代替曲线弧，使得问题简化，相较于用一小段直线近似精度更高。
+根据\Refx{定义}{曲率半径}和\Refx{例}{圆的曲率}，曲率圆与曲线在点$M$处具有相同的切线和曲率，且在点$M$附近具有相同的凹向，因此实际问题中，可以使用曲率圆的在点$M$附近的一段圆弧近似代替曲线弧，使得问题简化，相较于用一小段直线近似精度更高。
 
 根据\Refx{定义}{曲率半径}中，曲率半径$\rho$和曲率$K$互为倒数。
 
@@ -309,14 +311,11 @@
     \end{equation}
     将式\ref{曲率中心的计算公式中间式二}代入\ref{曲率中心的计算公式中间式一}，消去$x-\alpha$，得
     \begin{equation*}
-        [(y')^2+1]\cdot(y-\beta)^2=\rho^2
+        [1+(y')^2]\cdot(y-\beta)^2=\rho^2
     \end{equation*}
-    移项并代入式\ref{曲率中心的计算公式中间式零}
+    将上式移项并对$\rho^2$代入式\ref{曲率中心的计算公式中间式零}
     \begin{equation*}
-        (y-\beta)^2=\frac{\rho^2}{1+(y')^2}
-    \end{equation*}
-    \begin{equation*}
-        (y-\beta)^2=\frac{[1+(y')^2]^2}{(y'')^2}
+        (y-\beta)^2=\frac{\rho^2}{[1+(y')^2]}=\frac{[1+(y')^2]^2}{(y'')^2}
     \end{equation*}
     根据\Refx{定理}{凹凸性和二阶导数的关系}
     \begin{itemize}
