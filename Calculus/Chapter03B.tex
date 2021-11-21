@@ -214,7 +214,7 @@
             \multirow{2}{*}{$\dfrac{|x|^{n+1}}{n+1}$}\\
             \tspc$\ln(1+x)=R_n(x)+\sum\limits_{k=0}^n\dfrac{(-1)^{k-1}}{k}x^k$&&\\
             \hline
-            \multicolumn{3}{l}{\tspc$(1+x)^{\alpha}=1+\dfrac{\alpha}{1!}x+\dfrac{\alpha\cdot(\alpha-1)}{2!}+\cdots+\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+R_n(x)$}\\
+            \multicolumn{3}{l}{\tspc$(1+x)^{\alpha}=1+\dfrac{\alpha}{1!}x+\dfrac{\alpha\cdot(\alpha-1)}{2!}x^2+\cdots+\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+R_n(x)$}\\
             \multicolumn{3}{l}{\tspc$\sqrt{1+x^2}=1+\dfrac{x^2}{2}-\dfrac{x^4}{8}+\dfrac{x^6}{16}+o(x^4)$}\\
             \multicolumn{3}{l}{\tspc$\sqrt{1-x^2}=1-\dfrac{x^2}{2}-\dfrac{x^4}{8}-\dfrac{x^6}{16}+o(x^4)$}\\
             \multicolumn{3}{l}{\tspc$\dfrac{1}{1+x}=1-x+x^2-x^3+\cdots+(-1)^nx^n+R_n(x)$}\\
@@ -529,12 +529,12 @@
     \end{equation*}
     由于$f(x)$在开区间$(a,b)$内可导，因此$f(x)$在$x_0$点可导，根据\Refx{定理}{导数和单侧导数的关系}，函数$f(x)$在$_0$点的存在左导数和右导数。
 
-    因而根据\Refx{推论}{函数极限的局部保号性}
+    因而根据\Refx{推论}{函数极限的局部保序性的推论}
     \begin{equation*}
-        f'_{-}(x_0)=\LimDX{\frac{f(x_0+\delt{x})-f(x_0)}{\delt{x}}}\geq 0
+        f'_{-}(x_0)=\Lim{\delt{x}}{0^{-}}{\frac{f(x_0+\delt{x})-f(x_0)}{\delt{x}}}\geq 0
     \end{equation*}
     \begin{equation*}
-        f'_{+}(x_0)=\LimDX{\frac{f(x_0+\delt{x})-f(x_0)}{\delt{x}}}\leq 0
+        f'_{+}(x_0)=\Lim{\delt{x}}{0^{+}}{\frac{f(x_0+\delt{x})-f(x_0)}{\delt{x}}}\leq 0
     \end{equation*}
     然而\Refx{定理}{导数和单侧导数的关系}也指出，如果$f'(x_0)$存在，则
     \begin{equation*}
@@ -602,7 +602,7 @@
     \begin{equation*}
         f''(x_0)=\LimFX{\frac{f'(x)-f'(x_0)}{x-x_0}}<0
     \end{equation*}
-    根据\Refx{推论}{函数极限的局部保号性}，存在某个$\Ur(x_0,\delta)$使得当$x\in\Ur(x_0,\delta)$时有
+    根据\Refx{定理}{函数极限的局部保序性}，存在某个$\Ur(x_0,\delta)$使得当$x\in\Ur(x_0,\delta)$时有
     \begin{equation*}
         \frac{f'(x)-f'(x_0)}{x-x_0}<0
     \end{equation*}
@@ -661,9 +661,9 @@
     \end{equation*}
     即
     \begin{equation*}
-        \LimFX{f^{(n)}(x)+\frac{o[(x-x_0)]^n}{(x-x_0)^n}}=f^{(n)}(x_0)
+        \LimFX{f^{(n)}(x)\frac{o[(x-x_0)]^n}{(x-x_0)^n}}=f^{(n)}(x_0)
     \end{equation*}
-    根据\Refx{推论}{函数极限的局部保号性}：
+    根据\Refx{定理}{函数极限的局部保序性}
     \begin{itemize}
         \item 若$f^{(n)}(x_0)>0$，则$\exists\delta>0$使得$\forall x\in\Ur(x_0,\delta)$，有$\left[\dfrac{f^{(n)}(x)}{n!}+\dfrac{o[(x-x_0)^n]}{(x-x_0)^n}\right]>0$
         \item 若$f^{(n)}(x_0)<0$，则$\exists\delta>0$使得$\forall x\in\Ur(x_0,\delta)$，有$\left[\dfrac{f^{(n)}(x)}{n!}+\dfrac{o[(x-x_0)^n]}{(x-x_0)^n}\right]<0$

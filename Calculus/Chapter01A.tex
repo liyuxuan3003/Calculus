@@ -360,7 +360,7 @@
 
 使用\uwave{单调函数}统称为单调增加和单调递减函数。
 
-如果$D$是区间，则称$D$为$f(x)$的\uwave{单调区间}。
+如果$I$是区间，则称$I$为$f(x)$的\uwave{单调区间}。
 
 \subsubsection{奇偶函数}
 \begin{Definition}[奇函数]
@@ -383,7 +383,7 @@
 
 \subsubsection{周期函数}
 \begin{Definition}[周期函数]
-    若$f$是定义在$D$上的函数，若$\exists l>0$，对$\forall x\in A$，有$x\pm l\in A$，且
+    若$f$是定义在$D$上的函数，若$\exists l>0$，对$\forall x\in D$，有$x\pm l\in D$，且
     \begin{equation*}
         f(x\pm l)=f(x)
     \end{equation*}
@@ -511,7 +511,7 @@
     由基本初等函数经过\textbf{有限次}的\textbf{四则运算}或\textbf{复合运算}所得的的且\textbf{可以用一个式子表示}的函数，称为\uwave{初等函数}，否则为\uwave{非初等函数}。
 \end{Definition}
 
-例如狄利克雷函数$D(x)$，绝对值函数$|x|$，取值函数$[x]$，均是非初等函数。
+例如狄利克雷函数$D(x)$，符号函数$\sgn x$，取值函数$[x]$，均是非初等函数。
 
 \subsubsection{双曲函数}
 
@@ -600,7 +600,7 @@
     将从必要性和充分性两方面分别证明。
     \begin{description}
         \item[必要性] 由于$|a-b|=0$，显然满足$|a-b|<\varepsilon$。
-        \item[充分性] 假设$a\neq b$，则当$\varepsilon=\dfrac{|a-b|}{2}$时，有$|a-b|>\varepsilon$，矛盾，故$a=b$。
+        \item[充分性] 假设$a\neq b$，则当$\varepsilon=\dfrac{|a-b|}{2}$时，有$|a-b|=2\varepsilon>\varepsilon$，矛盾，故$a=b$。
     \end{description}
 \end{Proof}
 
@@ -628,11 +628,11 @@
 \end{Proof}
 
 \begin{Definition}[有界数列]
-    若$\exists M>0$，$\forall n\in\sn$，均有$|a_n|\leq M$，则为有界数列。
+    若$\exists M>0$，$\forall n\in\sn$，均有$|a_n|\leq M$，则$\cub{a_n}$为有界数列。
 \end{Definition}
 
 \begin{Theorem}[收敛数列的有界性]
-    若数列$\cub{a_n}$收敛，则数列$a_n$有界。
+    若数列$\cub{a_n}$收敛，则数列$\cub{a_n}$有界。
 \end{Theorem}
 \begin{Proof}
     设$\Lim{n}{\infty}{a_n}=a$，根据\Refx{定义}{数列极限}
@@ -657,7 +657,9 @@
 
 需要注意，数列有界仅是数列收敛的必要条件，不是充分条件，即有界数列不一定收敛，最为典型的例子是数列$a_n=(-1)^n$，它的项分布于$[-1,1]$之间，是有界数列，但它是发散的。
 \begin{Theorem}[收敛数列的保序性]
-    若$\Lim{n}{\infty}{a_n}=a$与$\Lim{n}{\infty}{b_n}=b$，且$a<b$，则$\exists N\in\sn$，$\forall n>N$，有$a_n<b_n$。即在某一项之后，两个数列项的大小关系，和数列极限的关系相同。
+    若$\Lim{n}{\infty}{a_n}=a$，且$\Lim{n}{\infty}{b_n}=b$
+
+    那么，如果$a<b$，则$\exists N\in\sn$，$\forall n>N$，有$$a_n<b_n$$
 \end{Theorem}
 \begin{Proof}
     已知$\Lim{n}{\infty}{a_n}=a$与$\Lim{n}{\infty}{b_n}=b$。
@@ -665,9 +667,9 @@
     根据\Refx{定义}{数列极限}，取定$\varepsilon=\dfrac{b-a}{2}>0$，分别有
 
     \begin{itemize}
-        \item $\forall N_1\in\sn$，$\forall n>N_1$，有$|a_n-a|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<a_n-a<\dfrac{b-a}{2}$
+        \item $\exists N_1\in\sn$，$\forall n>N_1$，有$|a_n-a|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<a_n-a<\dfrac{b-a}{2}$
         \item 取其右侧不等式，移项得$a_n<\dfrac{a+b}{2}$
-        \item $\forall N_2\in\sn$，$\forall n>N_2$，有$|b_n-b|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<b_n-b<\dfrac{b-a}{2}$
+        \item $\exists N_2\in\sn$，$\forall n>N_2$，有$|b_n-b|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<b_n-b<\dfrac{b-a}{2}$
         \item 取其左侧不等式，移项得$b_n>\dfrac{a+b}{2}$
     \end{itemize}
 
@@ -678,10 +680,10 @@
     即$a_n<b_n$在$\forall n>N$时成立。
 \end{Proof}
 
-\begin{Corollary}[收敛数列的保序性的推论1]
-    若$\Lim{n}{\infty}{a_n}=a$与$\Lim{n}{\infty}{b_n}=b$
+\begin{Corollary}[收敛数列的保序性的推论]
+    若$\Lim{n}{\infty}{a_n}=a$，且$\Lim{n}{\infty}{b_n}=b$
     
-    且$\exists N\in\sn$，$\forall n>N$，$a_n\leq b_n$，则$a\leq b$。
+    那么，如果$\exists N\in\sn$，$\forall n>N$，$a_n\leq b_n$，则$$a\leq b$$
 \end{Corollary}
 \begin{Proof}
     使用反证法，假设$a>b$，根据\Refx{定理}{收敛数列的保序性}，$\exists N_1\in\sn$（使得$N_1>N$），$\forall n>N_1$，有$a_n>b_n$，与条件中的$a_n\leq b_n$矛盾。
@@ -689,9 +691,9 @@
 
 \Refx{定理}{收敛数列的保序性}是从数列极限的大小关系，导出数列项的大小关系。
 
-\Refx{推论}{收敛数列的保序性的推论1}是从数列项的大小关系，导出数列极限的大小关系。
+\Refx{推论}{收敛数列的保序性的推论}是从数列项的大小关系，导出数列极限的大小关系。
 
-\Refx{推论}{收敛数列的保序性的推论1}中应注意，即便可以证明更强的条件$a_n<b_n$，也不能由其导出$a<b$的结论，例如两个收敛数列$\cub{-\dfrac{1}{n}}$和$\cub{\dfrac{1}{n}}$，$\forall\in\sn$，均有$-\dfrac{1}{n}<\dfrac{1}{n}$
+\Refx{推论}{收敛数列的保序性的推论}中应注意，即便可以证明更强的条件$a_n<b_n$，也不能由其导出$a<b$的结论，例如两个收敛数列$\cub{-\dfrac{1}{n}}$和$\cub{\dfrac{1}{n}}$，$\forall\in\sn$，均有$-\dfrac{1}{n}<\dfrac{1}{n}$
 
 然而
 \begin{equation*}
@@ -699,19 +701,14 @@
 \end{equation*}
 事实上这一结果也很容易理解，因为该推论是利用反证法由其定理导出的。
 
-\begin{Corollary}[收敛数列的保序性的推论2]
-    若$\Lim{n}{\infty}{a_n}=a$，满足$a<b$（$a>b$），其中$b$为常数，且$\exists N\in\sn$，$\forall n>N$，则$a_n<b$（$a_n>b$）。
-\end{Corollary}
-\begin{Proof}
-    在\Refx{定理}{收敛数列的保序性}中，取$b_n=b$，有$\Lim{n}{\infty}{b_n}=b$。
-
-    从而，$\exists N\in\sn$，$\forall n>N$，有
-    \begin{equation*}
-        a_n<b
-    \end{equation*}
-    类似的也可以证明当$a>b$时有$a_n>b$。
-\end{Proof}
-当$b=0$时，\Refx{推论}{收敛数列的保序性的推论2}也称为\uwave{收敛数列的保号性}。
+\Refx{定理}{收敛数列的保序性}和\Refx{推论}{收敛数列的保序性的推论}在实际使用中，通常会令其中一个数列为常数，即如果$\LimS{a_n}=a$，而$k$为一常数，则有以下结论
+\begin{align*}
+    a<k\quad\Rightarrow\quad\exists N\in\sn,\forall n>N,a_n<k\\
+    a>k\quad\Rightarrow\quad\exists N\in\sn,\forall n>N,a_n>k\\
+    \exists N\in\sn,\forall n>N,a_n\leq k\quad\Rightarrow\quad a\leq k\\
+    \exists N\in\sn,\forall n>N,a_n\geq k\quad\Rightarrow\quad a\geq k
+\end{align*}
+特别的，以上结论在$k=0$时也特称为\uwave{保号性}，这是因为其指出当$n$充分大时，数列项的正负和数列极限的正负是相一致的（仍需注意条件是否取等的问题）。
 
 \begin{Theorem}[数列极限的四则运算法则]
     若$\cub{a_n}$和$\cub{b_n}$是收敛数列，则
@@ -780,7 +777,7 @@
     \begin{flushright}
         极限的减法法则得证。
     \end{flushright}
-    希望证明极限的除法法则，需首先证明极限的倒数法则，现引入附加条件$\LimS{b_n}=b\neq 0$，根据\Refx{推论}{收敛数列的保序性的推论2}，$\exists N_0\in\sn$，同时不妨取$k=\frac{|b|}{2}$，对$\forall n>N_0$，由于$|b|>k$（即当$b>0$时$b>\dfrac{b}{2}$，而当$b<0$时$b<\dfrac{b}{2}$），于是推得$|b_n|>k$。
+    希望证明极限的除法法则，需首先证明极限的倒数法则，现引入附加条件$\LimS{b_n}=b\neq 0$，那么根据\Refx{定理}{收敛数列的保序性}，不妨取常数$k=\dfrac{|b|}{2}$，则$\exists N_0\in\sn$，对于$\forall n>N_0$，由于$|b|>k$（即当$b>0$时$b>\dfrac{b}{2}$，而当$b<0$时$b<\dfrac{b}{2}$），于是推得$|b_n|>k$。
 
     进而取$N^{'}=\cmax{N_0,N_2}$，对$\forall n>N^{'}$，有
     \begin{equation*}
@@ -794,7 +791,7 @@
 
     通过乘法和倒数法则可以容易的证明除法
     \begin{equation*}
-        \LimS{\frac{a_n}{b_n}}=\LimS{a_n}\cdots\LimS{\frac{1}{b_n}}=\frac{\LimS{a_n}}{\LimS{b_n}}
+        \LimS{\frac{a_n}{b_n}}=\LimS{a_n}\cdot\LimS{\frac{1}{b_n}}=\frac{\LimS{a_n}}{\LimS{b_n}}
     \end{equation*}
     \begin{flushright}
         极限的除法法则得证。
@@ -829,7 +826,7 @@
     \end{equation*}
     取$N_0=\cmax{N_1,N_2,N}$，$\forall n>N_0$，同时有
     \begin{equation*}
-        a_n>l-\varepsilon\quad b_n>l+\varepsilon\quad a_n\leq b_n\leq c_n
+        a_n>l-\varepsilon\quad c_n>l+\varepsilon\quad a_n\leq b_n\leq c_n
     \end{equation*}
     于是，$\forall n>N_0$，有
     \begin{equation*}
@@ -843,7 +840,7 @@
     \begin{equation*}
         |b_n-l|<\varepsilon
     \end{equation*}
-    根据\Refx{引理}{相等的等价形式}
+    根据\Refx{定义}{数列极限}
     \begin{equation*}
         \LimS{b_n}=l
     \end{equation*}
@@ -875,7 +872,7 @@
 \begin{Proof}
     根据二项式定理，有
     \begin{equation*}
-        a_n=\left(1+\frac{1}{n}\right)=\Cmn^0_n\cdot 1+\Cmn^1_n\cdot\frac{1}{n}+\Cmn^2_n\cdot\frac{1}{n^2}+\cdots+\Cmn^n_n\cdot\frac{1}{n^2}
+        a_n=\left(1+\frac{1}{n}\right)^n=\Cmn^0_n\cdot 1+\Cmn^1_n\cdot\frac{1}{n}+\Cmn^2_n\cdot\frac{1}{n^2}+\cdots+\Cmn^n_n\cdot\frac{1}{n^2}
     \end{equation*}
     考量其中的一般项（事实上为第$i+1$项）
     \begin{equation*}
@@ -918,13 +915,13 @@
     由于$1-\dfrac{i}{n}<1$，$i=1,2,\cdots,n-1$，运用放缩思想
     \begin{align*}
         a_n&<1+1+\frac{1}{2!}+\frac{1}{3!}+\cdots+\frac{1}{n!}\\
-        &<1+\frac{1}{2}+\frac{1}{2^2}+\frac{1}{2^3}+\cdots+\frac{1}{2^{n-1}}\\
+        &<2+\frac{1}{2}+\frac{1}{2^2}+\frac{1}{2^3}+\cdots+\frac{1}{2^{n-1}}\\
         &=2+\frac{\frac{1}{2}\cdot\left[1-\left(\frac{1}{2}\right)^{n-1}\right]}{1-\frac{1}{2}}\\
         &=2+\frac{\frac{1}{2}-\frac{1}{2^n}}{1-\frac{1}{2}}\\
         &=3-\frac{1}{2^{n-1}}\\
         &<3
     \end{align*}
-    易知$an>0$，则有
+    易知$a_n>0$，则有
     \begin{equation*}
         \forall n\in\sn, |a_n|\leq 3
     \end{equation*}
@@ -1019,15 +1016,15 @@
         \label{收敛数列和子数列的关系的中间式}
         |a_n-a|<\varepsilon
     \end{equation}
-    因为数列$\cub{a_n}$的子数列$\cub{a_{n_k}}$的下标$n_k$关于$k$严格增加且为自然数，所以有$n_k\geq k$。而$N$为一有限值，所以必定存在$K$满足$K>N$，此时也有$n_{K}>N$成立。
+    因为数列$\cub{a_n}$的子数列$\cub{a_{n_k}}$的下标$n_k$关于$k$严格增加且为自然数，所以有$n_k\geq k$。
 
-    那么对于$\forall k>K$，有$n_k>n_{K}>N$成立，由式\ref{收敛数列和子数列的关系的中间式}得
+    那么对于$\forall k>N$，有$n_k\geq k>N$成立，由式\ref{收敛数列和子数列的关系的中间式}得
     \begin{equation*}
         |a_{n_k}-a|<\varepsilon
     \end{equation*}
     从子数列的下标$k$的角度完整表述
     \begin{equation*}
-        \forall\varepsilon>0, \exists K\in\sn, \forall k>K, \text{使得}|a_{n_k}-a|<\varepsilon
+        \forall\varepsilon>0, \exists N\in\sn, \forall k>K, \text{使得}|a_{n_k}-a|<\varepsilon
     \end{equation*}
     根据\Refx{定义}{数列极限}得
     \begin{equation*}
@@ -1038,7 +1035,7 @@
 \begin{enumerate}
     \item 最初的关注点在$n_k$上，因为需要利用式\ref{收敛数列和子数列的关系的中间式}的结论得到$|a_{n_k}-a|<\varepsilon$。
     \item 最后得出结论时的关注点在$k$上，因为子数列的下标是$k$，这是证明极限所需的。
-    \item 其中$K$发挥的作用其实相当于通常情况下的$N$的作用。
+    \item 证明的关键在于实现由显然的“$\forall n>N,n>N$”推出“$\forall k>N,n_k>N$”。
 \end{enumerate}
 
 \Refx{定理}{收敛数列和子数列的关系}有两个等价命题：

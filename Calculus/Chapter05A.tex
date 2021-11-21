@@ -165,18 +165,6 @@
 
 \Refx{例}{抛物线的定积分}也凸显了直接由定义定积分计算的困难性，即便是最为简单的幂函数$x^2$的定积分也都需要通过一系列精确的构造（包括如何划分和取点）来完成，幸运的是，我们在本章的第三节就会获得更便捷的求解定积分的方法。
 
-最后我们指出，定积分不仅能用于曲边梯形面积的计算，也可以运用于许多物理量的定义，例如，当速度$v$恒定时，位移$s=v\delt{t}$，当速度$v$变化时，我们也可以将时间划分为若干区间，在每个小区间上将速度视为定值从而进行计算，这一过程是符合定积分的定义的，因此，位移$s$可以在速度变化时定义为$s=\int_{t_1}^{t_2}v\difx{t}$。
-
-一般的，对于物理量$A,B$，如果$B$为常数时有定义
-\begin{equation*}
-    A=B\delt{x}
-\end{equation*}
-那么，当物理量$B$为函数$B(x)$时，我们可以将$A$的定义延拓为
-\begin{equation*}
-    A=\int_{x_1}^{x_2}B(x)\dx
-\end{equation*}
-这是依赖于物理量通常都是较为良态的函数，总是连续的，因此可以求定积分。
-
 \section{定积分的性质}
 为了能进一步讨论定积分的理论和计算，现给出一些关于不定积分的附加规定。
 \begin{Definition}[定积分的附加规定]
@@ -186,14 +174,14 @@
         \item 当$a>b$时，规定$\mathlarger{\int_a^bf(x)\dx=-\int_b^af(x)\dx}$
     \end{enumerate}
 \end{Definition}
-根据\Refx{定义}{定积分的附加规定}，无论$a,b$的大小关系如何，式$\mathlarger{\int_a^bf(x)\dx}$都具有意义。
+根据\Refx{定义}{定积分的附加规定}，无论$a,b$的大小关系如何，式$\mathlarger{\int_a^bf(x)\dx}$都具有意义，形象的说，\textbf{从左向右积分为正}，\textbf{从右向左积分为负}。
 
 \begin{Theorem}[定积分的数乘性质]
     设函数$f(x)$在$[a,b]$可积，则
     \begin{equation}
         \int_a^bkf(x)\dx=k\int_a^bf(x)\dx
     \end{equation}
-    该定理对$a,b$的大小关系无要求。
+    该定理对$a,b$的大小关系无要求\footnote{在后面的一系列定理中，如果标注了“该定理对$a,b$的大小关系无要求”，那么定理给出的公式对$a<b$也是成立的，只需要将定理的条件中隐式的包含$a>b$的部分，包括“区间$[a,b]$”和“区间长度$b-a$”进行修改即可。}。
 \end{Theorem}
 \begin{Proof}
     根据\Refx{定理}{函数极限的四则运算法则}
@@ -217,13 +205,14 @@
 \begin{equation*}
     \IntAB{f(x)\dx}=-A\quad(f(x)\leq 0)
 \end{equation*}
-以上讨论表明，$x$轴上方的面积对应定积分的正值，$x$轴下方的面积对应定积分的负值。
+以上讨论表明，\textbf{$x$轴上方的面积对应定积分的正值}，\textbf{$x$轴下方的面积对应定积分的负值}。
 
 \begin{Theorem}[定积分的代数和性质]
-    设函数$f(x),g(x)$在$[a,b]$（或$[b,a]$）可积，则
+    设函数$f(x),g(x)$在$[a,b]$可积，则
     \begin{equation}
         \IntAB{[f(x)\pm g(x)]\dx}=\IntAB{f(x)\dx}\pm\IntAB{g(x)\dx}
     \end{equation}
+    该定理对$a,b$的大小关系无要求。
 \end{Theorem}
 \begin{Proof}
     根据\Refx{定理}{函数极限的四则运算法则}
@@ -237,10 +226,11 @@
 \end{Proof}
 
 \begin{Theorem}[积分区间的可加性]
-    设函数$f(x)$在$[a,b]$（或$[b,a]$）可积，则对于任意的$c$，有
+    设函数$f(x)$在$[a,b]$可积，则对于任意的$c$，有
     \begin{equation}
         \IntAB{f(x)\dx}=\Int{a}{c}{f(x)\dx}+\Int{c}{b}{f(x)\dx}
     \end{equation}
+    该定理对$a,b$的大小关系无要求，同时$c$可以取$[a,b]$之外的数\footnote{此时$f(x)$应当满足在涉及到的最大的区间满足可积，即当$c<a$时在$[c,b]$可积，而当$c>b$时在$[a,c]$可积。}。
 \end{Theorem}
 \begin{Proof}
     假定$a<c<b$，因为$f(x)$在闭区间$[a,b]$上可积，那么$f(x)$对于$[a,b]$上任意的划分其积分和的极限都是不变的，考量其中$c$是一个分点的情况，此时有
@@ -257,15 +247,16 @@
 \begin{itemize}
     \item 如果在区间$[a,b]$上函数$f(x)$有正有负，那么若记定积分$\mathlarger{\IntAB{f(x)\dx}=A}$，则$A$表示函数$f(x)$位于$x$轴上方的面积减去函数$f(x)$位于$x$下方的面积。
 \end{itemize}
-这是因为，我们可以将区间$[a,b]$分为若干个区间，使得每个区间上都有$f(x)\geq 0$或$f(x)\leq 0$，函数$f(x)\geq 0$的区间的定积分为面积的正值，函数$f(x)\leq 0$的区间的定积分为面积的负值，根据\Refx{定理}{积分区间的可加性}可知每一区间的定积分相加即为$[a,b]$上的定积分，而另一侧则为$x$轴上方的面积正值与$x$轴下方的面积负值的和（即上减下）。
+这是因为，我们可以将区间$[a,b]$分为若干个区间，使得每个区间上都有$f(x)\geq 0$或$f(x)\leq 0$，函数$f(x)\geq 0$的区间的定积分为面积的正值，函数$f(x)\leq 0$的区间的定积分为面积的负值，根据\Refx{定理}{积分区间的可加性}可知每一区间的定积分相加即为$[a,b]$上的定积分，而定积分的结果即为$x$轴上方的面积正值与$x$轴下方的面积负值的和（即上减下）。
 
-由此，定积分对于一般的$f(x)$都具有了明确的几何意义（而不再要求$f(x)\geq 0$）。
+通过两次延拓，定积分对一般的$f(x)$都具有了明确的几何意义，即$f(x)$\textbf{在$x$轴上的面积减去在$x$轴下的面积}，有时我们也会将这一几何意义简单的表述为\uwave{曲线下的面积}。
 
 \begin{Theorem}[定积分的保号性]
     设$f(x)$在$[a,b]$上满足$f(x)\geq 0$（或$f(x)\leq 0$），则
     \begin{equation}
         \IntAB{f(x)\dx}\geq 0\qquad\left(\IntAB{f(x)\dx}\leq 0\right)
     \end{equation}
+    该定理要求满足$a<b$的大小关系\footnote{在后面的一系列定理中，如果标注了“该定理要求满足$a<b$的大小关系”，那么定理给出的公式只对$a<b$成立，，这通常是因为其结论涉及到不等式，而$a,b$的大小关系会影响定积分的正负，从而影响不等式的方向。}。
 \end{Theorem}
 \begin{Proof}
     以$f(x)\geq 0$的情况为例予以证明。
@@ -284,12 +275,14 @@
     \end{equation*}
     类似的可以证明$f(x)\leq 0$的情况。
 \end{Proof}
+\Refx{定理}{定积分的保号性}指出，如果在一个区间上$f(x)$恒为正或恒为负，那么$f(x)$在该区间上的定积分也为正或为负，这从定积分的几何意义上容易理解。
 
 \begin{Corollary}[定积分的保序性]
     设$f(x),g(x)$在$[a,b]$上满足$f(x)\geq g(x)$（或$f(x)\leq g(x)$），则
     \begin{equation}
         \IntAB{f(x)\dx}\geq\IntAB{g(x)\dx}\qquad\left(\IntAB{f(x)\dx}\leq\IntAB{g(x)\dx}\right)
     \end{equation}
+    该定理要求满足$a<b$的大小关系。
 \end{Corollary}
 \begin{Proof}
     以$f(x)\geq g(x)$的情况为例予以证明。
@@ -304,12 +297,14 @@
     \end{equation*}
     类似的可以证明$f(x)\leq g(x)$的情况。
 \end{Proof}
+\Refx{推论}{定积分的保序性}指出，如果在一个区间上$f(x)$相较于$g(x)$总是具有更大的函数值，那么$f(x)$在该区间的定积分大于$g(x)$，这从几何上看，如果我们将$f(x)$和$g(x)$的曲线下面积打上阴影，那么我们会观察到$f(x)$的阴影完全覆盖了$g(x)$的阴影。
 
 \begin{Corollary}[定积分的绝对值不等式]
     设$f(x)$和$|f(x)|$均在$[a,b]$上可积，则
     \begin{equation}
         \left|\IntAB{f(x)\dx}\right|\leq\IntAB{|f(x)|\dx}
     \end{equation}
+    该定理要求满足$a<b$的大小关系。
 \end{Corollary}
 \begin{Proof}
     显然对于$\forall x\in[a,b]$，总有
@@ -329,13 +324,13 @@
         \left|\IntAB{f(x)\dx}\right|\leq\IntAB{|f(x)|\dx}
     \end{equation*}
 \end{Proof}
-\Refx{推论}{定积分的绝对值不等式}指出，函数定积分的绝对值总是小于等于函数绝对值的定积分，但应当注意成立的前提是$a<b$，否则后者是负值导致定理不成立，类似的在\Refx{推论}{定积分的保序性}和\Refx{定理}{定积分的保号性}中也都需要满足$a<b$。
-
+\Refx{推论}{定积分的绝对值不等式}指出，函数定积分的绝对值总是小于等于函数绝对值的定积分，这容易理解，因为定积分的本质是和式的极限，函数有正有负，对和式的贡献会相互抵消，函数的绝对值恒正，对和式的贡献总是正的，因此后者是更大的。
 \begin{Lemma}[常数的定积分]
     设$k$为一常数，则
     \begin{equation}
         \IntAB{k\dx}=k(b-a)
     \end{equation}
+    该定理对$a,b$的大小关系无要求。
 \end{Lemma}
 \begin{Proof}
     设$f(x)=k$，对于任意的区间分法和$\xi_i$的取法，始终有$f(\xi_i)=k$，因而
@@ -346,11 +341,14 @@
 \end{Proof}
 \Refx{引理}{常数的定积分}指出，常数的定积分即为常数和区间长度的乘积。
 
-\begin{Theorem}[定积分估值定理]
-    设$f(x)$在区间$[a,b]$上满足$m_1\leq f(x)\leq m_2$，则
+\Refx{引理}{常数的定积分}将直接用于以下定理的证明。
+
+\begin{Theorem}[积分估值定理]
+    设$f(x)$在$[a,b]$上可积，且满足$m_1\leq f(x)\leq m_2$，则
     \begin{equation}
         m_1(b-a)\leq\IntAB{f(x)\dx}\leq m_2(b-a)
     \end{equation}
+    该定理要求满足$a<b$的大小关系。
 \end{Theorem}
 \begin{Proof}
     由条件可知$m_1\leq f(x)\leq m_2$，如果我们将$m_1,m_2$均视作关于$x$的常值函数，那么
@@ -364,21 +362,26 @@
         m_1(b-a)\leq\IntAB{f(x)\dx}\leq m_2(b-a)
     \end{equation*}
 \end{Proof}
-\Refx{定理}{定积分估值定理}的几何意义如下，曲边梯形的面积，总是介于同一底边$[a,b]$，高分别为函数在$[a,b]$上的最小值$m_1$和最大值$m_2$的两个矩形面积之间。
+\Refx{定理}{积分估值定理}可以简述为，函数$f(x)$在某一闭区间上的定积分，总是介于该闭区间上的最小值和最大值与区间长度的乘积。
 
-\begin{Theorem}[定积分中值定理]
+\Refx{定理}{积分估值定理}的几何意义如下，曲边梯形的面积，总是介于，底边同为$[a,b]$，高分别为函数在$[a,b]$上的最小值$m_1$和最大值$m_2$的两个矩形的面积之间。
+
+\begin{Theorem}[积分中值定理的弱形式]
     设$f(x)$在区间$[a,b]$上连续，则$\exists\xi\in[a,b]$，使得
     \begin{equation}
-        \label{定积分中值定理}
+        \label{积分中值定理的弱形式}
         \IntAB{f(x)\dx}=f(\xi)(b-a)
     \end{equation}
+    该定理对$a,b$的大小关系无要求。
 \end{Theorem}
 \begin{Proof}
+    我们以$a<b$的情况为例予以论证。
+
     因为$f(x)$是闭区间$[a,b]$上的连续函数，由\Refx{定理}{闭区间上的连续函数的最值性}可知，在闭区间$[a,b]$上必定存在最小值$m_1$和最大值$m_2$，即
     \begin{equation*}
         m_1\leq f(x)\leq m_2
     \end{equation*}
-    根据\Refx{定理}{定积分估值定理}可得
+    根据\Refx{定理}{积分估值定理}可得
     \begin{equation*}
         m_1(b-a)\leq\IntAB{f(x)\dx}\leq m_2(b-a)
     \end{equation*}
@@ -386,7 +389,7 @@
     \begin{equation*}
         m_1\leq\frac{1}{b-a}\IntAB{f(x)\dx}\leq m_2
     \end{equation*}
-    根据\Refx{定理}{介值定理}可得
+    根据\Refx{定理}{介值定理}可得\footnote{这里对\Refx{定理}{介值定理}的使用可能不是非常显然，稍作说明如下，由于函数$f(x)$在区间$[a,b]$上的值域为$[m_1,m_2]$，而已经证明$\frac{1}{b-a}\IntAB{f(x)\dx}$介于这个值域上，那么一定存在$\xi\in[a,b]$使得$f(\xi)=\frac{1}{b-a}\IntAB{f(x)\dx}$成立。}
     \begin{equation*}
         \exists\xi\in[a,b]\quad f(\xi)=\frac{1}{b-a}\IntAB{f(x)\dx}
     \end{equation*}
@@ -394,11 +397,11 @@
     \begin{equation*}
         \exists\xi\in[a,b]\quad f(\xi)(b-a)=\IntAB{f(x)\dx}
     \end{equation*}
-    上述基于$a>b$的情况，对于$a<b$的情况，只要将$[a,b]$换为$[b,a]$，式\ref{定积分中值定理}仍成立。
+    因此$a<b$的情况定理成立，而对于$a>b$的情况，除了区间书写顺序的问题，主要是涉及到证明中\Refx{定理}{积分估值定理}只对$a<b$成立，但事实上可以容易的证明当$a>b$时类似有$m_2(b-a)\leq\IntAB{f(x)\dx}\leq m_1(b-a)$，从而无论$a,b$大小关系定理均成立。
 \end{Proof}
-\Refx{定理}{定积分中值定理}中证明的关键在于介质定理的运用，其依据在于上一步我们已经证明了$\mathlarger{\frac{1}{b-a}\IntAB{f(x)\dx}}$位于最小值和最大值之间，那么定理指出这样的$\xi$是存在的。
+\Refx{定理}{积分中值定理的弱形式}的几何意义如下，我们总能找到这样的$\xi\in[a,b]$，使得曲边梯形的面积，与以$[a,b]$为底以函数值$f(\xi)$为高的矩形面积相等。
 
-\Refx{定理}{定积分中值定理}的几何意义如下，我们总能找到这样的$\xi\in[a,b]$，使得曲边梯形的面积，与以$[a,b]$为底以$\xi$处的函数值$f(\xi)$为高的矩形面积相等。
+\Refx{定理}{积分中值定理的弱形式}事实上可以强化为$\exists(a,b)$，稍后将证明。
 
 \begin{Definition}[函数的平均值]
     设$f(x)$在$[a,b]$上可积，那么称
@@ -409,26 +412,28 @@
 \end{Definition}
 \Refx{定义}{函数的平均值}事实上是对于有限个数的平均值的拓展。
 
-\Refx{定理}{定积分中值定理}也可以由此表述为，连续函数必定在$[a,b]$上取到其平均值。
+\Refx{定理}{积分中值定理的弱形式}可以表述为，连续函数必定在$[a,b]$上取到其平均值\footnote{包括速度在内的许多物理量都是连续函数，我们会说“一段时间内总存在一个时刻的速度和平均速度相同”，但物理上的平均速度通常指“初速度和末速度的平均值”，而数学上的平均速度则是指“速度函数在时间段上的定积分除以时间段的长度”，虽然由\Refx{定理}{介值定理}可知两者都是正确的，但是我们仍应当注意这两种“平均值”间的概念差异。}。
 
 \section{微积分学基本定理}
 由\Refx{例}{抛物线的定积分}可知，即使像幂函数$y=x^2$这样形式如此简单函数的定积分，直接使用\Refx{定义}{定积分}计算也是
 困难的，本节将探讨并寻求定积分的计算方法。
 
 \subsection{积分变限函数}
-我们设函数$f(x)$在区间$[a,b]$上连续，并且设$x$为$[a,b]$上的一点。
+我们设函数$f(x)$在区间$[a,b]$上可积，并且设$x$为$[a,b]$上的一点。
 
 我们现在来考察$f(x)$在区间$[a,x]$上的定积分
 \begin{equation*}
     \Int{a}{x}{f(x)\dx}
 \end{equation*}
-首先，由于$f(x)$在$[a,x]$上依旧连续，那么根据\Refx{定理}{可积的第一充分条件}，该定积分存在。在这里，$x$既表示定积分的上限，$x$又表示积分变量，由于定积分与积分变量的记法无关，因此为了明确起见，我们可以将积分变量改用$t$表示，则
+首先，由于$f(x)$在区间$[a,b]$上可积，显然$f(x)$在区间$[a,b]$的任意子区间也可积，因此该定积分存在。在这里，$x$既表示定积分的上限，$x$又表示积分变量，由于定积分与积分变量的记法无关，因此为了明确起见，我们可以将积分变量改用$t$表示，则
 \begin{equation*}
     \Int{a}{x}f(t)\dx
 \end{equation*}
-因此，如果上限$x$在区间$[a,b]$上任意变动，那么对于每一个取定的$x$值，定积分总有一个与之对应的值，因此这是一个定义在$[a,b]$上的函数，记作$\Phi(x)=\Int{a}{x}{f(t)\dt}$
+因此，如果上限$x$在区间$[a,b]$上任意变动，那么对于每一个取定的$x$值，定积分总有一个与之对应的值，因此这是一个定义在$[a,b]$上的函数，记作$\Phi(x)=\Int{a}{x}{f(t)\dt}$。
+
+根据以上的讨论，这样的函数是可以存在的，给出以下定义。
 \begin{Definition}[积分变限函数]
-    设$f(x)$是$[a,b]$上的连续函数，而$x$为$[a,b]$上任意一点，那么
+    设$f(x)$是$[a,b]$上可积，而$x$为$[a,b]$上任意一点，那么
 
     我们将以下函数称为\uwave{积分上限函数}或\uwave{变上限定积分}
     \begin{equation*}
@@ -436,8 +441,263 @@
     \end{equation*}
     我们将以下函数称为\uwave{积分下限函数}或\uwave{变下限定积分}
     \begin{equation*}
-        \Phi(x)=\Int{x}{a}{f(t)\dt}
+        \Phi(x)=\Int{x}{b}{f(t)\dt}
     \end{equation*}
     两者统称\uwave{积分变限函数}或\uwave{变限定积分}。
 \end{Definition}
-在\Refx{定义}{积分变限函数}中应当注意，定积分本质是值，变限定积分本质是由一系列的定积分的值构成的关于自变量的函数，两者的属性是完全不同的。
+\Refx{定义}{积分变限函数}中应当注意，定积分本质是值，变限定积分本质是由一系列区间的定积分的值构成的关于自变量的函数，两者的属性是完全不同的。
+
+\begin{Theorem}[积分变限函数的连续性]
+    设$f(x)$在$[a,b]$可积，则积分变限函数$\Phi(x)$连续。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{定积分}，如果$f(x)$可积，则$f(x)$必定有界，设|$f(x)|< M$
+
+    设$f(x)$的积分上限函数为
+    \begin{equation*}
+        \Phi(x)=\IntAX{f(t)\dt}
+    \end{equation*}
+    则根据\Refx{定理}{积分区间的可加性}可得
+    \begin{equation*}
+        |\Phi(x+\delt{x})-\Phi(x)|
+        =\left|\Int{a}{x+\delt{x}}{f(t)\dt}-\IntAX{f(t)\dt}\right|
+        =\left|\Int{x}{x+\delt{x}}{f(t)\dt}\right|
+    \end{equation*}
+    由于$|f(x)|<M$，因此$f(x)$在区间$[a,b]$上，最大值为$M$，最小值为$-M$，若再假定$\delt{x}>0$
+
+    则根据\Refx{定理}{积分估值定理}可得
+    \begin{equation*}
+        -M\delt{x}\leq\Int{x}{x+\delt{x}}{f(t)\dt}\leq M\delt{x}
+    \end{equation*}
+    取绝对值后代换得到
+    \begin{equation*}
+        |\Phi(x+\delt{x})-\Phi(x)|\leq M\delt{x}
+    \end{equation*}
+    关注到当$\delt{x}\rightarrow 0$时，有$M\delt{x}\rightarrow 0$和$x+\delt{x}\rightarrow x$，因此$\LimDX{\Phi(x+\delt{x})}=\Phi(x)$，那么根据\Refx{定义}{连续函数}可知$\Phi(x)$在$[a,b]$连续（而$\delt{x}<0$的情况也可以类似证明）。
+
+    以上证明了积分上限函数的情况，而积分下限函数的情况可以类似证明，故定理成立。
+\end{Proof}
+
+\subsection{微积分学基本定理}
+\begin{Theorem}[微积分学基本定理]
+    如果函数$f(x)$是$[a,b]$上的连续函数，且$f(x)$的积分上限函数$\Phi(x)=\IntAX{f(t)\dt}$在$[a,b]$上可导，那么其导数$\Phi'(x)$满足
+    \begin{equation}
+        \Phi'(x)=\fdif{}{x}\IntAX{f(t)\dt}=f(x)\qquad x\in[a,b]
+    \end{equation}
+    即$f(x)$的积分上限函数在区间$[a,b]$上的导函数即为$f(x)$自身。
+\end{Theorem}
+\begin{Proof}
+    如果$x\in(a,b)$，那么当$\delt{x}$较小时总能使得$x+\delt{x}\in[a,b]$，从而
+    \begin{align*}
+        \delt{\Phi(x)}
+        &=\Phi(x+\delt{x})-\Phi(x)\\
+        &=\Int{a}{x+\delt{x}}{f(t)\dt}-\Int{a}{x}{f(t)\dt}\\
+        &=\Int{a}{x+\delt{x}}{f(t)\dt}+\Int{x}{a}{f(t)\dt}\\
+        &=\Int{x}{x+\delt{x}}{f(t)\dt}
+    \end{align*}
+    那么由\Refx{定理}{积分中值定理的弱形式}可知（假定$\delt{x}>0$）
+    \begin{equation*}
+        \exists\xi\in[x,x+\delt{x}]\qquad\delt{\Phi(x)}=\Int{x}{x+\delt{x}}{f(t)\dt}=f(\xi)\delt{x}
+    \end{equation*}
+    由于$\xi\in[x+\delt{x}]$，当$\delt{x}\rightarrow 0$时有$\xi\rightarrow x$
+    \begin{equation*}
+        \Phi'(x)=\LimDX{\frac{\delt{\Phi(x)}}{\delt{x}}}=\Lim{\xi}{x}{\frac{f(\xi)\delt{x}}{\delt{x}}}=\Lim{\xi}{x}{f(\xi)}
+    \end{equation*}
+    由定理的条件$f(x)$在$(a,b)$连续，得
+    \begin{equation*}
+        \Phi'(x)=\Lim{\xi}{x}{f(\xi)}=f(x)\qquad x\in(a,b)
+    \end{equation*}
+    如果$x=a$或$x=b$，则分别改为$\delt{x}\rightarrow 0^{+}$或$\delt{x}\rightarrow 0^{-}$，可以类似得
+    \begin{equation*}
+        \Phi_{+}'(a)=f(a)\qquad\Phi_{-}'(b)=f(b)        
+    \end{equation*}
+    综合上两式，根据\Refx{定义}{导函数}可得
+    \begin{equation*}
+        \Phi'(x)=f(x)\qquad x\in[a,b]
+    \end{equation*}
+    由此定理得证明。
+\end{Proof}
+\Refx{定理}{微积分学基本定理}指出，虽然微分学和积分学虽然在定义上完全不同源，前者来自曲线切线，后者来自曲线下面积，但两者间竟然存在非常密切的内在联系：源于微分学的导数，源于积分学的变限定积分，居然可以在叠加后相互抵消。
+
+\Refx{定理}{微积分学基本定理}的重要意义，并不是体现在证明有多么复杂，而是在于其成功的联系了看似毫无关联的微分学和积分学，就好比在两座宏伟的大楼间建立了一座天桥，或者说是大桥左右两幅在合拢时的最后一块砖。其重要的理论意义和应用价值，使其成为微积分学中最为重要的定理，因此被誉为“微积分学基本定理”。
+
+\begin{Theorem}[原函数存在定理]
+    若$f(x)$在$[a,b]$上连续，那么$f(x)$在$[a,b]$上一定存在原函数。
+
+    同时$f(x)$在区间$[a,b]$上的积分上限函数
+    \begin{equation*}
+        \Phi(x)=\IntAX{f(t)\dt}
+    \end{equation*}
+    即为$f(x)$的一个原函数。
+\end{Theorem}
+\begin{Proof}
+    由\Refx{定理}{微积分学基本定理}可以立即得到。
+\end{Proof}
+\Refx{定理}{原函数存在定理}指出，如果一个函数连续，那么它可积且存在原函数，这不禁会使得我们思考，可积和原函数存在对一般函数而言是否仍是等价的，即
+\begin{enumerate}
+    \item 如果函数$f(x)$在区间$[a,b]$可积，是否能推出函数$f(x)$在区间$[a,b]$存在原函数？
+    \item 如果函数$f(x)$在区间$[a,b]$存在原函数，是否能推出函数$f(x)$在区间$[a,b]$可积？
+\end{enumerate}
+遗憾的是，两个问题的答案都是否定的，即“可积”和“原函数存在”互为非充分非必要条件，第二个问题的反例较难找出，第一个问题可以举出反例如下。
+
+我们知道，如果一个函数在$[a,b]$可积，那么该函数在$[a,b]$存在积分上限函数，对于
+\begin{equation*}
+    f(x)=
+    \begin{cases}
+        \sin x, &x\leq 0\\
+        e^x, &x>0    
+    \end{cases}
+\end{equation*}
+可以证明其在$[-2\pi,2\pi]$的积分上限函数为
+\begin{equation*}
+    \Phi(x)=
+    \begin{cases}
+        -\cos x+1, &x\leq 0\\
+        e^x-1, &x>0
+    \end{cases}
+\end{equation*}
+这可以通过分别的求不定积分$\intdx{\sin x}=-\cos x+C_1$和$\intdx{e^x}=e^x+C_2$，并通过$x=0$处函数应当连续得出$C_1-C_2=2$，最后由$\Phi(-2\pi)=0$确定$C_1,C_2$的具体值。
+
+很显然，函数$f(x)$在$x\leq 0$和$x>0$时唯一可能的原函数分别是$\cos x+C_1$和$e^x+C_2$，而原函数需可导，而可导又需连续（只有当$C_1-C_2=2$时构成的分段函数才是在$x=0$处连续），因此上述的$\Phi(x)+C$是$f(x)$在$\sr$上唯一可能的原函数，但是
+\begin{equation*}
+    \Phi'(x)=
+    \begin{cases}
+        \sin x, &x<0\\
+        e^x, &x>0
+    \end{cases}\neq f(x)
+\end{equation*}
+关注到此处$x<0$而不是$x\leq 0$，这是因为$\Phi(x)$在$x=0$处不可导，$\Phi_{+}'(x)=1$，$\Phi_{-}'(x)=0$，左右导数不相等，故导数不存在。由于这一定义域的差异，使得$\Phi'(x)\neq f(x)$，因此$\Phi(x)+C$均不是$f(x)$的原函数，故$f(x)$在闭区间$[-2\pi,2\pi]$上可积但不存在原函数。
+
+这一讨论表明，可积与原函数存在是一组不同的概念，只不过在连续函数的限定下两者刚好都是成立的，只要稍稍放宽限定两者就不再能同时成立，例如改为有限个第一类间断点的有界函数，由\Refx{定理}{可积的第二充分条件}可知函数可积，由上面的反例可知（上述例子中的函数$f(x)$在$x=0$处是跳跃间断点，属于第一类间断点）其原函数不一定存在。
+
+这一讨论也表明\Refx{定理}{积分变限函数的连续性}是很有价值的，这一证明表明$f(x)$的积分变限函数的连续性不依赖于原函数，这在$f(x)$不存在原函数时是十分有用的。
+
+由\Refx{定理}{微积分学基本定理}和\Refx{定理}{复合函数的求导法则}可以得到一些结论
+\begin{equation}
+    \label{微积分学基本定理和复合函数求导的结论1}
+    \fdif{}{x}\Int{a}{\varphi(x)}{f(t)\dt}=f[\varphi(x)]\varphi'(x)
+\end{equation}
+\begin{equation}
+    \label{微积分学基本定理和复合函数求导的结论2}
+    \fdif{}{x}\Int{\psi(x)}{\varphi(x)}{f(t)\dt}=f[\varphi(x)]\varphi'(x)-f[\psi(x)]\psi'(x)
+\end{equation}
+
+在\Refx{定理}{微积分学基本定理}的应用时，有时关于$x$的变上限积分中的被积函数同时带有变量$t$和$x$，此时不能简单的将所有的$t$更换为$x$，我们从以下两个例子来明确这一点。
+
+\begin{Example}[微积分学基本定理的复杂应用1]
+    证明$\mathlarger{\fdif{}{x}\Int{a}{x}{(x-t)f(t)\dt}=\Int{a}{x}{f(t)\dt}}$
+\end{Example}
+\begin{Solution}
+    如果直接将$t$变为$x$，得到的结论是$(x-x)f(x)=0$，这是错误的。
+    
+    将定积分内的$x$视为常数，展开得到
+    \begin{align*}
+        \fdif{}{x}\Int{a}{x}{(x-t)f(t)\dt}
+        &=\fdif{}{x}\left[\Int{a}{x}{xf(t)\dt}-\Int{a}{x}{tf(t)\dt}\right]\\
+        &=\fdif{}{x}\left[x\Int{a}{x}{f(t)\dt}-\Int{a}{x}{tf(t)\dt}\right]\\
+        &=\Int{a}{x}{f(t)\dt}+xf(x)-xf(x)\\
+        &=\Int{a}{x}{f(t)\dt}
+    \end{align*}
+\end{Solution}
+\begin{Example}[微积分学基本定理的复杂应用2]
+    证明$\mathlarger{\fdif{}{x}\Int{a}{x}{f(x-t)\dt}=f(x-a)}$
+\end{Example}
+\begin{Solution}
+    如果直接将$t$变为$x$，得到的结论是$f(x-x)=f(0)$，这是错误的。
+    使用$u=x-t$换元，当$t=a$时$u=x-a$，当$t=x$时$u=0$
+    \begin{align*}
+        \fdif{}{x}\Int{a}{x}{f(x-t)\dt}
+        &=\fdif{}{x}\Int{x-a}{0}{f(u)\difx{(x-u)}}\\
+        &=\fdif{}{x}\Int{0}{x-a}{f(u)\difx{u}}\\
+        &=f(x-a)
+    \end{align*}
+    其中第二个等号，是因为在定积分内$x$可以视为常数，则有$\difx{(x-u)}=\difx{u}$。
+
+    其中第三个等号，是将积分上限$x-a$看作$\varphi(x)$，随后应用式\ref{微积分学基本定理和复合函数求导的结论1}得出。
+\end{Solution}
+通过以上两个例子，我们更加清晰的认识了变上限积分中的$x$与$t$的关系，我们可以称$x$具有任意性和相对固定性，$x$作为函数自变量体现其任意性，$x$作为积分上限时对于定积分中的被积变量$t$而言是一个常数（试想它逐个的取$b_1,b_2,b_3,\cdots$），体现其相对固定性。
+
+\subsection{微积分学基本公式}
+\Refx{定理}{微积分学基本定理}给出了微分学和积分学的关系，但对于我们目前最为关心的如何计算定积分的问题，尚未提供一个明确的答案，下面给出的公式将最终解决这一问题。
+
+\begin{Theorem}[微积分学基本公式]
+    如果$f(x)$是$[a,b]$上的连续函数，而$F(x)$是$f(x)$在$[a,b]$上的任意一个原函数，那么$f(x)$在$[a,b]$上的定积分
+    \begin{equation}
+        \IntAB{f(x)\dx}=F(b)-F(a)
+    \end{equation}
+    或简写为
+    \begin{equation}
+        \IntAB{f(x)\dx}=F(x)\mid_a^b
+    \end{equation}
+    该公式先后由牛顿和莱布尼兹发现，也被称为\uwave{牛顿-莱布尼兹公式}，简称为\uwave{N-L公式}。
+\end{Theorem}
+\begin{Proof}
+    由于$f(x)$是$[a,b]$上的连续函数，根据\Refx{定理}{微积分学基本定理}
+    \begin{equation*}
+        \Phi(x)=\IntAX{f(t)\dt}
+    \end{equation*}
+    且$\Phi(x)$是$f(x)$在$[a,b]$上的一个原函数。
+    
+    同时根据\Refx{定理}{原函数存在定理}，设$F(x)$是$f(x)$在$[a,b]$上的另一个原函数，那么根据\Refx{定理}{原函数的全体}，存在常数$C$使得下式成立
+    \begin{equation}
+        \label{微积分学基本公式式一}
+        F(x)=\Phi(x)+C=\IntAX{f(t)\dt}+C
+    \end{equation}
+    如果我们令$x=a$
+    \begin{equation*}
+        F(a)=C
+    \end{equation*}
+    我们将上式代回至式\ref{微积分学基本公式式一}中
+    \begin{equation*}
+        F(x)=\IntAX{f(t)\dt}+F(a)
+    \end{equation*}
+    我们再令$x=b$即可得到
+    \begin{equation*}
+        F(b)=\IntAB{f(t)\dt}+F(a)
+    \end{equation*}
+    将上式整理，同时考虑到积分变量与定积分的结果无关（将$t$换为$x$）
+    \begin{equation*}
+        \IntAB{f(x)\dx}=F(b)-F(a)
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{微积分学基本公式}指出，求解$f(x)$在$[a,b]$上的定积分的问题，可以转化为求原函数$F(x)$在$x=b$和$x=a$处的差，这为定积分提供了一般解法。
+
+\Refx{定理}{微积分学基本公式}如果用于求解\Refx{例}{抛物线的定积分}，则十分简洁
+\begin{equation*}
+    A=\Int{0}{1}{x^2}=\frac{1}{3}x^3\biggl|_0^1=\frac{1}{3}
+\end{equation*}
+
+\begin{Theorem}[积分中值定理]
+    设$f(x)$在区间$[a,b]$上连续，则$\exists\xi\in(a,b)$，使得
+    \begin{equation}
+        \label{积分中值定理}
+        \IntAB{f(x)\dx}=f(\xi)(b-a)
+    \end{equation}
+    该定理对$a,b$的大小关系无要求。
+\end{Theorem}
+\begin{Proof}
+    由于$f(x)$在区间$[a,b]$上连续，根据\Refx{定理}{微积分学基本公式}
+    \begin{equation*}
+        \IntAB{f(x)\dx}=F(b)-F(a)
+    \end{equation*}
+    由于原函数在$[a,b]$可导，因此$F(x)$在闭区间$[a,b]$连续在开区间$(a,b)$可导。
+    
+    根据\Refx{定理}{拉格朗日中值定理}可得
+    \begin{equation*}
+        \exists\xi\in(a,b)\qquad F(b)-F(a)=F'(\xi)(b-a)
+    \end{equation*}
+    由于$F'(\xi)=f(\xi)$，因此
+    \begin{equation*}
+        \exists\xi\in(a,b)\qquad \IntAB{f(x)\dx}=f(\xi)(b-a)
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{积分中值定理}在形式上是\Refx{定理}{积分中值定理的弱形式}的强化，即将变量$\xi$的区间由$[a,b]$限制到$(a,b)$，但两者的证明途经是完全不同源的
+\begin{enumerate}
+    \item 后者源自\Refx{定理}{介值定理}，其证明了$\frac{1}{b-a}\IntAB{f(x)\dx}$介于最小值和最大值间，但是介值定理只能保证$\xi$在闭区间上取到，又无法否定积分式的值不会在区间端点取到。
+    \item 前者源自\Refx{定理}{罗尔中值定理}\footnote{拉格朗日中值定理本质是罗尔中值定理的推广，罗尔中值定理的证明不依赖介值定理。}，其证明中进行分类讨论
+    \begin{itemize}
+        \item 对于$m_1=m_2$的情况，函数是常值函数故处处均为导数为零的点。
+        \item 对于$m_1\neq m_2$的情况，那么最小值和最大值总有一个不在端点取，考量不在端点的最值，引入\Refx{引理}{费马引理}证明开区间上的最值\footnote{开区间上的最值必为极值，而极值点为驻点，即导数为零的点。}即为导数为零的点。
+    \end{itemize}
+\end{enumerate}
+因此前者是从底层利用了导数的特性保证了$\xi$是在开区间上取到，最后得到了更强的结论。

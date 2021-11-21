@@ -26,7 +26,7 @@
 
 \Refx{定义}{自变量趋向于无穷时的函数极限}的几何意义如下：
 
-对于某一正数$\varepsilon$，绘制两条平行于$x$轴的直线$y=A+\varepsilon$和$y=A-\varepsilon$，两者组成了一个宽为$\varepsilon$的带形区域，而曲线$y=f(x)$中在直线$x=X$右侧和在$x=-X$左侧的部分必定落在这个带形区域中，如果选取一个更小的$\varepsilon$，带形区域会更窄，对应的$X$会更大即$x=\pm X$的两条直线会向两侧平移，但是无论如何这样的$X$总是存在的。
+对于某一正数$\varepsilon$，绘制两条平行于$x$轴的直线$y=A+\varepsilon$和$y=A-\varepsilon$，两者组成了一个宽为$2\varepsilon$的带形区域，而曲线$y=f(x)$中在直线$x=X$右侧和在$x=-X$左侧的部分必定落在这个带形区域中，如果选取一个更小的$\varepsilon$，带形区域会更窄，对应的$X$会更大即$x=\pm X$的两条直线会向两侧平移，但是无论如何这样的$X$总是存在的。
 
 应当注意，符号$\infty$和符号$+\infty$的意义是完全不同的，前者表达的是自变量同时趋向于正无穷和负无穷时的极限，后者表达的是自变量趋向于正无穷的极限。
 
@@ -56,13 +56,13 @@
     类似的可以定义两个\uwave{单侧极限}：
 
     设函数$f(x)$在$x_0$右侧，即在区间$(x_0,+\infty)$上有定义，$A$是常数，若$\forall\varepsilon>0$，$\exists\delta>0$，对于$\forall x\in(x_0,
-    x_0+\delta)$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x_0$存在\uwave{左极限}，记作
+    x_0+\delta)$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x_0$存在\uwave{右极限}，记作
     \begin{equation*}
         \Lim{x}{x_0^{+}} f(x)=A
     \end{equation*}
 
     设函数$f(x)$在$x_0$右侧，即在区间$(-\infty,x_0)$上有定义，$A$是常数，若$\forall\varepsilon>0$，$\exists\delta>0$，对于$\forall x\in(
-    x_0-\delta,x_0)$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x_0$存在\uwave{右极限}，记作
+    x_0-\delta,x_0)$，有$|f(x)-A|<\varepsilon$，则称函数$f(x)$在$x_0$存在\uwave{左极限}，记作
     \begin{equation*}
         \Lim{x}{x_0^{-}} f(x)=A
     \end{equation*}
@@ -176,7 +176,7 @@
 \begin{Theorem}[函数极限的局部保序性]
     若$\LimFX{f(x)}=A$，且$\LimFX{g(x)}=B$
 
-    则$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有
+    若$A<B$，则$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有
     \begin{equation*}
         f(x)<g(x)
     \end{equation*}
@@ -198,24 +198,30 @@
     \item 函数极限的有界性和保序性，是在函数极限附近的区域（$x_0$的去心邻域）中成立，由于这一区域是相对有限的，因此称为“局部有界性”和“局部保序性”。
 \end{itemize}
 
-\begin{Corollary}[函数极限的局部保序性的推论1]
+\begin{Corollary}[函数极限的局部保序性的推论]
     若$\LimFX{f(x)}=A$，且$\LimFX{g(x)}=B$
 
-    且$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，$f(x)\leq g(x)$，则$A\leq B$。
+    若$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，$f(x)\leq g(x)$，则$$A\leq B$$
 \end{Corollary}
 \begin{Proof}
     使用反证法，假设$A>B$，根据\Refx{定理}{函数极限的局部保序性}，$\exists\delta_0^{'}>0$（使得$\delta_0^{'}<\delta_0$），$\forall x\in\Ur(x_0,\delta_0^{'})$，有$f(x)>g(x)$，与条件中的$f(x)\leq g(x)$矛盾。
 \end{Proof}
-\Refx{定理}{函数极限的局部保序性}指出，$x_0$处极限的大小关系可以判断$x_0$去心邻域内函数值的大小关系，\Refx{推论}{函数极限的局部保序性的推论1}指出，$x_0$去心邻域内函数值的大小关系可以判断$x_0$处极限的大小关系，后者事实上为前者的逆命题。
 
-\begin{Corollary}[函数极限的局部保序性的推论2]
-    \label{推论:函数极限的局部保号性}
-    若$\LimFX{f(x)}=A$，且$A<B$（$A>B$），其中$B$为常数，且$\exists\delta_0>0$，$\forall x\in\Ur(x_0,\delta_0)$，有$f(x)<B$（$f(x)>B$），反之亦然。
-\end{Corollary}
-\begin{Proof}
-    在\Refx{定理}{函数极限的局部保序性}和\Refx{推论}{函数极限的局部保序性的推论1}中，分别令$g(x)$为常值函数，即令$g(x)=B$即可得到这一推论。
-\end{Proof}
-\Refx{推论}{函数极限的局部保序性的推论2}事实上是前两者在$g(x)$为常值函数时的一种特殊情况，更为特殊的，当$B=0$时，\Refx{推论}{函数极限的局部保序性的推论2}也称为\Refx{推论}{函数极限的局部保号性}（即极限的符号和去心邻域内函数值的极限符号相同）。
+\Refx{定理}{函数极限的局部保序性}及其推论在使用时应注意
+\begin{enumerate}
+    \item 定理指出，函数极限的关系$A<B$可以推出函数在去心邻域内的关系$f(x)<g(x)$
+    \item 推论指出，函数在去心邻域内的关系$f(x)\leq g(x)$可以推出函数极限的关系$A\leq B$
+\end{enumerate}
+注意，即便是满足$f(x)<g(x)$也不能推出$A<B$，这是由推论的证明方式决定的，例如我们可以取$f(x)=0$和$g(x)=x^2$，但在$x=0$处的极限有$A=B=0$。
+
+\Refx{定理}{函数极限的局部保序性}和\Refx{推论}{函数极限的局部保序性的推论}在实际使用中，通常会令一个函数为常数，即如果$\LimFX{f(x)}=A$，而$k$为一常数，则有
+\begin{align*}
+    &A<k\quad\Rightarrow\quad\exists\delta_0>0, \forall x\in\Ur(x_0,\delta_0),f(x)<k\\
+    &A>k\quad\Rightarrow\quad\exists\delta_0>0, \forall x\in\Ur(x_0,\delta_0),f(x)>k\\
+    &\exists\delta_0>0, \forall x\in\Ur(x_0,\delta_0),f(x)\leq k\quad\Rightarrow\quad A\leq k\\
+    &\exists\delta_0>0, \forall x\in\Ur(x_0,\delta_0),f(x)\geq k\quad\Rightarrow\quad A\geq k
+\end{align*}
+特别的，以上结论在$k=0$时也特称为\uwave{局部保号性}，这是因为，其指出在$x_0$的某个去心邻域内，函数和函数在$x_0$的极限是同号的（仍需注意条件是否取等的问题）。
 
 \begin{Theorem}[函数极限的四则运算法则]
     若$f(x)$和$g(x)$在$x_0$处存在极限，则
@@ -243,10 +249,8 @@
     若$\LimFX{g(x)}=u_0$，且$\Lim{u}{u_0}{f(u)}=A$，同时
     \begin{equation}
         \label{复合函数的极限的条件}
-        \forall x\in\Ur(x_0), \exists u=g(x)\in\Ur(u_0)
+        \exists\delta_0>0, \forall x\in\Ur(x_0,\delta_0), g(x)\neq u_0
     \end{equation}
-    即在$x_0$的去心邻域上的点对应的函数值均存在于$u_0$的去心邻域。
-
     则有
     \begin{equation*}
         \LimFX{f[g(x)]}=A
@@ -255,17 +259,17 @@
 \begin{Proof}
     记$\LimFX{g(x)}=u_0$为条件(1)，记$\Lim{u}{u_0}{f(u)}=A$为条件(2)。
 
-    根据条件(2)，知$\forall\varepsilon>0$，$\exists\eta>0$，$\forall u\in\Ur(u_0,\eta)$，有
+    根据条件(2)，知$\forall\varepsilon>0$，$\exists\eta>0$，$\forall u\in\Ur(u_0,\eta)$，有\footnote{相当于$\varepsilon-\eta$定义。}
     \begin{equation}
         \label{复合函数的极限的推导过程条件2}
         |f(u)-A|<\varepsilon
     \end{equation}
-    根据条件(1)，对于上述的$\eta>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有
+    根据条件(1)，对于上述的$\eta>0$，$\exists\delta>0$，$\forall x\in\Ur(x_0,\delta)$，有\footnote{相当于$\eta-\delta$定义，此处的$\delta$应满足$\delta<\delta_0$。}
     \begin{equation}
         \label{复合函数的极限的推导过程条件1}
         |g(x)-u_0|<\eta
     \end{equation}
-    由式\ref{复合函数的极限的条件}，因为$\forall x\in\Ur(x_0)$，对应的$u=g(x)$均满足$u\in\Ur(u_0)$，即$g(x)$位于$u_0$的去心邻域上（不包含$u_0$），故有$g(x)\neq u_0$，与上式结合得
+    因为$\delta<\delta_0$，由式\ref{复合函数的极限的条件}，对于$\forall x\in\Ur(x_0,\delta)$，对应的$u=g(x)$均满足$u\neq u_0$，故
     \begin{equation}
         \label{复合函数的极限的推导过程附加条件}
         0<|g(x)-u_0|=|u-u_0|<\eta
@@ -278,7 +282,7 @@
 
 \Refx{定理}{复合函数的极限}是利用换元方法求极限的理论依据。
 
-\Refx{定理}{复合函数的极限}的论述较为复杂：
+\Refx{定理}{复合函数的极限}的论述较为复杂，梳理如下
 \begin{itemize}
     \item 条件(1)和式\ref{复合函数的极限的推导过程条件1}构建了如下的逻辑
     \begin{equation*}
@@ -426,7 +430,7 @@
     \begin{equation*}
         \cos x<\frac{\sin x}{x}< 1
     \end{equation*}
-    可以证明$\Lim{x}{0^+}{\cos x}=1$和$\Lim{x}{0^+}=1$，根据\Refx{定理}{函数的夹逼定理}，得
+    可以证明$\Lim{x}{0^+}{\cos x}=1$和$\Lim{x}{0^+}1=1$，根据\Refx{定理}{函数的夹逼定理}，得
     \begin{equation}
         \label{函数的第一个重要极限的右极限式}
         \Lim{x}{0^+}{\frac{\sin x}{x}}=1
@@ -455,11 +459,11 @@
     \begin{equation*}
         1+\frac{1}{[x]+1}<1+\frac{1}{x}\leq 1+\frac{1}{[x]}
     \end{equation*}
-    由于从左到右底数和指数都在递增，因此以下不等式成立
+    由于从左到右底数和指数都在递增，因此以下不等式成立\footnote{可以转化为幂指函数，由指数函数和对数函数的单调性证明。}
     \begin{equation*}
         \left(1+\frac{1}{[x]+1}\right)^{[x]}<\left(1+\frac{1}{x}\right)^{x}\leq\left(1+\frac{1}{[x]}\right)^{[x]+1}
     \end{equation*}
-    根据\Refx{定义}{自然常数}，分别换元（令$n=[x]$和$n=[x]+1$），得
+    根据\Refx{定义}{自然常数}，分别换元（令$n=[x]\in\sn$和$n=[x]+1\in\sn$），得
     \begin{equation*}
         \Limb{x}{+\infty}{1+\frac{1}{[x]}}^{[x]+1}=\LimbS{1+\frac{1}{n}}^{n+1}=\LimbS{1+\frac{1}{n}}^n\cdot\left(1+\frac{1}{n}\right)=e
     \end{equation*}
@@ -505,14 +509,18 @@
     不予证明。
 \end{Proof}
 
-\Refx{定理}{函数的单调有界定理}中，并不要求严格单调，同时所给的有界的更强的条件，事实上，单调增加只需要保证函数有上界，单调递减只需要保证函数有下界。
+\Refx{定理}{函数的单调有界定理}中，并不要求严格单调，同时所给的有界是更强的条件
+\begin{itemize}
+    \item 对于左邻域，单调增加只需要保证函数有上界，单调递减只需要保证函数有下界。
+    \item 对于右邻域，单调增加只需要保证函数有下界，单调递减只需要保证函数有上界。
+\end{itemize}
 
 \Refx{定理}{函数的单调有界定理}对$x\rightarrow +\infty$和$x\rightarrow -\infty$也有类似结论。
 
 \begin{Theorem}[函数的柯西收敛准则]
     极限$\LimFX{f(x)}$存在的充分必要条件是
-    
-    $\forall\varepsilon>0$，$\exists\delta>0$，$\forall x^{'},x^{''}\in\Ur(x_0,\delta)$，有$|f(x^{'})-f(x^{''})|<\varepsilon$
+
+    $\forall\varepsilon>0$，$\exists\delta>0$，$\forall x_1,x_2\in\Ur(x_0,\delta)$，有$|f(x_1)-f(x_2)|<\varepsilon$
 \end{Theorem}
 \begin{Proof}
     不予证明。
@@ -542,9 +550,6 @@
     根据\Refx{定理}{函数极限的四则运算法则}可以立即证明。
 \end{Proof}
 
-\begin{Corollary}[无穷小和常数的乘积]
-    无穷小和常数的乘积也是无穷小
-\end{Corollary}
 \begin{Corollary}[有限个无穷小的和]
     在同一过程中，有限个无穷小的和仍然是无穷小。
 \end{Corollary}
@@ -573,11 +578,14 @@
     \end{equation*}
     即$\LimFX{f(x)g(x)}=0$，根据\Refx{定义}{无穷小}，函数$f(x)g(x)$是$x\rightarrow x_0$时的无穷小。
 \end{Proof}
+\begin{Corollary}[无穷小和常数的乘积]
+    无穷小和常数的乘积也是无穷小
+\end{Corollary}
 
 \begin{Theorem}[无穷小和极限的等价形式]
     $\LimFX{f(x)}=A$的充分必要条件是
     
-    $f(x)=A+\alpha(x)$，其中$\alpha(x)$是$x\rightarrow x_0$的无穷小。
+    $$f(x)=A+\alpha(x)$$其中$\alpha(x)$是$x\rightarrow x_0$的无穷小。
 \end{Theorem}
 \begin{Proof}
     ~
@@ -731,12 +739,12 @@
     根据\Refx{定义}{无穷大}，$|f(x)\cdot g(x)|$为$x\rightarrow x_0$时的无穷大。
 \end{Proof}
 
-\Refx{定理}{无穷大的积}中，容易想象，如果我们将$g(x)$换成一个在$x_0$处极限不为零的函数，那么此时$f(x)\cdot g(x)$仍然是$x\rightarrow x_0$的无穷大。
+\Refx{定理}{无穷大的积}中，容易想象，如果我们将无穷大$g(x)$换成一个在$x_0$处极限不为零的函数，那么此时$f(x)\cdot g(x)$仍然是$x\rightarrow x_0$的无穷大。
 
 \Refx{定理}{无穷大的积}中应注意，无穷大的积仍然是无穷大，无穷大的和则不一定，例如指数函数$a^x$和$-a^{x}$均为$x\rightarrow+\infty$时的无穷大，但两者的和为$0$，恰为$x\rightarrow+\infty$的无穷小。
 
 \begin{Theorem}[无穷大和无穷小的关系]
-    若函数$f(x)$是$x\rightarrow x_0$的无穷小（无穷大），且$x\in\Ur(x_0)$时有$f(x)\neq 0 x$，则函数$\dfrac{1}{f(x)}$是$x\rightarrow x_0$时的无穷大（无穷小）。
+    若函数$f(x)$是$x\rightarrow x_0$的无穷小（无穷大），且$x\in\Ur(x_0)$时有$f(x)\neq 0$，则函数$\dfrac{1}{f(x)}$是$x\rightarrow x_0$时的无穷大（无穷小）。
 \end{Theorem}
 \begin{Proof}
     已知函数$f(x)$是$x\rightarrow x_0$时的无穷小，根据\Refx{定义}{无穷小}
@@ -769,7 +777,7 @@
 例如函数$f(x)=\dfrac{1}{x}$的铅直渐近线为$x=0$。
 
 \subsection{无穷小的比较}
-对于无穷小，例如$\cub{\frac{1}{n}},\cub{\frac{1}{n^2}},\cub{\frac{1}{n^3}}{}$都是$x\rightarrow\infty$时的无穷小，但是很明显，在这一过程中，$\cub{\frac{1}{n}}$的趋近速度较慢，$\cub{\frac{1}{n^3}}$的趋近速度较快，为了恰当的描述这一特征，给出以下定义。
+对于无穷小，例如$\frac{1}{x},\frac{1}{x^2},\frac{1}{x^3}$都是$x\rightarrow\infty$时的无穷小，但是很明显，在这一过程中，$\frac{1}{x}$的趋近速度较慢，$\frac{1}{x^3}$的趋近速度较快，为了恰当的描述这一特征，给出以下定义。
 
 \begin{Definition}[高阶无穷小]
     设$\alpha,\beta$都是自变量在同一变化过程中的无穷小，若
@@ -807,10 +815,9 @@
     \begin{itemize}
         \item 根据\Refx{定义}{高阶无穷小}，$f(x)=x^2$是$g(x)=x$在$x\rightarrow 0$时的高阶无穷小。
         \item 根据\Refx{定义}{同阶无穷小}，$f(x)=2x$是$g(x)=x$在$x\rightarrow 0$时的同阶无穷小。
-        \item 根据\Refx{定义}{等价无穷小}，$f(x)=x+1$是$g(x)=x$在$x\rightarrow 0$时的等价无穷小。
     \end{itemize}
 \end{Definition}
-无穷小的关系可以形象的理解为对趋近于零的速度的严格化描述，高阶无穷小即速度较快，低阶无穷小即速度较慢，同阶无穷小即快慢相仿，等价无穷小即速度一致。
+无穷小的关系可以形象的理解为对趋近于零的速度的严格化描述，高阶无穷小即速度较快，低阶无穷小即速度较慢，同阶无穷小即速度相仿（相差有限倍），等价无穷小即速度一致。
 
 \begin{Definition}[$k$阶无穷小]
     设$\alpha,\beta$都是自变量在同一变化过程中的无穷小，若
@@ -848,7 +855,7 @@
     证明$x\rightarrow 0$时有$1-\cos x\sim \dfrac{1}{2}x^2$，即$1-\cos x$是$x$在$x\rightarrow 0$时的二阶无穷小。
 \end{Example}
 \begin{Proof}
-    运用倍角公式$\cos 2\alpha=1-\sin^2 \alpha$
+    运用倍角公式$\cos 2\alpha=1-2\sin^2 \alpha$
     \begin{equation*}
         \Lim{x}{0}{\frac{1-\cos x}{x^2}}=
         \Lim{x}{0}{\frac{2\sin^2\frac{x}{2}}{x^2}}=
@@ -1103,7 +1110,7 @@
 \end{Definition}
 根据\Refx{定义}{第一类间断点}，通常有两种情况，第一是$\LimFX{f(x)}\neq f(x_0)$，第二是$x_0$不属于函数$f(x)$的定义域，但事实上，我们只要适当的修改这个函数，就可以使其重新变为连续函数（这恰是可去的含义），为此我们给出如下的定义。
 \begin{Definition}[连续开拓]
-    设$x_0$是函数$f(x)$的第一类可取间断点，定义新函数
+    设$x_0$是函数$f(x)$的第一类可去间断点，定义新函数
     \begin{equation*}
         F(x)=
         \begin{cases}
@@ -1155,10 +1162,10 @@
 这意味着当外函数是连续函数时，可以交换函数符号和极限符号的位置。
 
 \begin{Theorem}[复合函数的连续性]
-    若函数$u=g(x)$在$x_0$连续，而函数$y=f(u)$在$u_0=g(x)$连续，则复合函数$y=f[g(x)]$在$x_0$连续。
+    若函数$u=g(x)$在$x_0$连续，而函数$y=f(u)$在$u_0=g(x_0)$连续，则复合函数$y=f[g(x)]$在$x_0$连续。
 \end{Theorem}
 \begin{Proof}
-    已知$y=f(u)$在$u_0$连续，即$\forall\varepsilon>0$，$\exists\eta>0$，$\forall u\in U(u_0,\delta)$，有
+    已知$y=f(u)$在$u_0$连续，即$\forall\varepsilon>0$，$\exists\eta>0$，$\forall u\in U(u_0,\eta)$，有
     \begin{equation}
         \label{复合函数的连续性式1}
         |f(u)-f(u_0)|<\varepsilon
@@ -1175,7 +1182,7 @@
     \end{equation}
     即
     \begin{equation*}
-        |f[g(x)]-f[g(x_0)]|
+        |f[g(x)]-f[g(x_0)]|<\varepsilon
     \end{equation*}
     即函数$y=f[g(x)]$在$x_0$上是连续的。
 \end{Proof}
