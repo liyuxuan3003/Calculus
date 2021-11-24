@@ -14,7 +14,7 @@
     则有
     \begin{equation}
         \label{定积分的第二类换元积分公式}
-        \IntAB{f(x)\dx}=\Int{\alpha}{\beta}{f[g(t)]g'(t)\dt}
+        \IntAB{f(x)\dx}=\Int[\alpha][\beta]{f[g(t)]g'(t)\dt}
     \end{equation}
     上述的式\ref{定积分的第二类换元积分公式}称为\uwave{定积分的第二类换元积分公式}。
 \end{Theorem}
@@ -38,14 +38,14 @@
     
     另一方面我们记$\Phi(t)=F[g(t)]$，根据\Refx{定理}{复合函数的求导法则}可知$\Phi(t)$的导数
     \begin{equation*}
-        \Phi'(t)=\fdif{F(x)}{x}\cdot\fdif{x}{t}=F'(x)g'(t)=f(x)g'(t)=f[g(t)]g'(t)
+        \Phi'(t)=\Fdif{F(x)}{x}\cdot\Fdif{x}{t}=F'(x)g'(t)=f(x)g'(t)=f[g(t)]g'(t)
     \end{equation*}
     这就说明$\Phi(t)$是$f[g(t)]g'(t)$的一个原函数。
 
     对右侧函数使用\Refx{定理}{微积分学基本公式}
     \begin{equation}
         \label{定积分换元式二}
-        \Int{\alpha}{\beta}{f[g(t)]g'(t)\dt}=\Phi(\beta)-\Phi(\alpha)
+        \Int[\alpha][\beta]{f[g(t)]g'(t)\dt}=\Phi(\beta)-\Phi(\alpha)
     \end{equation}
     根据条件$g(\alpha)=a$和$g(\beta)=b$可知
     \begin{equation*}
@@ -55,19 +55,19 @@
 \end{Proof}
 \Refx{定理}{定积分的第二类换元积分法}中关于连续的条件和论证，主要目的是证明是等式左右两侧的被积函数在各自的积分区间上都是连续的，从而证明其满足使用\Refx{定理}{微积分学基本公式}的条件，最终由此推导出上述的式\ref{定积分换元式一}和\ref{定积分换元式二}。
 
-\Refx{定理}{定积分的第二类换元积分法}指出，虽然$\dx$本是定积分符号$\IntAB{\square\dx}$中不可分割的一部分，但是在满足定理条件的前提下，这里的$\dx$可以当作微分记号对待，因为$x=\varphi(t)$换元时，定理指出$\dx=\varphi'(t)\dt$，这相当于$\dx=\difx{\varphi(t)}$，这与微分的表现完全一致。
+\Refx{定理}{定积分的第二类换元积分法}指出，虽然$\dx$本是定积分符号$\IntAB{\square\dx}$中不可分割的一部分，但是在满足定理条件的前提下，这里的$\dx$可以当作微分记号对待，因为$x=\varphi(t)$换元时，定理指出$\dx=\varphi'(t)\dt$，这相当于$\dx=\dif{\varphi(t)}$，这与微分的表现完全一致。
 
 \Refx{定理}{定积分的第二类换元积分法}中，只要$\alpha,\beta$处的函数值分别为区间端点$a,b$即可，不要求两者非得满足$\alpha<\beta$的大小关系，换元时不必为此顾虑。
 
 \begin{Example}[定积分的第二类换元积分法的示例]
-    计算$\mathlarger{\Int{0}{a}{\sqrt{a^2-x^2}\dx}}$
+    计算$\mathlarger{\Int[0][a]{\sqrt{a^2-x^2}\dx}}$
 \end{Example}
 \begin{Solution}
     设$x=a\sin t$，则$\dx=a\cos t\dt$，当$x=0$时解得$t=0$，当$x=a$解得$t=\dfrac{\pi}{2}$
 
     因此根据\Refx{定理}{定积分的第二类换元积分法}
     \begin{equation*}
-        \Int{0}{a}{\sqrt{a^2-x^2}\dx}=a^2\Int{0}{\frac{\pi}{2}}{\cos^2t}\dt=a^2\left(\frac{1}{2}t+\frac{1}{4}\sin{2t}\right)\biggl|_0^{\frac{\pi}{2}}=\frac{\pi a^2}{4}
+        \Int[0][a]{\sqrt{a^2-x^2}\dx}=a^2\Int[0][\frac{\pi}{2}]{\cos^2t}\dt=a^2\left(\frac{1}{2}t+\frac{1}{4}\sin{2t}\right)\biggl|_0^{\frac{\pi}{2}}=\frac{\pi a^2}{4}
     \end{equation*}
 \end{Solution}
 
@@ -89,7 +89,7 @@
     则有
     \begin{equation}
         \label{定积分的第一类换元积分公式}
-        \IntAB{f[g(x)]g'(x)\dx}=\Int{\alpha}{\beta}{f(t)\dt}
+        \IntAB{f[g(x)]g'(x)\dx}=\Int[\alpha][\beta]{f(t)\dt}
     \end{equation}
     上述的式\ref{定积分的第一类换元积分公式}称为\uwave{定积分的第一类换元积分公式}。
 \end{Theorem}
@@ -97,26 +97,26 @@
     将\Refx{定理}{定积分的第二类换元积分法}中的$x,a,b$和$t,\alpha,\beta$互换即得。
 \end{Proof}
 \begin{Example}[定积分的第一类换元积分法的示例]
-    计算$\mathlarger{\Int{0}{\frac{\pi}{2}}{\sin^2 x\cos x\dx}}$
+    计算$\mathlarger{\Int[0][\frac{\pi}{2}]{\sin^2 x\cos x\dx}}$
 \end{Example}
 \begin{Solution}
     容易看出（此处的$\dx$虽然作为定积分的一部分，但同样也可以当作微分看待）
     \begin{equation*}
-        \Int{0}{\frac{\pi}{2}}{\sin^2 x\cos x\dx}
-        =\Int{0}{\frac{\pi}{2}}{\sin^2 x\difx{\sin x}}
+        \Int[0][\frac{\pi}{2}]{\sin^2 x\cos x\dx}
+        =\Int[0][\frac{\pi}{2}]{\sin^2 x\dif{\sin x}}
     \end{equation*}
     如果隐式的使用$t=\sin x$换元并运用\Refx{定理}{定积分的第一类换元积分法}
     \begin{equation*}
-        \Int{0}{\frac{\pi}{2}}{\sin^2 x\cos x\dx}
-        =\Int{0}{\frac{\pi}{2}}{\sin^2 x\difx{\sin x}}
+        \Int[0][\frac{\pi}{2}]{\sin^2 x\cos x\dx}
+        =\Int[0][\frac{\pi}{2}]{\sin^2 x\dif{\sin x}}
         =\frac{1}{3}\sin^3 x\biggl|_0^{\frac{\pi}{2}}
         =\frac{1}{3}
     \end{equation*}
     如果显式的使用$t=\sin x$换元并运用\Refx{定理}{定积分的第一类换元积分法}
     \begin{equation*}
-        \Int{0}{\frac{\pi}{2}}{\sin^2 x\cos x\dx}
-        =\Int{0}{\frac{\pi}{2}}{\sin^2 x\difx{\sin x}}
-        =\Int{0}{1}{t^2 \dt}
+        \Int[0][\frac{\pi}{2}]{\sin^2 x\cos x\dx}
+        =\Int[0][\frac{\pi}{2}]{\sin^2 x\dif{\sin x}}
+        =\Int[0][1]{t^2 \dt}
         =\frac{1}{3}t^3\biggl|_0^1
         =\frac{1}{3}
     \end{equation*}
@@ -129,90 +129,90 @@
 
     若$f(x)$为偶函数，则
     \begin{equation}
-        \Int{-a}{a}{f(x)\dx}=2\Int{0}{a}{f(x)\dx}
+        \Int[-a][a]{f(x)\dx}=2\Int[0][a]{f(x)\dx}
     \end{equation}
     若$f(x)$为奇函数，则
     \begin{equation}
-        \Int{-a}{a}{f(x)\dx}=0
+        \Int[-a][a]{f(x)\dx}=0
     \end{equation}
 \end{Theorem}
 \begin{Proof}
     根据\Refx{定理}{积分区间的可加性}
     \begin{equation*}
-        \Int{-a}{a}{f(x)\dx}=\Int{-a}{0}{f(x)\dx}+\Int{0}{a}{f(x)\dx}
+        \Int[-a][a]{f(x)\dx}=\Int[-a][0]{f(x)\dx}+\Int[0][a]{f(x)\dx}
     \end{equation*}
-    对积分$\Int{-a}{0}{f(x)\dx}$作代换$x=-t$可得（当$x=-a$时$t=a$，当$x=0$时$t=0$）
+    对积分$\Int[-a][0]{f(x)\dx}$作代换$x=-t$可得（当$x=-a$时$t=a$，当$x=0$时$t=0$）
     \begin{equation*}
-        \Int{-a}{0}{f(x)\dx}
+        \Int[-a][0]{f(x)\dx}
         \xlongequal{\text{代换}}
-        -\Int{a}{0}{f(-t)\dt}
+        -\Int[a][0]{f(-t)\dt}
         \xlongequal[\text{积分取负值}]{\text{积分上下限交换}}
-        \Int{0}{a}{f(-t)\dt}
+        \Int[0][a]{f(-t)\dt}
         \xlongequal[\text{积分结果无关}]{\text{积分变量与}}
-        \Int{0}{a}{f(-x)\dx}
+        \Int[0][a]{f(-x)\dx}
     \end{equation*}
-    将积分$\Int{-a}{0}{f(x)\dx}$代回得到
+    将积分$\Int[-a][0]{f(x)\dx}$代回得到
     \begin{equation*}
-        \Int{-a}{a}{f(x)\dx}=\Int{0}{a}{[f(-x)+f(x)]\dx}
+        \Int[-a][a]{f(x)\dx}=\Int[0][a]{[f(-x)+f(x)]\dx}
     \end{equation*}
     如果$f(x)$为偶函数，则有$f(x)+f(-x)=2f(x)$，因而
     \begin{equation*}
-        \Int{-a}{a}{f(x)
-        \dx}=2\Int{0}{a}{f(x)\dx}
+        \Int[-a][a]{f(x)
+        \dx}=2\Int[0][a]{f(x)\dx}
     \end{equation*}
     如果$f(x)$为奇函数，则有$f(x)+f(-x)=0$，因而
     \begin{equation*}
-        \Int{-a}{a}{f(x)\dx}=0
+        \Int[-a][a]{f(x)\dx}=0
     \end{equation*}
 \end{Proof}
 \Refx{定理}{奇函数和偶函数的定积分}的正确性可以从图形上验证，偶函数在纵轴两侧的图形面积对称，奇函数在纵轴两侧的图形正负面积抵消。
 
-\Refx{定理}{奇函数和偶函数的定积分}涉及到的一类常见的题目即为$$\Int{-a}{a}{[f(x)+g(x)]\dx}$$其中$f(x)$为复杂的奇函数，而$g(x)$是非常简单的偶函数，此时可以转化为$\mathlarger{2\Int{0}{a}{g(x)\dx}}$。
+\Refx{定理}{奇函数和偶函数的定积分}涉及到的一类常见的题目即为$$\Int[-a][a]{[f(x)+g(x)]\dx}$$其中$f(x)$为复杂的奇函数，而$g(x)$是非常简单的偶函数，此时可以转化为$\mathlarger{2\Int[0][a]{g(x)\dx}}$。
 
 \begin{Theorem}[周期函数的定积分]
     设$f(x)$是周期为$T$的连续函数，则
     \begin{equation}
         \label{周期函数的定积分式一}
-        \Int{a}{a+T}{f(x)\dx}=\Int{0}{T}{f(x)\dx}
+        \Int[a][a+T]{f(x)\dx}=\Int[0][T]{f(x)\dx}
     \end{equation}
     \begin{equation}
         \label{周期函数的定积分式二}
-        \Int{a}{a+nT}{f(x)\dx}=n\Int{0}{T}{f(x)\dx}
+        \Int[a][a+nT]{f(x)\dx}=n\Int[0][T]{f(x)\dx}
     \end{equation}
 \end{Theorem}
 \begin{Proof}
     我们首先证明
     \begin{equation}
         \label{周期函数的定积分式三}
-        \Int{a}{a+nT}{f(x)\dx}=\Int{0}{nT}{f(x)\dx}
+        \Int[a][a+nT]{f(x)\dx}=\Int[0][nT]{f(x)\dx}
     \end{equation}
     根据\Refx{定理}{积分区间的可加性}，左式可以拆分为$[a,0],[0,nT],[nt,a+nT]$三个区间
     \begin{equation*}
-        \Int{a}{a+nT}{f(x)\dx}=\Int{a}{0}{f(x)\dx}+\Int{0}{nT}{f(x)\dx}+\Int{nT}{a+nT}{f(x)\dx}
+        \Int[a][a+nT]{f(x)\dx}=\Int[a][0]{f(x)\dx}+\Int[0][nT]{f(x)\dx}+\Int[nT][a+nT]{f(x)\dx}
     \end{equation*}
     考察上式右侧的第三项，令$x=t+nT$（当$x=nT$时$t=0$，当$x=a+nT$时$t=a$）
     \begin{equation*}
-        \Int{nT}{a+nT}{f(x)\dx}
+        \Int[nT][a+nT]{f(x)\dx}
         \xlongequal{\text{换元}}
-        \Int{0}{a}{f(t+nT)\difx{(t+nT)}}
+        \Int[0][a]{f(t+nT)\dif{(t+nT)}}
         \xlongequal{\text{函数的周期性}}
-        \Int{0}{a}{f(t)\dt}
+        \Int[0][a]{f(t)\dt}
         \xlongequal[\text{积分取负值}]{\text{积分上下限交换}}
-        -\Int{a}{0}{f(t)\dt}
+        -\Int[a][0]{f(t)\dt}
     \end{equation*}
     将第三项代回，第一项和第三项约去，即证明了\ref{周期函数的定积分式三}成立，令$n=1$则式\ref{周期函数的定积分式一}成立。
 
     根据\Refx{定理}{积分区间的可加性}，有
     \begin{equation*}
-        \Int{0}{nT}{f(x)\dx}=\Int{0}{T}{f(x)\dx}+\Int{T}{2T}{f(x)\dx}+\Int{3T}{2T}{f(x)\dx}+\cdots+\Int{nT}{(n-1)T}{f(x)\dx}
+        \Int[0][nT]{f(x)\dx}=\Int[0][T]{f(x)\dx}+\Int[T][2T]{f(x)\dx}+\Int[3T][2T]{f(x)\dx}+\cdots+\Int[nT][(n-1)T]{f(x)\dx}
     \end{equation*}
     将每一项的积分下限均视作$a$，运用式\ref{周期函数的定积分式一}
     \begin{equation*}
-        \Int{0}{nT}{f(x)\dx}=\Int{0}{T}{f(x)\dx}+\Int{0}{T}{f(x)\dx}+\Int{0}{T}{f(x)\dx}+\cdots+\Int{0}{T}{f(x)\dx}
+        \Int[0][nT]{f(x)\dx}=\Int[0][T]{f(x)\dx}+\Int[0][T]{f(x)\dx}+\Int[0][T]{f(x)\dx}+\cdots+\Int[0][T]{f(x)\dx}
     \end{equation*}
     即有
     \begin{equation*}
-        \Int{0}{nT}{f(x)\dx}=n\Int{0}{T}{f(x)\dx}
+        \Int[0][nT]{f(x)\dx}=n\Int[0][T]{f(x)\dx}
     \end{equation*}
     由此证明了式\ref{周期函数的定积分式二}成立。
 \end{Proof}
@@ -247,16 +247,16 @@
 \begin{Theorem}[正弦的第一定积分公式]
     设$f(u)$是$[0,1]$上的连续函数，则
     \begin{equation}
-        \Int{0}{\frac{\pi}{2}}{f(\sin x)\dx}=\Int{0}{\frac{\pi}{2}}{f(\cos x)\dx}
+        \Int[0][\frac{\pi}{2}]{f(\sin x)\dx}=\Int[0][\frac{\pi}{2}]{f(\cos x)\dx}
     \end{equation}
 \end{Theorem}
 \begin{Proof}
     为了将$f(\sin x)$变为$f(\cos x)$，可以设$x=\dfrac{\pi}{2}-t$，因此
     \begin{align*}
-        \Int{0}{\frac{\pi}{2}}{f(\sin x)\dx}
-        &=\Int{\frac{\pi}{2}}{0}{f\left[\sin\left(\frac{\pi}{2}-t\right)\right]\difx{\left(\frac{\pi}{2}-t\right)}}\\
-        &=\Int{0}{\frac{\pi}{2}}{f\left[\sin\left(\frac{\pi}{2}-t\right)\right]\dt}\\
-        &=\Int{0}{\frac{\pi}{2}}{f(\cos t)\dt}
+        \Int[0][\frac{\pi}{2}]{f(\sin x)\dx}
+        &=\Int{\frac{\pi}{2}}{0}{f\left[\sin\left(\frac{\pi}{2}-t\right)\right]\dif{\left(\frac{\pi}{2}-t\right)}}\\
+        &=\Int[0][\frac{\pi}{2}]{f\left[\sin\left(\frac{\pi}{2}-t\right)\right]\dt}\\
+        &=\Int[0][\frac{\pi}{2}]{f(\cos t)\dt}
     \end{align*}
     由于定积分和被积变量的形式无关，将上式的$t$更换为$x$即可证明。
 \end{Proof}
@@ -264,17 +264,17 @@
 \begin{Theorem}[正弦的第二定积分公式]
     设$f(u)$是$[0,1]$上的连续函数，则
     \begin{equation}
-        \Int{0}{\pi}{xf(\sin x)\dx}=\frac{\pi}{2}\Int{0}{\pi}{f(\sin x)\dx}
+        \Int[0][\pi]{xf(\sin x)\dx}=\frac{\pi}{2}\Int[0][\pi]{f(\sin x)\dx}
     \end{equation}
 \end{Theorem}
 \begin{Proof}
     为了将$xf(\sin x)$变为$f(\sin x)$，可以设$x=\pi-t$，因此
     \begin{align*}
-        \Int{0}{\pi}{xf(\sin x)\dx}
-        &=\Int{\pi}{0}{(\pi-t)f\left[\sin(\pi-t)\right]\difx{(\pi-t)}}\\
-        &=\Int{0}{\pi}{(\pi-t)f(\sin t)\dt}\\
-        &=\Int{0}{\pi}{(\pi-x)f(\sin x)\dx}\\
-        &=\pi\Int{0}{\pi}{f(\sin x)\dx}-\Int{0}{\pi}{xf(\sin x)\dx}
+        \Int[0][\pi]{xf(\sin x)\dx}
+        &=\Int[\pi][0]{(\pi-t)f\left[\sin(\pi-t)\right]\dif{(\pi-t)}}\\
+        &=\Int[0][\pi]{(\pi-t)f(\sin t)\dt}\\
+        &=\Int[0][\pi]{(\pi-x)f(\sin x)\dx}\\
+        &=\pi\Int[0][\pi]{f(\sin x)\dx}-\Int[0][\pi]{xf(\sin x)\dx}
     \end{align*}
     关注到结果的第二项和左式完全相同，移项后除以二即可证明。
 \end{Proof}
@@ -282,59 +282,59 @@
 \begin{Theorem}[正弦的第三定积分公式]
     设$f(u)$是$[0,1]$上的连续函数，则
     \begin{equation}
-        \Int{0}{\pi}{f(\sin x)\dx}=2\Int{0}{\frac{\pi}{2}}{f(\sin x)\dx}
+        \Int[0][\pi]{f(\sin x)\dx}=2\Int[0][\frac{\pi}{2}]{f(\sin x)\dx}
     \end{equation}
 \end{Theorem}
 \begin{Proof}
     将积分区间拆分为$\left[0,\frac{\pi}{2}\right]$和$\left[\frac{\pi}{2},\pi\right]$，再对后者的积分做$x=-t$的换元
     \begin{align*}
-        \Int{0}{\pi}{f(\sin x)\dx}
-        &=\Int{0}{\frac{\pi}{2}}{f(\sin x)\dx}+\Int{\frac{\pi}{2}}{\pi}{f(\sin x)\dx}\\
-        &=\Int{0}{\frac{\pi}{2}}{f(\sin x)\dx}+\Int{\frac{\pi}{2}}{0}{f[\sin(\pi-t)]\difx{(\pi-t)}}\\
-        &=\Int{0}{\frac{\pi}{2}}{f(\sin x)\dx}+\Int{0}{\frac{\pi}{2}}{f(\sin t)\dt}\\
-        &=2\Int{0}{\frac{\pi}{2}}{f(\sin x)\dx}
+        \Int[0][\pi]{f(\sin x)\dx}
+        &=\Int[0][\frac{\pi}{2}]{f(\sin x)\dx}+\Int{\frac{\pi}{2}}{\pi}{f(\sin x)\dx}\\
+        &=\Int[0][\frac{\pi}{2}]{f(\sin x)\dx}+\Int{\frac{\pi}{2}}{0}{f[\sin(\pi-t)]\dif{(\pi-t)}}\\
+        &=\Int[0][\frac{\pi}{2}]{f(\sin x)\dx}+\Int[0][\frac{\pi}{2}]{f(\sin t)\dt}\\
+        &=2\Int[0][\frac{\pi}{2}]{f(\sin x)\dx}
     \end{align*}
 \end{Proof}
 应当注意，以上三个积分公式涉及到的对象是$f(\sin x)$而不是$\sin x$，故适用范围是很广的。
 
 \begin{Example}[正弦的第二定积分公式应用]
-    计算$\mathlarger{\Int{0}{\pi}{\frac{x\sin x}{1+\cos x^2}\dx}}$
+    计算$\mathlarger{\Int[0][\pi]{\frac{x\sin x}{1+\cos x^2}\dx}}$
 \end{Example}
 \begin{Solution}
     根据\Refx{定理}{正弦的第二定积分公式}
     \begin{equation*}
-        \Int{0}{\pi}{\frac{x\sin x}{1+\cos^2 x}\dx}
-        =\frac{\pi}{2}\Int{0}{\pi}{\frac{\sin x\dx}{1+\cos^2 x}}=-\frac{\pi}{2}\Int{0}{\pi}{\frac{\difx{\cos x}}{1+\cos^2 x}}=-\frac{\pi}{2}\arctan(\cos x)\mid_0^{\pi}=\frac{\pi^2}{4}
+        \Int[0][\pi]{\frac{x\sin x}{1+\cos^2 x}\dx}
+        =\frac{\pi}{2}\Int[0][\pi]{\frac{\sin x\dx}{1+\cos^2 x}}=-\frac{\pi}{2}\Int[0][\pi]{\frac{\dif{\cos x}}{1+\cos^2 x}}=-\frac{\pi}{2}\arctan(\cos x)\mid_0^{\pi}=\frac{\pi^2}{4}
     \end{equation*}
 \end{Solution}
 \begin{Example}[正弦的第一定积分公式应用]
-    计算$\mathlarger{\Int{0}{\frac{\pi}{2}}{\frac{\sin x}{\sin x+\cos x}\dx}}$
+    计算$\mathlarger{\Int[0][\frac{\pi}{2}]{\frac{\sin x}{\sin x+\cos x}\dx}}$
 \end{Example}
 \begin{Solution}
     根据\Refx{定理}{正弦的第一定积分公式}
     \begin{equation*}
-        \Int{0}{\frac{\pi}{2}}{\frac{\sin x\dx}}{\sin x+\cos x}
-        =\Int{0}{\frac{\pi}{2}}{\frac{\sin x\dx}}{\sin x+\sqrt{1-\sin x^2}}
-        =\Int{0}{\frac{\pi}{2}}{\frac{\cos x\dx}}{\cos x+\sqrt{1-\cos x^2}}
-        =\Int{0}{\frac{\pi}{2}}{\frac{\cos x\dx}}{\cos x+\sin x}
+        \Int[0][\frac{\pi}{2}]{\frac{\sin x\dx}}{\sin x+\cos x}
+        =\Int[0][\frac{\pi}{2}]{\frac{\sin x\dx}}{\sin x+\sqrt{1-\sin x^2}}
+        =\Int[0][\frac{\pi}{2}]{\frac{\cos x\dx}}{\cos x+\sqrt{1-\cos x^2}}
+        =\Int[0][\frac{\pi}{2}]{\frac{\cos x\dx}}{\cos x+\sin x}
     \end{equation*}
     我们关注到左右两式的和为常数
     \begin{equation*}
-        \Int{0}{\frac{\pi}{2}}{\frac{\sin x}{\sin x+\cos x}\dx}+\Int{0}{\frac{\pi}{2}}{\frac{\cos x}{\cos x+\sin x}\dx}
-        =\Int{0}{\frac{\pi}{2}}{\frac{\sin x+\cos x}}{\sin x+\cos x}\dx
-        =\Int{0}{\frac{\pi}{2}}{\dx}=\frac{\pi}{2}
+        \Int[0][\frac{\pi}{2}]{\frac{\sin x}{\sin x+\cos x}\dx}+\Int[0][\frac{\pi}{2}]{\frac{\cos x}{\cos x+\sin x}\dx}
+        =\Int[0][\frac{\pi}{2}]{\frac{\sin x+\cos x}}{\sin x+\cos x}\dx
+        =\Int[0][\frac{\pi}{2}]{\dx}=\frac{\pi}{2}
     \end{equation*}
     我们考虑到左右两式相等
     \begin{equation*}
-        \Int{0}{\frac{\pi}{2}}{\frac{\sin x}{\sin x+\cos x}\dx}
-        =\Int{0}{\frac{\pi}{2}}{\frac{\cos x}{\cos x+\sin x}\dx}=\frac{\pi}{4}
+        \Int[0][\frac{\pi}{2}]{\frac{\sin x}{\sin x+\cos x}\dx}
+        =\Int[0][\frac{\pi}{2}]{\frac{\cos x}{\cos x+\sin x}\dx}=\frac{\pi}{4}
     \end{equation*}
 \end{Solution}
 
 \begin{Theorem}[三角幂的定积分]
     对于任意的$n\geq 2$的正整数
     \begin{equation}
-        I_n=\Int{0}{\frac{\pi}{2}}{\sin^n x\dx}=\Int{0}{\frac{\pi}{2}}{\cos^n x\dx}=\begin{cases}
+        I_n=\Int[0][\frac{\pi}{2}]{\sin^n x\dx}=\Int[0][\frac{\pi}{2}]{\cos^n x\dx}=\begin{cases}
             \dfrac{(n-1)!!}{n!!}\cdot\dfrac{\pi}{2}, &\text{当$n$为偶数}\\[3mm]
             \dfrac{(n-1)!!}{n!!}, &\text{当$n$为奇数}
         \end{cases}
@@ -345,28 +345,28 @@
 
     现证明第三个等号，当$n=0$和$n=1$时分别有
     \begin{equation*}
-        I_0=\Int{0}{\frac{\pi}{2}}{\dx}=\frac{\pi}{2}\qquad
-        I_1=\Int{0}{\frac{\pi}{2}}{\sin x\dx}=1
+        I_0=\Int[0][\frac{\pi}{2}]{\dx}=\frac{\pi}{2}\qquad
+        I_1=\Int[0][\frac{\pi}{2}]{\sin x\dx}=1
     \end{equation*}
     那么当$n\geq 2$时，用分部积分法
     \begin{equation*}
-        I_n=\Int{0}{\frac{\pi}{2}}{\sin^n x}=-\Int{0}{\frac{\pi}{2}}{\sin^{n-1} x\sin x\dx}
+        I_n=\Int[0][\frac{\pi}{2}]{\sin^n x}=-\Int[0][\frac{\pi}{2}]{\sin^{n-1} x\sin x\dx}
     \end{equation*}
     由于$(\sin^{n-1}x)'=(n-1)\sin^{n-2}x\cos x$，且$\int{\sin x\dx}=-\cos x$，那么
     \begin{equation*}
-        I_n=(-\sin^{n-1}x\cdot \cos x)\bigl|_0^{\frac{\pi}{2}}+\Int{0}{\frac{\pi}{2}}{\cos x\cdot(n-1)\sin^{n-2}x\cos x\cdot\dx}
+        I_n=(-\sin^{n-1}x\cdot \cos x)\bigl|_0^{\frac{\pi}{2}}+\Int[0][\frac{\pi}{2}]{\cos x\cdot(n-1)\sin^{n-2}x\cos x\cdot\dx}
     \end{equation*}
     关注到第一项为零，因此
     \begin{equation*}
-        I_n=(n-1)\Int{0}{\frac{\pi}{2}}{\cos^2 x\sin^{n-2}x\dx}
+        I_n=(n-1)\Int[0][\frac{\pi}{2}]{\cos^2 x\sin^{n-2}x\dx}
     \end{equation*}
     代入$\cos^2 x=1-\sin^2 x$
     \begin{equation*}
-        I_n=(n-1)\Int{0}{\frac{\pi}{2}}{(1-\sin^2 x)\sin^{n-2}x\dx}
+        I_n=(n-1)\Int[0][\frac{\pi}{2}]{(1-\sin^2 x)\sin^{n-2}x\dx}
     \end{equation*}
     展开得
     \begin{equation*}
-        I_n=(n-1)\Int{0}{\frac{\pi}{2}}{\sin^{n-2}x\dx}-(n-1)\Int{0}{\frac{\pi}{2}}{\sin^nx\dx}
+        I_n=(n-1)\Int[0][\frac{\pi}{2}]{\sin^{n-2}x\dx}-(n-1)\Int[0][\frac{\pi}{2}]{\sin^nx\dx}
     \end{equation*}
     即为
     \begin{equation*}
@@ -406,19 +406,19 @@
     上述极限存在，则称该极限为函数$f(x)$在$[a,+\infty)$上的\uwave{无穷积分}，记作
     \begin{equation}
         \label{无穷积分式一}
-        \Int{a}{+\infty}{f(x)\dx}=\Lim{b}{+\infty}{\IntAB{f(x)\dx}}
+        \Int[a][+\infty]{f(x)\dx}=\Lim{b}{+\infty}{\IntAB{f(x)\dx}}
     \end{equation}
-    这时也称无穷积分$\Int{a}{+\infty}{f(x)\dx}$收敛，否则称该无穷积分$\Int{a}{+\infty}{f(x)\dx}$发散或无意义。
+    这时也称无穷积分$\Int[a][+\infty]{f(x)\dx}$收敛，否则称该无穷积分$\Int[a][+\infty]{f(x)\dx}$发散或无意义。
 
     类似的可以定义$f(x)$在$(-\infty,b]$上的无穷积分
     \begin{equation}
         \label{无穷积分式二}
-        \Int{+\infty}{b}{f(x)\dx}=\Lim{a}{-\infty}{\IntAB{f(x)\dx}}
+        \Int[+\infty][b]{f(x)\dx}=\Lim{a}{-\infty}{\IntAB{f(x)\dx}}
     \end{equation}
     以及
     \begin{equation}
         \label{无穷积分式三}
-        \Int{-\infty}{+\infty}{f(x)\dx}=\Int{-\infty}{c}{f(x)\dx}+\Int{c}{+\infty}{f(x)\dx}
+        \Int[-\infty][+\infty]{f(x)\dx}=\Int[-\infty][c]{f(x)\dx}+\Int[c][+\infty]{f(x)\dx}
     \end{equation}
     其中$c\in(-\infty,+\infty)$，当且仅当右式两个无穷积分均收敛时，左端的无穷积分才收敛。
 \end{Definition}
@@ -434,45 +434,45 @@
 
 \Refx{定义}{无穷积分}要求函数连续，因此可以根据\Refx{定理}{微积分学基本公式}得到
 \begin{enumerate}
-    \item 如果$\Lim{x}{+\infty}{F(x)}$收敛，则简记$F(+\infty)=\Lim{x}{+\infty}{F(x)}$，那么有\footnote{将由\Refx{定理}{微积分学基本公式}给出的$\Int{a}{b}{f(x)\dx}=F(b)-F(a)$中的$b$视作变量，在两侧取$b\rightarrow +\infty$即可证明。}
+    \item 如果$\Lim{x}{+\infty}{F(x)}$收敛，则简记$F(+\infty)=\Lim{x}{+\infty}{F(x)}$，那么有\footnote{将由\Refx{定理}{微积分学基本公式}给出的$\Int[a][b]{f(x)\dx}=F(b)-F(a)$中的$b$视作变量，在两侧取$b\rightarrow +\infty$即可证明。}
     \begin{equation*}
-        \Int{a}{+\infty}{f(x)\dx}=F(+\infty)-F(a)=F(x)\mid_0^{+\infty}
+        \Int[a][+\infty]{f(x)\dx}=F(+\infty)-F(a)=F(x)\mid_0^{+\infty}
     \end{equation*}
-    \item 如果$\Lim{x}{-\infty}{F(x)}$收敛，则简记$F(-\infty)=\Lim{x}{-\infty}{F(x)}$，那么有\footnote{将由\Refx{定理}{微积分学基本公式}给出的$\Int{a}{b}{f(x)\dx}=F(b)-F(a)$中的$a$视作变量，在两侧取$a\rightarrow -\infty$即可证明。}
+    \item 如果$\Lim{x}{-\infty}{F(x)}$收敛，则简记$F(-\infty)=\Lim{x}{-\infty}{F(x)}$，那么有\footnote{将由\Refx{定理}{微积分学基本公式}给出的$\Int[a][b]{f(x)\dx}=F(b)-F(a)$中的$a$视作变量，在两侧取$a\rightarrow -\infty$即可证明。}
     \begin{equation*}
-        \Int{-\infty}{b}{f(x)\dx}=F(b)-F(-\infty)=F(x)\mid_{-\infty}^{b}
+        \Int[-\infty][b]{f(x)\dx}=F(b)-F(-\infty)=F(x)\mid_{-\infty}^{b}
     \end{equation*}
     \item 如果两者均收敛，那么有
     \begin{equation*}
-        \Int{-\infty}{+\infty}{f(x)\dx}=F(+\infty)-F(-\infty)=F(x)\mid_{-\infty}^{+\infty}
+        \Int[-\infty][+\infty]{f(x)\dx}=F(+\infty)-F(-\infty)=F(x)\mid_{-\infty}^{+\infty}
     \end{equation*}
 \end{enumerate}
 其中$F(x)$为$f(x)$的原函数。
 
 \begin{Example}[无穷积分的示例1]
-    计算$\mathlarger{\Int{-\infty}{+\infty}{\frac{1}{1+x^2}\dx}}$
+    计算$\mathlarger{\Int[-\infty][+\infty]{\frac{1}{1+x^2}\dx}}$
 \end{Example}
 \begin{Solution}
     \begin{equation*}
-        \Int{-\infty}{+\infty}{\frac{1}{1+x^2}\dx}=\arctan x\mid_{-\infty}^{+\infty}=\pi
+        \Int[-\infty][+\infty]{\frac{1}{1+x^2}\dx}=\arctan x\mid_{-\infty}^{+\infty}=\pi
     \end{equation*}
 \end{Solution}
 
 \begin{Example}[无穷积分的示例2]
-    计算$\mathlarger{\Int{1}{+\infty}{\frac{1}{x^2}\dx}}$
+    计算$\mathlarger{\Int[1][+\infty]{\frac{1}{x^2}\dx}}$
 \end{Example}
 \begin{Solution}
     \begin{align*}
-        \Int{1}{+\infty}{\frac{1}{x^2}\dx}&=-\frac{1}{x}\mid_1^{+\infty}=1
+        \Int[1][+\infty]{\frac{1}{x^2}\dx}&=-\frac{1}{x}\mid_1^{+\infty}=1
     \end{align*}
 \end{Solution}
 
 \begin{Example}[无穷积分的示例3]
-    计算$\mathlarger{\Int{1}{+\infty}{\frac{1}{x}\dx}}$
+    计算$\mathlarger{\Int[1][+\infty]{\frac{1}{x}\dx}}$
 \end{Example}
 \begin{Solution}
     \begin{align*}
-        \Int{1}{+\infty}{\frac{1}{x}\dx}&=\ln x\mid_1^{+\infty}=+\infty
+        \Int[1][+\infty]{\frac{1}{x}\dx}&=\ln x\mid_1^{+\infty}=+\infty
     \end{align*}
     因此该无穷积分是不存在的。
 \end{Solution}
@@ -482,22 +482,22 @@
 \begin{Theorem}[幂函数的无穷积分的审敛性]
     对于无穷积分
     \begin{equation*}
-        \Int{a}{+\infty}{\frac{1}{x^p}}\quad(a>0)
+        \Int[a][+\infty]{\frac{1}{x^p}}\quad(a>0)
     \end{equation*}
     当$p>1$时积分收敛于$\dfrac{a^{1-p}}{1-p}$，当$p\leq 1$时积分发散。
 \end{Theorem}
 \begin{Proof}
     当$p=1$时（当$x\rightarrow +\infty$有$\ln x\rightarrow +\infty$）
     \begin{equation*}
-        \Int{a}{+\infty}{\frac{1}{x^p}\dx}=\Int{a}{+\infty}{\frac{1}{x}\dx}=\ln x\mid_a^{+\infty}=+\infty
+        \Int[a][+\infty]{\frac{1}{x^p}\dx}=\Int[a][+\infty]{\frac{1}{x}\dx}=\ln x\mid_a^{+\infty}=+\infty
     \end{equation*}
     当$p<1$时（当$x\rightarrow +\infty$有$x^{1-p}\rightarrow +\infty$）
     \begin{equation*}
-        \Int{a}{+\infty}{\frac{1}{x^p}\dx}=\frac{x^{1-p}}{1-p}\biggl|_a^{+\infty}=+\infty
+        \Int[a][+\infty]{\frac{1}{x^p}\dx}=\frac{x^{1-p}}{1-p}\biggl|_a^{+\infty}=+\infty
     \end{equation*}
     当$p>1$时（当$x\rightarrow +\infty$有$x^{1-p}\rightarrow 0$）
     \begin{equation*}
-        \Int{a}{+\infty}{\frac{1}{x^p}\dx}=\frac{x^{1-p}}{1-p}\biggl|_a^{+\infty}=\frac{a^{1-p}}{p-1}
+        \Int[a][+\infty]{\frac{1}{x^p}\dx}=\frac{x^{1-p}}{1-p}\biggl|_a^{+\infty}=\frac{a^{1-p}}{p-1}
     \end{equation*}
 \end{Proof}
 
@@ -518,24 +518,24 @@
 \begin{Definition}[瑕积分]
     设$f(x)$在$[a,b)$连续，而$b$为$f(x)$的左瑕点，如果
     \begin{equation*}
-        \Lim{\varepsilon}{0^+}{\Int{a}{b-\varepsilon}{f(x)\dx}}
+        \Lim{\varepsilon}{0^+}{\Int[a][b-\varepsilon]{f(x)\dx}}
     \end{equation*}
     上述极限存在，则称该极限为函数$f(x)$在$[a,b)$的\uwave{瑕积分}，记作
     \begin{equation}
         \label{瑕积分式一}
-        \Int{a}{b}{f(x)\dx}=\Lim{\varepsilon}{0^+}{\Int{a}{b-\varepsilon}{f(x)\dx}}
+        \Int[a][b]{f(x)\dx}=\Lim{\varepsilon}{0^+}{\Int[a][b-\varepsilon]{f(x)\dx}}
     \end{equation}
-    这时也称瑕积分$\Int{a}{b}{f(x)\dx}$收敛，否则称该瑕积分$\Int{a}{b}{f(x)\dx}$发散或无意义。
+    这时也称瑕积分$\Int[a][b]{f(x)\dx}$收敛，否则称该瑕积分$\Int[a][b]{f(x)\dx}$发散或无意义。
 
     类似的可以定义$f(x)$在$(a,b]$上的瑕积分
     \begin{equation}
         \label{瑕积分式二}
-        \Int{a}{b}{f(x)\dx}=\Lim{\varepsilon}{0^+}{\Int{a+\varepsilon}{b}{f(x)\dx}}
+        \Int[a][b]{f(x)\dx}=\Lim{\varepsilon}{0^+}{\Int[a+\varepsilon][b]{f(x)\dx}}
     \end{equation}
     以及
     \begin{equation}
         \label{瑕积分式三}
-        \Int{a}{b}{f(x)\dx}=\Int{a}{c}{f(x)\dx}+\Int{c}{a}{f(x)\dx}
+        \Int[a][b]{f(x)\dx}=\Int[a][c]{f(x)\dx}+\Int[c][a]{f(x)\dx}
     \end{equation}
     其中$c\in(a,b)$为瑕点，当且仅当右式两个瑕积分均收敛时，左端的瑕积分才收敛。
 \end{Definition}
@@ -551,32 +551,32 @@
 
 \Refx{定义}{瑕积分}要求函数连续，因此可以根据\Refx{定理}{微积分学基本公式}得到
 \begin{enumerate}
-    \item 如果$b$为左瑕点，且$\Lim{\varepsilon}{0^+}{F(b-\varepsilon)}$收敛，则简记$F(b^{-})=\Lim{\varepsilon}{0^+}{F(b-\varepsilon)}$，那么有\footnote{由\Refx{定理}{微积分学基本公式}给出$\Int{a}{b-\varepsilon}{f(x)\dx}=F(b-\varepsilon)-F(a)$，在两侧取$\varepsilon\rightarrow 0^{+}$即可证明。}
+    \item 如果$b$为左瑕点，且$\Lim{\varepsilon}{0^+}{F(b-\varepsilon)}$收敛，则简记$F(b^{-})=\Lim{\varepsilon}{0^+}{F(b-\varepsilon)}$，那么有\footnote{由\Refx{定理}{微积分学基本公式}给出$\Int[a][b-\varepsilon]{f(x)\dx}=F(b-\varepsilon)-F(a)$，在两侧取$\varepsilon\rightarrow 0^{+}$即可证明。}
     \begin{equation*}
-        \Int{a}{b}{f(x)\dx}=F(b^{-})-F(a)=F(x)\mid_a^{b^{-}}
+        \Int[a][b]{f(x)\dx}=F(b^{-})-F(a)=F(x)\mid_a^{b^{-}}
     \end{equation*}
-    \item 如果$a$为右瑕点，且$\Lim{\varepsilon}{0^+}{F(a+\varepsilon)}$收敛，则简记$F(a^{+})=\Lim{\varepsilon}{0^+}{F(a+\varepsilon)}$，那么有\footnote{由\Refx{定理}{微积分学基本公式}给出$\Int{a+\varepsilon}{b}{f(x)\dx}=F(b)-F(a+\varepsilon)$，在两侧取$\varepsilon\rightarrow 0^{+}$即可证明。}
+    \item 如果$a$为右瑕点，且$\Lim{\varepsilon}{0^+}{F(a+\varepsilon)}$收敛，则简记$F(a^{+})=\Lim{\varepsilon}{0^+}{F(a+\varepsilon)}$，那么有\footnote{由\Refx{定理}{微积分学基本公式}给出$\Int[a+\varepsilon][b]{f(x)\dx}=F(b)-F(a+\varepsilon)$，在两侧取$\varepsilon\rightarrow 0^{+}$即可证明。}
     \begin{equation*}
-        \Int{a}{b}{f(x)\dx}=F(b)-F(a^{+})=F(x)\mid_{a^{+}}^{b}
+        \Int[a][b]{f(x)\dx}=F(b)-F(a^{+})=F(x)\mid_{a^{+}}^{b}
     \end{equation*}
     \item 如果$c\in(a,b)$为瑕点，则需将区间拆分为$[a,c)$和$(c,b]$分别计算。
 \end{enumerate}
 其中$F(x)$为$f(x)$的原函数。
 
 \begin{Example}[瑕积分的示例1]
-    计算$\mathlarger{\Int{0}{1}{\frac{1}{\sqrt{x}}\dx}}$
+    计算$\mathlarger{\Int[0][1]{\frac{1}{\sqrt{x}}\dx}}$
 \end{Example}
 \begin{Solution}
     \begin{equation*}
-        \Int{0}{1}{\frac{1}{\sqrt{x}}\dx}=2\sqrt{x}\mid_{0^{+}}^1=2
+        \Int[0][1]{\frac{1}{\sqrt{x}}\dx}=2\sqrt{x}\mid_{0^{+}}^1=2
     \end{equation*}
 \end{Solution}
 \begin{Example}[瑕积分的示例2]
-    计算$\mathlarger{\Int{0}{1}{\frac{1}{x}\dx}}$
+    计算$\mathlarger{\Int[0][1]{\frac{1}{x}\dx}}$
 \end{Example}
 \begin{Solution}
     \begin{equation*}
-        \Int{0}{1}{\frac{1}{x}\dx}=\ln x\mid_{0^{+}}^1=+\infty
+        \Int[0][1]{\frac{1}{x}\dx}=\ln x\mid_{0^{+}}^1=+\infty
     \end{equation*}
     因此该无穷积分是不存在的。
 \end{Solution}
@@ -586,22 +586,22 @@
 \begin{Theorem}[幂函数的瑕积分的审敛性]
     对于瑕积分
     \begin{equation*}
-        \Int{a}{b}{\frac{1}{(x-a)^p}}\quad(b>a)
+        \Int[a][b]{\frac{1}{(x-a)^p}}\quad(b>a)
     \end{equation*}
     当$p<1$时积分收敛于$\dfrac{(b-a)^{1-p}}{1-p}$，当$p\geq 1$时积分发散。
 \end{Theorem}
 \begin{Proof}
     当$p=1$时（当$x\rightarrow a^+$有$\ln (x-a)\rightarrow -\infty$）
     \begin{equation*}
-        \Int{a}{b}{\frac{1}{(x-a)^p}\dx}=\Int{a}{b}{\frac{1}{(x-a)}\dx}=\ln (x-a)\mid_{0^+}^{b}=+\infty
+        \Int[a][b]{\frac{1}{(x-a)^p}\dx}=\Int[a][b]{\frac{1}{(x-a)}\dx}=\ln (x-a)\mid_{0^+}^{b}=+\infty
     \end{equation*}
     当$p>1$时（当$x\rightarrow a^{+}$有$x^{1-p}\rightarrow +\infty$）
     \begin{equation*}
-        \Int{a}{b}{\frac{1}{(x-a)^p}\dx}=\frac{(x-a)^{1-p}}{1-p}\biggl|_{0^{+}}^{b}=+\infty
+        \Int[a][b]{\frac{1}{(x-a)^p}\dx}=\frac{(x-a)^{1-p}}{1-p}\biggl|_{0^{+}}^{b}=+\infty
     \end{equation*}
     当$p<1$时（当$x\rightarrow a^{+}$有$(x-a)^{1-p}\rightarrow 0$）
     \begin{equation*}
-        \Int{a}{b}{\frac{1}{(x-a)^p}\dx}=\frac{(x-a)^{1-p}}{1-p}\biggl|_{0^{+}}^{b}=\dfrac{b^{1-p}}{1-p}
+        \Int[a][b]{\frac{1}{(x-a)^p}\dx}=\frac{(x-a)^{1-p}}{1-p}\biggl|_{0^{+}}^{b}=\dfrac{b^{1-p}}{1-p}
     \end{equation*}
 \end{Proof}
 

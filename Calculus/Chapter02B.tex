@@ -10,10 +10,10 @@
     \end{equation*}
     类似的可以定义\uwave{三阶导数}和$n$阶导数
     \begin{equation*}
-        f'''(x)\qquad y'''\qquad\frac{\dif^3}{\dif x^3y}\qquad\frac{\dif^3}{\dif x^3}f(x)
+        f'''(x)\qquad y'''\qquad\frac{\dif^3 y}{\dif x^3}\qquad\frac{\dif^3}{\dif x^3}f(x)
     \end{equation*}
     \begin{equation*}
-        f^{(n)}x\qquad y^{(n)}\qquad\frac{\dif^{n}}{\dif x^{n}y}\qquad\frac{\dif^n}{\dif x^n}f(x)
+        f^{(n)}x\qquad y^{(n)}\qquad\frac{\dif^{n}y}{\dif x^{n}}\qquad\frac{\dif^n}{\dif x^n}f(x)
     \end{equation*}
     显然的我们有一般公式
     \begin{equation*}
@@ -23,7 +23,7 @@
 \end{Definition}
 函数$f(x)$具有$n$阶导数，也常说成函数$f(x)$为$n$阶可导，如果函数$f(x)$在点$x$处具有$n$阶导数，那么函数$f(x)$在点$x$的某一领域内必定具有一切低于$n$阶的导数。
 
-我们使用符号$C^n(a,b)$表示在区间$(a,b)$上的一系列函数的全体，这些函数存在$n$阶导数，且其$n$阶导数在$(a,b)$上仍然连续。特别的，有那么一些函数，对于$\forall n\in\sn$都存在$n$阶导数并在$(a,b)$上连续，那么这些函数组成的全体记为$C^{\infty}(a,b)$。
+我们使用符号$C^n(a,b)$表示在区间$(a,b)$上的一系列函数的全体，这些函数存在$n$阶导数，且其$n$阶导数在$(a,b)$上仍然连续。特别的，有那么一些函数，对于$\forall n\in\N$都存在$n$阶导数并在$(a,b)$上连续，那么这些函数组成的全体记为$C^{\infty}(a,b)$。
 
 显然我们有集合关系
 \begin{equation*}
@@ -144,7 +144,7 @@
 
     则它们的积函数$f(x)\cdot g(x)$也$n$阶可导，且有公式
     \begin{equation*}
-        [f(x)\cdot g(x)]^{(n)}=\sum_{k=0}^{n}\Cmn^k_n\cdot f^{(n-k)}(x)\cdot g^{(k)}(x)
+        [f(x)\cdot g(x)]^{(n)}=\sum_{k=0}^{n}\Cb{n}{k}\cdot f^{(n-k)}(x)\cdot g^{(k)}(x)
     \end{equation*}
     特别的，我们规定$f^{0}(x)=f(x)$
 \end{Theorem}
@@ -156,34 +156,34 @@
     当$n=m$时，假设下式成立
     \begin{equation}
         \label{莱布尼兹公式中间式1}
-        [f(x)\cdot g(x)]'=\sum_{k=0}^{m}\Cmn^k_m\cdot f^{(m-k)}(x)\cdot g^{(k)}(x)
+        [f(x)\cdot g(x)]'=\sum_{k=0}^{m}\Cb{m}{k}\cdot f^{(m-k)}(x)\cdot g^{(k)}(x)
     \end{equation}
     当$n=m+1$时，欲证
     \begin{equation}
         \label{莱布尼兹公式中间式2}
-        [f(x)\cdot g(x)]'=\sum_{k=0}^{m+1}\Cmn^k_{m+1}\cdot f^{(m+1-k)}(x)\cdot g^{(k)}(x)
+        [f(x)\cdot g(x)]'=\sum_{k=0}^{m+1}\Cb{{m+1}}{k}\cdot f^{(m+1-k)}(x)\cdot g^{(k)}(x)
     \end{equation}
     将式\ref{莱布尼兹公式中间式1}展开
     \begin{align*}
         [f(x)\cdot g(x)]^{(m)}
-        =&\Cmn^0_m\cdot f^{(m)}(x)\cdot g^{(0)}(x)\\
-        +&\Cmn^1_m\cdot f^{(m-1)}(x)\cdot g^{(1)}(x)\\
-        +&\Cmn^2_m\cdot f^{(m-2)}(x)\cdot g^{(2)}(x)\\
+        =&\Cb{m}{0}\cdot f^{(m)}(x)\cdot g^{(0)}(x)\\
+        +&\Cb{m}{1}\cdot f^{(m-1)}(x)\cdot g^{(1)}(x)\\
+        +&\Cb{m}{2}\cdot f^{(m-2)}(x)\cdot g^{(2)}(x)\\
         &\vdots\\
-        +&\Cmn^m_m\cdot f^{(0)}(x)\cdot g^{(m)}(x)
+        +&\Cb{m}{m}\cdot f^{(0)}(x)\cdot g^{(m)}(x)
     \end{align*}
     对式\ref{莱布尼兹公式中间式1}求导
     \begin{align*}
         [f(x)\cdot g(x)]^{(m+1)}
-        =&\Cmn^0_m\cdot[f^{(m+1)}(x)\cdot g^{(0)}(x)+f^{(m-0)}(x)+g^{(1)}(x)]\\
-        +&\Cmn^1_m\cdot[f^{(m-0)}(x)\cdot g^{(1)}(x)+f^{(m-1)}(x)+g^{(2)}(x)]\\     
-        +&\Cmn^2_m\cdot[f^{(m-1)}(x)\cdot g^{(2)}(x)+f^{(m-2)}(x)+g^{(3)}(x)]\\
+        =&\Cb{m}{0}\cdot[f^{(m+1)}(x)\cdot g^{(0)}(x)+f^{(m-0)}(x)+g^{(1)}(x)]\\
+        +&\Cb{m}{1}\cdot[f^{(m-0)}(x)\cdot g^{(1)}(x)+f^{(m-1)}(x)+g^{(2)}(x)]\\     
+        +&\Cb{m}{2}\cdot[f^{(m-1)}(x)\cdot g^{(2)}(x)+f^{(m-2)}(x)+g^{(3)}(x)]\\
         &\vdots\\
-        +&\Cmn^m_m\cdot[f^{(1)}(x)\cdot g^{(m)}(x)+f^{(0)}(x)+g^{(m+1)}(x)]           
+        +&\Cb{m}{m}\cdot[f^{(1)}(x)\cdot g^{(m)}(x)+f^{(0)}(x)+g^{(m+1)}(x)]           
     \end{align*}
     考虑到
     \begin{equation*}
-        \Cmn^0_m=\Cmn^0_{m+1}\qquad \Cmn^x_m+\Cmn^{x+1}_m=\Cmn^x_{m+1}\qquad \Cmn^{m}_{m}=\Cmn^{m+1}_{m+1}
+        \Cb{m}{0}=\Cb{{m+1}}{0}\qquad \Cb{m}{x}+\Cb{m}{{x+1}}=\Cb{{m+1}}{x}\qquad \Cb{{m}}{{m}}=\Cb{{m+1}}{{m+1}}
     \end{equation*}
     因此式\ref{莱布尼兹公式中间式2}成立，假设成立。
 \end{Proof}
@@ -229,10 +229,10 @@
     \end{equation*}
     其中前两项由\Refx{定理}{复合函数的求导法则}可以推得
     \begin{equation*}
-        \fdif{}{x}y^5=\left(\fdif{}{y}y^5\right)\cdot\fdifx=5y^4\cdot\fdifx=5y^4y'
+        \Fdif{}{x}y^5=\left(\Fdif{}{y}y^5\right)\cdot\Fdif{x}=5y^4\cdot\Fdif{x}=5y^4y'
     \end{equation*}
     \begin{equation*}
-        \fdif{}{x}2y=\left(\fdif{}{y}2y\right)\cdot\fdifx=2\cdot\fdifx=2y'
+        \Fdif{}{x}2y=\left(\Fdif{}{y}2y\right)\cdot\Fdif{x}=2\cdot\Fdif{x}=2y'
     \end{equation*}
     因此整理可得
     \begin{equation}
@@ -310,30 +310,30 @@
     设$x=\varphi(t)$具有单调连续反函数$t=\varphi^{-1}(x)$
     \begin{enumerate}
         \item 且此反函数$t=\varphi^{-1}(x)$能与函数$y=\psi(t)$构成复合函数$y=\psi[\varphi^{-1}(x)]$
-        \item 同时若函数$x=\varphi(t)$和$y=\psi(t)$都可导，且有$\fdif{x}{t}=\varphi'(t)\neq 0$
+        \item 同时若函数$x=\varphi(t)$和$y=\psi(t)$都可导，且有$\Fdif{x}{t}=\varphi'(t)\neq 0$
     \end{enumerate}
     那么一阶导数和二阶导数可以表示为
     \begin{equation*}
-        \fdifx=\frac{\psi'(t)}{\varphi'(t)}\qquad \frac{\dif^2y}{\difx{x}^2}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}
+        \Fdif{x}=\frac{\psi'(t)}{\varphi'(t)}\qquad \frac{\dif^2y}{\dif{x}^2}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}
     \end{equation*}
     即由参数方程确定的函数的一阶导数，等于$y$和$x$分别关于参数$t$的导数之比。
 \end{Theorem}
 \begin{Proof}
     根据\Refx{定理}{反函数的求导法则}
     \begin{equation*}
-        \fdifx=\fdif{y}{t}\cdot\fdif{t}{x}=\fdif{y}{t}\cdot\frac{1}{\dfrac{\dif x}{\dif t}}=\frac{\psi'(t)}{\varphi'(t)}
+        \Fdif{x}=\Fdif{y}{t}\cdot\Fdif{t}{x}=\Fdif{y}{t}\cdot\frac{1}{\dfrac{\dif x}{\dif t}}=\frac{\psi'(t)}{\varphi'(t)}
     \end{equation*}
     进而类似的求二阶导数
     \begin{equation*}
-        \frac{\dif^2y}{\difx{x}^2}=\frac{\dif}{\difx{x}}\left(\fdifx\right)\cdot\fdif{t}{x}=\frac{\dif}{\dif t}\left(\fdifx\right)\cdot\frac{1}{\fdif{x}{t}}
+        \frac{\dif^2y}{\dif{x}^2}=\frac{\dif}{\dif{x}}\left(\Fdif{x}\right)\cdot\Fdif{t}{x}=\frac{\dif}{\dif t}\left(\Fdif{x}\right)\cdot\frac{1}{\Fdif{x}{t}}
     \end{equation*}
     代入$\varphi'(t)$得
     \begin{equation*}
-        \frac{\dif^2y}{\difx{x}^2}=\frac{\dif}{\dif t}\left[\frac{\psi'(t)}{\varphi'(t)}\right]\cdot\frac{1}{\varphi'(t)}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^2}\cdot\frac{1}{\varphi'(t)}
+        \frac{\dif^2y}{\dif{x}^2}=\frac{\dif}{\dif t}\left[\frac{\psi'(t)}{\varphi'(t)}\right]\cdot\frac{1}{\varphi'(t)}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^2}\cdot\frac{1}{\varphi'(t)}
     \end{equation*}
     即有
     \begin{equation*}
-        \frac{\dif^2y}{\difx{x}^2}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}
+        \frac{\dif^2y}{\dif{x}^2}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}
     \end{equation*}
 \end{Proof}
 \begin{Example}[参数方程确定的导数]
@@ -344,19 +344,19 @@
             y=a\cdot(1-\cos t)
         \end{cases}\quad t\in[0,2\pi]
     \end{equation*}
-    所确定的函数$y=f(x)$的一阶导数$\fdifx$和二阶导数$\dfrac{\dif^2 y}{\dif x^2}$
+    所确定的函数$y=f(x)$的一阶导数$\Fdif{x}$和二阶导数$\dfrac{\dif^2 y}{\dif x^2}$
 \end{Example}
 \begin{Solution}
     求一阶导数
     \begin{equation*}
-        \fdifx=\frac{y'(t)}{x'(t)}=\frac{[a\cdot(1-\cos t)]'}{[a\cdot(t-\sin t)]'}=\frac{a\sin t}{a\cdot(1-\cos t)}=\frac{\sin t}{1-\cos t}
+        \Fdif{x}=\frac{y'(t)}{x'(t)}=\frac{[a\cdot(1-\cos t)]'}{[a\cdot(t-\sin t)]'}=\frac{a\sin t}{a\cdot(1-\cos t)}=\frac{\sin t}{1-\cos t}
     \end{equation*}
     进而求二阶导数
     \begin{equation*}
-        \frac{\dif^2 y}{\dif x^2}=\fdif{}{x}\left(\fdifx\right)=\fdif{}{t}\left(\frac{\sin t}{1-\cos t}\right)\cdot\fdif{t}{x}=\frac{\cos t-1}{(1-\cos t)^2}\cdot\frac{1}{a\cdot(1-\cos t)}=\frac{-1}{a\cdot(1-\cos t)^2}
+        \frac{\dif^2 y}{\dif x^2}=\Fdif{}{x}\left(\Fdif{x}\right)=\Fdif{}{t}\left(\frac{\sin t}{1-\cos t}\right)\cdot\Fdif{t}{x}=\frac{\cos t-1}{(1-\cos t)^2}\cdot\frac{1}{a\cdot(1-\cos t)}=\frac{-1}{a\cdot(1-\cos t)^2}
     \end{equation*}
 \end{Solution}
-关注到在求解参数方程确定的函数的二阶导数时，由于是将关于$t$的一阶导数对$x$求导，因此首先运用\Refx{定理}{复合函数的求导法则}完成以下转换$$\fdif{}{x}y'(t)\quad\Rightarrow\quad\fdif{}{t}y'(t)\cdot\fdif{t}{x}$$随后将$\fdif{t}{x}=x'(t)$代入，求得结果。
+关注到在求解参数方程确定的函数的二阶导数时，由于是将关于$t$的一阶导数对$x$求导，因此首先运用\Refx{定理}{复合函数的求导法则}完成以下转换$$\Fdif{}{x}y'(t)\quad\Rightarrow\quad\Fdif{}{t}y'(t)\cdot\Fdif{t}{x}$$随后将$\Fdif{t}{x}=x'(t)$代入，求得结果。
 
 \subsection{相关变化率}
 假设我们要测量从地面垂直发射的火箭的上升速度，然而容易想象，我们难以直接在火箭的正下方安装测量距离的设备，以测量火箭\textbf{高度}$h$，相比之下，我们可以很容易的在距离火箭发射地$d$的位置安装测量角度的设备，以测量火箭的\textbf{仰角}$\theta$，根据三角学知识
@@ -365,11 +365,11 @@
 \end{equation*}
 其中$h$和$\theta$均是关于时间$t$的常数，将两边分别对$t$求导
 \begin{equation*}
-    \fdif{h}{t}=d\cdot\sec^2\theta\cdot\fdif{\theta}{t}
+    \Fdif{h}{t}=d\cdot\sec^2\theta\cdot\Fdif{\theta}{t}
 \end{equation*}
 像这样用一个速率求出另外一个速率的问题称为相关变化率问题。
 \begin{Definition}[相关变化率问题]
-    设变量$x$和$y$满足方程$F(x,y)=0$，且$x$和$y$又分别是是变量$t$的可导函数，对方程$F(x,y)$两边关于$t$求导可以得到$\fdif{x}{t}$和$\fdif{y}{t}$的关系。
+    设变量$x$和$y$满足方程$F(x,y)=0$，且$x$和$y$又分别是是变量$t$的可导函数，对方程$F(x,y)$两边关于$t$求导可以得到$\Fdif{x}{t}$和$\Fdif{y}{t}$的关系。
     
     我们将这两个关于$t$的导数称为\uwave{相关变化率}。
 
@@ -394,20 +394,20 @@
 
     而将$A\Delta x$称为函数$y=f(x)$在点$x_0$处相应于自变量$\Delta x$的\uwave{微分}，记作
     \begin{equation*}
-        \difx{y}\mid_{x=x_0}=A\delt{x}
+        \dif{y}\mid_{x=x_0}=A\delt{x}
     \end{equation*}
 \end{Definition}
-应当注意，微分$\difx{y}\mid_{x=x_0}$并\textbf{不是一个数}，也\textbf{不是一个极限}，它事实上只是关于一个在$x_0$处的增量$\delt{x}$的线性函数，函数在$x_0$点的微分$\difx{y}$是对函数在点$x_0$的增量$\delt{y}$的线性近似。
+应当注意，微分$\dif{y}\mid_{x=x_0}$并\textbf{不是一个数}，也\textbf{不是一个极限}，它事实上只是关于一个在$x_0$处的增量$\delt{x}$的线性函数，函数在$x_0$点的微分$\dif{y}$是对函数在点$x_0$的增量$\delt{y}$的线性近似。
 
-然而，截至到目前为止，我们尚且还不知道具体怎么找到微分$\difx{y}$所需那样一个$A$以满足式\ref{微分的表示式}的要求，这正是我们在下一小节中需要解决的问题。
+然而，截至到目前为止，我们尚且还不知道具体怎么找到微分$\dif{y}$所需那样一个$A$以满足式\ref{微分的表示式}的要求，这正是我们在下一小节中需要解决的问题。
 
 \subsection{函数可微可导和连续的关系}
 \begin{Theorem}[函数在一点的微分和导数的关系]
     函数$f(x)$在点$x_0$处可微的充分必要条件是函数$f(x)$在点$x_0$处可导，且当函数$f(x)$在点$x_0$处可微，则必有
     \begin{equation*}
-        \difx{y}\mid_{x=x_0}=f'(x_0)\delt{x}
+        \dif{y}\mid_{x=x_0}=f'(x_0)\delt{x}
     \end{equation*}
-    即$x=x_0$处的微分$\difx{y}$是自变量的增量$\delt{x}$和函数在$x_0$处的导数$f'(x_0)$
+    即$x=x_0$处的微分$\dif{y}$是自变量的增量$\delt{x}$和函数在$x_0$处的导数$f'(x_0)$
 \end{Theorem}
 \begin{Proof}
     ~
@@ -422,7 +422,7 @@
     \end{equation*}
     上式两侧取$\delt{x}\rightarrow 0$的极限，得到
     \begin{equation*}
-        \LimDX{\fdetx}=A+\LimDX{\frac{o(\delt{x})}{\delt x}}
+        \LimDX{\Fdet}=A+\LimDX{\frac{o(\delt{x})}{\delt x}}
     \end{equation*}
     根据\Refx{定义}{高阶无穷小}
     \begin{equation*}
@@ -430,21 +430,21 @@
     \end{equation*}
     因此
     \begin{equation*}
-        \LimDX{\fdetx}=A
+        \LimDX{\Fdet}=A
     \end{equation*}
     因此根据\Refx{定义}{函数在一点的导数}，$f(x)$在$x_0$可导。
 
     同时由于$A=f'(x_0)$，在$x_0$处的微分可以记为
     \begin{equation*}
-        \difx{y}\mid_{x=x_0}=f'(x_0)\delt{x}
+        \dif{y}\mid_{x=x_0}=f'(x_0)\delt{x}
     \end{equation*}
     \textbf{必要性}\quad 设函数$f(x)$在$x_0$处可导，则根据\Refx{定义}{函数在一点的导数}
     \begin{equation*}
-        f'(x_0)=\LimDX{\fdetx}
+        f'(x_0)=\LimDX{\Fdet}
     \end{equation*}
     根据\Refx{定理}{无穷小和极限的等价形式}
     \begin{equation*}
-        f'(x_0)+\alpha=\fdetx
+        f'(x_0)+\alpha=\Fdet
     \end{equation*}
     其中$\alpha$是$\delt{x}\rightarrow 0$时的极限，两边同时乘以$\delt{x}$，得
     \begin{equation*}
@@ -472,53 +472,53 @@
 \begin{Definition}[函数的微分]
     函数$y=f(x)$在任意点$x$的微分，称为\uwave{函数的微分}。
     
-    函数的微分记作$\difx{y}$或$\difx{f(x)}$，即
+    函数的微分记作$\dif{y}$或$\dif{f(x)}$，即
     \begin{equation*}
-        \difx{y}=f'(x)\delt{x}
+        \dif{y}=f'(x)\delt{x}
     \end{equation*}
-    为了形式上的统一，我们将自变量的增量$\delt{x}$也称为\uwave{自变量的微分}，记作$\difx{x}$。
+    为了形式上的统一，我们将自变量的增量$\delt{x}$也称为\uwave{自变量的微分}，记作$\dif{x}$。
 
     由于自变量的微分可以表达为
     \begin{equation}
         \label{自变量的微分}
-        \difx{x}=\delt{x}
+        \dif{x}=\delt{x}
     \end{equation}
     那么函数的微分也可以表达为
     \begin{equation}
         \label{函数的微分}
-        \difx{y}=f'(x)\difx{x}
+        \dif{y}=f'(x)\dif{x}
     \end{equation}
 \end{Definition}
 经\Refx{定义}{函数的微分}，微分的概念由一点拓展到一个区间。
 
-在\Refx{定义}{函数的微分}中，应当注意，自变量的微分$\difx{x}$与自变量的增量$\delt{x}$完全等价，即$\difx{x}=\delt{x}$，函数的微分$\difx{y}$只是对函数的增量的线性估计，即$\difx{y}\approx\delt{y}$。
+在\Refx{定义}{函数的微分}中，应当注意，自变量的微分$\dif{x}$与自变量的增量$\delt{x}$完全等价，即$\dif{x}=\delt{x}$，函数的微分$\dif{y}$只是对函数的增量的线性估计，即$\dif{y}\approx\delt{y}$。
 
 \begin{Theorem}[导数即微商]
-    函数的导数$f'(x)$，是函数的微分$\difx{y}$与自变量的微分$\difx{x}$之商，即
+    函数的导数$f'(x)$，是函数的微分$\dif{y}$与自变量的微分$\dif{x}$之商，即
     \begin{equation}
         \label{导数即微商的表达式}
-        f'(x)=\fdifx
+        f'(x)=\Fdif{x}
     \end{equation}
     因此导数有时也被称为\uwave{微商}。
 \end{Theorem}
 \begin{Proof}
     由\Refx{定义}{函数的微分}中的式\ref{函数的微分}可以立即得到。
 \end{Proof}
-\Refx{定理}{导数即微商}中的式\ref{导数即微商的表达式}具有重大意义，在此之前的\Refx{定义}{导函数}中虽然已经出现了$\fdifx$的记号，但在那时这个记号是作为一个完整且不可拆分的符号出现，其代表$f(x)$的导数，而经过\Refx{定理}{导数即微商}后，这一记号可以代表微分$\difx{y}$和$\difx{x}$的商，而且定理指出，此处微分的商恰好与其原先含义中代表的导数相等。
+\Refx{定理}{导数即微商}中的式\ref{导数即微商的表达式}具有重大意义，在此之前的\Refx{定义}{导函数}中虽然已经出现了$\Fdif{x}$的记号，但在那时这个记号是作为一个完整且不可拆分的符号出现，其代表$f(x)$的导数，而经过\Refx{定理}{导数即微商}后，这一记号可以代表微分$\dif{y}$和$\dif{x}$的商，而且定理指出，此处微分的商恰好与其原先含义中代表的导数相等。
 
 此处的符号上的“乱象”和微积分的发展历程不无关系：
 \begin{itemize}
-    \item 最初的\textbf{古典微分学}中，事实上是首先定义了微分的概念，将微分直接定义为微小的变化量，在那时$\difx{x}$就是一个“无穷小的变化量”，而与之对应的有“无穷小的变化量”\uwave{$\difx{y}=\delt{y}$}，进而将$\difx{y}$和$\difx{x}$定义为导数，这很直观，但何为“无穷小”却没有被严格定义，基于此的求导过程中，$\difx{x}$一会儿被作为非$0$约去，$\difx{x}$一会儿又被作为$0$略去，造成诸多乱象，遭到了当时教会的抨击，最终直接导致了第一次数学危机。
-    \item 直到现代的\textbf{极限微分学}中，首先通过极限将无穷小的概念严格化，在由极限推出导数的定义，进而由导数引出微分的定义，在此时$\difx{x}$就是一个普通的变化量，而与之对应的$\difx{y}$是与$\difx{x}$相关的对函数变化量的线性估计函数，即\uwave{$\difx{y}\approx\delt{y}$}，根据\Refx{定义}{函数在一点的微分}和\Refx{定理}{函数在一点的微分和导数的关系}的证明，我们发现那个线性估计函数的唯一的斜率取值就是函数的导数，进而由此得出微分的商是导数。
+    \item 最初的\textbf{古典微分学}中，事实上是首先定义了微分的概念，将微分直接定义为微小的变化量，在那时$\dif{x}$就是一个“无穷小的变化量”，而与之对应的有“无穷小的变化量”\uwave{$\dif{y}=\delt{y}$}，进而将$\dif{y}$和$\dif{x}$定义为导数，这很直观，但何为“无穷小”却没有被严格定义，基于此的求导过程中，$\dif{x}$一会儿被作为非$0$约去，$\dif{x}$一会儿又被作为$0$略去，造成诸多乱象，遭到了当时教会的抨击，最终直接导致了第一次数学危机。
+    \item 直到现代的\textbf{极限微分学}中，首先通过极限将无穷小的概念严格化，在由极限推出导数的定义，进而由导数引出微分的定义，在此时$\dif{x}$就是一个普通的变化量，而与之对应的$\dif{y}$是与$\dif{x}$相关的对函数变化量的线性估计函数，即\uwave{$\dif{y}\approx\delt{y}$}，根据\Refx{定义}{函数在一点的微分}和\Refx{定理}{函数在一点的微分和导数的关系}的证明，我们发现那个线性估计函数的唯一的斜率取值就是函数的导数，进而由此得出微分的商是导数。
 \end{itemize}
-因为在过去，微分的商$\fdifx$是直接作为导数的定义的，而时过境迁，虽然导数早已不是如此定义的，但这样的导数表示法却留存了下来，不过在这之后我们不必在纠结这些问题了，因为已经证明，无论是作为整体代表导数，还是作为两个微分的商，它们都是等价的。
+因为在过去，微分的商$\Fdif{x}$是直接作为导数的定义的，而时过境迁，虽然导数早已不是如此定义的，但这样的导数表示法却留存了下来，不过在这之后我们不必在纠结这些问题了，因为已经证明，无论是作为整体代表导数，还是作为两个微分的商，它们都是等价的。
 
 综上所述，所谓函数的微分，即为一系列（对于定义域内每一$x$而言）关于$x$的增量$\Delta x$的线性函数，而点$x$对应的线性函数的系数即为函数在$x$处的导数。
 
 \subsection{微分的运算法则}
 根据\Refx{定义}{函数的微分}
 \begin{equation*}
-    \difx{y}=f'(x)\difx{x}
+    \dif{y}=f'(x)\dif{x}
 \end{equation*}
 计算函数的微分，只要先计算函数的导数，然后再乘以自变量的微分即可。
 
@@ -526,33 +526,33 @@
 \begin{align*}
     (x^{\alpha})'=\alpha x^{\alpha-1}
     \quad&\Rightarrow\quad
-    \dif(x^{\alpha})=\alpha x^{\alpha-1}\difx{x}\\
+    \dif(x^{\alpha})=\alpha x^{\alpha-1}\dif{x}\\
     (\sin x)'=\cos x
     \quad&\Rightarrow\quad
-    \dif(\sin x)=\cos x\difx{x}
+    \dif(\sin x)=\cos x\dif{x}
 \end{align*}
 微分的和差积商法则可以由对应的导数法则两侧乘以$\dif x$推出
 \begin{align*}
-    (u+v)'=u'+v'\quad&\Rightarrow\quad\dif(u+v)=\difx{u}+\difx{v}\\
-    (u-v)'=u'-v'\quad&\Rightarrow\quad\dif(u-v)=\difx{u}-\difx{v}\\
-    (u\cdot v)'=u'v+uv'\quad&\Rightarrow\quad\dif(u\cdot v)=\difx{u}\cdot v+u\cdot\difx{v}\\
-    \left(\frac{u}{v}\right)'=\frac{u'v+uv'}{v^2}\quad&\Rightarrow\quad\dif\left(\frac{u}{v}\right)=\frac{\difx{u}\cdot v-u\cdot\difx{v}}{v^2}
+    (u+v)'=u'+v'\quad&\Rightarrow\quad\dif(u+v)=\dif{u}+\dif{v}\\
+    (u-v)'=u'-v'\quad&\Rightarrow\quad\dif(u-v)=\dif{u}-\dif{v}\\
+    (u\cdot v)'=u'v+uv'\quad&\Rightarrow\quad\dif(u\cdot v)=\dif{u}\cdot v+u\cdot\dif{v}\\
+    \left(\frac{u}{v}\right)'=\frac{u'v+uv'}{v^2}\quad&\Rightarrow\quad\dif\left(\frac{u}{v}\right)=\frac{\dif{u}\cdot v-u\cdot\dif{v}}{v^2}
 \end{align*}
 微分的复合函数法则可以由对应的导数法则两侧乘以$\dif x$推出
 \begin{equation*}
-    \fdifx=f'(u)\cdot g'(x)\quad\Rightarrow\quad\difx{y}=f'(u)\cdot g'(x)\cdot \difx{x}
+    \Fdif{x}=f'(u)\cdot g'(x)\quad\Rightarrow\quad\dif{y}=f'(u)\cdot g'(x)\cdot \dif{x}
 \end{equation*}
-关注到$g'(x)\difx{x}=\difx{u}$，因此
+关注到$g'(x)\dif{x}=\dif{u}$，因此
 \begin{equation}
     \label{微分形式不变性}
-    \difx{y}=f'(u)\difx{u}
+    \dif{y}=f'(u)\dif{u}
 \end{equation}
 由此可见，无论$u$是自变量还是另外一个变量的可微函数，微分的形式都会形如式\ref{微分形式不变性}而不会发生改变，这一性质称为\uwave{微分形式不变性}，这表示自变量的变换不影响微分形式。
 
 \subsection{微分在近似计算中的应用}
 如果函数$y=f(x)$在点$x_0$处可导，当$\delt{x}$（的绝对值）很小时，有
 \begin{equation*}
-    \delt{y}=\difx{y}\mid_{x=x_0}
+    \delt{y}=\dif{y}\mid_{x=x_0}
 \end{equation*}
 其中$\delt{y}$是函数在$x_0$处的增量，则有
 \begin{equation}

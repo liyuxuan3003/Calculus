@@ -5,7 +5,7 @@
     设$f(x)$具有导函数，而$g(x)$具有原函数$G(x)$，则
     \begin{equation}
         \label{分部积分法}
-        \intdx{f(x)\cdot g(x)}=f(x)\cdot G(x)-\intdx{f'(x)\cdot G(x)}
+        \Intd{f(x)\cdot g(x)}=f(x)\cdot G(x)-\Intd{f'(x)\cdot G(x)}
     \end{equation}
 \end{Theorem}
 \begin{Proof}
@@ -22,11 +22,11 @@
     \end{equation*}
     因而
     \begin{equation*}
-        \intdx{f(x)\cdot g(x)}=\intdx{[f(x)\cdot G(x)]'}-\intdx{f'(x)\cdot G(x)}
+        \Intd{f(x)\cdot g(x)}=\Intd{[f(x)\cdot G(x)]'}-\Intd{f'(x)\cdot G(x)}
     \end{equation*}
     由于求导数和求原函数互为逆运算
     \begin{equation*}
-        \intdx{f(x)\cdot g(x)}=f(x)\cdot G(x)-\intdx{f'(x)\cdot G(x)}
+        \Intd{f(x)\cdot g(x)}=f(x)\cdot G(x)-\Intd{f'(x)\cdot G(x)}
     \end{equation*}
     由于此时等式右侧还包含积分项，因此不需要添加任意常数$C$
 \end{Proof}
@@ -37,7 +37,7 @@
 \begin{Example}[幂函数和三角函数的积]
     证明不定积分
     \begin{equation*}
-        \intdx{x\sin x}=-x\cos x+\sin x+C
+        \Intd{x\sin x}=-x\cos x+\sin x+C
     \end{equation*}
 \end{Example}
 \begin{Proof}
@@ -45,9 +45,9 @@
 
     根据\Refx{定理}{分部积分法}
     \begin{align*}
-        \intdx{x\sin x}
-        &=-x\cos x-\intdx{-\cos x}\\
-        &=-x\cos x+\intdx{\cos x}\\
+        \Intd{x\sin x}
+        &=-x\cos x-\Intd{-\cos x}\\
+        &=-x\cos x+\Intd{\cos x}\\
         &=-x\cos x+\sin x+C
     \end{align*}
 \end{Proof}
@@ -55,7 +55,7 @@
 \begin{Example}[幂函数和指数函数的积]
     证明不定积分
     \begin{equation*}
-        \intdx{xe^x}=xe^x-e^x+C
+        \Intd{xe^x}=xe^x-e^x+C
     \end{equation*}
 \end{Example}
 \begin{Proof}
@@ -63,14 +63,14 @@
 
     根据\Refx{定理}{分部积分法}
     \begin{align*}
-        \intdx{xe^x}
-        &=xe^x-\intdx{e^x}\\
+        \Intd{xe^x}
+        &=xe^x-\Intd{e^x}\\
         &=xe^x-e^x+C
     \end{align*}
 \end{Proof}
 在上面两个例子中，如果我们将正比例函数$x$更换为幂函数$x^n$，只需要迭代的使用$n$次\Refx{定理}{分部积分法}，随着反复求导逐次降低幂函数的次数即可，例如
 \begin{equation*}
-    \intdx{x^2e^x}=x^2e^x-\intdx{xe^x}
+    \Intd{x^2e^x}=x^2e^x-\Intd{xe^x}
 \end{equation*}
 一般的说，幂函数和三角函数及指数函数的乘积，都可以使用换元积分法求解
 \begin{itemize}
@@ -82,7 +82,7 @@
 \begin{Example}[幂函数和对数函数的积]
     证明不定积分
     \begin{equation*}
-        \intdx{x\ln x}=\frac{1}{2}x^2\ln x-\frac{1}{4}x^2+C
+        \Intd{x\ln x}=\frac{1}{2}x^2\ln x-\frac{1}{4}x^2+C
     \end{equation*}    
 \end{Example}
 \begin{Proof}
@@ -90,9 +90,9 @@
 
     根据\Refx{定理}{分部积分法}
     \begin{align*}
-        \intdx{x\ln x}
-        &=\frac{1}{2}x^2\ln x-\intdx{\frac{1}{x}\cdot\frac{1}{2}x^2}\\
-        &=\frac{1}{2}x^2\ln x-\intdx{\frac{1}{2}x}\\
+        \Intd{x\ln x}
+        &=\frac{1}{2}x^2\ln x-\Intd{\frac{1}{x}\cdot\frac{1}{2}x^2}\\
+        &=\frac{1}{2}x^2\ln x-\Intd{\frac{1}{2}x}\\
         &=\frac{1}{2}x^2\ln x-\frac{1}{4}x^2+C
     \end{align*}
 \end{Proof}
@@ -100,16 +100,16 @@
 \begin{Example}[幂函数和反三角函数的积]
     证明不定积分
     \begin{equation*}
-        \intdx{x\arctan x}=\frac{1}{2}(x^2+1)\arctan x-\frac{1}{2}x+C
+        \Intd{x\arctan x}=\frac{1}{2}(x^2+1)\arctan x-\frac{1}{2}x+C
     \end{equation*}   
 \end{Example}
 \begin{Proof}
     取$f(x)=\arctan x,f'(x)=\dfrac{1}{1+x^2}$，而$g(x)=x,G(x)=\dfrac{1}{2}x^2$
     \begin{align*}
-        \intdx{x\arctan x}
-        &=\frac{1}{2}x^2\arctan x-\intdx{\frac{1}{2}x^2\cdot\frac{1}{1+x^2}}\\
-        &=\frac{1}{2}x^2\arctan x-\frac{1}{2}\intdx{\frac{x^2}{1+x^2}}\\
-        &=\frac{1}{2}x^2\arctan x-\frac{1}{2}\intdx{\left(1-\frac{1}{1+x^2}\right)}\\
+        \Intd{x\arctan x}
+        &=\frac{1}{2}x^2\arctan x-\Intd{\frac{1}{2}x^2\cdot\frac{1}{1+x^2}}\\
+        &=\frac{1}{2}x^2\arctan x-\frac{1}{2}\Intd{\frac{x^2}{1+x^2}}\\
+        &=\frac{1}{2}x^2\arctan x-\frac{1}{2}\Intd{\left(1-\frac{1}{1+x^2}\right)}\\
         &=\frac{1}{2}x^2\arctan x-\frac{1}{2}x+\frac{1}{2}\arctan x+C\\
         &=\frac{1}{2}(x^2+1)\arctan x-\frac{1}{2}x+C
     \end{align*}
@@ -124,7 +124,7 @@
 \begin{Corollary}[分部积分法的推论]
     设$f(x)$具有导函数，则
     \begin{equation}
-        \intdx{f(x)}=xf(x)-\intdx{xf'(x)}
+        \Intd{f(x)}=xf(x)-\Intd{xf'(x)}
     \end{equation}
 \end{Corollary}
 \begin{Proof}
@@ -138,18 +138,18 @@
 \begin{Solution}
     根据\Refx{推论}{分部积分法的推论}和\Refx{定理}{第一类换元法}
     \begin{align*}
-        \intdx{\arcsin x}
-        &=x\arcsin x-\intdx{\frac{x}{\sqrt{1-x^2}}}\\
-        &=x\arcsin x-\frac{1}{2}\intd{\frac{1}{\sqrt{1-x^2}}}{(1-x^2)}\\
+        \Intd{\arcsin x}
+        &=x\arcsin x-\Intd{\frac{x}{\sqrt{1-x^2}}}\\
+        &=x\arcsin x-\frac{1}{2}\Intd{\frac{1}{\sqrt{1-x^2}}}{(1-x^2)}\\
         &=x\arcsin x+\sqrt{1-x^2}+C
     \end{align*}
     因而有
     \begin{equation}
-        \intdx{\arcsin x}=x\arcsin x+\sqrt{1-x^2}+C
+        \Intd{\arcsin x}=x\arcsin x+\sqrt{1-x^2}+C
     \end{equation}
     类似有
     \begin{equation}
-        \intdx{\arccos x}=x\arccos x-\sqrt{1-x^2}+C
+        \Intd{\arccos x}=x\arccos x-\sqrt{1-x^2}+C
     \end{equation}
 \end{Solution}
 
@@ -159,18 +159,18 @@
 \begin{Solution}
     根据\Refx{推论}{分部积分法的推论}
     \begin{align*}
-        \intdx{\arctan x}
-        &=x\arctan x-\intdx{\frac{x}{1+x^2}}\\
-        &=x\arctan x-\frac{1}{2}\intd{\frac{1}{1+x^2}}{(1+x^2)}\\
+        \Intd{\arctan x}
+        &=x\arctan x-\Intd{\frac{x}{1+x^2}}\\
+        &=x\arctan x-\frac{1}{2}\Intd{\frac{1}{1+x^2}}{(1+x^2)}\\
         &=x\arctan x-\frac{1}{2}\ln(1+x^2)+C
     \end{align*}
     因而有
     \begin{equation}
-        \intdx{\arctan x}=x\arctan x-\frac{1}{2}\ln(1+x^2)+C
+        \Intd{\arctan x}=x\arctan x-\frac{1}{2}\ln(1+x^2)+C
     \end{equation}
     类似有
     \begin{equation}
-        \intdx{\arccot x}=x\arccot x+\frac{1}{2}\ln(1+x^2)+C
+        \Intd{\arccot x}=x\arccot x+\frac{1}{2}\ln(1+x^2)+C
     \end{equation}
 \end{Solution}
 
@@ -180,19 +180,19 @@
 \begin{Solution}
     根据\Refx{推论}{分部积分法的推论}
     \begin{align*}
-        \intdx{\ln x}
-        &=x\ln x-\intdx{x\frac{1}{x}}\\
+        \Intd{\ln x}
+        &=x\ln x-\Intd{x\frac{1}{x}}\\
         &=x\ln x-x+C
     \end{align*}
     因而有
     \begin{equation}
-        \intdx{\ln x}=x\ln x-x+C
+        \Intd{\ln x}=x\ln x-x+C
     \end{equation}
 \end{Solution}
 此外，\Refx{定理}{分部积分法}的一个重要应用就是证明以下的积分递推公式。
 
 \begin{Lemma}[类反正切型积分递推公式]
-    设$\mathlarger{I_n=\intdx{\frac{1}{(x^2+a^2)^n}}}$，其中$n\in\sz^{+}$，$a\neq 0$，证明
+    设$\mathlarger{I_n=\Intd{\frac{1}{(x^2+a^2)^n}}}$，其中$n\in\Z^{+}$，$a\neq 0$，证明
     \begin{equation}
         I_{n+1}=\frac{1}{2na^2}\left[\frac{x}{(x^2+a^2)^{n}+(2n-1)I_{n}}\right]
     \end{equation}
@@ -205,16 +205,16 @@
     运用\Refx{推论}{分部积分法的推论}
     \begin{align*}
         I_n
-        &=\frac{x}{(x^2+a^2)^n}-\intdx{x\left[\frac{1}{(x^2+a^2)^n}\right]'}\\
-        &=\frac{x}{(x^2+a^2)^n}+\intdx{\frac{2nx^2}{(x^2+a^2)^{n+1}}}\\
-        &=\frac{x}{(x^2+a^2)^n}+2n\intdx{\frac{x^2}{(x^2+a^2)^{n+1}}}
+        &=\frac{x}{(x^2+a^2)^n}-\Intd{x\left[\frac{1}{(x^2+a^2)^n}\right]'}\\
+        &=\frac{x}{(x^2+a^2)^n}+\Intd{\frac{2nx^2}{(x^2+a^2)^{n+1}}}\\
+        &=\frac{x}{(x^2+a^2)^n}+2n\Intd{\frac{x^2}{(x^2+a^2)^{n+1}}}
     \end{align*}
     在分子上加减$a^2$
     \begin{align*}
         I_n
-        &=\frac{x}{(x^2+a^2)^n}+2n\intdx{\frac{x^2+a^2-a^2}{(x^2+a^2)^{n+1}}}\\
-        &=\frac{x}{(x^2+a^2)^n}+2n\intdx{\frac{x^2+a^2}{(x^2+a^2)^{n+1}}}-2n\intdx{\frac{a^2}{(x^2+a^2)^{n+1}}}\\
-        &=\frac{x}{(x^2+a^2)^n}+2n\intdx{\frac{1}{(x^2+a^2)^{n}}}-2na^2\intdx{\frac{1}{(x^2+a^2)^{n+1}}}
+        &=\frac{x}{(x^2+a^2)^n}+2n\Intd{\frac{x^2+a^2-a^2}{(x^2+a^2)^{n+1}}}\\
+        &=\frac{x}{(x^2+a^2)^n}+2n\Intd{\frac{x^2+a^2}{(x^2+a^2)^{n+1}}}-2n\Intd{\frac{a^2}{(x^2+a^2)^{n+1}}}\\
+        &=\frac{x}{(x^2+a^2)^n}+2n\Intd{\frac{1}{(x^2+a^2)^{n}}}-2na^2\Intd{\frac{1}{(x^2+a^2)^{n+1}}}
     \end{align*}
     即
     \begin{equation*}
@@ -261,7 +261,7 @@
 
 然而对于某些初等函数（有时表达式并不复杂），其原函数不一定能用初等函数表达，例如
 \begin{equation*}
-    \intdx{\frac{\sin x}{x}}=Si(x)+C\qquad\intdx{\frac{e^x}{x}}=Ei(x)+C
+    \Intd{\frac{\sin x}{x}}=Si(x)+C\qquad\Intd{\frac{e^x}{x}}=Ei(x)+C
 \end{equation*}
 其中的$Si(x)$和$Ei(x)$都是直接由该积分式定义的非初等函数，通常我们说这些函数是“积不出来”的，不过应当注意，虽然我们无法写出其原函数，但是其原函数是客观存在。
 
@@ -273,7 +273,7 @@
     \begin{equation*}
         R(x)=\frac{P(x)}{Q(x)}=\frac{a_0x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_n}{b_0x^m+b_1x^{m-1}+b_2x^{m-2}+\cdots+b_n}
     \end{equation*}
-    其中$m,n\in\sz^{+}$，且有$a_0,a_1,\cdots,a_n\in\sr$和$b_0,b_1,\cdots,b_n\in\sr$，同时$a_0,b_0\neq 0$
+    其中$m,n\in\Z^{+}$，且有$a_0,a_1,\cdots,a_n\in\R$和$b_0,b_1,\cdots,b_n\in\R$，同时$a_0,b_0\neq 0$
 
     当$n<m$时，即分子的次数小于分母时，称为\uwave{真分式}。
 
@@ -296,7 +296,7 @@
         \label{多项式的分解式}
         Q(x)=b_0\cdot\left[(x-a_1)^{\lambda_1}\cdots(x-a_s)^{\lambda_s}\cdot(x^2+p_1x+q_1)^{\mu_1}\cdots(x^2+p_tx+q_t)^{\mu_t}\right]
     \end{equation}
-    其中$\lambda_1,\cdots,\lambda_s\in\sz^{+}$及$\mu_1,\cdots,\mu_t\in\sz^{+}$，而所谓二次质因式，即为在实数范围内不可因式分解的二次因式，因而对于$\forall j\in\{1,2,\cdots,t\}$，均有$p_j^2-4q_j<0$
+    其中$\lambda_1,\cdots,\lambda_s\in\Z^{+}$及$\mu_1,\cdots,\mu_t\in\Z^{+}$，而所谓二次质因式，即为在实数范围内不可因式分解的二次因式，因而对于$\forall j\in\{1,2,\cdots,t\}$，均有$p_j^2-4q_j<0$
 
     所求有理真分式，可以表达为一系列\uwave{最简分式}之和。
 
@@ -337,56 +337,56 @@
 第1和第2类的最简分式的不定积分容易求出
 \begin{equation}
     \label{第一类最简分式的不定积分}
-    \intdx{\frac{A}{(x-a)}}=A\intd{\frac{1}{x-a}}{(x-a)}=A\cdot\ln|x-a|
+    \Intd{\frac{A}{(x-a)}}=A\Intd{\frac{1}{x-a}}{(x-a)}=A\cdot\ln|x-a|
 \end{equation}
 \begin{equation}
     \label{第二类最简分式的不定积分}
-    \intdx{\frac{A}{(x-a)^k}}=A\intd{\frac{1}{(x-a)^k}}{(x-a)}=A\cdot\frac{1}{1-k}(x-a)^{1-k}
+    \Intd{\frac{A}{(x-a)^k}}=A\Intd{\frac{1}{(x-a)^k}}{(x-a)}=A\cdot\frac{1}{1-k}(x-a)^{1-k}
 \end{equation}
 
 第3类最简分式的不定积分推导如下（分子加减$\frac{Ap}{2}$）
 \begin{align*}
-    \intdx{\frac{Ax+B}{(x^2+px+q)}}
-    &=\intdx{\frac{\dfrac{A}{2}(2x+p)+B-\dfrac{Ap}{2}}{x^2+px+q}}\\[3mm]
-    &=\frac{A}{2}\intdx{\frac{2x+p}{x^2+px+q}}+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{x^2+px+q}}\\[3mm]
-    &=\frac{A}{2}\intd{\frac{1}{x^2+px+q}}{(x^2+px+q)}+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{x^2+px+q}}\\[3mm]
-    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{\left(x+\dfrac{p}{2}\right)^2+q-\dfrac{p^2}{4}}}
+    \Intd{\frac{Ax+B}{(x^2+px+q)}}
+    &=\Intd{\frac{\dfrac{A}{2}(2x+p)+B-\dfrac{Ap}{2}}{x^2+px+q}}\\[3mm]
+    &=\frac{A}{2}\Intd{\frac{2x+p}{x^2+px+q}}+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{x^2+px+q}}\\[3mm]
+    &=\frac{A}{2}\Intd{\frac{1}{x^2+px+q}}{(x^2+px+q)}+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{x^2+px+q}}\\[3mm]
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{\left(x+\dfrac{p}{2}\right)^2+q-\dfrac{p^2}{4}}}
 \end{align*}
 我们令$t=x+\dfrac{p}{2}$换元，同时令$a^2=q-\dfrac{p^2}{4}$简化常数表达，则
 \begin{align*}
-    \intdx{\frac{Ax+B}{(x^2+px+q)}}
-    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{t^2+a^2}}{\left(t-\dfrac{p}{2}\right)}\\[3mm]
-    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{t^2+a^2}}{t}
+    \Intd{\frac{Ax+B}{(x^2+px+q)}}
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{t^2+a^2}}{\left(t-\dfrac{p}{2}\right)}\\[3mm]
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{t^2+a^2}}{t}
 \end{align*}
 即
 \begin{equation}
     \label{第三类最简分式的不定积分}
-    \intdx{\frac{Ax+B}{(x^2+px+q)}}=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\arctan\frac{t}{a}
+    \Intd{\frac{Ax+B}{(x^2+px+q)}}=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\arctan\frac{t}{a}
 \end{equation}
 第4类最简分式的不定积分推导如下（分子加减$\frac{Ap}{2}$）
 \begin{align*}
     \label{第四类最简分式的不定积分}
-    \intdx{\frac{Ax+B}{(x^2+px+q)^k}}
-    &=\intdx{\frac{\dfrac{A}{2}(2x+p)+B-\dfrac{Ap}{2}}{(x^2+px+q)^k}}\\[3mm]
-    &=\frac{A}{2}\intdx{\frac{2x+p}{x^2+px+q}}+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{(x^2+px+q)^k}}\\[3mm]
-    &=\frac{A}{2}\intd{\frac{1}{x^2+px+q}}{(x^2+px+q)}+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{(x^2+px+q)^k}}\\[3mm]
-    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intdx{\frac{1}{\left[\left(x+\dfrac{p}{2}\right)^2+q-\dfrac{p^2}{4}\right]^k}}
+    \Intd{\frac{Ax+B}{(x^2+px+q)^k}}
+    &=\Intd{\frac{\dfrac{A}{2}(2x+p)+B-\dfrac{Ap}{2}}{(x^2+px+q)^k}}\\[3mm]
+    &=\frac{A}{2}\Intd{\frac{2x+p}{x^2+px+q}}+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{(x^2+px+q)^k}}\\[3mm]
+    &=\frac{A}{2}\Intd{\frac{1}{x^2+px+q}}{(x^2+px+q)}+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{(x^2+px+q)^k}}\\[3mm]
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{\left[\left(x+\dfrac{p}{2}\right)^2+q-\dfrac{p^2}{4}\right]^k}}
 \end{align*}
 我们令$t=x+\dfrac{p}{2}$换元，同时令$a^2=q-\dfrac{p^2}{4}$简化常数表达，则
 \begin{align*}
-    \intdx{\frac{Ax+B}{(x^2+px+q)^k}}
-    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{(t^2+a^2)^k}}{\left(t-\dfrac{p}{2}\right)}\\[3mm]
-    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{(t^2+a^2)^k}}{t}
+    \Intd{\frac{Ax+B}{(x^2+px+q)^k}}
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{(t^2+a^2)^k}}{\left(t-\dfrac{p}{2}\right)}\\[3mm]
+    &=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{(t^2+a^2)^k}}{t}
 \end{align*}
 即
 \begin{equation}
-    \intdx{\frac{Ax+B}{(x^2+px+q)^k}}=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\intd{\frac{1}{(t^2+a^2)^k}}{t}
+    \Intd{\frac{Ax+B}{(x^2+px+q)^k}}=\frac{A}{2}\ln(x^2+px+q)+\left(B-\frac{Ap}{2}\right)\Intd{\frac{1}{(t^2+a^2)^k}}{t}
 \end{equation}
 上式中的不定积分可以由\Refx{引理}{类反正切型积分递推公式}求出。
 
 第3类最简分式和第4类最简分式的不定积分证明实际上非常相似，均以分子加减$\dfrac{Ap}{2}$起始，唯一的差别在于经过自变量和常数换元后的积分项分别为
 \begin{equation*}
-    \intd{\frac{1}{t^2+a^2}}{t}\qquad\intd{\frac{1}{(t^2+a^2)^k}}{t}
+    \Intd{\frac{1}{t^2+a^2}}{t}\qquad\Intd{\frac{1}{(t^2+a^2)^k}}{t}
 \end{equation*}
 第3类最简分式对应的积分项具有已知的原函数，第4类最简分式对应的积分项则需要通过递推方式求解，因此予以保留，由于递推是有限次的，因此其不定积分仍然是可以求出。
 
@@ -397,7 +397,7 @@
 这是有理函数具有的一个非常好的性质。
 
 \begin{Example}[有理函数的不定积分示例]
-    求$\mathlarger{\intdx{\frac{x^2+1}{(x-1)(x+1)^2}}}$
+    求$\mathlarger{\Intd{\frac{x^2+1}{(x-1)(x+1)^2}}}$
 \end{Example}
 \begin{Solution}
     被积函数为有理函数，分母包含$(x+1)^2$和$(x-1)$两项。
@@ -421,8 +421,8 @@
     \end{equation*}
     解得$A=\dfrac{1}{2},B=\dfrac{1}{2},C=-1$，因此
     \begin{align*}
-        \intdx{\frac{x^2+1}{(x-1)(x+1)^2}}
-        &=\intdx{\left[\frac{1}{2}\cdot\frac{1}{x-1}+\frac{1}{2}\cdot\frac{1}{x+1}+\frac{-1}{(x+1)^2}\right]}\\
+        \Intd{\frac{x^2+1}{(x-1)(x+1)^2}}
+        &=\Intd{\left[\frac{1}{2}\cdot\frac{1}{x-1}+\frac{1}{2}\cdot\frac{1}{x+1}+\frac{-1}{(x+1)^2}\right]}\\
         &=\frac{1}{2}\ln|x-1|+\frac{1}{2}\ln|x+1|+\frac{1}{x+1}+C\\
         &=\frac{1}{2}\ln|x^2-1|+\frac{1}{x+1}+C
     \end{align*}
@@ -441,11 +441,11 @@
 \end{equation}
 这是因为我们可以令$t=\tan\dfrac{x}{2}$，此时有$x=2\arctan t$，因而
 \begin{equation*}
-    \sin x=\frac{2t}{1+t^2}\qquad\cos x=\frac{1-t^2}{1+t^2}\qquad \dx=\frac{2}{1+t^2}\difx{t}
+    \sin x=\frac{2t}{1+t^2}\qquad\cos x=\frac{1-t^2}{1+t^2}\qquad \dx=\frac{2}{1+t^2}\dif{t}
 \end{equation*}
 因而
 \begin{equation*}
-    \intdx{R(\sin x,\cos x)}=\intd{R\left(\frac{2t}{1+t^2},\frac{1-t^2}{1+t^2}\right)\cdot\frac{2}{1+t^2}}{t}
+    \Intd{R(\sin x,\cos x)}=\Intd{R\left(\frac{2t}{1+t^2},\frac{1-t^2}{1+t^2}\right)\cdot\frac{2}{1+t^2}}{t}
 \end{equation*}
 因此三角有理函数的不定积分总是可以转换为有理函数的不定积分。
 

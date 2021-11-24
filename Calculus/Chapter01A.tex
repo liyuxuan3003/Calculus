@@ -43,28 +43,28 @@
 \end{equation*}
 
 \subsection{数集符号}
-通常说的“数”默认指代“实数”，\uwave{实数集}通常用$\sr$表示。
+通常说的“数”默认指代“实数”，\uwave{实数集}通常用$\R$表示。
 
-由于实数集$\sr$和实数轴上的点集可以一一对应：
+由于实数集$\R$和实数轴上的点集可以一一对应：
 \begin{itemize}
-    \item 常将实数集$\sr$称为\uwave{实直线}。
+    \item 常将实数集$\R$称为\uwave{实直线}。
     \item 常将“数$a$”称为“点$a$”，反之亦然。
 \end{itemize}
 
-此外实数集$\sr$还有一些重要的子集：
+此外实数集$\R$还有一些重要的子集：
 \begin{itemize}
-    \item 使用$\sn$表示\uwave{自然数集}。
-    \item 使用$\sz$表示\uwave{整数集}。
-    \item 使用$\sq$表示\uwave{有理数集}。
+    \item 使用$\N$表示\uwave{自然数集}。
+    \item 使用$\Z$表示\uwave{整数集}。
+    \item 使用$\Q$表示\uwave{有理数集}。
 \end{itemize}
 
 显然满足关系
 \begin{equation*}
-    \sn\subset\sz\subset\sq\subset\sr
+    \N\subset\Z\subset\Q\subset\R
 \end{equation*}
 
 \begin{definition}[区间]
-    设$a,b\in\sr$，满足$a<b$。
+    设$a,b\in\R$，满足$a<b$。
     
     常用的有限区间有
     \begin{itemize}
@@ -84,7 +84,7 @@
 \end{definition}
 
 \begin{definition}[邻域]
-    设$a\in\sr$，对任意$\delta>0$
+    设$a\in\R$，对任意$\delta>0$
 
     记数集
     \begin{equation*}
@@ -140,17 +140,17 @@
 \end{equation*}
 读作“$n$的双阶乘”，规定$0!!=1$。
 
-符号$\Cmn^m_n~(m,n\in\sn,m\leq n)$表示“从$n$个不同元素中取出$m$个元素的组合数目”，即
+符号$\Cb{n}{m}~(m,n\in\N,m\leq n)$表示“从$n$个不同元素中取出$m$个元素的组合数目”，即
 \begin{equation*}
-    \Cmn^m_n=\frac{n(n-1)\cdots(n-m+1)}{m!}=\frac{n!}{m!(n-m)!}
+    \Cb{n}{m}=\frac{n(n-1)\cdots(n-m+1)}{m!}=\frac{n!}{m!(n-m)!}
 \end{equation*}
 
 满足公式
 \begin{equation*}
-    \Cmn^m_n=C^{n-m}_{n}
+    \Cb{n}{m}=\Cb{n}{n-m}
 \end{equation*}
 \begin{equation*}
-    \Cmn^m_{n+1}=C^{m}_{n}+C^{m-1}_n
+    \Cb{{n+1}}{m}=\Cb{n}{m}+\Cb{n}{m-1}
 \end{equation*}
 
 \section{映射}
@@ -249,7 +249,7 @@
 \begin{Definition}[函数]
     设$D$是非空数集，若存在对应关系$f$，对$D$中任意数$x$，按照对应关系$f$，存在唯一一个$y\in R$与之对应，则称$f$是定义在$D$上的函数，表示为
     \begin{equation*}
-        f:D\rightarrow\sr
+        f:D\rightarrow\R
     \end{equation*}
     与数$x$对应的数$y$称为$x$的\uwave{函数值}，记作$y=f(x)$，$x$称为\uwave{自变量}，$y$称为\uwave{因变量}。
 
@@ -263,7 +263,7 @@
     y=f(x), x\in D
 \end{equation*}
 
-函数可以视为一个从非空数集$D$到$\sr$的映射，由于对于函数来说，其值域的范围是固定的实数集$\sr$，因此函数只有两要素：定义域$D$和对应关系$f$。
+函数可以视为一个从非空数集$D$到$\R$的映射，由于对于函数来说，其值域的范围是固定的实数集$\R$，因此函数只有两要素：定义域$D$和对应关系$f$。
 
 由此，当我们说明两个函数相同，是指它们有相同的定义域和相同的对应关系。如果两个函数仅仅具有相同的对应关系而没有相同的定义域，两个函数仍然是不同的。反之两个相同的函数可以具有不同的表达形式，例如$f(x)=|x|$和$f(x)=\sqrt{x^2}$事实上是相同的函数。
 
@@ -293,7 +293,7 @@
 
 定义\uwave{取整函数}
 \begin{equation*}
-    y=[x]=\cmax{n\mid n\in\sz \text{且} n\leq x}
+    y=[x]=\cmax{n\mid n\in\Z \text{且} n\leq x}
 \end{equation*}
 取值函数的定义也可以表述为“$\forall x\in R$，对应的$y$是不大于$x$的最大整数”。
 
@@ -305,14 +305,14 @@
     \begin{cases}
         1, &x\text{是有理数}\\
         0, &x\text{是无理数}
-    \end{cases}, x\in\sr
+    \end{cases}, x\in\R
 \end{equation*}
 
 定义黎曼函数
 \begin{equation*}
     y=R(x)=
     \begin{cases}
-        \dfrac{1}{q}, &x=\dfrac{p}{q}\left(p,q\in \sz, \dfrac{p}{q}\text{是既约分数}\right)\\
+        \dfrac{1}{q}, &x=\dfrac{p}{q}\left(p,q\in \Z, \dfrac{p}{q}\text{是既约分数}\right)\\
         0, &x=0,1\text{和}(0,1)\text{内的无理数}
     \end{cases}
 \end{equation*}
@@ -354,7 +354,7 @@
     \end{equation*}
     则称函数$f(x)$在$I$上是\uwave{单调增加}（\uwave{单调减少}）的。
 \end{Definition}
-例如$y=[x]$和$y=\sgn x$均是$\sr$上的单调增加函数，但不是严格单调增加函数。
+例如$y=[x]$和$y=\sgn x$均是$\R$上的单调增加函数，但不是严格单调增加函数。
 
 使用\uwave{严格单调函数}统称严格单调增加和严格单调递减函数。
 
@@ -419,11 +419,11 @@
 \end{Definition}
 函数的商需要特殊处理的原因是我们需要保证分母的函数值不为$0$。
 
-函数$y=x$自乘$n$次的结果称为幂函数$f(x)=x^n$，其定义域为$\sr$，我们将有限多个幂函数的线性组合称为\uwave{多项式函数}（按照降幂排列）
+函数$y=x$自乘$n$次的结果称为幂函数$f(x)=x^n$，其定义域为$\R$，我们将有限多个幂函数的线性组合称为\uwave{多项式函数}（按照降幂排列）
 \begin{equation*}
-    P_n(x)=a_0x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_{n-1}x+a_n,\quad x\in\sr
+    P_n(x)=a_0x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_{n-1}x+a_n,\quad x\in\R
 \end{equation*}
-其中$n\in\sn$，$a_0,a_1,\cdots,a_n$都是常数，$a_0\neq 0$。
+其中$n\in\N$，$a_0,a_1,\cdots,a_n$都是常数，$a_0\neq 0$。
 
 \subsection{复合函数和反函数}
 \begin{Definition}[复合函数]
@@ -517,10 +517,10 @@
 
 在工程技术中，经常需要用到一类\uwave{双曲函数}，定义如下
 \begin{description}
-    \item[双曲正弦] $\sinh x=\dfrac{e^x-e^{-x}}{2}, x\in\sr$
-    \item[双曲余弦] $\cosh x=\dfrac{e^x+e^{-x}}{2}, x\in\sr$
-    \item[双曲正切] $\tanh x=\dfrac{\sinh x}{\cosh x}=\dfrac{e^x-e^{-x}}{e^x+e^{-x}}, x\in\sr$  
-    \item[双曲余切] $\coth x=\dfrac{\cosh x}{\sinh x}=\dfrac{e^x+e^{-x}}{e^x-e^{-x}},x\in\sr-\{0\}$   
+    \item[双曲正弦] $\sinh x=\dfrac{e^x-e^{-x}}{2}, x\in\R$
+    \item[双曲余弦] $\cosh x=\dfrac{e^x+e^{-x}}{2}, x\in\R$
+    \item[双曲正切] $\tanh x=\dfrac{\sinh x}{\cosh x}=\dfrac{e^x-e^{-x}}{e^x+e^{-x}}, x\in\R$  
+    \item[双曲余切] $\coth x=\dfrac{\cosh x}{\sinh x}=\dfrac{e^x+e^{-x}}{e^x-e^{-x}},x\in\R-\{0\}$   
 \end{description}
 
 双曲余切的定义域是由于当$x=0$时有$e^x-e^{-x}=0$导致分母为$0$造成的。
@@ -545,9 +545,9 @@
 \end{align*}
 
 \section{数列的极限}
-数列$\{a_n\}$可以看作自变量$n\in\sn$的函数：
+数列$\{a_n\}$可以看作自变量$n\in\N$的函数：
 \begin{equation*}
-    a_n=f(n),\quad n\in\sn
+    a_n=f(n),\quad n\in\N
 \end{equation*}
 将对应的函数值依次排列，可以排列为
 \begin{equation*}
@@ -569,7 +569,7 @@
 
     上述数列极限的定义可以等价的用数学语言表达为
     \begin{equation*}
-        \Lim{n}{\infty}{a_n}=a \Leftrightarrow \forall\varepsilon>0, \exists N\in\sn,\forall n>N, \text{使得}|a_n-a|<\varepsilon.
+        \Lim{n}{\infty}{a_n}=a \Leftrightarrow \forall\varepsilon>0, \exists N\in\N,\forall n>N, \text{使得}|a_n-a|<\varepsilon.
     \end{equation*}
     这就是\uwave{数列极限的$\varepsilon-N$定义}。
 \end{Definition}
@@ -628,7 +628,7 @@
 \end{Proof}
 
 \begin{Definition}[有界数列]
-    若$\exists M>0$，$\forall n\in\sn$，均有$|a_n|\leq M$，则$\cub{a_n}$为有界数列。
+    若$\exists M>0$，$\forall n\in\N$，均有$|a_n|\leq M$，则$\cub{a_n}$为有界数列。
 \end{Definition}
 
 \begin{Theorem}[收敛数列的有界性]
@@ -637,7 +637,7 @@
 \begin{Proof}
     设$\Lim{n}{\infty}{a_n}=a$，根据\Refx{定义}{数列极限}
 
-    不妨取定$\varepsilon=1$，$\exists N\in\sn$，$\forall n>N$，有
+    不妨取定$\varepsilon=1$，$\exists N\in\N$，$\forall n>N$，有
     \begin{equation*}
         |a_n-a|<1
     \end{equation*}
@@ -649,7 +649,7 @@
 
     取$M=\cmax{|a_1|,|a_2|,|a_3|,\cdots,|a_N|,1+|a|}$，于是
     \begin{equation*}
-        \forall n\in\sn, \text{有}|a_n|\leq M
+        \forall n\in\N, \text{有}|a_n|\leq M
     \end{equation*}
     即收敛数列$\cub{a_n}$有界。
 \end{Proof}
@@ -659,7 +659,7 @@
 \begin{Theorem}[收敛数列的保序性]
     若$\Lim{n}{\infty}{a_n}=a$，且$\Lim{n}{\infty}{b_n}=b$
 
-    那么，如果$a<b$，则$\exists N\in\sn$，$\forall n>N$，有$$a_n<b_n$$
+    那么，如果$a<b$，则$\exists N\in\N$，$\forall n>N$，有$$a_n<b_n$$
 \end{Theorem}
 \begin{Proof}
     已知$\Lim{n}{\infty}{a_n}=a$与$\Lim{n}{\infty}{b_n}=b$。
@@ -667,13 +667,13 @@
     根据\Refx{定义}{数列极限}，取定$\varepsilon=\dfrac{b-a}{2}>0$，分别有
 
     \begin{itemize}
-        \item $\exists N_1\in\sn$，$\forall n>N_1$，有$|a_n-a|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<a_n-a<\dfrac{b-a}{2}$
+        \item $\exists N_1\in\N$，$\forall n>N_1$，有$|a_n-a|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<a_n-a<\dfrac{b-a}{2}$
         \item 取其右侧不等式，移项得$a_n<\dfrac{a+b}{2}$
-        \item $\exists N_2\in\sn$，$\forall n>N_2$，有$|b_n-b|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<b_n-b<\dfrac{b-a}{2}$
+        \item $\exists N_2\in\N$，$\forall n>N_2$，有$|b_n-b|<\dfrac{b-a}{2}$，展开得$\dfrac{a-b}{2}<b_n-b<\dfrac{b-a}{2}$
         \item 取其左侧不等式，移项得$b_n>\dfrac{a+b}{2}$
     \end{itemize}
 
-    取$N=\cmax{N_1,N_2}$，$\forall n>\sn$，有
+    取$N=\cmax{N_1,N_2}$，$\forall n>\N$，有
     \begin{equation*}
         a_n<\frac{a+b}{2}<b_n
     \end{equation*}
@@ -683,17 +683,17 @@
 \begin{Corollary}[收敛数列的保序性的推论]
     若$\Lim{n}{\infty}{a_n}=a$，且$\Lim{n}{\infty}{b_n}=b$
     
-    那么，如果$\exists N\in\sn$，$\forall n>N$，$a_n\leq b_n$，则$$a\leq b$$
+    那么，如果$\exists N\in\N$，$\forall n>N$，$a_n\leq b_n$，则$$a\leq b$$
 \end{Corollary}
 \begin{Proof}
-    使用反证法，假设$a>b$，根据\Refx{定理}{收敛数列的保序性}，$\exists N_1\in\sn$（使得$N_1>N$），$\forall n>N_1$，有$a_n>b_n$，与条件中的$a_n\leq b_n$矛盾。
+    使用反证法，假设$a>b$，根据\Refx{定理}{收敛数列的保序性}，$\exists N_1\in\N$（使得$N_1>N$），$\forall n>N_1$，有$a_n>b_n$，与条件中的$a_n\leq b_n$矛盾。
 \end{Proof}
 
 \Refx{定理}{收敛数列的保序性}是从数列极限的大小关系，导出数列项的大小关系。
 
 \Refx{推论}{收敛数列的保序性的推论}是从数列项的大小关系，导出数列极限的大小关系。
 
-\Refx{推论}{收敛数列的保序性的推论}中应注意，即便可以证明更强的条件$a_n<b_n$，也不能由其导出$a<b$的结论，例如两个收敛数列$\cub{-\dfrac{1}{n}}$和$\cub{\dfrac{1}{n}}$，$\forall\in\sn$，均有$-\dfrac{1}{n}<\dfrac{1}{n}$
+\Refx{推论}{收敛数列的保序性的推论}中应注意，即便可以证明更强的条件$a_n<b_n$，也不能由其导出$a<b$的结论，例如两个收敛数列$\cub{-\dfrac{1}{n}}$和$\cub{\dfrac{1}{n}}$，$\forall\in\N$，均有$-\dfrac{1}{n}<\dfrac{1}{n}$
 
 然而
 \begin{equation*}
@@ -703,10 +703,10 @@
 
 \Refx{定理}{收敛数列的保序性}和\Refx{推论}{收敛数列的保序性的推论}在实际使用中，通常会令其中一个数列为常数，即如果$\LimS{a_n}=a$，而$k$为一常数，则有以下结论
 \begin{align*}
-    a<k\quad\Rightarrow\quad\exists N\in\sn,\forall n>N,a_n<k\\
-    a>k\quad\Rightarrow\quad\exists N\in\sn,\forall n>N,a_n>k\\
-    \exists N\in\sn,\forall n>N,a_n\leq k\quad\Rightarrow\quad a\leq k\\
-    \exists N\in\sn,\forall n>N,a_n\geq k\quad\Rightarrow\quad a\geq k
+    a<k\quad\Rightarrow\quad\exists N\in\N,\forall n>N,a_n<k\\
+    a>k\quad\Rightarrow\quad\exists N\in\N,\forall n>N,a_n>k\\
+    \exists N\in\N,\forall n>N,a_n\leq k\quad\Rightarrow\quad a\leq k\\
+    \exists N\in\N,\forall n>N,a_n\geq k\quad\Rightarrow\quad a\geq k
 \end{align*}
 特别的，以上结论在$k=0$时也特称为\uwave{保号性}，这是因为其指出当$n$充分大时，数列项的正负和数列极限的正负是相一致的（仍需注意条件是否取等的问题）。
 
@@ -731,8 +731,8 @@
     \begin{equation*}
         \forall\varepsilon>0,\quad
         \begin{cases}
-            \exists N_1\in\sn, \forall n>N_1, |a_n-a|<\varepsilon\\
-            \exists N_2\in\sn, \forall n>N_2, |b_n-b|<\varepsilon
+            \exists N_1\in\N, \forall n>N_1, |a_n-a|<\varepsilon\\
+            \exists N_2\in\N, \forall n>N_2, |b_n-b|<\varepsilon
         \end{cases}
     \end{equation*}
     取$N=\cmax{N_1,N_2}$，$\forall n>N$，同时有
@@ -755,7 +755,7 @@
     \begin{flushright}
         极限的加法法则得证。
     \end{flushright}
-    根据\Refx{定理}{收敛数列的有界性}，$\exists M>0$，$\forall n\in\sn$，有
+    根据\Refx{定理}{收敛数列的有界性}，$\exists M>0$，$\forall n\in\N$，有
     \begin{equation*}
         |b_n|<M        
     \end{equation*}
@@ -777,7 +777,7 @@
     \begin{flushright}
         极限的减法法则得证。
     \end{flushright}
-    希望证明极限的除法法则，需首先证明极限的倒数法则，现引入附加条件$\LimS{b_n}=b\neq 0$，那么根据\Refx{定理}{收敛数列的保序性}，不妨取常数$k=\dfrac{|b|}{2}$，则$\exists N_0\in\sn$，对于$\forall n>N_0$，由于$|b|>k$（即当$b>0$时$b>\dfrac{b}{2}$，而当$b<0$时$b<\dfrac{b}{2}$），于是推得$|b_n|>k$。
+    希望证明极限的除法法则，需首先证明极限的倒数法则，现引入附加条件$\LimS{b_n}=b\neq 0$，那么根据\Refx{定理}{收敛数列的保序性}，不妨取常数$k=\dfrac{|b|}{2}$，则$\exists N_0\in\N$，对于$\forall n>N_0$，由于$|b|>k$（即当$b>0$时$b>\dfrac{b}{2}$，而当$b<0$时$b<\dfrac{b}{2}$），于是推得$|b_n|>k$。
 
     进而取$N^{'}=\cmax{N_0,N_2}$，对$\forall n>N^{'}$，有
     \begin{equation*}
@@ -802,7 +802,7 @@
 一个数列不是收敛就是发散，怎么判断数列的敛散性（即收敛或发散）？
 
 \begin{Theorem}[数列的夹逼定理]
-    设$\cub{a_n},\cub{b_n},\cub{c_n}$是三个数列，若$\exists N\in\sn$，$\forall n>N$，有
+    设$\cub{a_n},\cub{b_n},\cub{c_n}$是三个数列，若$\exists N\in\N$，$\forall n>N$，有
     \begin{equation*}
         a_n\leq b_n\leq c_n
     \end{equation*}
@@ -820,8 +820,8 @@
     \begin{equation*}
         \forall\varepsilon>0,\quad
         \begin{cases}
-            \exists N_1\in\sn, \forall n>N_1, |a_n-l|<\varepsilon \Rightarrow a_n>l-\varepsilon\\
-            \exists N_2\in\sn, \forall n>N_2, |c_n-l|<\varepsilon \Rightarrow c_n>l-\varepsilon
+            \exists N_1\in\N, \forall n>N_1, |a_n-l|<\varepsilon \Rightarrow a_n>l-\varepsilon\\
+            \exists N_2\in\N, \forall n>N_2, |c_n-l|<\varepsilon \Rightarrow c_n>l-\varepsilon
         \end{cases}
     \end{equation*}
     取$N_0=\cmax{N_1,N_2,N}$，$\forall n>N_0$，同时有
@@ -847,7 +847,7 @@
 \end{Proof}
 
 \begin{Definition}[单调数列]
-    设数列$\cub{a_n}$，若$\forall n\in\sn$，有$a_n\leq a_{n+1}$或$a_n\geq a_{n+1}$，则称数列$\cub{a_n}$为\uwave{单调增加数列}或\uwave{单调递减数列}，两者统称为\uwave{单调数列}。
+    设数列$\cub{a_n}$，若$\forall n\in\N$，有$a_n\leq a_{n+1}$或$a_n\geq a_{n+1}$，则称数列$\cub{a_n}$为\uwave{单调增加数列}或\uwave{单调递减数列}，两者统称为\uwave{单调数列}。
 
     将上述定义中的$\leq$和$\geq$分别换为$<$和$>$，则得到对应的\uwave{严格单调数列}。
 \end{Definition}
@@ -872,15 +872,15 @@
 \begin{Proof}
     根据二项式定理，有
     \begin{equation*}
-        a_n=\left(1+\frac{1}{n}\right)^n=\Cmn^0_n\cdot 1+\Cmn^1_n\cdot\frac{1}{n}+\Cmn^2_n\cdot\frac{1}{n^2}+\cdots+\Cmn^n_n\cdot\frac{1}{n^2}
+        a_n=\left(1+\frac{1}{n}\right)^n=\Cb{n}{0}\cdot 1+\Cb{n}{1}\cdot\frac{1}{n}+\Cb{n}{2}\cdot\frac{1}{n^2}+\cdots+\Cb{n}{n}\cdot\frac{1}{n^2}
     \end{equation*}
     考量其中的一般项（事实上为第$i+1$项）
     \begin{equation*}
-        \Cmn^i_n\cdot\frac{1}{n^i}=\frac{n(n-1)(n-2)\cdots(n-i+1)}{i!}\cdot\frac{1}{n^i}
+        \Cb{n}{i}\cdot\frac{1}{n^i}=\frac{n(n-1)(n-2)\cdots(n-i+1)}{i!}\cdot\frac{1}{n^i}
     \end{equation*}
     将$n^i$拆分为$i$个$n$相乘并分配至每一项$n,(n-1),(n-2),\cdots,(n-i+1)$
     \begin{equation*}
-        \Cmn^i_n\cdot\frac{1}{n^i}=\frac{1}{i!}\cdot\left[1\cdot\left(1-\frac{1}{n}\right)\cdot\left(1-\frac{2}{n}\right)\cdots\left(1-\frac{i-1}{n}\right)\right]
+        \Cb{n}{i}\cdot\frac{1}{n^i}=\frac{1}{i!}\cdot\left[1\cdot\left(1-\frac{1}{n}\right)\cdot\left(1-\frac{2}{n}\right)\cdots\left(1-\frac{i-1}{n}\right)\right]
     \end{equation*}
     于是
     \begin{align*}
@@ -908,7 +908,7 @@
 
     此外$a_{n+1}$比$a_n$多了一个正数项（即展开式的最后一项），所以有
     \begin{equation*}
-        \forall n\in\sn, a_n<a_{n+1}
+        \forall n\in\N, a_n<a_{n+1}
     \end{equation*} 
     由此证明了数列$\cub{a_n}$的单调性。
 
@@ -923,7 +923,7 @@
     \end{align*}
     易知$a_n>0$，则有
     \begin{equation*}
-        \forall n\in\sn, |a_n|\leq 3
+        \forall n\in\N, |a_n|\leq 3
     \end{equation*}
     由此证明了数列$\cub{a_n}$的有界性。
 
@@ -942,13 +942,13 @@
 \begin{Theorem}[数列的柯西收敛准则]
     数列$\cub{a_n}$收敛的充分必要条件是
     
-    任取$\varepsilon>0$，存在$N\in\sn$，对于任取的$n,m>N$，有
+    任取$\varepsilon>0$，存在$N\in\N$，对于任取的$n,m>N$，有
     \begin{equation*}
         |a_n-a_m|<\varepsilon
     \end{equation*}
     上述准则也可以等价的用数学语言表达为
     \begin{equation*}
-        \forall\varepsilon>0, \exists N\in\sn, \forall n,m>N, \text{有}|a_n-a_m|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{收敛}
+        \forall\varepsilon>0, \exists N\in\N, \forall n,m>N, \text{有}|a_n-a_m|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{收敛}
     \end{equation*}
 \end{Theorem}
 
@@ -957,7 +957,7 @@
 
     \textbf{必要性}\quad 若数列$\cub{a_n}$收敛，设$\LimS{a_n}=a$，根据\Refx{定义}{数列极限}
 
-    $\forall \varepsilon >0$，$\exists N\in\sn$，$\forall n,m>N$，有
+    $\forall \varepsilon >0$，$\exists N\in\N$，$\forall n,m>N$，有
     \begin{equation*}
         |a_n-a|<\varepsilon\qquad|a_m-a|<\varepsilon
     \end{equation*}
@@ -974,17 +974,17 @@
 
 证明数列发散可以使用\Refx{定理}{数列的柯西收敛准则}的否定表述，现将两者对比
 \begin{equation*}
-    \forall\varepsilon>0, \exists N\in\sn, \forall n,m>N, \text{有}|a_n-a_m|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{收敛}
+    \forall\varepsilon>0, \exists N\in\N, \forall n,m>N, \text{有}|a_n-a_m|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{收敛}
 \end{equation*}
 \begin{equation*}
-    \exists\varepsilon_0>0, \forall N\in\sn, \exists n_0,m_0>N, \text{有}|a_{n_0}-a_{m_0}|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{发散}
+    \exists\varepsilon_0>0, \forall N\in\N, \exists n_0,m_0>N, \text{有}|a_{n_0}-a_{m_0}|<\varepsilon \Leftrightarrow \text{数列}\cub{a_n}\text{发散}
 \end{equation*}
 
 \subsection{子数列}
 讨论数列的敛散性，经常要涉及到子数列。
 
 \begin{Definition}[子数列]
-    设有数列$\cub{a_n}$，若$n_k$是一列自然数且严格单调增加，即$n_1<n_2<n_3<\cdots<n_k<\cdots\in\sn$，则称数列$\cub{a_{n_k}}$为数列$\cub{a_n}$的一个\uwave{子数列}。
+    设有数列$\cub{a_n}$，若$n_k$是一列自然数且严格单调增加，即$n_1<n_2<n_3<\cdots<n_k<\cdots\in\N$，则称数列$\cub{a_{n_k}}$为数列$\cub{a_n}$的一个\uwave{子数列}。
 \end{Definition}
 
 在数列中任意选取无限多项并保持这些项在原数列中的先后次序，便得到一个子数列。
@@ -1011,7 +1011,7 @@
     若数列$\cub{a_n}$收敛于$a$，则其任意子数列也收敛于$a$。
 \end{Theorem}
 \begin{Proof}
-    已知$\LimS{a_n}=a$，即$\forall\varepsilon>0$，$\exists N\in\sn$，$\forall n>N$，有
+    已知$\LimS{a_n}=a$，即$\forall\varepsilon>0$，$\exists N\in\N$，$\forall n>N$，有
     \begin{equation}
         \label{收敛数列和子数列的关系的中间式}
         |a_n-a|<\varepsilon
@@ -1024,7 +1024,7 @@
     \end{equation*}
     从子数列的下标$k$的角度完整表述
     \begin{equation*}
-        \forall\varepsilon>0, \exists N\in\sn, \forall k>K, \text{使得}|a_{n_k}-a|<\varepsilon
+        \forall\varepsilon>0, \exists N\in\N, \forall k>K, \text{使得}|a_{n_k}-a|<\varepsilon
     \end{equation*}
     根据\Refx{定义}{数列极限}得
     \begin{equation*}
@@ -1058,8 +1058,8 @@
     \begin{equation*}
         \forall\varepsilon>0,\quad
         \begin{cases}
-            \exists K_1\in\sn,\forall k>K_1, \text{有}|a_{2k-1}-a|<\varepsilon\\
-            \exists K_2\in\sn,\forall k>K_2, \text{有}|a_{2k}-a|<\varepsilon
+            \exists K_1\in\N,\forall k>K_1, \text{有}|a_{2k-1}-a|<\varepsilon\\
+            \exists K_2\in\N,\forall k>K_2, \text{有}|a_{2k}-a|<\varepsilon
         \end{cases}
     \end{equation*}
     取$N=\cmax{2K_1-1,2K_2}$，则$\forall n>N$，有
@@ -1084,14 +1084,14 @@
     \begin{equation*}
         m_p=\frac{m_{A_p}+m_{B_p}}{2}
     \end{equation*}
-    例如$a_1=\frac{m_{A_1}+m_{B_1}}{2}$，根据\Refx{定义}{有界数列}，$\exists N\in\sn$，$\forall n>N$，均有$|a_n|\leq$，即处于区间$[m_{A_1},m_{B_1}]$中的项是无限多个的，将此区间一分为二，左区间$[m_{A_1},m_1]$，右区间$[m_1,m_{B_1}]$，使用反证法，如果左区间和右区间中的项均为有限个，则$[m_{A_1},m_{B_1}]$中的项也为有限个，矛盾，故左区间和右区间中至少有一个区间中的项数为无限个。
+    例如$a_1=\frac{m_{A_1}+m_{B_1}}{2}$，根据\Refx{定义}{有界数列}，$\exists N\in\N$，$\forall n>N$，均有$|a_n|\leq$，即处于区间$[m_{A_1},m_{B_1}]$中的项是无限多个的，将此区间一分为二，左区间$[m_{A_1},m_1]$，右区间$[m_1,m_{B_1}]$，使用反证法，如果左区间和右区间中的项均为有限个，则$[m_{A_1},m_{B_1}]$中的项也为有限个，矛盾，故左区间和右区间中至少有一个区间中的项数为无限个。
     \begin{itemize}
         \item 如果在区间中的项数是为无限个，则$m_{A_{p+1}}=m_{A_p}, m_{B_{p+1}}=m_p$
         \item 如果在区间中的项数是为无限个，则$m_{A_{p+1}}=m_p, m_{B_{p+1}}=m_{B_{p}}$
     \end{itemize}
     特别的，如果左区间和右区间中的项数均为无限个，按$1$或$2$执行均可。
 
-    对于每个$p$，将区间$[m_{A_{p}},m_{B_{p}}]$中的项构成一个新子列，记为$\cub{a_n^{[p]}}$，如$\cub{a_n^{[1]}}$=$\cub{a_n}$，根据上面的论述，对于$\forall p\in\sn$，得到的子数列$\cub{a_n^{[p]}}$都具有无限项。
+    对于每个$p$，将区间$[m_{A_{p}},m_{B_{p}}]$中的项构成一个新子列，记为$\cub{a_n^{[p]}}$，如$\cub{a_n^{[1]}}$=$\cub{a_n}$，根据上面的论述，对于$\forall p\in\N$，得到的子数列$\cub{a_n^{[p]}}$都具有无限项。
 
     通过归纳可以得到区间长度
     \begin{equation*}

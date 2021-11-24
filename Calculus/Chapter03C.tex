@@ -112,15 +112,15 @@
     函数$y=f(x)$在区间$(a,b)$内具有导数，且导函数连续，那么，对于$\forall x\in(a,b)$，其在$x$处的弧微分$\dif s$均有以下公式
     \begin{equation}
         \label{弧微分公式}
-        \dif s=\sqrt{1+(y')^2}\difx{x}
+        \dif s=\sqrt{1+(y')^2}\dif{x}
     \end{equation}
     如果曲线由参数方程$x=\varphi(t), y=\psi(t)$确定，那么
     \begin{equation}
-        \dif s=\sqrt{[\varphi'(t)]^2+[\psi'(t)]^2}\difx{t}
+        \dif s=\sqrt{[\varphi'(t)]^2+[\psi'(t)]^2}\dif{t}
     \end{equation}
     如果曲线由极坐标方程$\rho=\rho(\theta)$确定，那么
     \begin{equation}
-        \dif s=\sqrt{[\rho'(t)]^2+[\rho(t)]^2}\difx{\theta}
+        \dif s=\sqrt{[\rho'(t)]^2+[\rho(t)]^2}\dif{\theta}
     \end{equation}
     该组公式称为\uwave{弧微分公式}。
 \end{Theorem}
@@ -135,15 +135,15 @@
     \end{equation*}
     于是（乘除$|AB|^2=(\delt{x})^2+(\delt{y})^2$）
     \begin{align*}
-        \left(\fdet{s}{x}\right)^2
+        \left(\Fdet{s}{x}\right)^2
         &=\left(\frac{\delt{s}}{\sqrt{(\delt{x})^2+(\delt{y})^2}}\right)^2\cdot\frac{(\delt{x})^2+(\delt{y})^2}{(\delt{x})^2}\\
-        &=\left(\frac{\delt{s}}{\sqrt{(\delt{x})^2+(\delt{y})^2}}\right)^2\cdot\left[1+\left(\fdetx\right)\right]\\
-        &=\left(\frac{\wideparen{AB}}{|AB|}\right)^2\cdot\left[1+\left(\fdetx\right)\right]
+        &=\left(\frac{\delt{s}}{\sqrt{(\delt{x})^2+(\delt{y})^2}}\right)^2\cdot\left[1+\left(\Fdet\right)\right]\\
+        &=\left(\frac{\wideparen{AB}}{|AB|}\right)^2\cdot\left[1+\left(\Fdet\right)\right]
     \end{align*}
     等式两侧同时开根号可得
     \begin{equation}
         \label{弧微分计算公式式一}
-        \fdet{s}{x}=\pm\sqrt{\left(\frac{\wideparen{AB}}{|AB|}\right)^2\cdot\left[1+\left(\fdetx\right)\right]}
+        \Fdet{s}{x}=\pm\sqrt{\left(\frac{\wideparen{AB}}{|AB|}\right)^2\cdot\left[1+\left(\Fdet\right)\right]}
     \end{equation}
     当$\delt{x}\rightarrow 0$，弧长$\wideparen{AB}$和弦长$|AB|$应等长，即
     \begin{equation*}
@@ -151,17 +151,17 @@
     \end{equation*}
     当$\delt{x}\rightarrow 0$，根据\Refx{定义}{导函数}
     \begin{equation*}
-        \LimDX{\fdetx}=y'\qquad\LimDX{\fdet{s}{x}}=\fdif{s}{x}
+        \LimDX{\Fdet}=y'\qquad\LimDX{\Fdet{s}{x}}=\Fdif{s}{x}
     \end{equation*}
     因此两侧同时取极限得
     \begin{equation*}
-        \fdif{s}{x}=\pm\sqrt{1+(y')^2}
+        \Fdif{s}{x}=\pm\sqrt{1+(y')^2}
     \end{equation*}
-    由于$s(x)$是关于$x$的严格单调增加函数，应有$\fdif{s}{x}>0$，故上式舍负。
+    由于$s(x)$是关于$x$的严格单调增加函数，应有$\Fdif{s}{x}>0$，故上式舍负。
 
     根据\Refx{定理}{函数在一点的微分和导数的关系}
     \begin{equation*}
-        \difx{s}=\sqrt{1+(y')^2}\difx{x}
+        \dif{s}=\sqrt{1+(y')^2}\dif{x}
     \end{equation*}
     对于由参数方程和极坐标方程给出的曲线，也可以类似的予以证明。
 \end{Proof}
@@ -181,12 +181,12 @@
 
     我们使用“单位弧长下切线转过的弧度”表示曲线的弯曲程度，定义\uwave{平均曲率}
     \begin{equation*}
-        \overline{K}=\left|\fdet{\alpha}{s}\right|
+        \overline{K}=\left|\Fdet{\alpha}{s}\right|
     \end{equation*}
-    进而当$\delt{s}\rightarrow 0$时（即点$B$无限贴近点$A$时），如果上述平均曲率$\overline{K}$的极限$\lim\limits_{\delt{s}\rightarrow 0}\left|\fdet{\alpha}{s}\right|$存在，称该极限为曲线$C$在点$A$处的\uwave{曲率}，记作$K$，即有
+    进而当$\delt{s}\rightarrow 0$时（即点$B$无限贴近点$A$时），如果上述平均曲率$\overline{K}$的极限$\lim\limits_{\delt{s}\rightarrow 0}\left|\Fdet{\alpha}{s}\right|$存在，称该极限为曲线$C$在点$A$处的\uwave{曲率}，记作$K$，即有
     \begin{equation}
         \label{曲率的定义式}
-        K=\left|\fdif{\alpha}{s}\right|
+        K=\left|\Fdif{\alpha}{s}\right|
     \end{equation}
 \end{Definition}
 由\Refx{定义}{曲率}可知，\underline{所谓曲率，即为\textbf{单位弧长下切线转过的弧度}}。
@@ -199,7 +199,7 @@
 \begin{Solution}
     对直线来说，切线与直线自身重合，当点沿直线移动时，切线倾角保持不变，因而切线倾角的变化量始终为零，即$\delt{\alpha}=0$，根据\Refx{定理}{曲率的计算公式}
     \begin{equation*}
-        K=\left|\fdif{\alpha}{s}\right|=\Lim{\delt{s}}{0}{\left|\fdet{\alpha}{s}\right|}=\Lim{\delt{s}}{0}{\left|\frac{0}{\delt{s}}\right|}=0
+        K=\left|\Fdif{\alpha}{s}\right|=\Lim{\delt{s}}{0}{\left|\Fdet{\alpha}{s}\right|}=\Lim{\delt{s}}{0}{\left|\frac{0}{\delt{s}}\right|}=0
     \end{equation*}
     即直线的曲率处处为零。
 \end{Solution}
@@ -210,7 +210,7 @@
 \begin{Solution}
     对圆来说，圆的弧长等于半径和圆心角的乘积，且容易证明，圆心角和切线转过的角度是相同的，因而有$\delt{s}=r\cdot\delt{\alpha}$，根据\Refx{定理}{曲率的计算公式}
     \begin{equation*}
-        K=\left|\fdif{\alpha}{s}\right|=\Lim{\delt{s}}{0}{\left|\fdet{\alpha}{s}\right|}=\Lim{\delt{\alpha}}{0}{\left|\frac{\delt{\alpha}}{r\cdot\delt{\alpha}}\right|}=\frac{1}{r}
+        K=\left|\Fdif{\alpha}{s}\right|=\Lim{\delt{s}}{0}{\left|\Fdet{\alpha}{s}\right|}=\Lim{\delt{\alpha}}{0}{\left|\frac{\delt{\alpha}}{r\cdot\delt{\alpha}}\right|}=\frac{1}{r}
     \end{equation*}
     即圆的曲率处处相等，且为半径的倒数。
 \end{Solution}
@@ -246,19 +246,19 @@
     \end{equation*}
     两侧对$x$求导可以得到
     \begin{equation*}
-        \sec^2\alpha\cdot\fdif{\alpha}{x}=y''
+        \sec^2\alpha\cdot\Fdif{\alpha}{x}=y''
     \end{equation*}
-    进而计算微分$\difx{\alpha}$
+    进而计算微分$\dif{\alpha}$
     \begin{equation*}
-        \difx{\alpha}=\frac{y''}{\sec^2{\alpha}}\difx{x}=\frac{y''}{1+\tan^2{\alpha}}\difx{x}=\frac{y''}{1+(y')^2}\difx{x}
+        \dif{\alpha}=\frac{y''}{\sec^2{\alpha}}\dif{x}=\frac{y''}{1+\tan^2{\alpha}}\dif{x}=\frac{y''}{1+(y')^2}\dif{x}
     \end{equation*}
     根据\Refx{定理}{弧微分的计算公式}中的式\ref{弧微分公式}
     \begin{equation*}
-        \difx{s}=\sqrt{1+(y')^2}\difx{x}=[1+(y')^2]^{\frac{1}{2}}\cdot\difx{x}
+        \dif{s}=\sqrt{1+(y')^2}\dif{x}=[1+(y')^2]^{\frac{1}{2}}\cdot\dif{x}
     \end{equation*}
     代入\Refx{定义}{曲率}中的式\ref{曲率的定义式}
     \begin{equation*}
-        K=\left|\fdif{\alpha}{s}\right|=\frac{|y''|}{[1+(y')^2]^{\frac{3}{2}}}
+        K=\left|\Fdif{\alpha}{s}\right|=\frac{|y''|}{[1+(y')^2]^{\frac{3}{2}}}
     \end{equation*}
     如果曲线$C$由参数方程确定，
     那么我们可以由\Refx{定理}{参数方程确定的函数的导数}分别求出$y'$和$y''$，代入式\ref{曲率的计算公式函数}得到式\ref{曲率的计算公式参数方程}，如果曲线$C$由极坐标方程确定，那么可以先将极坐标方程转化为参数方程（$x=\rho(\theta)\cos\theta, y=\rho(\theta)\sin\theta$），再由式\ref{曲率的计算公式参数方程}得到式\ref{曲率的计算公式极坐标方程}。

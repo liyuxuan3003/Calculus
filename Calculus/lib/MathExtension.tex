@@ -1,0 +1,160 @@
+%数学相关宏包
+\usepackage{amsmath}        %引入数学环境
+\usepackage{amsthm}         %引入定理环境
+\usepackage{amssymb}        %引入特殊的数学符号
+
+\usepackage{relsize}        %引入\mathlarger命令，使得行内公式可以完全以行间公式显示
+\usepackage{polynom}        %引入多项式长除
+\usepackage{extarrows}      %引入长带字等号
+\usepackage{yhmath}         %引入弧的记号
+
+\numberwithin{equation}{section}
+
+%----基于proof改造的数学环境----%
+\newenvironment{Proof}                      %证明
+{\begin{proof}[\indent\bf 证明]}            
+{\end{proof}}
+\newenvironment{Solution}                   %求解
+{\begin{proof}[\indent\bf 解]}              
+{\end{proof}}
+
+%----基于theorem改造的数学环境----%
+%设定环境格式为：标题粗体，内容正常
+\theoremstyle{definition}       
+%设定编号格式为：X.X.Y
+%其中X.X是section的编号
+%其中Y是该数学环境自身的编号
+\newtheorem{definition}{\indent 定义}[section]      %定义 独立编号
+\newtheorem{theorem}{\indent 定理}[section]         %定理 独立编号
+\newtheorem{lemma}[theorem]{\indent 引理}           %引理 和定理共用编号体系
+\newtheorem{corollary}[theorem]{\indent 推论}       %推论 和定理共用编号体系
+\newtheorem{proposition}[theorem]{\indent 命题}     %命题 和定理共用编号体系
+\newtheorem{example}{\indent 例}[section]           %示例 独立编号
+%以下是最终使用的环境，添加了可供引用的标签。
+\newenvironment{Definition}[1][]            %定义
+{\begin{definition}[#1]\label{定义:#1}}
+{\end{definition}}
+\newenvironment{Theorem}[1][]               %定理
+{\begin{theorem}[#1]\label{定理:#1}}
+{\end{theorem}}
+\newenvironment{Lemma}[1][]                 %引理
+{\begin{lemma}[#1]\label{引理:#1}}
+{\end{lemma}}
+\newenvironment{Corollary}[1][]             %推论
+{\begin{corollary}[#1]\label{推论:#1}}
+{\end{corollary}}
+\newenvironment{Proposition}[1][]           %命题
+{\begin{proposition}[#1]\label{命题:#1}}
+{\end{proposition}}
+\newenvironment{Example}[1][]               %示例
+{\begin{example}[#1]\label{例:#1}}
+{\end{example}}
+
+%数集命令
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+%大括号的简写
+\newcommand{\cub}[1]{\left\{#1\right\}}
+
+%集合的简写
+\newcommand{\set}[2]{\left\{#1\ \middle|\ #2\right\}}    
+
+%补充数学运算符
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\arccot}{arccot}
+\DeclareMathOperator{\arcsec}{arcsec}
+\DeclareMathOperator{\arccsc}{arccsc}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+
+%去心邻域的符号
+\newcommand{\Ur}{\mathring{U}}
+
+%最大值和最小值
+\newcommand{\cmax}[1]{\max\cub{#1}}                 %max{...}
+\newcommand{\cmin}[1]{\min\cub{#1}}                 %min{...}
+
+%组合数和排列数
+\newcommand{\Cb}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Pm}[2]{\mathrm{P}_{#1}^{#2}}
+
+%极限命令（无圆括号）
+\newcommand{\Lim}[3]{\lim_{#1\rightarrow#2}#3}                      % #1 -> #2 {#3}
+\newcommand{\LimS}[1]{\Lim{n}{\infty}{#1}}                          % n -> infty
+\newcommand{\LimFI}[1]{\Lim{x}{\infty}{#1}}                         % x -> infty
+\newcommand{\LimFX}[1]{\Lim{x}{x_0}{#1}}                            % x -> x_0
+\newcommand{\LimDX}[1]{\Lim{\Delta x}{0}{#1}}                       % delt{x} -> 0
+
+%极限命令（带圆括号）
+\newcommand{\Limb}[3]{\lim_{#1\rightarrow#2}\left(#3\right)}        % #1 -> #2 {#3}
+\newcommand{\LimbS}[1]{\Limb{n}{\infty}{#1}}                        % n -> infty
+\newcommand{\LimbFI}[1]{\Limb{x}{\infty}{#1}}                       % x -> infty
+\newcommand{\LimbFX}[1]{\Limb{x}{x_0}{#1}}                          % x -> x_0
+\newcommand{\LimbDX}[1]{\Limb{\Delta x}{0}{#1}}                     % delt{x} -> 0
+
+%微分符号\dif
+\newcommand*{\differential}{\mathop{}\!\mathrm{d}}                  %微分运算符的定义
+\NewDocumentCommand{\dif}{gE{^}{{}}}                                %微分运算符的使用命令
+{
+    \IfNoValueTF{#1}
+    {\differential^{#2}}             %若使用\dif     代表d
+    {\differential^{#2} #1}          %若使用\dif{x}  代表dx
+}
+\newcommand{\dx}{\dif{x}}
+\newcommand{\dy}{\dif{y}}
+\newcommand{\du}{\dif{u}}
+\newcommand{\dv}{\dif{v}}
+\newcommand{\dt}{\dif{t}}
+\NewDocumentCommand{\Fdif}{ggE{^}{{}}}      %微分的比
+{
+    \IfValueTF{#2}
+    {\dfrac{\dif^{#3}#1}{\dif{#2}^{#3}}}
+    {
+        \IfValueTF{#1}
+        {\dfrac{\dif^{#3}}{\dif{#1}^{#3}}}
+        {\dfrac{\dif^{#3}y}{\dif{x}^{#3}}}
+    }
+}
+
+%增量符号\det
+\NewDocumentCommand{\delt}{gE{^}{{}}}
+{
+    \IfNoValueTF{#1}
+    {\Delta^{#2}}             %若使用\delt     代表Delta
+    {\Delta^{#2} #1}          %若使用\delt{x}  代表Delta x
+}
+\NewDocumentCommand{\Fdet}{gg}              %增量的比
+{
+    \IfValueTF{#2}
+    {\dfrac{\delt{#1}}{\delt{#2}}}
+    {
+        \IfValueTF{#1}
+        {\dfrac{\delt}{\delt{#1}}}
+        {\dfrac{\delt{y}}{\delt{x}}}
+    }
+}
+
+%洛必达未定式
+\newcommand{\uzz}{\dfrac{0}{0}}                 %zz - zero/zero
+\newcommand{\uii}{\dfrac{\infty}{\infty}}       %ii - infty/infty
+
+%积分符号（带有dx）
+\NewDocumentCommand{\Intd}{O{}O{}mG{x}}
+{
+    \int_{#1}^{#2}#3\dif{#4}
+}
+%积分符号（不带dx）
+\NewDocumentCommand{\Int}{O{}O{}m}
+{
+    \int_{#1}^{#2}#3
+}
+\newcommand{\IntAB}[1]{\Int[a][b]{#1}}
+\newcommand{\IntAX}[1]{\Int[a][x]{#1}}
+\newcommand{\IntXB}[1]{\Int[x][b]{#1}}
+
+\newcommand{\Sum}[3]{\sum_{#1}^{#2}#3}
+\newcommand{\SumIN}[1]{\Sum{i=1}{n}{#1}}

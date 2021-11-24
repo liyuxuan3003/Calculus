@@ -314,7 +314,7 @@
         2, &u=0
     \end{cases}\qquad g(x)=0
 \end{equation*}
-其中任取$x_0\in\sr$，有$\Lim{x}{x_0}{g(x)}=0$，且$\Lim{u}{0}{f(u)}=1$，但显然不存在这样一个$x_0$的去心邻域使得$g(x)\neq 0$，如果忽略这一条件缺失强行运用\Refx{定理}{复合函数的极限}会得出
+其中任取$x_0\in\R$，有$\Lim{x}{x_0}{g(x)}=0$，且$\Lim{u}{0}{f(u)}=1$，但显然不存在这样一个$x_0$的去心邻域使得$g(x)\neq 0$，如果忽略这一条件缺失强行运用\Refx{定理}{复合函数的极限}会得出
 \begin{equation*}
     \LimFX{f[g(x)]}=1
 \end{equation*}
@@ -341,7 +341,7 @@
     \end{equation*}
     对数列$\cub{x_n}$，由于$x_n\neq x_0$，且$\LimS{x_n}=x_0$，根据\Refx{定义}{数列极限}
     
-    对于上述$\delta>0$，$\exists N\in\sn$，$\forall n>N$，有
+    对于上述$\delta>0$，$\exists N\in\N$，$\forall n>N$，有
     \begin{equation*}
         0<|x_n-x_0|<\delta
     \end{equation*}
@@ -480,7 +480,7 @@
     \begin{equation*}
         \left(1+\frac{1}{[x]+1}\right)^{[x]}<\left(1+\frac{1}{x}\right)^{x}\leq\left(1+\frac{1}{[x]}\right)^{[x]+1}
     \end{equation*}
-    根据\Refx{定义}{自然常数}，分别换元（令$n=[x]\in\sn$和$n=[x]+1\in\sn$），得
+    根据\Refx{定义}{自然常数}，分别换元（令$n=[x]\in\N$和$n=[x]+1\in\N$），得
     \begin{equation*}
         \Limb{x}{+\infty}{1+\frac{1}{[x]}}^{[x]+1}=\LimbS{1+\frac{1}{n}}^{n+1}=\LimbS{1+\frac{1}{n}}^n\cdot\left(1+\frac{1}{n}\right)=e
     \end{equation*}
@@ -888,7 +888,7 @@
         \frac{1}{2}
     \end{equation*}
 \end{Proof}
-接下来我们将不加证明的给出许多常用的等价无穷小（均为$x\rightarrow 0$，其中$m,n\in\sn$）
+接下来我们将不加证明的给出许多常用的等价无穷小（均为$x\rightarrow 0$，其中$m,n\in\N$）
 \begin{table}[H]
     \small
     \caption{常用的等价无穷小}

@@ -10,9 +10,9 @@
     \begin{equation*}
         \forall x\in I\quad f(x)=F'(x)
     \end{equation*}
-    或使得其微分$\difx{F(x)}$
+    或使得其微分$\dif{F(x)}$
     \begin{equation*}
-        \forall x\in I\quad f(x)\difx{x}=\difx{F(x)}
+        \forall x\in I\quad f(x)\dif{x}=\dif{F(x)}
     \end{equation*}
     那么就称函数$F(x)$为$f(x)$在区间$I$上的一个\uwave{原函数}。
 \end{Definition}
@@ -74,7 +74,7 @@
 
 我们设函数$a_2(x)=a_1'(x)$，那么存在以下关系
 \begin{align*}
-    a_2(x)\dx=\difx{a_1(x)}\ce{<=>T[求积分][求微分]}&a_1(x)+C\ce{<=>T[求导函数~更高阶][求原函数~更低阶]}a_2(x)
+    a_2(x)\dx=\dif{a_1(x)}\ce{<=>T[求积分][求微分]}&a_1(x)+C\ce{<=>T[求导函数~更高阶][求原函数~更低阶]}a_2(x)
 \end{align*}
 我们将运算整理在下表中
 \begin{table}[H]
@@ -85,7 +85,7 @@
             \hline
             运算组&运算名&运算符&运算对象&运算结果\\ \hline
             \multirow{2}{*}{第一组互逆运算}&
-            \tspc 求导函数&$\fdif{}{x}\square$&函数$a_1(x)$&函数$a_2(x)$\\
+            \tspc 求导函数&$\Fdif{}{x}\square$&函数$a_1(x)$&函数$a_2(x)$\\
             &
             \tspc 求原函数&$\mathlarger{\int\limits\square\dx}$&函数$a_2(x)$&函数$a_1(x)+C$\\
             \multirow{2}{*}{第二组互逆运算}&
@@ -116,17 +116,17 @@
 我们将\textbf{求导函数}和\textbf{求原函数}称为一对互逆运算，这是因为
 \begin{equation}
     \label{导原}
-    \fdif{}{x}\Bigl[\int\underline{a_2(x)}\dx\Bigr]=\fdif{}{x}a_1(x)+C=\underline{a_2(x)}
+    \Fdif{}{x}\Bigl[\int\underline{a_2(x)}\dx\Bigr]=\Fdif{}{x}a_1(x)+C=\underline{a_2(x)}
 \end{equation}
 \begin{equation}
     \label{原导}
-    \int\Bigl[\fdif{}{x}\underline{a_1(x)}\Bigr]\dx=\int a_2(x)\dx=\underline{a_1(x)+C}
+    \int\Bigl[\Fdif{}{x}\underline{a_1(x)}\Bigr]\dx=\int a_2(x)\dx=\underline{a_1(x)+C}
 \end{equation}
 
 我们将\textbf{求微分}和\textbf{求积分}称为一对互逆运算，这是因为
 \begin{equation}
     \label{微积}
-    \dif\Bigl[\int\underline{a_2(x)\dx}\Bigr]=\difx{a_1(x)}=\underline{a_2(x)\dx}
+    \dif\Bigl[\int\underline{a_2(x)\dx}\Bigr]=\dif{a_1(x)}=\underline{a_2(x)\dx}
 \end{equation}
 \begin{equation}
     \label{积微}
@@ -181,22 +181,22 @@
 \end{table}
 其中大部分公式都是对基本初等函数的导数公式的逆转，仅有下式较为特殊
 \begin{equation*}
-    \fdif{}{x}\ln x=\frac{1}{x}\qquad\intdx{\frac{1}{x}}=\ln|x|
+    \Fdif{}{x}\ln x=\frac{1}{x}\qquad\Intd{\frac{1}{x}}=\ln|x|
 \end{equation*}
 这是因为$\ln x$的定义域是$x>0$，而函数$\dfrac{1}{x}$的定义域是$x\neq 0$，在导数公式中自左向右不构成问题，在不定积分公式中自右向左就要恰当的处理当$x<0$的情况。
 \begin{Example}[反比例函数的不定积分]
-    证明$\mathlarger{\intdx{\frac{1}{x}}=\ln|x|}$
+    证明$\mathlarger{\Intd{\frac{1}{x}}=\ln|x|}$
 \end{Example}
 \begin{Proof}
     分类讨论
 
     当$x>0$时有$[\ln x]'=\dfrac{1}{x}$，因此
     \begin{equation*}
-        \intdx{\frac{1}{x}}=\ln x\quad(x>0)
+        \Intd{\frac{1}{x}}=\ln x\quad(x>0)
     \end{equation*}
     当$x<0$时有$[\ln(-x)]'=-\dfrac{1}{x}\cdot(-1)=\dfrac{1}{x}$，因此
     \begin{equation*}
-        \intdx{\frac{1}{x}}=\ln(-x)\quad(x<0)
+        \Intd{\frac{1}{x}}=\ln(-x)\quad(x<0)
     \end{equation*}
     容易看出，右式可以使用$\ln|x|$统一，由此例题的得证。
 \end{Proof}
@@ -211,12 +211,12 @@
 \begin{Proof}
     设$F(x)$是$f(x)$的一个原函数，则有
     \begin{equation*}
-        \intdx{f(x)}=F(x)+C_1
+        \Intd{f(x)}=F(x)+C_1
     \end{equation*}
     在上式两侧同乘以$k$，则有
     \begin{equation}
         \label{不定积分的倍数准则式一}
-        k\intdx{f(x)}=kF(x)+kC_1
+        k\Intd{f(x)}=kF(x)+kC_1
     \end{equation}
     根据\Refx{定义}{原函数}有$F'(x)=f(x)$，那么由\Refx{推论}{导数的常数乘积法则}
     \begin{equation*}
@@ -225,7 +225,7 @@
     根据\Refx{定义}{原函数}，上式指出$kF(x)$为$kf(x)$的原函数，则
     \begin{equation}
         \label{不定积分的倍数准则式二}
-        \intdx{kf(x)}=kF(x)+C_2
+        \Intd{kf(x)}=kF(x)+C_2
     \end{equation}
     关注到式\ref{不定积分的倍数准则式一}和\ref{不定积分的倍数准则式二}右侧唯一的差别在于，前者是$kC_1$，后者是$C_2$，然而条件已经指出$k\neq 0$，因此$kC_1$也是任意常数，与$C_2$等价，因此右侧的式子相同，故左侧的式子也相同，即
     \begin{equation*}
@@ -237,10 +237,10 @@
 
 我们知道，$(\arcsin x)'=\dfrac{1}{\sqrt{1-x^2}}$，$(\arccos x)'=\dfrac{-1}{\sqrt{1-x^2}}$，这均是在\Refx{表}{基本初等函数的导数公式}中出现的，但是其对应的积分公式在\Refx{表}{基本积分公式}中只出现了前者，这时因为后者事实上可以通过\Refx{定理}{不定积分的倍数准则}化归为前者
 \begin{equation*}
-    \intdx{\frac{-1}{\sqrt{1-x^2}}}=\arccos x+C_1
+    \Intd{\frac{-1}{\sqrt{1-x^2}}}=\arccos x+C_1
 \end{equation*}
 \begin{equation*}
-    \intdx{\frac{-1}{\sqrt{1-x^2}}}=-\intdx{\frac{1}{\sqrt{1+x^2}}}=-\arcsin x+C_2
+    \Intd{\frac{-1}{\sqrt{1-x^2}}}=-\Intd{\frac{1}{\sqrt{1+x^2}}}=-\arcsin x+C_2
 \end{equation*}
 关注到相同的积分表达式得出了形式不同的结果，但这是正确的，因为
 \begin{equation*}
@@ -251,7 +251,7 @@
 \begin{Theorem}[不定积分的加法准则]
     设$f(x)$和$g(x)$在区间$I$上存在原函数，则
     \begin{equation*}
-        \intdx{[f(x)\pm g(x)]}=\intdx{f(x)}\pm \intdx{g(x)}
+        \Intd{[f(x)\pm g(x)]}=\Intd{f(x)}\pm \Intd{g(x)}
     \end{equation*}
 \end{Theorem}
 \begin{Proof}
@@ -265,15 +265,15 @@
     \end{equation*}
     根据\Refx{定义}{原函数}，上式指出$F(x)+G(x)$为$f(x)+g(x)$的原函数，则
     \begin{equation*}
-        \intdx{[f(x)+g(x)]}=F(x)+G(x)+C        
+        \Intd{[f(x)+g(x)]}=F(x)+G(x)+C        
     \end{equation*}
     同时
     \begin{equation*}
-        \intdx{f(x)}+\intdx{g(x)}=F(x)+C_1+G(x)+C_2
+        \Intd{f(x)}+\Intd{g(x)}=F(x)+C_1+G(x)+C_2
     \end{equation*}
     而$C_1+C_2$仍然是任意常数，因此上两式的左侧相同，即
     \begin{equation*}
-        \intdx{[f(x)+g(x)]}=\intdx{f(x)}+\intdx{g(x)}
+        \Intd{[f(x)+g(x)]}=\Intd{f(x)}+\Intd{g(x)}
     \end{equation*}
     加法的情况得证，减法的情况可以类似的予以证明，或是将$-g(x)$看作一个整体化归至加法的情况，随后使用\Refx{定理}{不定积分的倍数准则}将负号作为$-1$提出。
 \end{Proof}
@@ -289,7 +289,7 @@
     设$f(u)$具有原函数$F(u)$，而$u=g(x)$可导，则
     \begin{equation}
         \label{第一类换元法公式}
-        \intdx{f[g(x)]\cdot g'(x)}=F[g(x)]+C
+        \Intd{f[g(x)]\cdot g'(x)}=F[g(x)]+C
     \end{equation}
 \end{Theorem}
 \begin{Proof}
@@ -301,20 +301,20 @@
     \end{equation*}
     根据\Refx{定理}{复合函数的求导法则}得
     \begin{equation*}
-        \varphi'(x)=\fdif{F(u)}{u}\cdot\fdif{u}{x}=F'(u)\cdot g'(x)=f(u)\cdot g'(x)=f[g(x)]\cdot g'(x)
+        \varphi'(x)=\Fdif{F(u)}{u}\cdot\Fdif{u}{x}=F'(u)\cdot g'(x)=f(u)\cdot g'(x)=f[g(x)]\cdot g'(x)
     \end{equation*}
     因此式\ref{第一类换元法公式}是成立的，定理得证。
 \end{Proof}
-\Refx{定理}{第一类换元法}指出了不定积分的一项重要性质，由于$g'(x)\dx=\difx{g(x)}$，关注到
+\Refx{定理}{第一类换元法}指出了不定积分的一项重要性质，由于$g'(x)\dx=\dif{g(x)}$，关注到
 \begin{equation*}
-    \int{f[g(x)]\cdot\difx{g(x)}}=F[g(x)]+C\qquad\int{f(u)\cdot\difx{u}}=F(u)
+    \int{f[g(x)]\cdot\dif{g(x)}}=F[g(x)]+C\qquad\int{f(u)\cdot\dif{u}}=F(u)
 \end{equation*}
 即我们证明了，无论积分变量是自变量$u$还是函数$g(x)$，积分的形式都是不变的，我们可以仿照微分形式不变性，将这样一种性质称为\uwave{积分形式不变性}。
 
 \Refx{定理}{第一类换元法}的使用方法如下
 \begin{equation}
     \label{第一类换元法的使用逻辑}
-    \intdx{f[g(x)]\cdot g'(x)}=\int{f[g(x)]\cdot \difx{g(x)}}=\int{f(u)\difx{u}}=F(u)+C=F[g(x)]+C
+    \Intd{f[g(x)]\cdot g'(x)}=\int{f[g(x)]\cdot \dif{g(x)}}=\int{f(u)\dif{u}}=F(u)+C=F[g(x)]+C
 \end{equation}
 
 \Refx{定理}{第一类换元法}给出了一个重要的性质，但对实际的不定积分求解工作没有明确的帮助，因为没有任何被积函数会精确的符合$f[g(x)]\cdot g'(x)$的形式。我们需要具体弄清，符合什么形式的函数，可以被转化$f[g(x)]\cdot g'(x)$的形式并予以积分。
@@ -327,31 +327,31 @@
     \end{enumerate}
     则有
     \begin{equation}
-        \intdx{\Phi(x)}=\intdx{f[g(x)]}=\frac{1}{a}\cdot F[g(x)]+C
+        \Intd{\Phi(x)}=\Intd{f[g(x)]}=\frac{1}{a}\cdot F[g(x)]+C
     \end{equation}
     即在复合函数中，如果内函数是一次函数，而外函数具有已知的原函数，那么可由\Refx{定理}{第一类换元法}积分，且结果为内函数和外函数的原函数的复合函数，除以内函数的导数。
 \end{Corollary}
 \begin{Proof}
     这是因为，由于$g'(x)=a$，则
     \begin{equation*}
-        \intdx{f[g(x)]}=\intdx{f[g(x)]\cdot\frac{g'(x)}{a}}=\frac{1}{a}\cdot\int{f[g(x)]\difx{g(x)}}=\frac{1}{a}\cdot F[g(x)]+C
+        \Intd{f[g(x)]}=\Intd{f[g(x)]\cdot\frac{g'(x)}{a}}=\frac{1}{a}\cdot\int{f[g(x)]\dif{g(x)}}=\frac{1}{a}\cdot F[g(x)]+C
     \end{equation*}
 \end{Proof}
 \begin{Example}[在复合函数中使用第一类换元法的示例]
     求不定积分
     \begin{equation*}
-        \intdx{\cos(5x+3)}
+        \Intd{\cos(5x+3)}
     \end{equation*}
 \end{Example}
 \begin{Solution}
     根据\Refx{推论}{在复合函数中使用第一类换元法}，外函数$f(u)=\cos{u}$具有已知的原函数$F(u)=\sin u$，内函数$g(x)=5x+3$是一次函数，且有$g'(x)=5$，因而
     \begin{equation*}
-        \intdx{\cos(5x+3)}=\frac{1}{5}\cdot\intd{\cos(5x+3)}{(5x+3)}=\frac{1}{5}\sin(5x+3)+C
+        \Intd{\cos(5x+3)}=\frac{1}{5}\cdot\Intd{\cos(5x+3)}{(5x+3)}=\frac{1}{5}\sin(5x+3)+C
     \end{equation*}
 \end{Solution}
 \Refx{推论}{在复合函数中使用第一类换元法}并不是解决复合函数求不定积分问题的通用方法，因为其要求内函数必须是一次函数，这也使得该方法无法迭代的使用。
 
-\Refx{推论}{在复合函数中使用第一类换元法}的核心思想在于，如果内函数$g(x)$的导数是常数$a$，那么可以在原表达式的基础上引入一个值为$1$的分式$\dfrac{g'(x)}{a}$，其中$\dfrac{1}{a}$作为常数可以提出到不定积分外，而$g'(x)$可由式$g'(x)\dx=\difx{g(x)}$转化，从而实现了“$f[g(x)]$对$x$积分”到“$f[g(x)]$对$g(x)$积分”的转变，最终化归至\Refx{定理}{第一类换元法}的情况。
+\Refx{推论}{在复合函数中使用第一类换元法}的核心思想在于，如果内函数$g(x)$的导数是常数$a$，那么可以在原表达式的基础上引入一个值为$1$的分式$\dfrac{g'(x)}{a}$，其中$\dfrac{1}{a}$作为常数可以提出到不定积分外，而$g'(x)$可由式$g'(x)\dx=\dif{g(x)}$转化，从而实现了“$f[g(x)]$对$x$积分”到“$f[g(x)]$对$g(x)$积分”的转变，最终化归至\Refx{定理}{第一类换元法}的情况。
 
 \begin{Corollary}[在函数的积中使用第一类换元法]
     设被积函数$\Phi(x)=f(x)\cdot g(x)$满足
@@ -362,30 +362,30 @@
     \end{enumerate}
     那么
     \begin{equation}
-        \intdx{\Phi(x)}=\intdx{f(x)\cdot g(x)}=\frac{1}{a}\cdot H[aG(x)+b]+C
+        \Intd{\Phi(x)}=\Intd{f(x)\cdot g(x)}=\frac{1}{a}\cdot H[aG(x)+b]+C
     \end{equation}
     即在乘积中，如果一个函数可以用关于（另外一个函数的原函数构成的线性函数）的新函数表达，且和新函数具有已知的原函数，那么可以运用\Refx{定理}{第一类换元法}积分。
 \end{Corollary}
 \begin{Proof}
-    这是因为，由于$g(x)\dx=\difx{G(x)}=\dfrac{1}{a}\difx{[aG(x)+b]}$
+    这是因为，由于$g(x)\dx=\dif{G(x)}=\dfrac{1}{a}\dif{[aG(x)+b]}$
     \begin{equation*}
-        \intdx{f(x)\cdot g(x)}=\intd{f(x)}{G(x)}=\frac{1}{a}\cdot\intd{h[aG(x)+b]}{[aG(x)+b]}=\frac{1}{a}\cdot H[aG(x)+b]+C
+        \Intd{f(x)\cdot g(x)}=\Intd{f(x)}{G(x)}=\frac{1}{a}\cdot\Intd{h[aG(x)+b]}{[aG(x)+b]}=\frac{1}{a}\cdot H[aG(x)+b]+C
     \end{equation*}
 \end{Proof}
 \begin{Example}[在函数的积中使用第一类换元法的示例]
     求不定积分
     \begin{equation*}
-        \intdx{\frac{\sqrt{1+\ln x}}{x}}
+        \Intd{\frac{\sqrt{1+\ln x}}{x}}
     \end{equation*}
 \end{Example}
 \begin{Solution}
     根据\Refx{推论}{在函数的积中使用第一类换元法}，该函数可以视作$f(x)=\sqrt{1+\ln x}$和$g(x)=\dfrac{1}{x}$的乘积，而关注到$g(x)$存在原函数$G(x)=\ln x$（定义域保证$x>0$），使得当$u=1+G(x)$有$f(x)=h(u)=\sqrt{u}$，且$h(u)$具有已知的原函数$H(u)=\dfrac{2}{3}x^{\frac{3}{2}}$，因而
     \begin{equation*}
-        \intdx{\frac{\sqrt{1+\ln x}}{x}}=\intd{\sqrt{1+\ln x}\cdot}{[1+\ln x]}=\frac{2}{3}(1+\ln x)^{\frac{3}{2}}+C
+        \Intd{\frac{\sqrt{1+\ln x}}{x}}=\Intd{\sqrt{1+\ln x}\cdot}{[1+\ln x]}=\frac{2}{3}(1+\ln x)^{\frac{3}{2}}+C
     \end{equation*}
 \end{Solution}
 
-\Refx{推论}{在函数的积中使用第一类换元法}的核心思想在于，如果被积函数由两个函数的乘积构成，其中一个函数$g(x)$具有原函数$G(x)$，另一函数$f(x)$可以使用$h[aG(x)+b]$表达，那么$g(x)$可以转化为$g(x)\dx=\dfrac{1}{a}\difx{[aG(x)+b]}$，同时$f(x)$可以转化为复合函数$h[aG(x)+b]$，如果$h(u)$具有已知的原函数，那么就可以化归至\Refx{定理}{第一类换元法}的情况。
+\Refx{推论}{在函数的积中使用第一类换元法}的核心思想在于，如果被积函数由两个函数的乘积构成，其中一个函数$g(x)$具有原函数$G(x)$，另一函数$f(x)$可以使用$h[aG(x)+b]$表达，那么$g(x)$可以转化为$g(x)\dx=\dfrac{1}{a}\dif{[aG(x)+b]}$，同时$f(x)$可以转化为复合函数$h[aG(x)+b]$，如果$h(u)$具有已知的原函数，那么就可以化归至\Refx{定理}{第一类换元法}的情况。
 
 \subsubsection{第一类换元法的重要应用}
 下面，我们将用第一类换元法证明一些重要的不定积分。
@@ -393,34 +393,34 @@
 \begin{Example}[类反正弦型二次根式]
     证明
     \begin{equation}
-        \intdx{\frac{1}{\sqrt{a^2-x^2}}}=\arcsin\frac{x}{a}+C\quad (a>0)
+        \Intd{\frac{1}{\sqrt{a^2-x^2}}}=\arcsin\frac{x}{a}+C\quad (a>0)
     \end{equation}
 \end{Example}
 \begin{Proof}
     在根式中提取一个$a^2$
     \begin{equation*}
-        \intdx{\frac{1}{\sqrt{a^2-x^2}}}=\frac{1}{a}\cdot\intdx{\frac{1}{\sqrt{1-\left(\frac{x}{a}\right)^2}}}
+        \Intd{\frac{1}{\sqrt{a^2-x^2}}}=\frac{1}{a}\cdot\Intd{\frac{1}{\sqrt{1-\left(\frac{x}{a}\right)^2}}}
     \end{equation*}
     此时，外函数$\dfrac{1}{\sqrt{1-u^2}}$具有已知的原函数$\arcsin u$，内函数$\dfrac{x}{a}$是一次函数，根据\Refx{推论}{在复合函数中使用第一类换元法}，转化为对$\dfrac{x}{a}$求导（提出系数$a$）
     \begin{equation*}
-        \intdx{\frac{1}{\sqrt{a^2-x^2}}}=\intd{\frac{1}{\sqrt{1-\left(\frac{a}{x}\right)^2}}}{\left(\frac{x}{a}\right)}=\arcsin\frac{x}{a}+C
+        \Intd{\frac{1}{\sqrt{a^2-x^2}}}=\Intd{\frac{1}{\sqrt{1-\left(\frac{a}{x}\right)^2}}}{\left(\frac{x}{a}\right)}=\arcsin\frac{x}{a}+C
     \end{equation*}
 \end{Proof}
 
 \begin{Example}[类反正切型二次式]
     证明
     \begin{equation}
-        \intdx{\frac{1}{a^2+x^2}}=\frac{1}{a}\arctan\frac{x}{a}+C\quad (a\neq 0)
+        \Intd{\frac{1}{a^2+x^2}}=\frac{1}{a}\arctan\frac{x}{a}+C\quad (a\neq 0)
     \end{equation}
 \end{Example}
 \begin{Proof}
     在分母中提取一个$a^2$
     \begin{equation*}
-        \intdx{\frac{1}{a^2+x^2}}=\frac{1}{a^2}\cdot\intdx{\frac{1}{1+\left(\frac{x}{a}\right)^2}}
+        \Intd{\frac{1}{a^2+x^2}}=\frac{1}{a^2}\cdot\Intd{\frac{1}{1+\left(\frac{x}{a}\right)^2}}
     \end{equation*}
     此时，外函数$\dfrac{1}{1+u^2}$具有已知得到原函数$\arctan u$，内函数$\dfrac{x}{a}$是一次函数，根据\Refx{推论}{在复合函数中使用第一类换元法}，转化为对$\dfrac{x}{a}$求导（提出系数$(a)$）
     \begin{equation*}
-        \intdx{\frac{1}{a^2+x^2}}=\frac{1}{a}\cdot\intd{\frac{1}{1+\left(\frac{x}{a}\right)^2}}{\left(\frac{x}{a}\right)}=\frac{1}{a}\arctan{\frac{x}{a}}+C
+        \Intd{\frac{1}{a^2+x^2}}=\frac{1}{a}\cdot\Intd{\frac{1}{1+\left(\frac{x}{a}\right)^2}}{\left(\frac{x}{a}\right)}=\frac{1}{a}\arctan{\frac{x}{a}}+C
     \end{equation*}
 \end{Proof}
 
@@ -428,7 +428,7 @@
     证明
     \begin{equation}
         \label{类反双曲正切型二次式}
-        \intdx{\frac{1}{a^2-x^2}}=\frac{1}{2a}\ln\left|\frac{a+x}{a-x}\right|+C\quad(a\neq 0)
+        \Intd{\frac{1}{a^2-x^2}}=\frac{1}{2a}\ln\left|\frac{a+x}{a-x}\right|+C\quad(a\neq 0)
     \end{equation}
 \end{Example}
 \begin{Proof}
@@ -438,9 +438,9 @@
     \end{equation*}
     代入不定积分，逐项运用\Refx{推论}{在复合函数中使用第一类换元法}
     \begin{align*}
-        \intdx{\frac{1}{a^2-x^2}}
-        &=\frac{1}{2a}\intdx{\left(\frac{1}{a-x}+\frac{1}{a+x}\right)}\\
-        &=\frac{1}{2a}\left[-\intd{\frac{1}{a-x}}{(a-x)}+\intd{\frac{1}{a+x}}{(a+x)}\right]\\
+        \Intd{\frac{1}{a^2-x^2}}
+        &=\frac{1}{2a}\Intd{\left(\frac{1}{a-x}+\frac{1}{a+x}\right)}\\
+        &=\frac{1}{2a}\left[-\Intd{\frac{1}{a-x}}{(a-x)}+\Intd{\frac{1}{a+x}}{(a+x)}\right]\\
         &=\frac{1}{2a}\left(-\ln|a-x|+\ln|a+x|\right)+C\\
         &=\frac{1}{2a}\cdot\ln\left|\frac{a+x}{a-x}\right|+C
     \end{align*}
@@ -449,23 +449,23 @@
 
 \Refx{例}{类反双曲正切型二次式}的证明看上去有些不同，这是因为我们知道$\dfrac{1}{1+x^2}$的原函数是$\arctan(x)$，但是我们尚不清楚$\dfrac{1}{1-x^2}$的原函数是什么，但事实上如果利用
 \begin{equation*}
-    \fdif{}{x}\artanh(x)=\fdif{}{x}\left(\frac{1}{2a}\ln\frac{1+x}{1-x}\right)=\frac{1}{1-x^2}
+    \Fdif{}{x}\artanh(x)=\Fdif{}{x}\left(\frac{1}{2a}\ln\frac{1+x}{1-x}\right)=\frac{1}{1-x^2}
 \end{equation*}
-并使用类似在\Refx{例}{反比例函数的不定积分}中的方法（左式定义域$x\in(-1,1)$，右式定义域$x\in\sr$），首先证明式\ref{类反双曲正切型二次式}在$a=1$时的特殊情况，然后就可以仿照\Refx{例}{类反正切型二次式}的方式对\Refx{例}{类反双曲正切型二次式}予以证明了。
+并使用类似在\Refx{例}{反比例函数的不定积分}中的方法（左式定义域$x\in(-1,1)$，右式定义域$x\in\R$），首先证明式\ref{类反双曲正切型二次式}在$a=1$时的特殊情况，然后就可以仿照\Refx{例}{类反正切型二次式}的方式对\Refx{例}{类反双曲正切型二次式}予以证明了。
 
 \Refx{例}{类反双曲正切型二次式}虽然和$\artanh(x)$的导数公式联系密切，但
 \begin{equation*}
-    \intdx{\frac{1}{1-x^2}}=\frac{1}{2}\cdot\ln\left|\frac{1+x}{1-x}\right|+C\qquad\intdx{\frac{1}{1-x^2}}\neq\artanh(x),\artanh|x|
+    \Intd{\frac{1}{1-x^2}}=\frac{1}{2}\cdot\ln\left|\frac{1+x}{1-x}\right|+C\qquad\Intd{\frac{1}{1-x^2}}\neq\artanh(x),\artanh|x|
 \end{equation*}
 即由于补充的绝对值的位置，其原函数已不能使用反双曲正切函数表示。
 
 \begin{Example}[正割函数的不定积分]
-    求解$\mathlarger{\intdx{\sec x}}$
+    求解$\mathlarger{\Intd{\sec x}}$
 \end{Example}
 \begin{Solution}
-    运用\Refx{推论}{在函数的积中使用第一类换元法}和$\cos x\dx=\difx{\sin x}$
+    运用\Refx{推论}{在函数的积中使用第一类换元法}和$\cos x\dx=\dif{\sin x}$
     \begin{equation*}
-        \intdx{\sec x}=\intdx{\frac{\cos x}{\cos^2 x}}=\intd{\frac{1}{1-\sin^2 x}}{\sin x}=\frac{1}{2}\ln\left|\frac{1+\sin x}{1-\sin x}\right|+C
+        \Intd{\sec x}=\Intd{\frac{\cos x}{\cos^2 x}}=\Intd{\frac{1}{1-\sin^2 x}}{\sin x}=\frac{1}{2}\ln\left|\frac{1+\sin x}{1-\sin x}\right|+C
     \end{equation*}
     其中最后一步的积分是利用了\Refx{例}{类反双曲正切型二次式}中$a=1$时的结论。
 
@@ -480,53 +480,53 @@
     \end{align*}
     因而有
     \begin{equation}
-        \intdx{\sec x}=\ln|\sec x+\tan x|+C
+        \Intd{\sec x}=\ln|\sec x+\tan x|+C
     \end{equation}
     类似有
     \begin{equation}
-        \intdx{\csc x}=\ln|\csc x-  \cot x|+C
+        \Intd{\csc x}=\ln|\csc x-  \cot x|+C
     \end{equation}
 \end{Solution}
 
 \begin{Example}[正切函数的不定积分]
-    求解$\mathlarger{\intdx{\tan x}}$
+    求解$\mathlarger{\Intd{\tan x}}$
 \end{Example}
 \begin{Solution}
-    运用\Refx{推论}{在函数的积中使用第一类换元法}以及$\sin x\dx=-\difx{\cos x}$
+    运用\Refx{推论}{在函数的积中使用第一类换元法}以及$\sin x\dx=-\dif{\cos x}$
     \begin{equation*}
-        \intdx{\tan x}=\intdx{\frac{\sin x}{\cos x}}=-\intd{\frac{1}{\cos x}}{\cos x}=-\ln|\cos x|+C
+        \Intd{\tan x}=\Intd{\frac{\sin x}{\cos x}}=-\Intd{\frac{1}{\cos x}}{\cos x}=-\ln|\cos x|+C
     \end{equation*}
     因而有
     \begin{equation}
-        \intdx{\tan x}=-\ln|\cos x|+C
+        \Intd{\tan x}=-\ln|\cos x|+C
     \end{equation}
     类似有
     \begin{equation}
-        \intdx{\cot x}=\ln|\sin x|+C
+        \Intd{\cot x}=\ln|\sin x|+C
     \end{equation}
 \end{Solution}
 
 \begin{Example}[正弦平方的不定积分]
-    求解$\mathlarger{\intdx{\sin^2 x}}$    
+    求解$\mathlarger{\Intd{\sin^2 x}}$    
 \end{Example}
 \begin{Solution}
     利用正弦函数的降幂公式$\sin^2 x=\dfrac{1-\cos 2x}{2}$
     \begin{align*}
-        \intdx{\sin^2 x}
-        &=\intdx{\frac{1-\cos 2x}{2}}\\
-        &=\frac{1}{2}\intdx{}-\frac{1}{2}\intdx{\cos 2x}\\
-        &=\frac{1}{2}\intdx{}-\frac{1}{4}\intd{\cos 2x}{(2x)}\\
+        \Intd{\sin^2 x}
+        &=\Intd{\frac{1-\cos 2x}{2}}\\
+        &=\frac{1}{2}\Intd{}-\frac{1}{2}\Intd{\cos 2x}\\
+        &=\frac{1}{2}\Intd{}-\frac{1}{4}\Intd{\cos 2x}{(2x)}\\
         &=\frac{1}{2}x-\frac{1}{4}\sin 2x+C
     \end{align*}
     因此有
     \begin{equation}
         \label{正弦函数平方的不定积分}
-        \intdx{\sin^2 x}=\frac{1}{2}x-\frac{1}{4}\sin 2x+C
+        \Intd{\sin^2 x}=\frac{1}{2}x-\frac{1}{4}\sin 2x+C
     \end{equation}
     类似有
     \begin{equation}
         \label{余弦函数平方的不定积分}
-        \intdx{\cos^2 x}=\frac{1}{2}x+\frac{1}{4}\sin 2x+C
+        \Intd{\cos^2 x}=\frac{1}{2}x+\frac{1}{4}\sin 2x+C
     \end{equation}
     证明式\ref{余弦函数平方的不定积分}，只需要将原先$\sin^2 x=\dfrac{1-\cos 2x}{2}$更换为$\cos^2 x=\dfrac{1+\cos 2x}{2}$即可。
 \end{Solution}
@@ -540,7 +540,7 @@
     具有原函数$H(t)$，那么
     \begin{equation}
         \label{第二类换元法}
-        \intdx{f(x)}=H[g^{-1}(x)]+C
+        \Intd{f(x)}=H[g^{-1}(x)]+C
     \end{equation}
 \end{Theorem}
 \begin{Proof}
@@ -554,7 +554,7 @@
     \end{equation*}
     根据\Refx{定理}{复合函数的求导法则}得
     \begin{equation*}
-        \varphi'(x)=\fdif{H(t)}{t}\cdot\fdif{t}{x}=H'(t)\cdot[g^{-1}(x)]'=h(t)\cdot[g^{-1}(x)]'
+        \varphi'(x)=\Fdif{H(t)}{t}\cdot\Fdif{t}{x}=H'(t)\cdot[g^{-1}(x)]'=h(t)\cdot[g^{-1}(x)]'
     \end{equation*}
     根据\Refx{定理}{反函数的求导法则}得
     \begin{equation*}
@@ -565,13 +565,13 @@
 \Refx{定理}{第二类换元法}的使用方法如下
 \begin{equation}
     \label{第二类换元法的使用逻辑}
-    \intdx{f(x)}=\intd{f[g(t)]}{g(t)}=\intd{f[g(t)]\cdot g'(t)}{t}=H(t)+C=H[g^{-1}(x)]+C
+    \Intd{f(x)}=\Intd{f[g(t)]}{g(t)}=\Intd{f[g(t)]\cdot g'(t)}{t}=H(t)+C=H[g^{-1}(x)]+C
 \end{equation}
 
 \begin{Example}[基于正弦代换的第二类换元法]
     求不定积分
     \begin{equation*}
-        \intdx{\sqrt{a^2-x^2}}\quad (a>0)
+        \Intd{\sqrt{a^2-x^2}}\quad (a>0)
     \end{equation*}
 \end{Example}
 \begin{Solution}
@@ -579,19 +579,19 @@
     \begin{equation*}
         1-\sin t^2=\cos^2 t
     \end{equation*}
-    这使得我们不禁想到，如果可以令$x=a\sin t$，那么根式$\sqrt{a^2-x^2}$可以自然化为$a\cos t$，而微分$\dx=\difx{(a\sin t)}=a\cos t\difx{t}$，两者相乘，问题由此转化为了$a^2\cos^2 t$对$t$的不定积分，通过上一子节的讨论，我们知道$h(t)=a^2\cos^2 t$是具有已知的原函数的。
+    这使得我们不禁想到，如果可以令$x=a\sin t$，那么根式$\sqrt{a^2-x^2}$可以自然化为$a\cos t$，而微分$\dx=\dif{(a\sin t)}=a\cos t\dif{t}$，两者相乘，问题由此转化为了$a^2\cos^2 t$对$t$的不定积分，通过上一子节的讨论，我们知道$h(t)=a^2\cos^2 t$是具有已知的原函数的。
 
     令$f(x)=\sqrt{a^2-x^2}$，同时令$x=g(t)=a\sin t$，其中$t\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$，在该区间上，函数$g(t)$是严格单调增加且可微的，同时也具有反函数$t=g^{-1}(x)=\arcsin\dfrac{x}{a}$，那么
     \begin{equation*}
-        \intdx{\sqrt{a^2-x^2}}=\intd{\sqrt{a^2-a^2\sin^2 t}\cdot}{(a\sin t)}=\intd{a\cos t\cdot a\cos t}{t}
+        \Intd{\sqrt{a^2-x^2}}=\Intd{\sqrt{a^2-a^2\sin^2 t}\cdot}{(a\sin t)}=\Intd{a\cos t\cdot a\cos t}{t}
     \end{equation*}
-    令$h(t)=f[g(t)]\cdot g'(t)\difx{t}$，即有
+    令$h(t)=f[g(t)]\cdot g'(t)\dif{t}$，即有
     \begin{equation*}
         h(t)=f[g(t)]\cdot g'(t)=a\cos t\cdot a\cos t=a^2\cos^2 t
     \end{equation*}
     因而根据\Refx{例}{正弦平方的不定积分}
     \begin{equation*}
-        \intdx{\sqrt{a^2-x^2}}=\intd{h(t)}{t}=a^2\intd{\cos^2 t}{t}=a^2\cdot\left[\frac{1}{2}t+\frac{1}{4}\sin 2t\right]+C
+        \Intd{\sqrt{a^2-x^2}}=\Intd{h(t)}{t}=a^2\Intd{\cos^2 t}{t}=a^2\cdot\left[\frac{1}{2}t+\frac{1}{4}\sin 2t\right]+C
     \end{equation*}
     将上式子化简后代入反函数$t=\arcsin\dfrac{x}{a}$
     \begin{align*}
@@ -604,7 +604,7 @@
     \end{align*}
     因而
     \begin{equation*}
-        \intdx{\sqrt{a^2-x^2}}=\frac{a^2}{2}\left[\arcsin\frac{x}{a}+\frac{x\sqrt{a^2-x^2}}{a^2}\right]+C
+        \Intd{\sqrt{a^2-x^2}}=\frac{a^2}{2}\left[\arcsin\frac{x}{a}+\frac{x\sqrt{a^2-x^2}}{a^2}\right]+C
     \end{equation*}
 \end{Solution}
 \Refx{定理}{第二类换元法}较难理解，现将其与\Refx{定理}{第一类换元法}进行列表对比，同时将通过上述的\Refx{例}{基于正弦代换的第二类换元法}和\Refx{例}{在复合函数中使用第一类换元法的示例}\footnote{下表中为了表述的便利将原例题中的$\cos(5x+3)$改为$5\cos(5x+3)$，没有实质影响。}作为实例以更好的体现换元积分法的思想。
@@ -617,14 +617,14 @@
             \hline
             换元积分法&换元方式&较复杂的原式&较简单的换元式\\ \hline
             \multirow{2}{*}{第一类换元积分法}
-            &$u=g(x)$&$\Phi_1(x)\dx=f[g(x)]\cdot g'(x)\dx$&$\Phi_2(u)\difx{u}=f(u)\difx{u}$\\
-            &$u=5x+3$&$\Phi_1(x)\dx=5\cos{(5x+3)}\dx$&$\Phi_2(u)\difx{u}=\cos u\difx{u}$\\
-            \multirow{2}{*}{第一类换元法的微分变换}&\multicolumn{3}{c}{\multirow{2}{*}{{$g'(x)\dx\rightarrow \difx{g(x)}\rightarrow \difx{u}$}}}\\
+            &$u=g(x)$&$\Phi_1(x)\dx=f[g(x)]\cdot g'(x)\dx$&$\Phi_2(u)\dif{u}=f(u)\dif{u}$\\
+            &$u=5x+3$&$\Phi_1(x)\dx=5\cos{(5x+3)}\dx$&$\Phi_2(u)\dif{u}=\cos u\dif{u}$\\
+            \multirow{2}{*}{第一类换元法的微分变换}&\multicolumn{3}{c}{\multirow{2}{*}{{$g'(x)\dx\rightarrow \dif{g(x)}\rightarrow \dif{u}$}}}\\
             &&&\\ \hline
             \multirow{2}{*}{第二类换元积分法}
-            &$x=g(t)$&$\Phi_1(x)\dx=f(x)\dx$&$\Phi_2(t)\difx{t}=f[g(t)]\cdot g'(t)\difx{t}$\\
-            &$x=\sin t$&$\Phi_1(x)\dx=\sqrt{a^2-x^2}\dx$&$\Phi_2(t)\difx{t}=a^2\cos^2 t\difx{t}$\\
-            \multirow{2}{*}{第二类换元法的微分变换}&\multicolumn{3}{c}{\multirow{2}{*}{{$\dx\rightarrow \difx{g(t)}\rightarrow g'(t)\difx{t}$}}}\\
+            &$x=g(t)$&$\Phi_1(x)\dx=f(x)\dx$&$\Phi_2(t)\dif{t}=f[g(t)]\cdot g'(t)\dif{t}$\\
+            &$x=\sin t$&$\Phi_1(x)\dx=\sqrt{a^2-x^2}\dx$&$\Phi_2(t)\dif{t}=a^2\cos^2 t\dif{t}$\\
+            \multirow{2}{*}{第二类换元法的微分变换}&\multicolumn{3}{c}{\multirow{2}{*}{{$\dx\rightarrow \dif{g(t)}\rightarrow g'(t)\dif{t}$}}}\\
             &&&\\ \hline
         \end{tabular}
     \end{center}
@@ -636,9 +636,9 @@
 \end{enumerate}
 一类常见的疑问是，在\Refx{定理}{第二类换元法}，很明显换元后的$f[g(t)]\cdot g'(t)$在形式上比换元前的$f(x)$要复杂很多，为何称其为“较简单的”？这是因为换元后的$f[g(t)]\cdot g'(t)$通常是可以进行化简的（否则就不能对其使用第二类换元法），其经过化简可以变为一个非常简单的式子，例如上表中将$\sqrt{a^2-x^2}$转化为$a^2\cos^2 t$，后者是较为简单的。
 
-\Refx{定理}{第一类换元法}的微分变换过程中，是将$g'(x)\dx$转化为$\difx{u}$，其中的$g'(x)$是需要原式提供的，但实际问题中，往往只有复合函数$f[g(x)]$，而没有对应的$g'(x)$，例如原例题中的$\cos(5x+3)$。此时就需要用到\Refx{推论}{在复合函数中使用第一类换元法}，当$g(x)$的导数是常数时，由于常数可以被提出积分外，我们可以自行构造一个$g'(x)$。
+\Refx{定理}{第一类换元法}的微分变换过程中，是将$g'(x)\dx$转化为$\dif{u}$，其中的$g'(x)$是需要原式提供的，但实际问题中，往往只有复合函数$f[g(x)]$，而没有对应的$g'(x)$，例如原例题中的$\cos(5x+3)$。此时就需要用到\Refx{推论}{在复合函数中使用第一类换元法}，当$g(x)$的导数是常数时，由于常数可以被提出积分外，我们可以自行构造一个$g'(x)$。
 
-\Refx{定理}{第二类换元法}的微分变换过程中，是将$\dx$转化为$g'(t)\difx{t}$，其中的$g'(t)$是将$x=g(t)$代入$\dx$时自然产生的（$\dx=\difx{g(t)}=g'(t)\difx{t}$），任何函数都可以进行这样的换元，但只有少数函数在换元后得到的关于$t$的函数$h(t)=f[g(t)]\cdot g'(t)$是具有已知原函数的。
+\Refx{定理}{第二类换元法}的微分变换过程中，是将$\dx$转化为$g'(t)\dif{t}$，其中的$g'(t)$是将$x=g(t)$代入$\dx$时自然产生的（$\dx=\dif{g(t)}=g'(t)\dif{t}$），任何函数都可以进行这样的换元，但只有少数函数在换元后得到的关于$t$的函数$h(t)=f[g(t)]\cdot g'(t)$是具有已知原函数的。
 
 \uline{\Refx{定理}{第一类换元法}能否应用的关键，在于$g'(x)$是否为常数。}
 
@@ -650,7 +650,7 @@
 \begin{Example}[基于正切代换的第二类换元法]
     求不定积分
     \begin{equation*}
-        \intdx{\frac{1}{\sqrt{x^2+a^2}}}\quad (a>0)
+        \Intd{\frac{1}{\sqrt{x^2+a^2}}}\quad (a>0)
     \end{equation*}
 \end{Example}
 \begin{Solution}
@@ -664,14 +664,14 @@
 
     因而
     \begin{equation*}
-        \intdx{\frac{1}{\sqrt{x^2+a^2}}}=\intd{\frac{1}{\sqrt{a^2\tan^2 t+a^2}}}{(a\tan t)}=\intd{\frac{a\sec^2 t}{a\sec t}}{t}=\intd{\sec t}{t}
+        \Intd{\frac{1}{\sqrt{x^2+a^2}}}=\Intd{\frac{1}{\sqrt{a^2\tan^2 t+a^2}}}{(a\tan t)}=\Intd{\frac{a\sec^2 t}{a\sec t}}{t}=\Intd{\sec t}{t}
     \end{equation*}
     上式开根中，当$t\in\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$，恒有$\sec t>0$，且$a>0$，故$\sqrt{a^2\sec^2 t}=a\sec t$
 
     进而由\Refx{例}{正割函数的不定积分}，此处的$\sec t$具有已知的原函数
     \begin{equation}
         \label{正切代换绝对值式}
-        \intdx{\frac{1}{\sqrt{x^2+a^2}}}=\ln|\sec t+\tan t|+C=\ln(\sec t+\tan t)+C
+        \Intd{\frac{1}{\sqrt{x^2+a^2}}}=\ln|\sec t+\tan t|+C=\ln(\sec t+\tan t)+C
     \end{equation}
     上式最后一步之所以可以脱去绝对值，是因为$\sec t+\tan t=\dfrac{1+\sin t}{\cos t}$，而当$t\in\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$，关注到分母$\cos t>0$，且恒有分子$1+\sin t>0$，因而推得$\sec t+\tan t>0$
 
@@ -689,14 +689,14 @@
     \end{align*}
     其中$-\ln a$的项可以被任意常数$C$吸收，因而
     \begin{equation}
-        \intdx{\frac{1}{\sqrt{x^2+a^2}}}=\ln\left[\sqrt{x^2+a^2}+x\right]+C 
+        \Intd{\frac{1}{\sqrt{x^2+a^2}}}=\ln\left[\sqrt{x^2+a^2}+x\right]+C 
     \end{equation}
 \end{Solution}
 
 \begin{Example}[基于正割代换的第二类换元法]
     求不定积分
     \begin{equation*}
-        \intdx{\frac{1}{\sqrt{x^2-a^2}}}\quad (a>0)
+        \Intd{\frac{1}{\sqrt{x^2-a^2}}}\quad (a>0)
     \end{equation*}
 \end{Example}
 \begin{Solution}
@@ -710,14 +710,14 @@
 
     因而
     \begin{equation*}
-        \intdx{\frac{1}{\sqrt{x^2-a^2}}}=\intd{\frac{1}{\sqrt{a^2\sec^2 t-a^2}}}{(a\sec t)}=\intd{\frac{a\sec t\tan t}{a\tan t}}{t}=\intd{\sec t}{t}
+        \Intd{\frac{1}{\sqrt{x^2-a^2}}}=\Intd{\frac{1}{\sqrt{a^2\sec^2 t-a^2}}}{(a\sec t)}=\Intd{\frac{a\sec t\tan t}{a\tan t}}{t}=\Intd{\sec t}{t}
     \end{equation*}
     上式开根中，当$t\in\left(0,\dfrac{\pi}{2}\right)\cup\left(\pi,\dfrac{3\pi}{2}\right)$，恒有$\tan t>0$，且$a>0$，故$\sqrt{a^2\tan^2 t}=a\tan t$
 
     进而由\Refx{例}{正割函数的不定积分}，此处的$\sec t$具有已知的原函数
     \begin{equation}
         \label{正割代换绝对值式}
-        \intdx{\frac{1}{\sqrt{x^2+a^2}}}=\ln|\sec t+\tan t|+C\neq\ln(\sec t+\tan t)+C
+        \Intd{\frac{1}{\sqrt{x^2+a^2}}}=\ln|\sec t+\tan t|+C\neq\ln(\sec t+\tan t)+C
     \end{equation}
     上式最后一步是\textbf{不等号}，之所以式\ref{正割代换绝对值式}与式\ref{正切代换绝对值式}看起来完全一致，却不能脱去绝对值，是因为两者$t$的定义域不同，在式\ref{正割代换绝对值式}中当$t\in\left(\pi,\frac{3\pi}{2}\right)$时$\cos t<0$，从而使得$\sec t+\tan t<0$，即此处$\sec t+\tan t$并不在$t$的定义域上恒正，因而绝对值不能脱去。
 
@@ -735,7 +735,7 @@
     \end{align*}
     其中$-\ln a$的项可以被任意常数$C$吸收，因而
     \begin{equation}
-        \intdx{\frac{1}{\sqrt{x^2-a^2}}}=\ln\left|\sqrt{x^2-a^2}+x\right|+C 
+        \Intd{\frac{1}{\sqrt{x^2-a^2}}}=\ln\left|\sqrt{x^2-a^2}+x\right|+C 
     \end{equation}
 \end{Solution}
 由此我们得到了对于三类二次根式的三角换元法，列表整理如下

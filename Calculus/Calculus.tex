@@ -1,35 +1,15 @@
 \input{lib/LaTeXHead.tex}
-\input{lib/Abbreviate.tex}
 
-\usepackage{float}
+\input{lib/MathExtension.tex}
 
-\usepackage{yhmath} %弧AB
-
-\usepackage{multirow}
-
-\usepackage{longtable}
-
-\usepackage{mhchem}
-
-\usepackage{relsize}    %mathlarger
-
-\usepackage{polynom}    %多项式长除
-
-\usepackage{extarrows}  %长的带字等号
-
-\usepackage{tikz}
-\usetikzlibrary{calc}
-\usetikzlibrary{through}
-\usetikzlibrary{intersections}
-
-\numberwithin{equation}{section}
+\input{local/LocalPackage.tex}
+\input{local/LocalCommand.tex}
 
 \title{高等数学}
 \author{李宇轩}
 
 \begin{document}
-
-\DocumentInit
+\begin{docframe}
 
 \input{Chapter01.tex}
 \input{Chapter02.tex}
@@ -37,4 +17,5 @@
 \input{Chapter04.tex}
 \input{Chapter05.tex}
 
+\end{docframe}
 \end{document}

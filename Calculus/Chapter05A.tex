@@ -122,7 +122,7 @@
     \begin{cases}
         1, &x\text{是有理数}\\
         0, &x\text{是无理数}
-    \end{cases}, x\in\sr
+    \end{cases}, x\in\R
 \end{equation*}
 现研究$D(x)$在闭区间$[0,1]$上是否存在定积分：
 \begin{itemize}
@@ -228,7 +228,7 @@
 \begin{Theorem}[积分区间的可加性]
     设函数$f(x)$在$[a,b]$可积，则对于任意的$c$，有
     \begin{equation}
-        \IntAB{f(x)\dx}=\Int{a}{c}{f(x)\dx}+\Int{c}{b}{f(x)\dx}
+        \IntAB{f(x)\dx}=\Int[a][c]{f(x)\dx}+\Int[c][b]{f(x)\dx}
     \end{equation}
     该定理对$a,b$的大小关系无要求，同时$c$可以取$[a,b]$之外的数\footnote{此时$f(x)$应当满足在涉及到的最大的区间满足可积，即当$c<a$时在$[c,b]$可积，而当$c>b$时在$[a,c]$可积。}。
 \end{Theorem}
@@ -239,7 +239,7 @@
     \end{equation*}
     令$\lambda\rightarrow 0$，在等式两侧取极限
     \begin{equation*}
-        \IntAB{f(x)\dx}=\Int{a}{c}{f(x)\dx}+\Int{c}{b}{f(x)\dx}
+        \IntAB{f(x)\dx}=\Int[a][c]{f(x)\dx}+\Int[c][b]{f(x)\dx}
     \end{equation*}
     其余情况也可以类似的予以证明。
 \end{Proof}
@@ -423,13 +423,13 @@
 
 我们现在来考察$f(x)$在区间$[a,x]$上的定积分
 \begin{equation*}
-    \Int{a}{x}{f(x)\dx}
+    \Int[a][x]{f(x)\dx}
 \end{equation*}
 首先，由于$f(x)$在区间$[a,b]$上可积，显然$f(x)$在区间$[a,b]$的任意子区间也可积，因此该定积分存在。在这里，$x$既表示定积分的上限，$x$又表示积分变量，由于定积分与积分变量的记法无关，因此为了明确起见，我们可以将积分变量改用$t$表示，则
 \begin{equation*}
-    \Int{a}{x}f(t)\dx
+    \Int[a][x]{f(t)\dx}
 \end{equation*}
-因此，如果上限$x$在区间$[a,b]$上任意变动，那么对于每一个取定的$x$值，定积分总有一个与之对应的值，因此这是一个定义在$[a,b]$上的函数，记作$\Phi(x)=\Int{a}{x}{f(t)\dt}$。
+因此，如果上限$x$在区间$[a,b]$上任意变动，那么对于每一个取定的$x$值，定积分总有一个与之对应的值，因此这是一个定义在$[a,b]$上的函数，记作$\Phi(x)=\Int[a][x]{f(t)\dt}$。
 
 根据以上的讨论，这样的函数是可以存在的，给出以下定义。
 \begin{Definition}[积分变限函数]
@@ -437,11 +437,11 @@
 
     我们将以下函数称为\uwave{积分上限函数}或\uwave{变上限定积分}
     \begin{equation*}
-        \Phi(x)=\Int{a}{x}{f(t)\dt}
+        \Phi(x)=\Int[a][x]{f(t)\dt}
     \end{equation*}
     我们将以下函数称为\uwave{积分下限函数}或\uwave{变下限定积分}
     \begin{equation*}
-        \Phi(x)=\Int{x}{b}{f(t)\dt}
+        \Phi(x)=\Int[x][b]{f(t)\dt}
     \end{equation*}
     两者统称\uwave{积分变限函数}或\uwave{变限定积分}。
 \end{Definition}
@@ -460,14 +460,14 @@
     则根据\Refx{定理}{积分区间的可加性}可得
     \begin{equation*}
         |\Phi(x+\delt{x})-\Phi(x)|
-        =\left|\Int{a}{x+\delt{x}}{f(t)\dt}-\IntAX{f(t)\dt}\right|
-        =\left|\Int{x}{x+\delt{x}}{f(t)\dt}\right|
+        =\left|\Int[a][x+\delt{x}]{f(t)\dt}-\IntAX{f(t)\dt}\right|
+        =\left|\Int[x][x+\delt{x}]{f(t)\dt}\right|
     \end{equation*}
     由于$|f(x)|<M$，因此$f(x)$在区间$[a,b]$上，最大值为$M$，最小值为$-M$，若再假定$\delt{x}>0$
 
     则根据\Refx{定理}{积分估值定理}可得
     \begin{equation*}
-        -M\delt{x}\leq\Int{x}{x+\delt{x}}{f(t)\dt}\leq M\delt{x}
+        -M\delt{x}\leq\Int[x][x+\delt{x}]{f(t)\dt}\leq M\delt{x}
     \end{equation*}
     取绝对值后代换得到
     \begin{equation*}
@@ -482,7 +482,7 @@
 \begin{Theorem}[微积分学基本定理]
     如果函数$f(x)$是$[a,b]$上的连续函数，且$f(x)$的积分上限函数$\Phi(x)=\IntAX{f(t)\dt}$在$[a,b]$上可导，那么其导数$\Phi'(x)$满足
     \begin{equation}
-        \Phi'(x)=\fdif{}{x}\IntAX{f(t)\dt}=f(x)\qquad x\in[a,b]
+        \Phi'(x)=\Fdif{}{x}\IntAX{f(t)\dt}=f(x)\qquad x\in[a,b]
     \end{equation}
     即$f(x)$的积分上限函数在区间$[a,b]$上的导函数即为$f(x)$自身。
 \end{Theorem}
@@ -491,13 +491,13 @@
     \begin{align*}
         \delt{\Phi(x)}
         &=\Phi(x+\delt{x})-\Phi(x)\\
-        &=\Int{a}{x+\delt{x}}{f(t)\dt}-\Int{a}{x}{f(t)\dt}\\
-        &=\Int{a}{x+\delt{x}}{f(t)\dt}+\Int{x}{a}{f(t)\dt}\\
-        &=\Int{x}{x+\delt{x}}{f(t)\dt}
+        &=\Int[a][x+\delt{x}]{f(t)\dt}-\Int[a][x]{f(t)\dt}\\
+        &=\Int[a][x+\delt{x}]{f(t)\dt}+\Int[x][a]{f(t)\dt}\\
+        &=\Int[x][x+\delt{x}]{f(t)\dt}
     \end{align*}
     那么由\Refx{定理}{积分中值定理的弱形式}可知（假定$\delt{x}>0$）
     \begin{equation*}
-        \exists\xi\in[x,x+\delt{x}]\qquad\delt{\Phi(x)}=\Int{x}{x+\delt{x}}{f(t)\dt}=f(\xi)\delt{x}
+        \exists\xi\in[x,x+\delt{x}]\qquad\delt{\Phi(x)}=\Int[x][x+\delt{x}]{f(t)\dt}=f(\xi)\delt{x}
     \end{equation*}
     由于$\xi\in[x+\delt{x}]$，当$\delt{x}\rightarrow 0$时有$\xi\rightarrow x$
     \begin{equation*}
@@ -556,9 +556,9 @@
         e^x-1, &x>0
     \end{cases}
 \end{equation*}
-这可以通过分别的求不定积分$\intdx{\sin x}=-\cos x+C_1$和$\intdx{e^x}=e^x+C_2$，并通过$x=0$处函数应当连续得出$C_1-C_2=2$，最后由$\Phi(-2\pi)=0$确定$C_1,C_2$的具体值。
+这可以通过分别的求不定积分$\Intd{\sin x}=-\cos x+C_1$和$\Intd{e^x}=e^x+C_2$，并通过$x=0$处函数应当连续得出$C_1-C_2=2$，最后由$\Phi(-2\pi)=0$确定$C_1,C_2$的具体值。
 
-很显然，函数$f(x)$在$x\leq 0$和$x>0$时唯一可能的原函数分别是$\cos x+C_1$和$e^x+C_2$，而原函数需可导，而可导又需连续（只有当$C_1-C_2=2$时构成的分段函数才是在$x=0$处连续），因此上述的$\Phi(x)+C$是$f(x)$在$\sr$上唯一可能的原函数，但是
+很显然，函数$f(x)$在$x\leq 0$和$x>0$时唯一可能的原函数分别是$\cos x+C_1$和$e^x+C_2$，而原函数需可导，而可导又需连续（只有当$C_1-C_2=2$时构成的分段函数才是在$x=0$处连续），因此上述的$\Phi(x)+C$是$f(x)$在$\R$上唯一可能的原函数，但是
 \begin{equation*}
     \Phi'(x)=
     \begin{cases}
@@ -575,43 +575,43 @@
 由\Refx{定理}{微积分学基本定理}和\Refx{定理}{复合函数的求导法则}可以得到一些结论
 \begin{equation}
     \label{微积分学基本定理和复合函数求导的结论1}
-    \fdif{}{x}\Int{a}{\varphi(x)}{f(t)\dt}=f[\varphi(x)]\varphi'(x)
+    \Fdif{}{x}\Int[a][\varphi(x)]{f(t)\dt}=f[\varphi(x)]\varphi'(x)
 \end{equation}
 \begin{equation}
     \label{微积分学基本定理和复合函数求导的结论2}
-    \fdif{}{x}\Int{\psi(x)}{\varphi(x)}{f(t)\dt}=f[\varphi(x)]\varphi'(x)-f[\psi(x)]\psi'(x)
+    \Fdif{}{x}\Int[\psi(x)][\varphi(x)]{f(t)\dt}=f[\varphi(x)]\varphi'(x)-f[\psi(x)]\psi'(x)
 \end{equation}
 
 在\Refx{定理}{微积分学基本定理}的应用时，有时关于$x$的变上限积分中的被积函数同时带有变量$t$和$x$，此时不能简单的将所有的$t$更换为$x$，我们从以下两个例子来明确这一点。
 
 \begin{Example}[微积分学基本定理的复杂应用1]
-    证明$\mathlarger{\fdif{}{x}\Int{a}{x}{(x-t)f(t)\dt}=\Int{a}{x}{f(t)\dt}}$
+    证明$\mathlarger{\Fdif{}{x}\Int[a][x]{(x-t)f(t)\dt}=\Int[a][x]{f(t)\dt}}$
 \end{Example}
 \begin{Solution}
     如果直接将$t$变为$x$，得到的结论是$(x-x)f(x)=0$，这是错误的。
     
     将定积分内的$x$视为常数，展开得到
     \begin{align*}
-        \fdif{}{x}\Int{a}{x}{(x-t)f(t)\dt}
-        &=\fdif{}{x}\left[\Int{a}{x}{xf(t)\dt}-\Int{a}{x}{tf(t)\dt}\right]\\
-        &=\fdif{}{x}\left[x\Int{a}{x}{f(t)\dt}-\Int{a}{x}{tf(t)\dt}\right]\\
-        &=\Int{a}{x}{f(t)\dt}+xf(x)-xf(x)\\
-        &=\Int{a}{x}{f(t)\dt}
+        \Fdif{}{x}\Int[a][x]{(x-t)f(t)\dt}
+        &=\Fdif{}{x}\left[\Int[a][x]{xf(t)\dt}-\Int[a][x]{tf(t)\dt}\right]\\
+        &=\Fdif{}{x}\left[x\Int[a][x]{f(t)\dt}-\Int[a][x]{tf(t)\dt}\right]\\
+        &=\Int[a][x]{f(t)\dt}+xf(x)-xf(x)\\
+        &=\Int[a][x]{f(t)\dt}
     \end{align*}
 \end{Solution}
 \begin{Example}[微积分学基本定理的复杂应用2]
-    证明$\mathlarger{\fdif{}{x}\Int{a}{x}{f(x-t)\dt}=f(x-a)}$
+    证明$\mathlarger{\Fdif{}{x}\Int[a][x]{f(x-t)\dt}=f(x-a)}$
 \end{Example}
 \begin{Solution}
     如果直接将$t$变为$x$，得到的结论是$f(x-x)=f(0)$，这是错误的。
     使用$u=x-t$换元，当$t=a$时$u=x-a$，当$t=x$时$u=0$
     \begin{align*}
-        \fdif{}{x}\Int{a}{x}{f(x-t)\dt}
-        &=\fdif{}{x}\Int{x-a}{0}{f(u)\difx{(x-u)}}\\
-        &=\fdif{}{x}\Int{0}{x-a}{f(u)\difx{u}}\\
+        \Fdif{}{x}\Int[a][x]{f(x-t)\dt}
+        &=\Fdif{}{x}\Int[x-a][0]{f(u)\dif{(x-u)}}\\
+        &=\Fdif{}{x}\Int[0][x-a]{f(u)\dif{u}}\\
         &=f(x-a)
     \end{align*}
-    其中第二个等号，是因为在定积分内$x$可以视为常数，则有$\difx{(x-u)}=\difx{u}$。
+    其中第二个等号，是因为在定积分内$x$可以视为常数，则有$\dif{(x-u)}=\dif{u}$。
 
     其中第三个等号，是将积分上限$x-a$看作$\varphi(x)$，随后应用式\ref{微积分学基本定理和复合函数求导的结论1}得出。
 \end{Solution}
@@ -664,7 +664,7 @@
 
 \Refx{定理}{微积分学基本公式}如果用于求解\Refx{例}{抛物线的定积分}，则十分简洁
 \begin{equation*}
-    A=\Int{0}{1}{x^2}=\frac{1}{3}x^3\biggl|_0^1=\frac{1}{3}
+    A=\Int[0][1]{x^2}=\frac{1}{3}x^3\biggl|_0^1=\frac{1}{3}
 \end{equation*}
 
 \begin{Theorem}[积分中值定理]

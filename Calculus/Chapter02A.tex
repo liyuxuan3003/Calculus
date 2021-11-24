@@ -486,7 +486,7 @@
     求对数函数$y=\log_a x$的导数
 \end{Example}
 \begin{Proof}
-    设$x=a^y$，显然在区间$I_y=\sr$内$x=a^y$严格单调且可导，且
+    设$x=a^y$，显然在区间$I_y=\R$内$x=a^y$严格单调且可导，且
     \begin{equation*}
         (a^y)'=a^y\cdot\ln a\neq 0
     \end{equation*}
@@ -509,7 +509,7 @@
 \begin{Theorem}[复合函数的求导法则]
     如果函数$u=g(x)$在$x$处可导，而函数$y=f(u)$在相应点$u$处可导，则两者的复合函数$y=f[g(x)]$在点$x$处也可导，且其导数为
     \begin{equation*}
-        \frac{\dif y}{\dif x}=f'(u)\cdot g'(x)\qquad \fdifx=\fdif{y}{u}\cdot\fdif{u}{x}
+        \frac{\dif y}{\dif x}=f'(u)\cdot g'(x)\qquad \Fdif{x}=\Fdif{y}{u}\cdot\Fdif{u}{x}
     \end{equation*}
 \end{Theorem}
 \begin{Proof}
@@ -521,12 +521,12 @@
 
     由于函数$y=f(u)$在点$u$处可导，则
     \begin{equation*}
-        \LimD{u}{\fdet{y}{u}}=f'(u)
+        \Lim{\delt{u}}{0}{\Fdet{y}{u}}=f'(u)
     \end{equation*}
     根据\Refx{定理}{无穷小和极限的等价形式}得
     \begin{equation*}
         \label{复合函数的求导法则式1}
-        \fdet{y}{u}=f'(u)+\alpha\qquad \delt{u}\neq 0
+        \Fdet{y}{u}=f'(u)+\alpha\qquad \delt{u}\neq 0
     \end{equation*}
     其中$\alpha$为$\delt{u}\rightarrow 0$时的无穷小，则
     \begin{equation}
@@ -537,24 +537,24 @@
 
     使用$\delt{x}$除上式两端，得
     \begin{equation*}
-        \fdetx=f'(u)\cdot\fdet{u}{x}+\alpha\cdot\fdet{u}{x}
+        \Fdet=f'(u)\cdot\Fdet{u}{x}+\alpha\cdot\Fdet{u}{x}
     \end{equation*}
     由于$u=g(x)$在点$x$处可导，根据\Refx{定理}{可导性和连续性的关系}，有$u=g(x)$在点$x$处连续，所以$\LimDX{\delt{u}}=0$，即当$\delt{x}\rightarrow 0$时有$\delt{u}\rightarrow 0$
     
     而此时关于$\delt{u}$在$0$处的无穷小$\alpha$也有$\alpha\rightarrow 0$，因此
     \begin{equation*}
-        \LimDX{\fdetx}=\LimDX{\left[f'(u)\cdot\fdet{u}{x}+\alpha\cdot\fdet{u}{x}\right]}=\LimbDX{f'(u)+\alpha}+\LimDX{\fdet{u}{x}}=f'(u)\cdot g'(x)
+        \LimDX{\Fdet}=\LimDX{\left[f'(u)\cdot\Fdet{u}{x}+\alpha\cdot\Fdet{u}{x}\right]}=\LimbDX{f'(u)+\alpha}+\LimDX{\Fdet{u}{x}}=f'(u)\cdot g'(x)
     \end{equation*}
     即
     \begin{equation*}
-        \fdifx=f'(u)\cdot g'(x)
+        \Fdif{x}=f'(u)\cdot g'(x)
     \end{equation*}
 \end{Proof}
 \Refx{定理}{复合函数的求导法则}也称为复合函数求导的链式法则。
 
 对于上述给出的$f(u)$和$g(x)$，我们有必要辨析符号
 \begin{equation*}
-    \fdifx=[f[g(x)]]'\qquad f'[g(x)]
+    \Fdif{x}=[f[g(x)]]'\qquad f'[g(x)]
 \end{equation*}
 \begin{itemize}
     \item 前者代表$g(x)$与$f(x)$的复合函数的导数，即$(f\circ g)'(x)$
@@ -575,9 +575,9 @@
     \end{equation*}
     幂函数的导数是指数和低次幂的乘积。
 \end{Proof}
-根据幂指函数的定义，此处的$x>0$，而事实上对于一般的$\alpha\in\sr$，有许多幂函数在此这个范围之外的$x=0$点不可导，例如$y=x^{\frac{1}{2}}$和$y=x^{\frac{1}{3}}$在$x=0$处导数是无穷大，因此并不是所有的幂函数都在定义域上处处可导。
+根据幂指函数的定义，此处的$x>0$，而事实上对于一般的$\alpha\in\R$，有许多幂函数在此这个范围之外的$x=0$点不可导，例如$y=x^{\frac{1}{2}}$和$y=x^{\frac{1}{3}}$在$x=0$处导数是无穷大，因此并不是所有的幂函数都在定义域上处处可导。
 
-然而可以证明，如果$\alpha\in\sn$，例如$y=x^2$和$y=x^3$，那么它们在$x\in\sr$上是处处可导的。
+然而可以证明，如果$\alpha\in\N$，例如$y=x^2$和$y=x^3$，那么它们在$x\in\R$上是处处可导的。
 
 \subsection{基本初等函数的导数公式}
 现将基本初等函数的导数公式整理如下
