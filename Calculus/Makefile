@@ -7,6 +7,11 @@ OUTPUT:=${BUILD_DIR}/${PROJECT}.pdf
 FLAGS:=-xelatex -synctex=1 -interaction=nonstopmode -file-line-error -output-directory=${BUILD_DIR}
 
 TEXS:=\
+	lib/LaTeXHead.tex \
+	lib/ExtensionFigure.tex \
+	lib/ExtensionMathEnv.tex \
+	lib/ExtensionMathSymb.tex \
+	lib/ExtensionTable.tex \
 	${PROJECT}.tex \
 	Chapter01.tex \
 	Chapter01A.tex \
@@ -22,7 +27,9 @@ TEXS:=\
 	Chapter04A.tex \
 	Chapter04B.tex \
 	Chapter05.tex \
-	Chapter05A.tex
+	Chapter05A.tex \
+	Chapter05B.tex \
+	Chapter05C.tex
 
 default: ${BUILD_DIR} ${OUTPUT}
 	@echo Makefile: Done!
@@ -32,6 +39,9 @@ ${OUTPUT}: ${TEXS}
 
 ${BUILD_DIR}:
 	mkdir -p ${BUILD_DIR}
+
+run:default
+	start ${OUTPUT}
 
 clean:
 	rm ${BUILD_DIR}/${PROJECT}.*

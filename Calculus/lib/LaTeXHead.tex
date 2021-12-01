@@ -1,3 +1,6 @@
+% Version:2021-11-25
+% Template ctexbook
+
 \documentclass[UTF8,a4paper]{ctexbook}
 
 \usepackage{geometry}
@@ -11,16 +14,18 @@
 
 \usepackage[hidelinks]{hyperref}    %目录和引用的超链接
 
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}     %引入更多的颜色
+
 \usepackage{ulem}                   %引入波浪线和删除线
-\usepackage{float}                  %引入浮动体的[H]选项，使其被固定
-\usepackage{multirow}               %引入合并纵向单元格功能
-\usepackage{longtable}              %引入长表格的环境
+\usepackage{mathpazo}               %引入另一种数学字体
+\usepackage{float}                  %引入浮动体的[H]选项
+\usepackage{tcolorbox}              %引入彩色文本框
 
-\usepackage{mathpazo}               %使用另一种数学字体
-
-\usepackage{xparse}                 %引入\NewDocumentCommand
+%控制扩展宏包
+\usepackage{xparse}                 %引入新一代的命令和环境定义方式
 \usepackage{ifthen}                 %引入判断和循环
 \usepackage{pgffor}                 %引入另一种循环
+\usepackage{xfp}                    %引入计算
 
 %定义常用的循环变量
 \newcounter{i}
@@ -37,9 +42,6 @@
 \setCJKsansfont[AutoFakeBold=true,AutoFakeSlant=true]{黑体}     %无衬线体
 \setCJKmonofont[AutoFakeBold=true,AutoFakeSlant=true]{等线}     %等宽字体
 
-%带名称引用
-\newcommand{\Refx}[2]{[\textbf{#1 \ref{#1:#2}} #2]}
-
 %文档框架
 \NewDocumentEnvironment{docframe}{}
 {
@@ -49,7 +51,7 @@
     \setlength{\parindent}{0pt}         %设置段首缩进
     \setlength{\parskip}{6pt}           %设置段间距
     \setcounter{secnumdepth}{3}         %设置编号至三级（section,subsection,subsubsection）
-}
-{
-    %...
-}
+}{}
+
+%带有名称的引用
+\newcommand{\Refx}[2]{[\textbf{#1 \ref{#1:#2}} #2]}

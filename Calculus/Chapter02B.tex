@@ -229,10 +229,10 @@
     \end{equation*}
     其中前两项由\Refx{定理}{复合函数的求导法则}可以推得
     \begin{equation*}
-        \Fdif{}{x}y^5=\left(\Fdif{}{y}y^5\right)\cdot\Fdif{x}=5y^4\cdot\Fdif{x}=5y^4y'
+        \Fdif{}{x}y^5=\left(\Fdif{}{y}y^5\right)\cdot\Fdif=5y^4\cdot\Fdif=5y^4y'
     \end{equation*}
     \begin{equation*}
-        \Fdif{}{x}2y=\left(\Fdif{}{y}2y\right)\cdot\Fdif{x}=2\cdot\Fdif{x}=2y'
+        \Fdif{}{x}2y=\left(\Fdif{}{y}2y\right)\cdot\Fdif=2\cdot\Fdif=2y'
     \end{equation*}
     因此整理可得
     \begin{equation}
@@ -314,18 +314,19 @@
     \end{enumerate}
     那么一阶导数和二阶导数可以表示为
     \begin{equation*}
-        \Fdif{x}=\frac{\psi'(t)}{\varphi'(t)}\qquad \frac{\dif^2y}{\dif{x}^2}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}
+        \Fdif=\frac{\psi'(t)}{\varphi'(t)}\qquad \frac{\dif^2y}{\dif{x}^2}=\frac{\psi''(t)\cdot\varphi'(t)-\psi'(t)\cdot\varphi''(t)}{[\varphi'(t)]^3}
     \end{equation*}
     即由参数方程确定的函数的一阶导数，等于$y$和$x$分别关于参数$t$的导数之比。
 \end{Theorem}
 \begin{Proof}
     根据\Refx{定理}{反函数的求导法则}
     \begin{equation*}
-        \Fdif{x}=\Fdif{y}{t}\cdot\Fdif{t}{x}=\Fdif{y}{t}\cdot\frac{1}{\dfrac{\dif x}{\dif t}}=\frac{\psi'(t)}{\varphi'(t)}
+        \Fdif=\Fdif{y}{t}\cdot\Fdif{t}{x}=\Fdif{y}{t}\cdot\frac{1}{\dfrac{\dif x}{\dif t}}=\frac{\psi'(t)}{\varphi'(t)}
     \end{equation*}
     进而类似的求二阶导数
     \begin{equation*}
-        \frac{\dif^2y}{\dif{x}^2}=\frac{\dif}{\dif{x}}\left(\Fdif{x}\right)\cdot\Fdif{t}{x}=\frac{\dif}{\dif t}\left(\Fdif{x}\right)\cdot\frac{1}{\Fdif{x}{t}}
+        \frac{\dif^2y}{\dif{x}^2}=\frac{\dif}{\dif{x}}\left(\Fdif\right)=\Fdif{t}\left(\Fdif\right)
+        \cdot\Fdif{t}{x}=\frac{\dif}{\dif t}\left(\Fdif\right)\cdot\frac{1}{\Fdif{x}{t}}
     \end{equation*}
     代入$\varphi'(t)$得
     \begin{equation*}
@@ -344,16 +345,16 @@
             y=a\cdot(1-\cos t)
         \end{cases}\quad t\in[0,2\pi]
     \end{equation*}
-    所确定的函数$y=f(x)$的一阶导数$\Fdif{x}$和二阶导数$\dfrac{\dif^2 y}{\dif x^2}$
+    所确定的函数$y=f(x)$的一阶导数$\Fdif$和二阶导数$\dfrac{\dif^2 y}{\dif x^2}$
 \end{Example}
 \begin{Solution}
     求一阶导数
     \begin{equation*}
-        \Fdif{x}=\frac{y'(t)}{x'(t)}=\frac{[a\cdot(1-\cos t)]'}{[a\cdot(t-\sin t)]'}=\frac{a\sin t}{a\cdot(1-\cos t)}=\frac{\sin t}{1-\cos t}
+        \Fdif=\frac{y'(t)}{x'(t)}=\frac{[a\cdot(1-\cos t)]'}{[a\cdot(t-\sin t)]'}=\frac{a\sin t}{a\cdot(1-\cos t)}=\frac{\sin t}{1-\cos t}
     \end{equation*}
     进而求二阶导数
     \begin{equation*}
-        \frac{\dif^2 y}{\dif x^2}=\Fdif{}{x}\left(\Fdif{x}\right)=\Fdif{}{t}\left(\frac{\sin t}{1-\cos t}\right)\cdot\Fdif{t}{x}=\frac{\cos t-1}{(1-\cos t)^2}\cdot\frac{1}{a\cdot(1-\cos t)}=\frac{-1}{a\cdot(1-\cos t)^2}
+        \frac{\dif^2 y}{\dif x^2}=\Fdif{}{x}\left(\Fdif\right)=\Fdif{}{t}\left(\frac{\sin t}{1-\cos t}\right)\cdot\Fdif{t}{x}=\frac{\cos t-1}{(1-\cos t)^2}\cdot\frac{1}{a\cdot(1-\cos t)}=\frac{-1}{a\cdot(1-\cos t)^2}
     \end{equation*}
 \end{Solution}
 关注到在求解参数方程确定的函数的二阶导数时，由于是将关于$t$的一阶导数对$x$求导，因此首先运用\Refx{定理}{复合函数的求导法则}完成以下转换$$\Fdif{}{x}y'(t)\quad\Rightarrow\quad\Fdif{}{t}y'(t)\cdot\Fdif{t}{x}$$随后将$\Fdif{t}{x}=x'(t)$代入，求得结果。
@@ -497,21 +498,21 @@
     函数的导数$f'(x)$，是函数的微分$\dif{y}$与自变量的微分$\dif{x}$之商，即
     \begin{equation}
         \label{导数即微商的表达式}
-        f'(x)=\Fdif{x}
+        f'(x)=\Fdif
     \end{equation}
     因此导数有时也被称为\uwave{微商}。
 \end{Theorem}
 \begin{Proof}
     由\Refx{定义}{函数的微分}中的式\ref{函数的微分}可以立即得到。
 \end{Proof}
-\Refx{定理}{导数即微商}中的式\ref{导数即微商的表达式}具有重大意义，在此之前的\Refx{定义}{导函数}中虽然已经出现了$\Fdif{x}$的记号，但在那时这个记号是作为一个完整且不可拆分的符号出现，其代表$f(x)$的导数，而经过\Refx{定理}{导数即微商}后，这一记号可以代表微分$\dif{y}$和$\dif{x}$的商，而且定理指出，此处微分的商恰好与其原先含义中代表的导数相等。
+\Refx{定理}{导数即微商}中的式\ref{导数即微商的表达式}具有重大意义，在此之前的\Refx{定义}{导函数}中虽然已经出现了$\Fdif$的记号，但在那时这个记号是作为一个完整且不可拆分的符号出现，其代表$f(x)$的导数，而经过\Refx{定理}{导数即微商}后，这一记号可以代表微分$\dif{y}$和$\dif{x}$的商，而且定理指出，此处微分的商恰好与其原先含义中代表的导数相等。
 
 此处的符号上的“乱象”和微积分的发展历程不无关系：
 \begin{itemize}
     \item 最初的\textbf{古典微分学}中，事实上是首先定义了微分的概念，将微分直接定义为微小的变化量，在那时$\dif{x}$就是一个“无穷小的变化量”，而与之对应的有“无穷小的变化量”\uwave{$\dif{y}=\delt{y}$}，进而将$\dif{y}$和$\dif{x}$定义为导数，这很直观，但何为“无穷小”却没有被严格定义，基于此的求导过程中，$\dif{x}$一会儿被作为非$0$约去，$\dif{x}$一会儿又被作为$0$略去，造成诸多乱象，遭到了当时教会的抨击，最终直接导致了第一次数学危机。
     \item 直到现代的\textbf{极限微分学}中，首先通过极限将无穷小的概念严格化，在由极限推出导数的定义，进而由导数引出微分的定义，在此时$\dif{x}$就是一个普通的变化量，而与之对应的$\dif{y}$是与$\dif{x}$相关的对函数变化量的线性估计函数，即\uwave{$\dif{y}\approx\delt{y}$}，根据\Refx{定义}{函数在一点的微分}和\Refx{定理}{函数在一点的微分和导数的关系}的证明，我们发现那个线性估计函数的唯一的斜率取值就是函数的导数，进而由此得出微分的商是导数。
 \end{itemize}
-因为在过去，微分的商$\Fdif{x}$是直接作为导数的定义的，而时过境迁，虽然导数早已不是如此定义的，但这样的导数表示法却留存了下来，不过在这之后我们不必在纠结这些问题了，因为已经证明，无论是作为整体代表导数，还是作为两个微分的商，它们都是等价的。
+因为在过去，微分的商$\Fdif$是直接作为导数的定义的，而时过境迁，虽然导数早已不是如此定义的，但这样的导数表示法却留存了下来，不过在这之后我们不必在纠结这些问题了，因为已经证明，无论是作为整体代表导数，还是作为两个微分的商，它们都是等价的。
 
 综上所述，所谓函数的微分，即为一系列（对于定义域内每一$x$而言）关于$x$的增量$\Delta x$的线性函数，而点$x$对应的线性函数的系数即为函数在$x$处的导数。
 
@@ -540,7 +541,7 @@
 \end{align*}
 微分的复合函数法则可以由对应的导数法则两侧乘以$\dif x$推出
 \begin{equation*}
-    \Fdif{x}=f'(u)\cdot g'(x)\quad\Rightarrow\quad\dif{y}=f'(u)\cdot g'(x)\cdot \dif{x}
+    \Fdif=f'(u)\cdot g'(x)\quad\Rightarrow\quad\dif{y}=f'(u)\cdot g'(x)\cdot \dif{x}
 \end{equation*}
 关注到$g'(x)\dif{x}=\dif{u}$，因此
 \begin{equation}

@@ -1,0 +1,344 @@
+\section{定积分的近似计算}
+使用\Refx{定理}{微积分学基本公式}可以精确的计算出定积分的值，然而在许多实际问题中，被积函数的原函数不易找出或不是初等函数（即所谓“积不出来”的），有时甚至还无法确切的给出被积函数的解析表达式，只有通过实验方法得到的函数表格。
+
+此时\Refx{定理}{微积分学基本公式}是无法使用的，这时就需要考虑定积分实际计算中最常用的方法，即近似计算，在计算机普及的今天，这种方法变得更加可行。
+
+根据\Refx{定义}{定积分}可知，若定积分存在，则$n$充分大时，积分与积分和误差不大，即
+\begin{equation*}
+    \IntAB{f(x)\dx}\approx\SumIN{f(\xi_i)\delt{x_i}}
+\end{equation*}
+一般而言，当区间分割很细时，可以保证一定的精确度。
+
+如果在每个小区间上，当被积函数可以用容易计算的简单函数代替，则定积分的近似计算会变得更加具有操作性，由此引出了三种常用的定积分的近似计算方法。
+
+\subsection{复化矩形法}
+在\uwave{复化矩形法}中，我们将区间等分，使用区间左端点或右端点的高构成小矩形，使用小矩形的面积近似的代替小曲边梯形的面积，由此计算定积分的近似值。
+
+设$y=f(x)$在区间$[a,b]$上连续，使用$n-1$个分点$a=x_0<x_1<\cdots<x_{n-1}<x_n=b$，将区间分为$n$个长度相同的小区间，容易得到各小区间的长度$\delt{x}$和各分点$x_i$
+\begin{equation*}
+    \delt{x}=\frac{b-a}{n}\qquad x_i=a+\frac{b-a}{n}i\quad(i=0,1,2,\cdots,n)
+\end{equation*}
+由$y=f(x)$可得各分点对应的函数值为
+\begin{equation*}
+    y_i=f(x_i)=f\qty(a+\frac{b-a}{n}i)
+\end{equation*}
+如果取左端点的函数值作为小矩形的高，则
+\begin{Equation}[复化左矩形公式]
+    \IntAB{f(x)\dx}\approx\frac{b-a}{n}(y_0+y_1+\cdots y_{n-1})
+\end{Equation}
+如果取右端点的函数值作为小矩形的高，则
+\begin{Equation}[复化右矩形公式]
+    \IntAB{f(x)\dx}\approx\frac{b-a}{n}(y_1+y_2+\cdots y_n)
+\end{Equation}
+式\ref{式:复化左矩形公式}和\ref{式:复化右矩形公式}统称为\uwave{复化矩形公式}。
+
+\subsection{复化梯形法}
+在复化梯形法中，我们将区间等分，使用区间左端点和右端点的连线作为上底构成小梯形，使用小梯形的面积近似的代替小曲边梯形的面积，由此计算定积分的近似值。
+
+根据复化矩形法中的结论很容易得到
+\begin{equation*}
+    \IntAB{f(x)\dx}\approx\frac{1}{2}(y_0+y_1)\delt{x}+\frac{1}{2}(y_1+y_2)+\cdots+\frac{1}{2}(y_{n-1}+y_n)\delt{x}
+\end{equation*}
+即
+\begin{Equation}[复化梯形公式]
+    \IntAB{f(x)\dx}\approx\frac{b-a}{n}\qty(\frac{1}{2}y_0+y_1+y_2+\cdots+y_{n-1}+\frac{1}{2}y_n)
+\end{Equation}
+式\ref{式:复化梯形公式}称为\uwave{复化梯形公式}。
+
+式\ref{式:复化梯形公式}事实上是式\ref{式:复化左矩形公式}和\ref{式:复化右矩形公式}的平均值，因此从另外一个角度来看，梯形法也可以认为是采用“小区间中点处的函数值作为高构成的小矩形”进行矩形法近似。
+
+\subsection{复化抛物线法}
+从函数的观点看，复化矩形法使用常值函数近似，复化梯形法使用一次函数近似，因此很容易想到使用二次函数近似可以获得更好的精度，另外我们也容易关注到，在用梯形法求近似值时，当曲线凸时，近似值会偏小，当曲线凹时，近似值会偏大，因此，如果使用凹凸性与曲线接近的抛物线近似会更为精确，这就引出了复化抛物线法。
+
+由于过三点可以确定一条抛物线$y=ax^2+bx+c$，因此在每两个相邻的小区间上，经过曲线上的三个分点可以作一条抛物线，为此将$[a,b]$等分为$2n$个长度相等的小区间。
+
+我们两个两个的考察区间
+\begin{enumerate}
+    \item 在区间$[x_0,x_2]$上，使用$y_0,y_1,y_2$确定一条近似抛物线$p_1(x)=a_1x^2+b_1x+c_1$
+    \item 在区间$[x_2,x_4]$上，使用$y_2,y_3,y_4$确定一条近似抛物线$p_2(x)=a_2x^2+b_2x+c_2$
+    \item 在区间$[x_{2k-2},x_{2k}]$上，使用$y_{2k-2},y_{2k-1},y_{2k}$确定一条近似抛物线$p_k(x)=a_kx^2+b_kx+c_k$
+\end{enumerate}
+我们研究$p_k(x)$的一般情况， 其在$[x_{2k-2},x_{2k}]$上的定积分为
+\begin{align*}
+    \Intd[x_{2k-2}][x_{2k}]{p_k(x)}
+    &=\Int[x_{2k-2}][x_{2k}]{a_kx^2+b_kx+c_k}\\
+    &=\frac{a_k}{3}x^3+\frac{b_k}{2}x^2+c_kx\Bigl|_{x_{2k-2}}^{x_{2k}}\\
+    &=\frac{a_k}{3}\qty(x_{2k}^3-x_{2k-2}^3)+\frac{b_k}{2}\qty(x_{2k}^2-x_{2k-2}^2)+c_k\qty(x_{2k}-x_{2k-2})
+\end{align*}
+由于$a^3-b^3=(a-b)(a^2+ab+b^2)$，因此可以提出$(a-b)$
+\begin{align*}
+    \Intd[x_{2k-2}][x_{2k}]{p_k(x)}
+    &=\frac{x_{2k}-x_{2k-2}}{6}\qty[2a_k\qty(x_{2k}^2+x_{2k}x_{2k-2}+x_{2k-2}^2)+3b_k(x_{2k}+x_{2k-2})+6c_k]
+\end{align*}
+由于$x_{2k}+x_{2k-2}=2x_{2k-1}$，且$x_{2k}^2+2x_{2k}x_{2k-2}+x_{2k-1}^2=4x_{2k-1}^2$，因此
+\begin{align*}
+    2a_k\qty(x_{2k}^2+x_{2k}x_{2k-2}+x_{2k-2}^2)
+    &=a_k\qty(x_{2k}^2+2x_{2k}x_{2k-2}+x_{2k-2}^2)+a_k\qty(x_{2k}^2+x_{2k-2}^2)\\
+    &=4a_kx_{2k-1}^2+a_k\qty(x_{2k}^2+x_{2k-2}^2)\\[3mm]
+    3b_k\qty(x_{2k}+x_{2k-2})
+    &=2b_k(x_{2k}+x_{2k-2})+b_k(x_{2k}+x_{2k-2})\\
+    &=4b_kx_{2k-1}+b_k(x_{2k}+x_{2k-2})
+\end{align*}
+代入得
+\begin{equation*}
+    \frac{x_{2k}-x_{2k-2}}{6}\qty[\qty(a_kx_{2k}^2+b_kx_{2k}+c_k)+4\qty(a_kx_{2k-1}^2+b_kx_{2k-1}+c_k)+\qty(a_kx_{2k-2}^2+b_kx_{2k-2}+c_k)]
+\end{equation*}
+即
+\begin{equation*}
+    \Intd[x_{2k-2}][x_{2k}]{p_k(x)}=\frac{x_{2k}-x_{2k-2}}{6}\qty[y_{2k}+4y_{2k-1}+y_{2k-2}]
+\end{equation*}
+或
+\begin{equation*}
+    \Intd[x_{2k-2}][x_{2k}]{p_k(x)}=\frac{b-a}{6n}\qty[y_{2k}+4y_{2k-1}+y_{2k-2}]
+\end{equation*}
+因此累加可得
+\begin{align*}
+    &\IntAB{f(x)\dx}\\
+    \approx&\Sum{k=1}{n}{\Intd[x_{2k-2}][x_{2k}]{p_k(x)}}\\
+    =&\Sum{k=1}{n}{\frac{b-a}{6n}\qty[y_{2k}+4y_{2k-1}+y_{2k-2}]}\\
+    =&\frac{b-a}{6n}\qty[(y_2+y_4+\cdots+y_{2n})+4(y_1+y_3+\cdots+y_{2n-1})+(y_0+y_2+\cdots+y_{2n-2})]\\
+    =&\frac{b-a}{6n}\qty[y_0+y_{2n}+2(y_2+y_4+\cdots+y_{2n-2})+4(y_1+y_3+\cdots+y_{2n-1})]
+\end{align*}
+最终得到
+\begin{Equation}[复化抛物线法]
+    \IntAB{f(x)\dx}\approx\frac{b-a}{6n}\qty[y_0+y_{2n}+2(y_2+y_4+\cdots+y_{2n-2})+4(y_1+y_3+\cdots+y_{2n-1})]
+\end{Equation}
+式\ref{式:复化抛物线法}称为\uwave{复化抛物线公式}或\uwave{复化辛普森公式}，这是因为在1743年的一篇论文中辛普森发表了这一结果，但事实上最早给出此公式的是斯特林。
+
+复化矩形法，复化梯形法，复化抛物线法的近似值随着$n$的增大均收敛于定积分的精确值，同时可以证明，三者的收敛速度分别与$\dfrac{1}{n},\dfrac{1}{n^2},\dfrac{1}{n^4}$是同阶无穷小。
+
+\section{定积分的微元法}
+通过前序章节的研究，我们已经可以计算许多定积分，而在几何和物理中有许多问题是与定积分密切相关的，那么什么样的问题可以用定积分求解，以及怎么转换为定积分求解，这是我们还需要研究的。以上就是本节的\uwave{定积分的微元法}需要解决的问题。
+
+一般的，如果所求的量$Q$具有以下特征，那么就可以用微元法转换为定积分
+\begin{enumerate}
+    \item 所求量$Q$是一个与变量$x$及其变化区间$[a,b]$有关的量。
+    \item 所求量$Q$在与之相关的区间$[a,b]$上具有可加性，即如果将$[a,b]$分为若干子区间，则每一子区间分别对应的部分量$\delt{Q_i}$的和满足$Q=\sum_iQ_i$。
+    \item 设$Q(x)$是与区间$[a,x]$对应的量构成的关于$x$的函数，满足$Q(x)$可导且导数连续，且我们能找到连续函数$f(x)=Q'(x)$使得$\dif{Q}=f(x)\dx$成立。
+\end{enumerate}
+那么根据\Refx{引理}{常数的定积分}，和上方的条件3
+\begin{equation*}
+    Q=\IntAB{\dif{Q}}=\IntAB{f(x)\dx}
+\end{equation*}
+然而问题在于“如何找到”上述的$f(x)$，这实际上是一个很难的问题，因为当我们求$Q$时
+\begin{enumerate}
+    \item 我们往往不可能知道$Q(x)$的表达式，利用$f(x)=Q'(x)$直接求导是不可行的。
+    \item 我们有时甚至没有$Q$的明确定义\footnote{例如复杂图形的面积和体积，事实上并没有一个准确的定义（前文中提到的“曲边梯形的面积”由“定积分”定义的观点没有实践意义，例如，我们不可能在用类似方法求出曲边扇形的面积后，去校验它是否与曲边梯形定义下的面积一致），因此在实际计算面积和体积的过程中，只需要选取一个合理的近似，使其与已知的结论没有明显矛盾（例如计算出的圆的面积是$\pi r^2$而不是$2\pi r$）即可，这样求出的面积和体积的严谨性会由更深层次的理论（包括测度论等）解决。}，利用微分定义的$f(x)\dx+o(\dx)=\dif{Q}$也不可行。
+\end{enumerate}
+为了找到这样的$f(x)$，我们有时会考察量$Q$的很小一部分$\delt{Q}$，我们同时关注与之对应的很小的自变量增量$\delt{x}$，而在如此小的尺度上，可以通过诸如“以直代曲”和“以常值函数代一般函数”的近似思想，利用已有的$\delt{Q}$和$x$间的线性关系\footnote{例如对于变速直线运动，直接求其位移是困难的，但我们知道对于匀速直线运动，位移满足$\delt{r}=v\delt{t}$，那么当考察变速直线运动中很小的一段时间$\delt{t}$，可以近似认为速度不变，位移可以近似为$\delt{r}\approx v(t)\delt{t}$，这就是所谓利用“已有线性关系”。}，找到$f(x)$满足
+\begin{equation*}
+    \delt{Q}\approx f(x)\delt{x}
+\end{equation*}
+虽然从严格的数学意义上，我们需要先证明当$\delt{x}\rightarrow 0$时有$\delt{Q}=f(x)\delt{x}+o(\delt{x})$，但由于这样做是十分困难的，我们在实际应用中常常略去该步证明而直接得出
+\begin{equation*}
+    \dif{Q}= f(x)\dx
+\end{equation*}
+尽管上式实际上是根据微分定义，在（证明略去的）式$\delt{Q}=f(x)\delt{x}+o(\delt{x})$中将线性主部$f(x)\delt{x}=f(x)\dx$记为$\dif{Q}$，但是如果从古典微积分的角度，将微分$\dif{Q}$看作量$Q$无穷小的一部分（即所谓“微元”），将微分$\dx$看作无穷小的自变量增量，那么上式的含义，就会转变为“在无穷小的尺度下，近似的误差是微不足道的，近似即相等”。
+
+由此可见，所谓的微元法，实际上不过是古典微积分中的“无穷小”余孽在现代微积分运算中的思想残存，而且在微元法的运用中，我们甚至还会略去已经有失严谨的形式过程（即先取增量$\delt{Q}$等），我们将直接由“无穷小”的观念得出$\dif{Q}=f(x)\dx$的关系式。
+
+虽然如此，定积分的微元法仍然有其价值，因为在实际的物理和几何问题中，需要解决的问题往往是十分“良态”的\footnote{例如我们不会研究一根密度处处不连续的棍子的质量……}，其良态可以保证在数学上有失严谨的微元法可以得出正确答案\footnote{由此可见，古典微积分学还是具有一定合理性的。}，只要选取符合一般认知的合理近似即可（误差会“自然”的成为高阶无穷小）。
+
+\subsection{平面图形的面积}
+\begin{Theorem}[微元法计算曲边梯形的面积]
+    设函数$f(x)$在$[a,b]$上连续\footnote{此处的曲边梯形不再要求$f(x)>0$，且面积不考虑正负，位于横轴上下的面积均为正。}
+
+    则曲线$y=f(x)$，直线$x=a,x=b,y=0$围成的面积$S$为
+    \begin{Equation}[微元法计算曲边梯形的面积]
+        S=\IntAB{|f(x)|\dx}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    采用微元法，选取自变量$x$为积分变量，变化区间为$[a,b]$。
+
+    使用矩形面积计算公式计算面积微元$\dif{S}$（假设微元中$f(x)$几乎不变），得到
+    \begin{equation*}
+        \dif{S}=|f(x)|\dx
+    \end{equation*}
+    将上式两侧积分即可得到结论。
+\end{Proof}
+\Refx{定理}{微元法计算曲边梯形的面积}中，如果改为$y=f(x),y=g(x),x=a,x=b$围成的面积（即图形上下均为曲边），则只需要将式\ref{式:微元法计算曲边梯形的面积}中的$|f(x)|$改为$|f(x)-g(x)|$即可。
+
+\Refx{定理}{微元法计算曲边梯形的面积}在应用时，可以灵活交换自变量$x$和因变量$y$，例如在求解$x=2y^2$和$x=y+4$围成的面积时，很明显的应该选取$y$为自变量（积分变量）。
+
+\Refx{定理}{微元法计算曲边梯形的面积}中的$y=f(x)$如果由参数方程确定$$\begin{cases}x=\varphi(t)\\y=\psi(t)\end{cases}$$且在$[t_1,t_2]$上，$x=\varphi(t)$可导，$y=\psi(t)$连续，同时$\varphi(t_1)=a,\varphi(t_2)=b$。
+
+那么曲边梯形的面积可以表示为
+\begin{Equation}[参数方程确定的曲边梯形的面积]
+    S=\Int[t_1][t_2]{|\psi(t)|\varphi'(t)\dt}
+\end{Equation}
+这是因为$y=f(x)=\psi(t)$，而$\dx=\dif{\varphi(t)}=\varphi'(t)\dt$，此处不必担心$\varphi'(t)<0$使得面积为负，因为当$\varphi'(t)<0$时结合条件可知其单调递减，因此$t_2<t_1$，从而产生负号将其抵消。
+
+\begin{Theorem}[微元法计算曲边扇形的面积]
+    设曲线$r=r(\theta)$在$[\alpha,\beta]$连续
+
+    则曲线$r=r(\theta)$，矢径$\theta=\alpha,\theta=\beta$所围成的面积$S$为
+    \begin{Equation}[微元法计算曲边扇形的面积]
+        S=\Int[\alpha][\beta]{\frac{1}{2}r^2(\theta)\dif{\theta}}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    采用微元法，选取极角$\theta$为积分变量，变化区间为$[\alpha,\beta]$。
+
+    使用扇形面积计算公式计算面积微元$\dif{S}$（假设微元中$r(\theta)$几乎不变），得到
+    \begin{equation*}
+        \dif{S}=\frac{1}{2}r^2(\theta)\dif{\theta}
+    \end{equation*}
+    将上式两侧积分即可得到结论。
+\end{Proof}
+\Refx{定理}{微元法计算曲边扇形的面积}给出了极坐标方程中求面积的方式。
+
+\Refx{定理}{微元法计算曲边扇形的面积}中使用扇形面积而不是三角形面积计算微元的原因在于微元法的核心思想是“以常值函数代一般函数”，直角坐标系的常值函数表现为直线，极坐标系的常值函数则表现为圆，因此使用扇形面积近似是十分自然的。
+
+\subsection{立体图形的体积}
+\begin{Definition}[旋转体]
+    由平面图形绕其所在平面内一条定直线旋转一周，
+    
+    所构成的立体称为\uwave{旋转体}，该定直线称为\uwave{旋转轴}。
+\end{Definition}
+根据\Refx{定义}{旋转体}
+\begin{enumerate}
+    \item 球体可以看作半圆绕其直径构成的旋转体。
+    \item 圆锥可以看作直角三角形绕其直角边构成的旋转体。
+    \item 圆台可以看作直角梯形绕脐直角腰构成的旋转体。
+\end{enumerate}
+
+\begin{Theorem}[旋转体的切片法]
+    设由连续曲线$y=f(x)$，直线$x=a,x=b,y=0$所围成的曲边梯形绕$x$轴旋转一周构成的旋转体的体积是$V_x$，那么$V_x$的体积是
+    \begin{Equation}[旋转体的切片法]
+        V_x=\IntAB{\pi f^2(x)\dx}
+    \end{Equation}
+    如果旋转体由参数方程确定
+    \begin{Equation}[旋转体的切片法参数方程]
+        V_x=\Int[t_1][t_2]{\pi\psi^2(t)\varphi'(t)\dt}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    采用微元法，选取自变量$x$为积分变量，变化区间为$[a,b]$。
+
+    考察旋转体沿垂直于旋转轴$x$轴的方向\textbf{切片}，将切片作为体积微元$\dif{V}$，关注到，切片的形状是扁圆柱，圆柱的高是$\dx$，圆柱底面半径在微元中近似为恒定的$f(x)$，因此
+    \begin{equation*}
+        \dif{V}=\pi f^2(x)\dx
+    \end{equation*}
+    对上式积分即可得到式\ref{式:旋转体的切片法}，由于$f^2(x)=\psi^2(t)$，且有$\dx=\varphi'(t)\dt$，代入即得式\ref{式:旋转体的切片法参数方程}。
+\end{Proof}
+
+\begin{Theorem}[旋转体的薄壳法]
+    设由连续曲线$y=f(x)$，直线$x=a,x=b,y=0$所围成的曲边梯形绕$y$轴旋转一周构成的旋转体的体积是$V_y$，那么$V_y$的体积是
+    \begin{Equation}[旋转体的薄壳法]
+        V_y=\IntAB{2\pi x|f(x)|\dx}
+    \end{Equation}
+    如果旋转体由参数方程确定
+    \begin{Equation}[旋转体的薄壳法参数方程]
+        V_y=\Int[t_1][t_2]{2\pi|\psi(t)|\varphi(t)\varphi'(t)\dt}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    采用微元法，选取自变量$x$为积分变量，变化区间为$[a,b]$。
+    
+    考察函数局部的矩形近似沿$y$轴方向旋转构成的\textbf{薄壳}，将薄壳作为体积微元$\dif{V}$，关注到，薄壳的高在微元中可以近似为恒定的$|f(x)|$\footnote{添加绝对值是考虑到$f(x)$的曲线位于横轴下方的情况。}，薄壳的底面是一个很细的半径为$2\pi x$圆环，由于圆环的宽度很细为$\dx$，圆环的底面积可以近似为$2\pi x\dx$，因此
+    \begin{equation*}
+        \dif{V}=2\pi x|f(x)|\dx
+    \end{equation*}
+    对上式积分即可得到式\ref{式:旋转体的薄壳法}，由于$x|f(x)|=\varphi(t)|\psi(t)|$，且有$\dx=\varphi'(t)\dt$，代入即得式\ref{式:旋转体的薄壳法参数方程}。
+\end{Proof}
+
+\begin{Theorem}[旋转体由极坐标确定]
+    设旋转体是由连续曲线$r=r(\theta)$，矢径$\theta=\alpha,\theta=\beta$所围成的曲边扇形绕极轴$\theta=0$旋转一周的旋转体的体积是$V$，那么$V$的体积为
+    \begin{Equation}[旋转体由极坐标确定]
+        V=\frac{2\pi}{3}\Int[\alpha][\beta]{r^3(\theta)\sin\theta\dif{\theta}}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
+\Refx{定理}{旋转体由极坐标确定}的结论式\ref{式:旋转体由极坐标确定}不能由\Refx{定理}{旋转体的切片法}中关于参数方程情形的式\ref{式:旋转体的切片法参数方程}直接通过极坐标到直角坐标的转换推出，因为两者的图形并不一致，前者是三条边的曲边扇形（轴上一个点），后者是四条边的曲边梯形（轴上一条线）。
+
+\begin{Theorem}[一般几何体的切片法]
+    设空间中的一个几何体沿某定轴$t$的截面面积函数$A(t)$已知，若设几何体的体积为$V$，则其体积可以表达为
+    \begin{Equation}[一般几何体的切片法]
+        V=\Int[t_1][t_2]{A(t)\dt}        
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    使用类似于\Refx{定理}{旋转体的切片法}的思想，将沿定轴$t$的切片作为体积微元$\dif{V}$，而切片的形状为扁柱体，扁柱体底面积为$A(t)$，扁柱体的高为$\dt$，相乘积分即可证明。
+\end{Proof}
+
+\subsection{平面曲线的弧长}
+\begin{Definition}[曲线的弧长]
+    若在曲线$C$上任意取$n+1$个分点$P_0,P_1,P_2,\cdots,P_n$，连接分点作曲线的内接折线$\overline{P_0P_1},\overline{P_1P_2},\cdots,\overline{P_{n-1}P_n}$，当折线段中最大长度趋于零时，内接折线段长度之和的极限存在且为定值，则称曲线$C$是\uwave{可求长}的，且定义该极限值为曲线$C$的弧长。
+\end{Definition}
+\Refx{定义}{曲线的弧长}指出，曲线是否具有“长度”以及怎么定义“长度”，是一个需要严肃讨论的问题，实际上许多分形曲线（曲线具有递归的自相似性，例如科赫曲线）就是不可求长的，因为其得出的线段长度和会随着划分的精细趋向于无穷。
+
+\begin{Definition}[光滑曲线]
+    若曲线$C$上处处具有切线（函数处处可导），且切线随切点移动连续变化（函数的导函数处处连续），则称曲线$C$为\uwave{光滑曲线}。
+\end{Definition}
+\begin{Theorem}[光滑曲线的可求长性]
+    若曲线$C$是光滑曲线，则曲线$C$可求长。
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
+\Refx{定理}{光滑曲线的可求长性}指出，对于大部分良态的曲线，其总是可求长的。
+\begin{Theorem}[光滑曲线的弧长公式]
+    设曲线$C$的方程为$y=f(x)$，其中函数$f(x)$在$[a,b]$上可导且导数连续，则曲线$C$在$[a,b]$上的弧长$l$可以表达为
+    \begin{Equation}[光滑曲线的弧长公式]
+        l=\IntAB{\sqrt{1+[f'(x)]^2}\dx}
+    \end{Equation}
+    若曲线$C$由参数方程确定，则
+    \begin{Equation}[光滑曲线的弧长公式参数方程]
+        l=\Int[t_1][t_2]{\sqrt{[\varphi'(t)]^2+[\psi'(t)]^2}\dt}
+    \end{Equation}
+    若曲线$C$由极坐标方程确定，则
+    \begin{Equation}[光滑曲线的弧长公式极坐标]
+        l=\Int[\alpha][\beta]{\sqrt{[r(\theta)]^2+[r'(\theta)]^2}\dif{\theta}}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    以上均可以由\Refx{定理}{弧微分的计算公式}直接积分得到，以下将会证明，如何由式\ref{式:光滑曲线的弧长公式参数方程}证明式\ref{式:光滑曲线的弧长公式极坐标}，作为对\Refx{定理}{弧微分的计算公式}中省略部分的补充。
+
+    根据极坐标和直角坐标的转换公式
+    \begin{equation*}
+        \begin{cases}
+            x=\varphi(\theta)=r(\theta)\cos\theta\\
+            y=\psi(\theta)=r(\theta)\sin\theta
+        \end{cases}
+    \end{equation*}
+    为了代入式\ref{式:光滑曲线的弧长公式参数方程}
+    \begin{equation*}
+        l=\Int[\alpha][\beta]{\sqrt{[\varphi'(\theta)]^2+[\psi'(\theta)]^2}\dt}
+    \end{equation*}
+    将$\varphi(\theta),\psi(\theta)$分别求导可得
+    \begin{align*}
+        &\varphi'(\theta)=r'(\theta)\cos\theta-r(\theta)\sin\theta\\
+        &\psi'(\theta)=r'(\theta)\sin\theta-r(\theta)\cos\theta
+    \end{align*}
+    将$\varphi'(\theta),\psi'(\theta)$分别平方可得
+    \begin{align*}
+        &[\varphi'(\theta)]^2=[r'(\theta)]^2\cos^2\theta-2\sin\theta\cos\theta\cdot r(\theta)r'(\theta)+[r(\theta)]^2\sin^2\theta\\
+        &[\psi'(\theta)]^2=[r'(\theta)]^2\sin^2\theta-2\sin\theta\cos\theta\cdot r(\theta)r'(\theta)+[r(\theta)]^2\cos^2\theta
+    \end{align*}
+    关注到两者相加后，第二项相互抵消，第一项和第三项均可提出$\sin^2\theta+\cos^2\theta=1$，因此
+    \begin{equation*}
+        [\varphi'(\theta)]^2+[\psi'(\theta)]=[r'(\theta)]^2+[r(\theta)]^2
+    \end{equation*}
+    将其代入式\ref{式:光滑曲线的弧长公式参数方程}即可得到\ref{式:光滑曲线的弧长公式极坐标}。
+\end{Proof}
+% \subsection{旋转曲面的面积}
+% \begin{Definition}[旋转曲面]
+%     将平面曲线绕平面上某直线旋转一周所形成的曲面，称为\uwave{旋转曲面}。
+% \end{Definition}
+% \begin{Theorem}[旋转曲面的面积公式]
+%     设曲线$C$的方程为$y=f(x)$，其中函数$f(x)$在$[a,b]$上可导且导数连续，则曲线$C$绕$x$轴旋转所形成的曲面面积$S_x$可以表达为
+%     \begin{Equation}[旋转曲面的面积公式]
+%         S_x=\IntAB{2\pi|f(x)|\sqrt{1+[f'(x)]^2}\dx}
+%     \end{Equation}
+%     若曲线$C$由参数方程确定，则
+%     \begin{Equation}[旋转曲面的面积公式参数方程]
+%         S_x=\Int[t_1][t_2]{2\pi|\psi(t)|\sqrt{[\varphi'(t)]^2+[\psi'(t)]^2}\dt}
+%     \end{Equation}
+%     若曲线$C$由极坐标方程确定，则
+%     \begin{Equation}[旋转曲面的面积公式极坐标]
+%         S_x=\Int[\alpha][\beta]{2\pi|r(\theta)\sin\theta|\sqrt{[r(t)]^2+[r'(t)]^2}\dif{\theta}}
+%     \end{Equation}
+% \end{Theorem}
