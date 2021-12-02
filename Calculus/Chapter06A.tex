@@ -1,0 +1,258 @@
+\section{向量及其运算}
+
+\subsection{向量的概念}
+客观世界中，有许多物理量量，既有大小，又有方向，例如力、速度、加速度等，为了通过恰当的方式描述这些现实中的物理量，我们在数学中引入了向量的概念。
+\begin{Definition}[向量]
+    定义\uwave{向量}为既有大小又有方向的量，将以$A$为起点$B$为终点的有向线段所表示的向量记为$\vec{AB}$，或用黑体字母$\vb*{a},\vb*{b},\vb*{c}$表示向量。
+\end{Definition}
+向量是有方向的，因此需要有参照系，下一节中将会引入空间直角坐标系作为参照。
+
+向量在数学中通常用一条有方向的线段标记，即用\uwave{有向线段}表示向量，其中
+\begin{itemize}
+    \item 有向线段的方向表示向量的方向。
+    \item 有向线段的长度表示向量的大小。
+\end{itemize}
+在实际中很多向量与其起点有关，例如力和它的作用点位置有关，为了加以区分，将只考虑方向和大小的向量称为\uwave{自由向量}，将还需要考虑起点的向量称为\uwave{固定向量}，从数学观点上所有向量的共性在于大小和方向，因此数学上的“向量”均是指代“自由向量”。
+\begin{Definition}[向量的相等]
+    如果向量$\vb*{a}$和$\vb*{b}$大小相等方向相同，那么两个\uwave{向量相等}，记作
+    $$\vb*{a}=\vb*{b}$$
+\end{Definition}
+\Refx{定义}{向量的相等}在几何上表现为，如果两个向量（表征向量的有向线段）经过平移后重合，则两个向量就是相等的，因为数学意义上的向量不关心向量的起点。
+
+\begin{Definition}[向量的模]
+    向量的大小称为\uwave{向量的模}，向量$\vb*{a}$的模记作$|\vb*{a}|$
+\end{Definition}
+\begin{Definition}[单位向量]
+    模为$1$的向量称为\uwave{单位向量}。
+\end{Definition}
+\begin{Definition}[零向量]
+    模为$0$的向量称为\uwave{零向量}，零向量记作$\vb*{0}$，零向量的方向是任意的。
+\end{Definition}
+\begin{Definition}[向量的夹角]
+    给定两个非零向量$\vb*{a},\vb*{b}$，任取空间点$O$，过点$O$作$\vec{OA}=\vb*{a},\vec{OB}=\vb*{b}$，将其中不超过$\pi$的$\angle AOB$定义为$\vb*{a}$和$\vb*{b}$的\uwave{向量的夹角}，记作
+    \begin{equation*}
+        \angle AOB=\vang{a}{b}
+    \end{equation*}
+    规定零向量与任意其他向量的夹角可以取$[0,\pi]$内的任意值。
+\end{Definition}
+
+\begin{Definition}[向量的平行]
+    如果向量$\vb*{a},\vb*{b}$满足夹角$\vang{a}{b}=0,\pi$，则称向量$\vb*{a},\vb*{b}$\uwave{平行}或\uwave{共线}。
+\end{Definition}
+\begin{Definition}[向量的垂直]
+    如果向量$\vb*{a},\vb*{b}$满足夹角$\vang{a}{b}=\dfrac{\pi}{2}$，则称向量$\vb*{a},\vb*{b}$\uwave{垂直}。
+\end{Definition}
+显然零向量可以认为与任意向量平行或垂直。
+
+\begin{Definition}[向量的共面]
+    如果平移$k$个向量$\vb*{a_1},\vb*{a_2},\cdots,\vb*{a_k}~(k\geq 3)$使得它们起点相同，如果此时$k$个向量的公共起点和终点位于同一平面，则称这$k$个向量\uwave{共面}。
+\end{Definition}
+
+\subsection{向量的线性运算}
+向量的线性运算包含向量的加法和减法运算，以及向量和数的乘积运算。
+
+\subsubsection{向量的加法}
+\begin{Definition}[向量的加法]
+    对于两个向量$\vb*{a},\vb*{b}$，在空间中任意取一点$A$，过点$A$作$\vec{AB}=\vb*{a}$，过点$B$作$\vec{BC}=\vb*{b}$，连接$AC$，记向量$\vec{AC}=\vb*{c}$为\uwave{向量的和}，即
+    \begin{equation*}
+        \vb*{a}+\vb*{b}=\vb*{c}
+    \end{equation*}
+\end{Definition}
+\Refx{定义}{向量的加法}中的方法称为\uwave{三角形法则}，与之等价的方法称为\uwave{平行四边形法则}，如果两个向量$\vb*{a},\vb*{b}$不平行，在空间中任取一点$O$，过$O$作$\vec{OA}=\vb*{a},\vec{OB}=\vb*{b}$，以$OA,OB$为边作平行四边形$OABC$，连接对角线$OC$，则向量$\vec{OC}=\vb*{c}$为向量$\vb*{a},\vb*{b}$的和。
+
+\begin{Theorem}[向量加法的交换律]
+    向量$\vb*{a},\vb*{b}$的加法满足交换律
+    \begin{equation*}
+        \vb*{a}+\vb*{b}=\vb*{b}+\vb*{a}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{图}{向量加法的交换律}，得
+    \begin{align*}
+        &\vb*{a}+\vb*{b}=\vec{OA}+\vec{AC}=\vec{OC}\\
+        &\vb*{a}+\vb*{b}=\vec{OB}+\vec{BC}=\vec{OC}
+    \end{align*}
+    因此$\vb*{a}+\vb*{b}=\vb*{b}+\vb*{a}$，即交换律成立。
+\end{Proof}
+
+\begin{Theorem}[向量加法的结合律]
+    向量$\vb*{a},\vb*{b}$的加法满足结合律
+    \begin{equation*}
+        (\vb*{a}+\vb*{b})+\vb*{c}=\vb*{a}+(\vb*{b}+\vb*{c})
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{图}{向量加法的结合律}，得
+    \begin{align*}
+        &(\vb*{a}+\vb*{b})+\vb*{c}=(\vec{AB}+\vec{BC})+\vec{CD}=\vec{AC}+\vec{CD}=\vec{AD}\\
+        &\vb*{a}+(\vb*{b}+\vb*{c})=\vec{AB}+(\vec{BC}+\vec{CD})=\vec{AB}+\vec{BD}=\vec{AD}
+    \end{align*}
+    因此$(\vb*{a}+\vb*{b})+\vb*{c}=\vb*{a}+(\vb*{b}+\vb*{c})$，即交换律成立。
+\end{Proof}
+
+\begin{Figure}{向量加法的运算律}
+    \subfigure[向量加法的交换律]
+    {
+        \label{图:向量加法的交换律}
+        \begin{tikzpicture}
+            \lPoint{O}{0,0}[left]
+            \lShift{A}{O}{20:3}[above]
+            \lShift{C}{O}{4,0}[right]
+            \lShift{B}{C}{20:-3}[below]
+
+            \draw[-latex] (O)--(A);
+            \draw[-latex] (A)--(C);
+            \draw[-latex] (O)--(B);
+            \draw[-latex] (B)--(C);
+            \draw (O)--(C);
+
+            \lRatio{a1}{O}{A}{0.5}[above][\vb*{a}]
+            \lRatio{a2}{B}{C}{0.5}[below][\vb*{a}]
+            \lRatio{b1}{O}{B}{0.5}[below][\vb*{b}]
+            \lRatio{b2}{A}{C}{0.5}[above][\vb*{b}]
+        \end{tikzpicture}
+    }
+    \qquad
+    \subfigure[向量加法的结合律]
+    {
+        \label{图:向量加法的结合律}
+        \begin{tikzpicture}
+            \lPoint{A}{0,0}[left]
+            \lShift{B}{A}{-40:1}[below]
+            \lShift{C}{A}{10:3.5}[right]
+            \lShift{D}{A}{65:2}[above]
+
+            \draw[-latex] (A)--(B);
+            \draw[-latex] (B)--(C);
+            \draw[-latex] (C)--(D);
+            
+            \draw (A)--(C) (B)--(D)--(A);
+
+            \lRatio{a}{A}{B}{0.5}[below left][\vb*{a}]
+            \lRatio{b}{B}{C}{0.5}[below][\vb*{b}]
+            \lRatio{c}{C}{D}{0.5}[above][\vb*{c}]
+        \end{tikzpicture}
+    }
+\end{Figure}
+
+\begin{Definition}[负向量]
+    对于向量$\vb*{a}$，将与$\vb*{a}$大小相同方向相反的向量称为\uwave{负向量}，记作$-\vb*{a}$。   
+\end{Definition}
+\begin{Definition}[向量的减法]
+    对于向量$\vb*{a},\vb*{b}$，定义\uwave{向量的差}为
+    $$\vb*{a}-\vb*{b}=\vb*{a}+(-\vb*{b})$$
+    特别的，我们规定
+    $$\vb*{a}-\vb*{a}=\vb*{0}$$
+\end{Definition}
+
+\begin{Theorem}[向量的三角不等式]
+    对于向量$\vb*{a},\vb*{b}$
+    
+    向量的模的和，总是大于等于向量的和的模，当且仅当$\vb*{a},\vb*{b}$方向相同时等号成立
+    \begin{equation*}
+        |\vb*{a}|+|\vb*{b}|\geq|\vb*{a}+\vb*{b}|
+    \end{equation*}
+    
+    向量的模的和，总是小于等于向量的差的模，当且仅当$\vb*{a},\vb*{b}$方向相反时等号成立
+    \begin{equation*}
+        |\vb*{a}|+|\vb*{b}|\geq|\vb*{a}-\vb*{b}|
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    由\Refx{图}{向量的三角不等式}，以及三角形两边之和大于第三边的的结论，我们很容易得到$\vb*{a},\vb*{b}$不平行的情况下的结论，即推定$|\vb*{a}|+|\vb*{b}|>|\vb*{a}+\vb*{b}|,|\vb*{a}-\vb*{b}|$。
+    \begin{Figure}{向量的三角不等式}
+        \subfigure[向量的和的模]
+        {
+            \label{图:向量的和的模}
+            \begin{tikzpicture}
+                \lPoint{O}{0,0}[left]
+                \lShift{A}{O}{30:3}[above]
+                \lShift{B}{A}{0:2}[right]
+
+                \draw[-latex] (O)--(A);
+                \draw[-latex] (A)--(B);
+                \draw[-latex] (O)--(B);
+
+                \lRatio{a}{O}{A}{0.5}[above][\vb*{a}]
+                \lRatio{b}{A}{B}{0.5}[above][\vb*{b}]
+                \lRatio{ab}{O}{B}{0.5}[below][\vb*{a}+\vb*{b}]
+            \end{tikzpicture}
+        }
+        \subfigure[向量的差的模]
+        {
+            \label{图:向量的差的模}
+            \begin{tikzpicture}
+                \lPoint{O}{0,0}[left]
+                \lShift{A}{O}{30:3}[above]
+                \lShift{B}{O}{0:2}[right]
+
+                \draw[-latex] (O)--(A);
+                \draw[-latex] (B)--(A);
+                \draw[-latex] (O)--(B);
+
+                \lRatio{a}{O}{A}{0.5}[above][\vb*{a}]
+                \lRatio{b}{O}{B}{0.5}[below][\vb*{b}]
+                \lRatio{ab}{A}{B}{0.5}[right][\vb*{a}-\vb*{b}]
+            \end{tikzpicture}
+        }
+    \end{Figure}
+
+    进而分别考察$\vb*{a},\vb*{b}$同向和反向平行的情况，可以分别得到等号成立的条件。
+\end{Proof}
+\Refx{图}{向量的差的模}很好的揭示了向量的差的几何意义，即如果将向量$\vb*{a},\vb*{b}$的起点均移动到$O$，那么，从向量$\vb*{b}$的终点$B$至向量$\vb*{a}$的终点$A$，所引出的向量$\vec{BA}=\vb*{a}-\vb*{b}$。\footnote{即向量的减法的前后顺序与终点的连接顺序相反。}
+
+\subsubsection{向量的数乘}
+\begin{Definition}[向量的数乘]
+    对于向量$\vb*{a}$和实数$\lambda$，定义\uwave{向量与实数的乘积}$\lambda\vb*{a}$为
+    \begin{enumerate}
+        \item 当$\lambda>0$时，$\lambda\vb*{a}$的模为$|\lambda|\cdot|\vb*{a}|$，方向与$\vb*{a}$相同。
+        \item 当$\lambda<0$时，$\lambda\vb*{a}$的模为$|\lambda|\cdot|\vb*{a}|$，方向与$\vb*{a}$相反。
+        \item 当$\lambda=0$时，$\lambda\vb*{a}=\vb*{0}$
+    \end{enumerate}
+    特别的当$\lambda=\pm 1$时
+    \begin{equation*}
+        1\vb*{a}=\vb*{a}\qquad -1\vb*{a}=-\vb*{a}
+    \end{equation*}
+\end{Definition}
+
+\begin{Theorem}[向量数乘的结合律]
+    向量$\vb*{a}$和实数$\lambda,\mu$满足
+    \begin{equation*}
+        \lambda(\mu\vb*{a})=\mu(\lambda\vb*{a})=(\lambda\mu)\vb*{a}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{向量的数乘}，三个向量的模均为$|\lambda\mu|\cdot\vb*{a}$，且方向均相同，因为\footnote{按照运算顺序做向量方向推定即可}
+    \begin{enumerate}
+        \item 如果$\lambda,\mu$是同号的，那么三个向量与$\vb*{a}$方向相同。
+        \item 如果$\lambda,\mu$是异号的，那么三个向量与$\vb*{a}$方向相反。
+        \item 如果$\lambda,\mu$中有一个为零，那么三个向量均为零向量。
+    \end{enumerate}
+    因此三个向量是相同的，故结合律成立。
+\end{Proof}
+
+\begin{Theorem}[向量数乘的第一分配律]
+    向量$\vb*{a}$和实数$\lambda,\mu$满足
+    \begin{equation*}
+        \lambda\vb*{a}+\mu\vb*{a}=(\lambda+\mu)\vb*{a}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    分别考察式子的右端与左端
+
+    根据\Refx{定义}{向量的数乘}，右式$(\lambda+\mu)\vb*{a}$的模为$|\lambda+\mu|\cdot|\vb*{a}|$，且
+    \begin{enumerate}
+        \item 如果$\lambda+\mu>0$，那么右式方向与$\vb*{a}$相同。
+        \item 如果$\lambda+\mu<0$，那么右式方向与$\vb*{a}$相反。
+    \end{enumerate}
+    根据\Refx{定义}{向量的数乘}，左式$\lambda\vb*{a},\mu\vb*{a}$是两个与$\vb*{a}$相平行的向量，根据\Refx{定义}{向量的加法}将两者对应的有向线段首尾相接（有向线段是重合的），显然构成的和向量$\lambda\vb*{a}+\mu\vb*{b}$的模为$|\lambda+\mu|\cdot|\vb*{a}|$，且$\lambda+\mu>0$时与$\vb*{a}$方向相同，而$\lambda+\mu<0$时与$\vb*{a}$方向相反。
+
+    因此左式和右式是相同的，故第一分配律成立
+\end{Proof}
+
+\begin{Theorem}[向量数乘的第二分配律]
+    向量$\vb*{a},\vb*{b}$和实数$\lambda$满足
+    \begin{equation*}
+        1
+    \end{equation*}
+\end{Theorem}
