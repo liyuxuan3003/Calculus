@@ -1,0 +1,330 @@
+\section{向量的数量积和向量积}
+
+\subsection{向量的数量积}
+\begin{Definition}[向量的数量积]
+    对于给定的向量$\vb*{a},\vb*{b}$，定义向量的模$|\vb*{a}|,|\vb*{b}|$以及它们夹角$\vang{a}{b}$的余弦的乘积，为向量$\vb*{a},\vb*{b}$的\uwave{数量积}，记作$\vb*{a}\cdot\vb*{b}$，即
+    \begin{Equation}[向量的数量积]
+        \vb*{a}\cdot\vb*{b}=|\vb*{a}|\cdot|\vb*{b}|\cdot\cos\vang{a}{b}
+    \end{Equation}
+\end{Definition}
+根据上一节中\Refx{定义}{向量的投影}，有
+\begin{align*}
+    &\vb*{a}\cdot\vb*{b}=|\vb*{a}|\cdot\Prj{\vb*{b}}{\vb*{a}}\qquad
+    \vb*{a}\cdot\vb*{b}=|\vb*{b}|\cdot\Prj{\vb*{b}}{\vb*{a}}
+\end{align*}
+即两个向量的数量积，等于一个向量的模和另一个向量在自身上的投影的积。
+
+数量积是两个向量的一种乘积运算，其结果是一个实数，而不是向量，因此称为数量积，有时也会称为\uwave{点积}或\uwave{点乘}（因为其使用的符号是$\cdot$）或\uwave{内积}（在线性代数中）。
+
+\begin{Theorem}[向量与自身的数量积]
+    对于向量$\vb*{a}$，满足
+    \begin{equation*}
+        \vb*{a}\cdot\vb*{a}=|a|^2
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    这是因为$\vang{\vb*{a}}{\vb*{a}}=0$，从而$\cos\vang{\vb*{a}}{\vb*{a}}=1$，故有
+    \begin{equation*}
+        \vb*{a}\cdot\vb*{a}=|a|\cdot |a|=|a|^2
+    \end{equation*}
+\end{Proof}
+
+\begin{Theorem}[向量垂直的数量积表示]
+    设向量$\vb*{a},\vb*{b}$，则$\vb*{a},\vb*{b}$垂直的充分必要条件是$\vb*{a}\cdot\vb*{b}=0$。
+\end{Theorem}
+\begin{Proof}
+    当向量$\vb*{a},\vb*{b}$中有一个是零向量时，恒有$\vb*{a}\cdot\vb*{b}=0$和$\vb*{a}\perp\vb*{b}$，定理成立。
+
+    当向量$\vb*{a},\vb*{b}$均为非零向量时
+    
+    假设已知$\vb*{a}\perp\vb*{b}$，那么有$\cos\vang{a}{b}=0$，进而$\vb*{a}\cdot\vb*{b}=|\vb*{a}|\cdot|\vb*{b}|\cdot\cos\vang{a}{b}=0$。
+    
+    假设已知$\vb*{a}\cdot\vb*{b}=0$，由于$|\vb*{a}|,|\vb*{b}|\neq 0$，因此有$\cos\vang{a}{b}=0$，故有$\vb*{a}\perp\vb*{b}$。
+\end{Proof}
+
+\begin{Theorem}[数量积的交换律]
+    对于向量$\vb*{a},\vb*{b}$
+    \begin{equation}
+        \vb*{a}\cdot\vb*{b}=\vb*{b}\cdot\vb*{a}
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    分别计算可得
+    \begin{align*}
+        &\vb*{a}\cdot\vb*{b}=|a||b|\cos\vang{a}{b}\qquad
+        \vb*{b}\cdot\vb*{a}=|b||a|\cos\vang{b}{a}
+    \end{align*}
+    显然$\vang{a}{b}=\vang{b}{a}$，因此定理得证。
+\end{Proof}
+
+\begin{Theorem}[数量积的分配律]
+    对于向量$\vb*{a},\vb*{b},\vb*{c}$
+    \begin{equation}
+        (\vb*{a}+\vb*{b})\cdot\vb*{c}=\vb*{a}\cdot\vb*{c}+\vb*{b}\cdot\vb*{c}
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    当$\vb*{c}=\vb*{0}$时等式两边均为零向量，当$\vb*{c}\neq 0$时有
+    \begin{align*}
+        (\vb*{a}+\vb*{b})\cdot\vb*{c}=|\vb*{c}|\cdot\Prj{\vb*{c}}{(\vb*{a}+\vb*{b})}\xlongequal{\text{\Refx{定理}{向量投影的加法性质}}}|\vb*{c}|\cdot(\Prj{\vb*{c}}{\vb*{a}}+\Prj{\vb*{c}}{\vb*{b}})
+    \end{align*}
+    将括号打开即得
+    \begin{equation*}
+        (\vb*{a}+\vb*{b})\cdot\vb*{c}=|\vb*{c}|\Prj{c}{a}+|\vb*{c}|\Prj{c}{b}=\vb*{a}\cdot\vb*{c}+\vb*{b}\cdot\vb*{c}
+    \end{equation*}
+\end{Proof}
+
+\begin{Theorem}[数量积的数乘结合律]
+    对于向量$\vb*{a},\vb*{b}$和实数$\lambda$
+    \begin{equation}
+        (\lambda\vb*{a})\cdot\vb*{b}=\lambda\cdot(\vb*{a}\cdot\vb*{b})
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    当$\vb*{b}=\vb*{0}$时等式两边均为零向量，当$\vb*{b}\neq\vb*{0}$时有
+    \begin{equation*}
+        (\lambda\vb*{a})\cdot\vb*{b}=|\vb*{b}|\cdot\Prj{\vb*{c}}{(\lambda\vb*{a})}\xlongequal{\text{\Refx{定理}{向量投影的数乘性质}}}\lambda\cdot|b|\cdot\Prj{\vb*{b}}{\vb*{a}}
+    \end{equation*}
+    将投影换回数量积即有
+    \begin{equation*}
+        (\lambda\vb*{a})\cdot\vb*{b}=\lambda\cdot(\vb*{a}\cdot\vb*{b})
+    \end{equation*}
+\end{Proof}
+数量积抽象自物理上的“功”，功可以表达为位移和力的数量积，即$W=\vb*{F}\cdot\delt{\vb*{r}}$。
+
+\subsubsection{数量积的坐标表述}
+设向量$\vb*{a},\vb*{b}$的坐标分别是$\vb*{a}=(a_x,a_y,a_z),\vb*{b}=(b_x,b_y,b_z)$，即
+\begin{equation*}
+    \qquad
+    \foreach \s in {a,b}
+    {
+        \vb*{\s}=\s_x\vi+\s_y\vj+\s_z\vk\qquad
+    }
+\end{equation*}
+因此
+\begin{align*}
+    \vb*{a}\cdot\vb*{b}
+    =&%
+    \foreach \s in {a,b}%
+    {%
+        (\s_x\vi+\s_y\vj+\s_z\vk)%
+        \ifthenelse{\equal{\s}{b}}{}{\cdot}%
+    }\\%
+    =&%
+    \foreach \s\t in {x/\vi,y/\vj,z/\vk}%
+    {%
+        (a_{\s}\t)\cdot(b_x\vi+b_y\vj+b_z\vk)%
+        \ifthenelse{\equal{\s}{z}}{}{+}%
+    }\\%
+    =&a_xb_x\vi\cdot\vi+a_xb_y\vi\cdot\vj+a_xb_z\vi\cdot\vk\\
+    +&a_yb_x\vj\cdot\vi+a_yb_y\vj\cdot\vj+a_yb_z\vj\cdot\vk\\
+    +&a_zb_x\vk\cdot\vi+a_zb_y\vk\cdot\vj+a_zb_z\vk\cdot\vk
+\end{align*}
+考虑到
+\begin{equation*}
+    \vi\cdot\vi=\vj\cdot\vj=\vk\cdot\vk=1
+\end{equation*}
+\begin{equation*}
+    \vi\cdot\vj=\vi\cdot\vk=\vj\cdot\vi=\vj\cdot\vk=\vk\cdot\vi=\vk\cdot\vj=0
+\end{equation*}
+上式指出，基向量和自身的数量积为$1$，两个基向量的数量积为$0$。
+
+代入得到
+\begin{equation}
+    \vb*{a}\cdot\vb*{b}=a_xb_x+a_yb_y+a_z+b_z
+\end{equation}
+由此数量积的计算转换为了坐标的四则运算，根据上式可以立即得出
+\begin{equation}
+    \cos\vang{a}{b}=\frac{\vb*{a}\cdot\vb*{b}}{|\vb*{a}|\cdot|\vb*{b}|}=\frac{a_xb_x+a_yb_y+a_zb_z}{\sqrt{a_x^2+a_y^2+a_z^2}+\sqrt{b_x^2+b_y^2+b_z^2}}
+\end{equation}
+
+\subsection{向量的向量积}
+\begin{Definition}[向量的向量积]
+    对于给定的向量$\vb*{a},\vb*{b}$，定义向量的模$\vb*{a},\vb*{b}$以及它们的夹角$\vang{a}{b}$的正弦的乘积，为向量$\vb*{a},\vb*{b}$的\uwave{向量积}的模，记作$|\vb*{a}\times\vb*{b}|$，即
+    \begin{equation*}
+        |\vb*{a}\times\vb*{b}|=|\vb*{a}|\cdot|\vb*{b}|\cdot\sin\vang{a}{b}
+    \end{equation*}
+    而向量积的方向在右手系中以右手规则确定，即$\vb*{a}\times\vb*{b}$的方向被确定为，右手的四指由向量$\vb*{a}$向内旋转至向量$\vb*{b}$时，右手拇指指向的方向，因此$\vb*{a}\times\vb*{b}$垂直于$\vb*{a},\vb*{b}$构成的平面。
+
+    特别的，如果$\vb*{a}$和$\vb*{b}$中有一个为零向量，则定义$\vb*{a}\times\vb*{b}$为零向量。
+\end{Definition}
+向量积是两个向量的一种乘积运算，其结果是一个向量，而不是实数，因此称为向量积，有时页会称为\uwave{叉积}或\uwave{叉乘}（因为其使用的符号是$\times$）或\uwave{外积}（在线性代数中）。
+
+\begin{Theorem}[向量与自身的向量积]
+    对于向量$\vb*{a}$，满足
+    \begin{equation*}
+        \vb*{a}\times\vb*{a}=\vb*{0}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    这是因为$\vang{\vb*{a}}{\vb*{a}}=0$，从而$\sin\vang{\vb*{a}}{\vb*{a}}=0$，故有
+    \begin{equation*}
+        \vb*{a}\cdot\vb*{a}=\vb*{0}
+    \end{equation*}
+\end{Proof}
+
+\begin{Theorem}[向量平行的向量积表示]
+    设向量$\vb*{a},\vb*{b}$，则$\vb*{a},\vb*{b}$平行的充分必要条件是$\vb*{a}\times\vb*{b}=\vb*{0}$。
+\end{Theorem}
+\begin{Proof}
+    当向量$\vb*{a},\vb*{b}$中有一个是零向量时，恒有$\vb*{a}\times\vb*{b}=0$和$\vb*{a}\para\vb*{b}$，定理成立。
+
+    当向量$\vb*{a},\vb*{b}$均为非零向量时
+    
+    假设已知$\vb*{a}\para\vb*{b}$，那么有$\sin\vang{a}{b}=0$，进而$|\vb*{a}\times\vb*{b}|=|\vb*{a}|\cdot|\vb*{b}|\cdot\sin\vang{a}{b}=0$，故$\vb*{a}\times\vb*{b}=\vb*{0}$。
+    
+    假设已知$\vb*{a}\times\vb*{b}=0$，由于$|\vb*{a}|,|\vb*{b}|\neq 0$，因此有$\sin\vang{a}{b}=0$，故有$\vb*{a}\para\vb*{b}$。
+\end{Proof}
+
+\begin{Theorem}[向量积的反交换律]
+    对于向量$\vb*{a},\vb*{b}$
+    \begin{equation}
+        \vb*{a}\times\vb*{b}=-\vb*{b}\times\vb*{a}
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    显然$\vb*{a}\times\vb*{b}$和$\vb*{b}\times\vb*{a}$是模是相同的，而根据右手规则，由$\vb*{a}$转至$\vb*{b}$，和$\vb*{b}$转至$\vb*{a}$，右手大拇指指向的方向刚好是相反，因此两者间会有一个负号。
+\end{Proof}
+\Refx{定理}{向量积的反交换律}指出，向量积不具有一般的“乘积”的交换律。
+
+\begin{Theorem}[向量积的分配律]
+    对于向量$\vb*{a},\vb*{b},\vb*{c}$
+    \begin{equation}
+        (\vb*{a}+\vb*{b})\times\vb*{c}=\vb*{a}\times\vb*{c}+\vb*{b}\times\vb*{c}
+    \end{equation}
+\end{Theorem}
+
+\begin{Theorem}[向量积的数乘结合律]
+    对于向量$\vb*{a},\vb*{b}$和实数$\lambda$
+    \begin{equation}
+        (\lambda\vb*{a})\times\vb*{b}=\lambda\times(\vb*{a}\times\vb*{b})
+    \end{equation}
+\end{Theorem}
+向量抽象自物理上的“力矩”，力矩可以表达为位移和力的向量积，即$\vb*{M}=\delt{\vb*{r}}\times\vb*{F}$。
+
+\subsubsection{向量的坐标表述}
+设向量$\vb*{a},\vb*{b}$的坐标分别是$\vb*{a}=(a_x,a_y,a_z),\vb*{b}=(b_x,b_y,b_z)$，即
+\begin{equation*}
+    \qquad
+    \foreach \s in {a,b}
+    {
+        \vb*{\s}=\s_x\vi+\s_y\vj+\s_z\vk\qquad
+    }
+\end{equation*}
+因此
+\begin{align*}
+    \vb*{a}\times\vb*{b}
+    =&%
+    \foreach \s in {a,b}%
+    {%
+        (\s_x\vi+\s_y\vj+\s_z\vk)%
+        \ifthenelse{\equal{\s}{b}}{}{\times}%
+    }\\%
+    =&%
+    \foreach \s\t in {x/\vi,y/\vj,z/\vk}%
+    {%
+        (a_{\s}\t)\times(b_x\vi+b_y\vj+b_z\vk)%
+        \ifthenelse{\equal{\s}{z}}{}{+}%
+    }\\%
+    =&a_xb_x\vi\times\vi+a_xb_y\vi\times\vj+a_xb_z\vi\times\vk\\
+    +&a_yb_x\vj\times\vi+a_yb_y\vj\times\vj+a_yb_z\vj\times\vk\\
+    +&a_zb_x\vk\times\vi+a_zb_y\vk\times\vj+a_zb_z\vk\times\vk
+\end{align*}
+考虑到
+\begin{equation*}
+    \vi\times\vi=\vj\times\vj=\vk\times\vk=0
+\end{equation*}
+\begin{equation*}
+    \vi\times\vj=\vk,~
+    \vi\times\vk=-\vj\qquad
+    \vj\times\vk=\vi,~
+    \vj\times\vi=-\vk\qquad
+    \vk\times\vi=\vj,~
+    \vk\times\vj=-\vi
+\end{equation*}
+上式指出，基向量和自身的数量积为$1$。
+
+上式指出，对于如下的基向量顺序“$\vi\rightarrow\vj\rightarrow\vk\rightarrow\vi\rightarrow\vj\rightarrow\vk$”
+\begin{enumerate}
+    \item 顺次序的两个基向量相乘的结果是后一个基向量（$\vi\times\vj=\vk$）。
+    \item 逆次序的两个基向量相乘的结果是前一个基向量的负值（$\vk\times\vj=-\vi$）。
+\end{enumerate}
+
+代入得到
+\begin{equation}
+    \vb*{a}\times\vb*{b}=
+    (a_yb_z-a_zb_y)\vi+
+    (a_zb_x-a_xb_z)\vj+
+    (a_xb_y-a_yb_x)\vk
+\end{equation}
+上式还可以用行列式的形式表达
+\begin{Equation}[向量积的二阶行列式表达]
+    \vb*{a}\times\vb*{b}=
+    \begin{vmatrix}
+        a_y&a_z\\
+        b_y&b_z
+    \end{vmatrix}\vi+
+    \begin{vmatrix}
+        a_z&a_x\\
+        b_z&b_x
+    \end{vmatrix}\vj+
+    \begin{vmatrix}
+        a_x&a_y\\
+        b_x&b_y
+    \end{vmatrix}\vk
+\end{Equation}
+\begin{equation}
+    \vb*{a}\times\vb*{b}=
+    \begin{vmatrix}
+        \vi&\vj&\vk\\
+        a_x&a_y&a_z\\
+        b_x&b_y&b_z
+    \end{vmatrix}
+\end{equation}
+由此向量积的计算转换为了坐标的四则运算。
+
+\subsection{向量的标量三重积}
+\begin{Definition}[向量的标量三重积]
+    对于给定的向量$\vb*{a},\vb*{b},\vb*{c}$，如果先作向量$\vb*{a},\vb*{b}$的向量积，然后将向量积与向量$\vb*{c}$作数量积，这样得到的数称为三向量$\vb*{a},\vb*{b},\vb*{c}$的\uwave{标量三重积}或\uwave{混合积}，记作
+    \begin{equation}
+        \vmix{a}{b}{c}=(\vb*{a}\times\vb*{b})\cdot\vb*{c}
+    \end{equation}
+\end{Definition}
+根据式\ref{式:向量积的二阶行列式表达}，考虑到$\vb*{c}\cdot\vi=c_x,\vb*{c}\cdot\vj=c_y,\vb*{c}\cdot\vk=c_z$，故
+\begin{Equation}[混合积的二阶行列式表达]
+    \vmix{a}{b}{c}=
+    \begin{vmatrix}
+        a_y&a_z\\
+        b_y&b_z
+    \end{vmatrix}c_x+
+    \begin{vmatrix}
+        a_z&a_x\\
+        b_z&b_x
+    \end{vmatrix}c_y+
+    \begin{vmatrix}
+        a_x&a_y\\
+        b_x&b_y
+    \end{vmatrix}c_z
+\end{Equation}
+\begin{Equation}
+    \vmix{a}{b}{c}=
+    \begin{vmatrix}
+        a_x&a_y&a_z\\
+        b_x&b_y&b_z\\
+        c_x&c_y&c_z
+    \end{vmatrix}
+\end{Equation}
+事实上，向量积和混合积均有明确的几何意义
+\begin{Table}{向量积和混合积的几何意义}{ll}
+    \hline
+    几何图形&度量\\
+    \hline
+    由$\vb*{a},\vb*{b}$确定的平行四边形&$S=|\vb*{a}\times\vb*{b}|$\\
+    由$\vb*{a},\vb*{b}$确定的三角形&$S=\dfrac{1}{2}|\vb*{a}\times\vb*{b}|$\\
+    由$\vb*{a},\vb*{b},\vb*{c}$确定的平行六面体&$V=|\vmix{a}{b}{c}|$\\
+    由$\vb*{a},\vb*{b},\vb*{c}$确定的四面体&$V=\dfrac{1}{6}\vmix{a}{b}{c}$\\ 
+    \hline
+\end{Table}
+因此，如果$\vb*{a},\vb*{b},\vb*{c}$共面的充要条件是混合积$\vmix{a}{b}{c}$为零。
+
+因为共面意味着，向量对应的平行六面体的体积为零。

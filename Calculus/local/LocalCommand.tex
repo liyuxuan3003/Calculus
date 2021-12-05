@@ -3,3 +3,19 @@
 \renewcommand{\vec}[1]{\overrightarrow{#1}}
 
 \newcommand{\vang}[2]{\qty(\vb*{#1}\hat{,}\vb*{#2})}
+
+\newcommand{\vmix}[3]{[\vb*{#1}~\vb*{#2}~\vb*{#3}]}
+
+\newcommand{\vi}{\vb*{i}}
+\newcommand{\vj}{\vb*{j}}
+\newcommand{\vk}{\vb*{k}}
+
+\makeatletter
+\newcommand{\rmnum}[1]{\romannumeral #1}
+\newcommand{\Rmnum}[1]{\expandafter\@slowromancap\romannumeral #1@}
+\makeatother
+
+\newcommand{\para}{\hspace{0.55em}/\kern -0.8em /\hspace{0.55em}}
+
+\DeclareMathOperator{\Project}{Prj}
+\newcommand{\Prj}[2]{\Project_{#1}#2}

@@ -37,10 +37,16 @@
 \end{Definition}
 
 \begin{Definition}[向量的平行]
-    如果向量$\vb*{a},\vb*{b}$满足夹角$\vang{a}{b}=0,\pi$，则称向量$\vb*{a},\vb*{b}$\uwave{平行}或\uwave{共线}。
+    若向量$\vb*{a},\vb*{b}$满足夹角$\vang{a}{b}=0,\pi$，则称向量$\vb*{a},\vb*{b}$\uwave{平行}或\uwave{共线}，记作
+    \begin{equation*}
+        \vb*{a}\para\vb*{b}
+    \end{equation*}
 \end{Definition}
 \begin{Definition}[向量的垂直]
-    如果向量$\vb*{a},\vb*{b}$满足夹角$\vang{a}{b}=\dfrac{\pi}{2}$，则称向量$\vb*{a},\vb*{b}$\uwave{垂直}。
+    若向量$\vb*{a},\vb*{b}$满足夹角$\vang{a}{b}=\dfrac{\pi}{2}$，则称向量$\vb*{a},\vb*{b}$\uwave{垂直}。
+    \begin{equation*}
+        \vb*{a}\perp\vb*{b}
+    \end{equation*}
 \end{Definition}
 显然零向量可以认为与任意向量平行或垂直。
 
@@ -74,6 +80,7 @@
     \end{align*}
     因此$\vb*{a}+\vb*{b}=\vb*{b}+\vb*{a}$，即交换律成立。
 \end{Proof}
+\Refx{定理}{向量加法的交换律}指出，当多个向量连续相加时，可以自由交换相加顺序。
 
 \begin{Theorem}[向量加法的结合律]
     向量$\vb*{a},\vb*{b}$的加法满足结合律
@@ -146,20 +153,17 @@
 \end{Definition}
 
 \begin{Theorem}[向量的三角不等式]
-    对于向量$\vb*{a},\vb*{b}$
-    
-    向量的模的和，总是大于等于向量的和的模，当且仅当$\vb*{a},\vb*{b}$方向相同时等号成立
+    对于向量$\vb*{a},\vb*{b}$，有以下不等式成立
     \begin{equation*}
-        |\vb*{a}|+|\vb*{b}|\geq|\vb*{a}+\vb*{b}|
-    \end{equation*}
-    
-    向量的模的和，总是小于等于向量的差的模，当且仅当$\vb*{a},\vb*{b}$方向相反时等号成立
-    \begin{equation*}
-        |\vb*{a}|+|\vb*{b}|\geq|\vb*{a}-\vb*{b}|
+        \qty\big|{|\vb*{a}|-|\vb*{b}|}|\leq |\vb*{a}\pm\vb*{b}|\leq\qty\big|{|\vb*{a}|+|\vb*{b}|}|
     \end{equation*}
 \end{Theorem}
 \begin{Proof}
-    由\Refx{图}{向量的三角不等式}，以及三角形两边之和大于第三边的的结论，我们很容易得到$\vb*{a},\vb*{b}$不平行的情况下的结论，即推定$|\vb*{a}|+|\vb*{b}|>|\vb*{a}+\vb*{b}|,|\vb*{a}-\vb*{b}|$。
+    根据\Refx{图}{向量的三角不等式}可知\footnote{\Refx{图}{向量的三角不等式}的例子中满足$|a|>|b|$，但事实上也要考量到$|a|<|b|$的情况，这对于“两边之和”没有影响，但对于“两边之差”而言此时更精确的表述应是“两边之差的绝对值”（三角形的两边之差总是较大边减较小边），后者是更强的条件，因此定理在书写时在$|a|-|b|$（使得条件更强）和$|a|+|b|$（为了形式统一）上又加了一层绝对值。}
+    \begin{enumerate}
+        \item 由于三角形两边之和（$|\vb*{a}|+|\vb*{b}|$）大于第三边（$|\vb*{a}+\vb*{b}|,|\vb*{a}-\vb*{b}|$），左侧的$<$成立。
+        \item 由于三角形两边之差（$|\vb*{a}|-|\vb*{b}|$）小于第三边（$|\vb*{a}+\vb*{b}|,|\vb*{a}-\vb*{b}|$），右侧的$<$成立。
+    \end{enumerate}
     \begin{Figure}{向量的三角不等式}
         \subfigure[向量的和的模]
         {
@@ -197,7 +201,7 @@
         }
     \end{Figure}
 
-    进而分别考察$\vb*{a},\vb*{b}$同向和反向平行的情况，可以分别得到等号成立的条件。
+    进而分别考察$\vb*{a},\vb*{b}$同向和反向平行的情况，可以分别找到取等的情况。
 \end{Proof}
 \Refx{图}{向量的差的模}很好的揭示了向量的差的几何意义，即如果将向量$\vb*{a},\vb*{b}$的起点均移动到$O$，那么，从向量$\vb*{b}$的终点$B$至向量$\vb*{a}$的终点$A$，所引出的向量$\vec{BA}=\vb*{a}-\vb*{b}$。\footnote{即向量的减法的前后顺序与终点的连接顺序相反。}
 
@@ -231,28 +235,308 @@
     因此三个向量是相同的，故结合律成立。
 \end{Proof}
 
+我们不加证明的给出另外两条运算律，其证明可以通过回归向量的几何意义完成。
 \begin{Theorem}[向量数乘的第一分配律]
     向量$\vb*{a}$和实数$\lambda,\mu$满足
     \begin{equation*}
         \lambda\vb*{a}+\mu\vb*{a}=(\lambda+\mu)\vb*{a}
     \end{equation*}
 \end{Theorem}
-\begin{Proof}
-    分别考察式子的右端与左端
-
-    根据\Refx{定义}{向量的数乘}，右式$(\lambda+\mu)\vb*{a}$的模为$|\lambda+\mu|\cdot|\vb*{a}|$，且
-    \begin{enumerate}
-        \item 如果$\lambda+\mu>0$，那么右式方向与$\vb*{a}$相同。
-        \item 如果$\lambda+\mu<0$，那么右式方向与$\vb*{a}$相反。
-    \end{enumerate}
-    根据\Refx{定义}{向量的数乘}，左式$\lambda\vb*{a},\mu\vb*{a}$是两个与$\vb*{a}$相平行的向量，根据\Refx{定义}{向量的加法}将两者对应的有向线段首尾相接（有向线段是重合的），显然构成的和向量$\lambda\vb*{a}+\mu\vb*{b}$的模为$|\lambda+\mu|\cdot|\vb*{a}|$，且$\lambda+\mu>0$时与$\vb*{a}$方向相同，而$\lambda+\mu<0$时与$\vb*{a}$方向相反。
-
-    因此左式和右式是相同的，故第一分配律成立
-\end{Proof}
 
 \begin{Theorem}[向量数乘的第二分配律]
     向量$\vb*{a},\vb*{b}$和实数$\lambda$满足
     \begin{equation*}
-        1
+        \lambda(\vb*{a}+\vb*{b})=\lambda\vb*{a}+\lambda\vb*{b}
     \end{equation*}
 \end{Theorem}
+我们将向量的加法和向量的数乘统称为\uwave{向量的线性运算}。
+
+\subsubsection{数轴}
+\begin{Theorem}[向量的单位向量]
+    对于非零向量$\vb*{a}$，如果将与$\vb*{a}$同方向的单位向量记为$\vb*{e_a}$，则
+    \begin{equation*}
+        \vb*{e_a}=\frac{\vb*{a}}{|\vb*{a}|}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{向量的数乘}，由于$\dfrac{1}{|\vb*{a}|}>0$，因此$\dfrac{\vb*{a}}{|\vb*{a}|}$方向与$\vb*{a}$相同，且其模$\dfrac{|\vb*{a}|}{|\vb*{a}|}=1$，因此向量$\vb*{e_a}$是一个与$\vb*{a}$方向相同的单位向量，符合定理的要求。
+\end{Proof}
+
+\begin{Theorem}[向量平行的充要条件]
+    设向量$\vb*{a}$是非零向量，则向量$\vb*{a}$与向量$\vb*{b}$平行的充分必要条件是，存在唯一的实数$\lambda$，使得向量$\vb*{b}=\lambda\vb*{a}$。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{充分性}\quad 已知$\vb*{b}=\lambda\vb*{a}$，那么根据\Refx{定义}{向量的数乘}，得到$\vb*{b}=\lambda\vb*{a}$的方向与$\vb*{a}$平行。
+
+    \textbf{必要性}\quad 已知$\vb*{b}$与$\vb*{a}$平行，那么
+    \begin{enumerate}
+        \item 当$\vb*{b},\vb*{a}$同向时，取$\lambda=\dfrac{|\vb*{b}|}{|\vb*{a}|}$
+        \item 当$\vb*{b},\vb*{a}$反向时，取$\lambda=-\dfrac{|\vb*{b}|}{|\vb*{a}|}$
+    \end{enumerate}
+    上述给定的$\lambda$的取值使得$\vb*{b}$与$\lambda\vb*{a}$总是同向且大小相等，因此有$\vb*{b}=\lambda\vb*{a}$。
+
+    接下来证明上述的$\lambda$的唯一性，如果还存在$\mu$使得$b=\lambda\vb*{a}=\mu\vb*{a}$。
+    
+    由于两个相等的向量的差为零向量，因此$$\lambda\vb*{a}-\mu\vb*{a}=\vb*{0}$$
+    
+    由于\Refx{定理}{向量数乘的第一分配律}，因此
+    $$\lambda\vb*{a}-\mu\vb*{a}=(\lambda-\mu)\vb*{a}$$
+
+    由上两式得$(\lambda-\mu)\vb*{a}=\vb*{0}$，两侧取模得$|\lambda-\mu|\cdot|\vb*{a}|=0$，而$\vb*{a}$是非零向量，因此$|\vb*{a}|\neq 0$，故有$|\lambda-\mu|=0$，即有$\lambda=\mu$，因而上述找到的$\lambda$是唯一的。
+\end{Proof}
+
+\begin{Definition}[数轴]
+    给定一个点$O$，给定一个单位向量$\vi$，过点$O$作与$\vi$平行的直线，那么，我们将此直线称为“原点为$O$，方向为$i$”的\uwave{数轴}~$Ox$。
+\end{Definition}
+数轴上任一点$P$显然都唯一的对应一个向量$\vec{OP}$，而由于$\vec{OP}$与$\vi$平行，根据\Refx{定理}{向量平行的充要条件}必定存在唯一的实数$\vec{OP}=x\vi$，且反之亦然，因此存在以下关系
+\begin{equation*}
+    P \leftrightarrow \vec{OP}=x\vi \leftrightarrow x
+\end{equation*}
+上式中的符号$\leftrightarrow$代表“存在一一对应关系”。
+
+定义$x$为数轴$Ox$的\uwave{坐标}，从而数轴上“坐标$x$，向量$\vec{OP}$，点$P$”一一对应。
+
+\subsection{空间直角坐标系}
+\begin{Definition}[空间直角坐标系]
+    在空间内任取一点$O$以及经过点$O$的三个两两垂直的单位向量$\vi,\vj,\vk$，确定了以$O$为原点的三个坐标轴，分别称为
+    \begin{itemize}
+        \item 经过向量$\vi$的坐标轴称为\uwave{横轴}或\uwave{$x$轴}。
+        \item 经过向量$\vj$的坐标轴称为\uwave{纵轴}或\uwave{$y$轴}。
+        \item 经过向量$\vk$的坐标轴称为\uwave{竖轴}或\uwave{$z$轴}。
+    \end{itemize}
+    将原点$O$以及$x,y,z$三个坐标轴统称为\uwave{$Oxyz$坐标系}。
+\end{Definition}
+
+\begin{Definition}[右手系与左手系]
+    ~
+
+    如果坐标系符合\uwave{右手螺旋法则}，即以右手握住$z$轴时，当右手四个手指从$x$轴向内旋转$\dfrac{\pi}{2}$指向$y$轴时，若此时右手大拇指的方向为$z$轴的正向，那么该坐标系是\uwave{右手系}。
+
+    如果坐标系符合\uwave{左手螺旋法则}，即以左手握住$z$轴时，当左手四个手指从$x$轴向内旋转$\dfrac{\pi}{2}$指向$y$轴时，若此时左手大拇指的方向为$z$轴的正向，那么该坐标系是\uwave{左手系}。
+\end{Definition}
+
+\Refx{定义}{右手系与左手系}指出，存在两种符合\Refx{定义}{空间直角坐标系}的坐标系，不能通过旋转和平移重合，就像右手和左手一样互为镜像但无法重合，称为“手性”，即物体无法与其镜像重合，是三维空间中的物体的一种独特性质（当然也有“非手性”的物体）。
+
+为了规范使用，通常所说的“空间直角坐标系”默认都指代“右手系”。
+
+空间直角坐标系中的任意两条坐标轴可以确定一个平面，共确定三个平面，称为\uwave{坐标面}
+\begin{enumerate}
+    \item 由$x$轴和$y$轴确定的坐标面称为\uwave{$xOy$平面}。
+    \item 由$y$轴和$z$轴确定的坐标面称为\uwave{$yOz$平面}。
+    \item 由$z$轴和$x$轴确定的坐标面称为\uwave{$zOx$平面}。
+\end{enumerate}
+空间直角坐标系中的三个坐标面将三维空间划分为八个卦限
+\begin{Table}{空间直角坐标系的卦限}{>{$}l<{$}>{$}l<{$}>{$}l<{$}cc}
+    \hline
+    x&y&z&卦限名称&卦限简记\\
+    \hline
+    +&+&+&第一卦限&\Rmnum{1}\\
+    -&+&+&第二卦限&\Rmnum{2}\\
+    -&-&+&第三卦限&\Rmnum{3}\\
+    +&-&+&第四卦限&\Rmnum{4}\\
+    +&+&-&第五卦限&\Rmnum{5}\\
+    -&+&-&第六卦限&\Rmnum{6}\\
+    -&-&-&第七卦限&\Rmnum{7}\\
+    +&-&-&第八卦限&\Rmnum{8}\\
+    \hline
+\end{Table}
+其中，第一、二、三、四卦限位于$xOy$平面上方，从平面上考察其恰对应平面直角坐标系中的$1,2,3,4$象限，第五、六、七、八卦限位于$xOy$平面下方并按序对应上方卦限。
+
+任意空间向量$\vb*{r}=\vec{OM}$，都存在$x,y,z$使得
+\begin{equation*}
+    \vb*{r}=\vec{OM}=x\vi+y\vj+z\vk
+\end{equation*}
+上式称为向量$\vb*{r}$的\uwave{坐标分解}，其中$x\vi,y\vj,z\vk$称为向量$\vb*{r}$沿三个坐标轴方向的\uwave{分向量}。
+
+显然，对于给定向量$\vb*{r}$，对应的点$M$和三个有序实数$x,y,z$就确定了，反之亦然。
+
+因此，有以下一一对应关系
+\begin{equation*}
+    \vb*{r}=\vec{OM}\leftrightarrow M\leftrightarrow(x,y,z)
+\end{equation*}
+据此，我们定义有序实数$x,y,z$是向量$\vb*{r}=\vec{OM}$在坐标系$Oxyz$中的\uwave{坐标}，由于我们通常将向量$\vb*{r}=\vec{OM}$称为点$M$的\uwave{向径}，记号$(x,y,z)$将同时表达点$M$和其向径$\vec{OM}$的坐标，记作
+\begin{equation*}
+    M(x,y,z)\qquad \vb*{r}=\vec{OM}=(x,y,z)
+\end{equation*}
+
+\subsection{利用坐标作向量线性运算}
+先前的节中，我们已经定义了向量的线性运算，但是在定义这些运算时，主要利用的是向量的几何特性来刻画这些运算，不利于进一步研究，现利用坐标对向量的线性运算进行刻画。
+
+设向量$\vb*{a}$和$\vb*{b}$的坐标分别为
+\begin{equation*}
+    \vb*{a}=(a_x,a_y,a_z)\qquad\vb*{b}=(b_x,b_y,b_z)
+\end{equation*}
+即有
+\begin{equation*}
+    \vb*{a}=a_x\vi+a_y\vj+a_z\vk\qquad\vb*{b}=b_x\vi+b_y\vj+b_z\vk
+\end{equation*}
+根据\Refx{定理}{向量加法的结合律}和\Refx{定理}{向量加法的交换律}
+\begin{equation*}
+    \vb*{a}+\vb*{b}=
+    \foreach \s\t in {x/i,y/j,z/k}
+    {
+        (a_{\s}+b_{\s})\vb*{\t}\ifthenelse{\equal{\s}{z}}{}{+}
+    }=(
+    \foreach \s\t in {x/i,y/j,z/k}
+    {
+        a_{\s}+b_{\s}\ifthenelse{\equal{\s}{z}}{}{,}
+    })
+\end{equation*}
+\begin{equation*}
+    \vb*{a}-\vb*{b}=
+    \foreach \s\t in {x/i,y/j,z/k}
+    {
+        (a_{\s}-b_{\s})\vb*{\t}\ifthenelse{\equal{\s}{z}}{}{+}
+    }=(
+    \foreach \s\t in {x/i,y/j,z/k}
+    {
+        a_{\s}-b_{\s}\ifthenelse{\equal{\s}{z}}{}{,}
+    })
+\end{equation*}
+根据\Refx{定理}{向量数乘的第二分配律}
+\begin{equation*}
+    \lambda\vb*{a}=
+    \foreach \s\t in {x/i,y/j,z/k}
+    {
+        \lambda a_{\s}\vb*{\t}\ifthenelse{\equal{\s}{z}}{}{+}
+    }=(
+    \foreach \s\t in {x/i,y/j,z/k}
+    {
+        \lambda a_{\s}\ifthenelse{\equal{\s}{z}}{}{,}
+    })
+\end{equation*}
+根据\Refx{定理}{向量平行的充要条件}，当$\vb*{a}\neq 0$时
+\begin{equation*}
+    \vb*{a}\para\vb*{b}\quad\Leftrightarrow\quad\text{存在唯一实数}\lambda, \text{使}\vb*{b}=\lambda\vb*{a}
+\end{equation*}
+由于$\vb*{a}=\lambda\vb*{b}$，即$(b_x,b_y,b_z)=(\lambda a_x,\lambda a_y,\lambda a_z)$，故\footnote{该式要求$a_x,a_y,a_z\neq 0$，若不满足，则可以使用$a_xb_y=b_xa_y$且$a_yb_z=b_ya_z$且$a_zb_x=b_za_x$。}
+\begin{equation*}
+    \vb*{a}\para\vb*{b}\quad\Leftrightarrow\quad\frac{b_x}{a_x}=\frac{b_y}{a_y}=\frac{b_z}{a_z}
+\end{equation*}
+对于向量$\vb*{r}=\vec{OM}=(x,y,z)$，根据勾股定理，其大小为
+\begin{equation*}
+    |\vb*{r}|=|\vec{OM}|=\sqrt{x^2+y^2+z^2}
+\end{equation*}
+\begin{Definition}[定比分点]
+    对于空间两点$A(x_1,y_1,z_1)$和$B(x_2,y_2,z_2)$以及实数$\lambda\neq -1$
+    
+    若有$M(x,y,z)$使得
+    \begin{equation*}
+        \vec{AM}=\lambda\vec{MB}
+    \end{equation*}
+    则称点$M$为有向线段$\vec{AB}$的\uwave{$\lambda$分点}。
+\end{Definition}
+\begin{Theorem}[定比分点的坐标]
+    对于空间两点$A(x_1,y_1,z_1)$和$B(x_2,y_2,z_2)$
+    
+    若$M$为$\vec{AB}$的$\lambda$分点，则
+    \begin{equation*}
+        M\qty(
+            \foreach \i in{x,y,z}
+            {
+                \frac{\i_1+\lambda\i_2}{1+\lambda}
+                \ifthenelse{\equal{\i}{z}}{}{,}
+            }
+        )
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    根据向量的运算法则，有
+    \begin{equation*}
+        \vec{AM}=\vec{OM}-\vec{OA}\qquad\vec{MB}=\vec{OB}-\vec{OM}
+    \end{equation*}
+    由于$\vec{AM}=\lambda\vec{MB}$
+    \begin{equation*}
+        \vec{OM}-\vec{OA}=\lambda(\vec{OB}-\vec{OM})
+    \end{equation*}
+    即有
+    \begin{equation*}
+        \vec{OM}-\vec{OA}=\lambda\vec{OB}-\lambda\vec{OM}
+    \end{equation*}
+    或有
+    \begin{equation*}
+        \vec{OM}=\frac{1}{1+\lambda}\qty(\vec{OA}+\lambda\vec{OB})
+    \end{equation*}
+    我们将$\vec{OA}=(x_1,y_1,z_1)$和$\vec{OB}=(x_2,y_2,z_2)$代入即得$\vec{OM}$的坐标，从而得到$M$的坐标。
+\end{Proof}
+
+\subsection{向量的方向角和投影}
+
+\subsubsection{向量的方向角}
+\begin{Definition}[向量的方向角]
+    将非零向量$\vb*{r}$与三条坐标轴的夹角$\alpha,\beta,\gamma$称为向量$\vb*{r}$的方向角。
+\end{Definition}
+容易证明
+\begin{equation*}
+    \cos\alpha=\frac{x}{|\vb*{r}|}\quad
+    \cos\beta=\frac{y}{|\vb*{r}|}\quad
+    \cos\gamma=\frac{z}{|\vb*{r}|}
+\end{equation*}
+其中$\cos\alpha,\cos\beta,\cos\gamma$分别称为向量$\vb*{r}$的\uwave{方向余弦}。
+
+其中以方向余弦$(\cos\alpha,\cos\beta,\cos\gamma)$为坐标的向量是与$\vb*{r}$同方向的单位向量，因为
+\begin{equation*}
+    (\cos\alpha,\cos\beta,\cos\gamma)=\frac{1}{|\vb*{r}|}(x,y,z)=\frac{\vb*{r}}{|\vb*{r}|}=\vb*{e_r}
+\end{equation*}
+上式最后一步是根据\Refx{定理}{向量的单位向量}得到，上式也说明
+\begin{equation*}
+    \cos^2\alpha+\cos^2\beta+\cos^2\gamma=1
+\end{equation*}
+
+\subsubsection{向量的投影}
+\begin{Definition}[向量的投影]
+    设由点$O$和向量$\vb*{u}$的单位向量$\vb*{e_u}$确定一条$u$轴。
+    
+    对于任意向量$\vb*{r}$，过原点作$\vec{OM}=\vb*{r}$，过点$M$作$u$轴的垂线交$u$轴与$M'$（$MM'\perp\vb*{u}$），那么
+    \begin{enumerate}
+        \item 我们将向量$\vec{OM'}$称为$\vec{OM}$在$\vb*{u}$上的\uwave{分向量}。
+        \item 我们将向量的模$|\vec{OM'}|$称为$\vec{OM}$在$\vb*{u}$上的\uwave{投影}，记作
+    \end{enumerate}
+    \begin{equation*}
+        \Prj{\vb*{u}}{\vb*{r}}=|\vb*{r}|\cos\cdot\vang{a}{u}
+    \end{equation*}
+\end{Definition}
+
+\Refx{定义}{向量的投影}中应当注意，分向量是一个向量，投影是一个数。
+
+\Refx{定义}{向量的投影}，向量$\vb*{r}$的坐标$x,y,z$可以认为是向量在坐标轴上的投影
+\begin{equation*}
+    \foreach \s\t in {i/x,j/y,k/z}
+    {
+        \t=\Prj{\vb*{\s}}{\vb*{r}}
+        \ifthenelse{\equal{\t}{z}}{}{\qquad}
+    }
+\end{equation*}
+
+\begin{Theorem}[向量投影的加法性质]
+    对于向量$\vb*{a}$和向量$\vb*{b}$，以及向量$\vb*{u}$
+    \begin{equation*}
+        \Prj{\vb*{u}}{\vb*{a}+\vb*{b}}=\Prj{\vb*{u}}{\vb*{a}}+\Prj{\vb*{u}}{\vb*{b}}
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[向量投影的数乘性质]
+    对于向量$\vb*{a}$和实数$\lambda$，以及向量$\vb*{u}$
+    \begin{equation*}
+        \Prj{\vb*{u}}{\lambda\vb*{a}}=\lambda\Prj{\vb*{u}}{\vb*{a}}
+    \end{equation*}
+\end{Theorem}
+以上不加证明的给出了两个向量投影的运算性质。
+
+% \begin{tikzpicture}
+%     \begin{axis}
+%     [
+%         title=Exmple using the mesh parameter,
+%         % hide axis,
+%         colormap/cool,
+%     ]
+%     \addplot3[
+%         mesh,
+%         samples=50,
+%         domain=-8:8,
+%     ]
+%     {x^2-y^2};
+    
+%     \end{axis}
+% \end{tikzpicture}
