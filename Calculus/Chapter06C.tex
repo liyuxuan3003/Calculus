@@ -1,0 +1,621 @@
+\section{空间平面及其方程}
+空间中存在各种各样的几何图形，但是所有图形都是由基本图形“点，线，面”构成，本节将研究最为简单的面，即平面，包括平面的方程，平面间的位置关系，点到平面的距离。
+
+\subsection{平面的方程}
+在几何中，过一点能且仅能作一个与已知向量垂直的平面，因此一个平面可以被其所过点和与其垂直的非零向量唯一确定，通常称为与平面垂直的非零向量为平面的\uwave{法向量}。
+
+平面所有的法向量相互平行（点和法向量可以唯一确定平面，但平面对应很多法向量）。
+
+\subsubsection{平面的点法式方程}
+平面方程可以依照如下方式建立，设点$M_0(x_0,y_0,z_0)$是平面$\Pi$上一点，法向量$\vb*{n}=(A,B,C)$，任取平面$\Pi$上一点$M(x,y,z)$，有平面$\Pi$的法向量与$\vb*{n}$与$\vec{M_0M}$垂直\footnote{这是因为法向量和平面垂直，那么可以推出法向量和平面上任意一条直线垂直。}，因此
+\begin{equation*}
+    \vb*{n}\cdot\vec{M_0M}=0
+\end{equation*}
+由于
+\begin{equation*}
+    \vb*{n}=(A,B,C)\qquad\vec{M_0M}=(x-x_0,y-y_0,z-z_0)
+\end{equation*}
+所以
+\begin{Equation}[平面的点法向式方程]
+    A(x-x_0)+B(y-y_0)+C(z-z_0)=0
+\end{Equation}
+上式称为\uwave{平面的点法向式方程}。
+
+\subsubsection{平面的截距式方程}
+平面$\Pi$和$x,y,z$轴的交点$P_1(a,0,0),P_2(0,b,0),P_3(0,0,c)$中的$a,b,c$，分别称为平面$\Pi$在$x,y,z$轴上的截距，平面的方程也可以由其截距确定，这是因为（假定$abc\neq 0$）
+\begin{equation*}
+    \vec{P_1P_2}=(-a,b,0)\qquad\vec{P_1P_3}=(-a,0,c)
+\end{equation*}
+是平面$\Pi$上的两个非零向量，因此平面的法向量可以取（叉积垂直与两个向量构成的平面）
+\begin{equation*}
+    \vb*{n}=\vec{P_1P_2}\times\vec{P_1P_3}=
+    \begin{vmatrix}
+        \vi&\vj&\vk\\
+        -a&b&0\\
+        -a&0&c\\
+    \end{vmatrix}=bc\vi+ca\vj+ab\vk=(bc,ca,ab)
+\end{equation*}
+考虑平面$\Pi$过点$P_1(a,0,0)$得到点法向式方程为
+\begin{equation*}
+    bc(x-a)+ca(y-b)+ab(z-0)
+\end{equation*}
+在等式两侧同除以$abc$，得
+\begin{equation*}
+    \frac{x-a}{a}+\frac{y}{b}+\frac{z}{c}=0
+\end{equation*}
+即
+\begin{equation*}
+    \frac{x}{a}+\frac{y}{b}+\frac{z}{c}=1
+\end{equation*}
+上式称为\uwave{平面的点截距式方程}。
+
+\subsubsection{平面的一般式方程}
+平面的点法向式方程可以展开为关于变量$x,y,z$的三元一次方程组
+\begin{align*}
+    &A(x-x_0)+B(y-y_0)+C(z-z_0)=0\\
+    &Ax+By+Cz-(Ax_0+By_0+Cz_0)=0
+\end{align*}
+若我们记$D=-(Ax_0+By_0+Cz_0)$，则有
+\begin{equation*}
+    Ax+By+Cz+D=0
+\end{equation*}
+上式称为\uwave{平面的一般式方程}。
+
+根据上述推导过程，一般式方程中的$A,B,C$对应平面的法向量$\vb*{n}=(A,B,C)$。
+
+此外，当一般式方程中的系数$A,B,C,D$中存在零时，平面具有一些特殊的几何特点
+\begin{Table}{平面一般式方程的几何特点}{lc}
+    \hline
+    平面几何特点&参数要求\\
+    \hline
+    过原点&$D=0$\\
+    平行于$x$轴&$A=0$\\
+    平行于$y$轴&$B=0$\\
+    平行于$z$轴&$C=0$\\
+    平行于$xOy$平面&$A,B=0$\\
+    平行于$yOz$平面&$B,C=0$\\
+    平行于$zOx$平面&$C,A=0$\\
+    \hline
+\end{Table}
+
+\subsection{平面的夹角}
+\begin{Definition}[平面的夹角]
+    设两平面$\Pi_1,\Pi_2$的法向量$\vb*{n_1},\vb*{n_2}$，定义两\uwave{平面的夹角}$\theta$为
+    \begin{equation*}
+        \theta=
+        \begin{cases}
+            \dfrac{\pi}{2}-\vang{n_1}{n_2}, &\vang{n_1}{n_2}>\dfrac{\pi}{2}\\[2mm]
+            \vang{n_1}{n_2}, &\vang{n_1}{n_2}\leq\dfrac{\pi}{2}
+        \end{cases}
+    \end{equation*}
+\end{Definition}
+根据\Refx{定义}{平面的夹角}，两平面的夹角满足$\theta\in\qty[0,\dfrac{\pi}{2}]$。
+
+根据向量夹角的计算方法可得
+\begin{equation}
+    \cos\theta=\abs{\cos\vang{n_1}{n_2}}=\frac{\abs{A_1A_2+B_1B_2+C_1C_2}}{\sqrt{A_1^2+B_1^2+C_1^2}+\sqrt{A_2^2+B_2^2+C_2^2}}
+\end{equation}
+
+根据向量垂直于平行的定义
+\begin{Table}{平面的关系}{ll}
+    \hline
+    平面的关系&条件\\
+    \hline
+    \tspc 平面$\Pi_1$和$\Pi_2$重合&$\dfrac{A_1}{A_2}=\dfrac{B_1}{B_2}=\dfrac{C_1}{C_2}=\dfrac{D_1}{D_2}$\\
+    \tspc 平面$\Pi_1$和$\Pi_2$平行&$\dfrac{A_1}{A_2}=\dfrac{B_1}{B_2}=\dfrac{C_1}{C_2}$\\
+    平面$\Pi_1$和$\Pi_2$垂直&$A_1A_2+B_1B_2+C_1C_2=0$\\
+    \hline
+\end{Table}
+
+\subsection{点到平面的距离}
+设平面$\Pi$的方程为$Ax+By+Cz+D=0$，点$P_0(x_0,y_0,z_0)$是平面$\Pi$外一点。
+
+设平面$\Pi$的法向量的单位向量为$\vb*{e}$，则
+\begin{equation*}
+    \vb*{e}=\qty%
+    (%
+        \foreach \s in{A,B,C}
+        {
+            \frac{\s}{\sqrt{A^2+B^2+C^2}}
+            \ifthenelse{\equal{\s}{C}}{}{,}
+        }  
+    )%
+\end{equation*}
+在$\Pi$上任意取一点$P(x,y,z)$，则其于\textbf{平面外的点}$P_0$构成向量$\vec{P_0P}=(x-x_0,y-y_0,z-z_0)$，容易想想，$P_0$到平面的距离即$\vec{P_0P}$对垂直于平面的单位向量$\vb*{e}$的投影（的绝对值），即
+\begin{equation*}
+    d=\abs{\Prj{\vb*{e}}{\vec{P_0P}}}=\abs{\vec{P_0P}\cdot\vb*{e}}=\frac{A(x-x_0)+B(y-y_0)+C(z-z_0)}{\sqrt{A^2+B^2+C^2}}
+\end{equation*}
+将分子展开整理得
+\begin{equation*}
+    d=\frac{Ax+By+Cz-(Ax_0+By_0+Cz_0)}{\sqrt{A^2+B^2+C^2}}
+\end{equation*}
+考虑到直线方程$Ax+By+Cz=-D$
+\begin{Equation}[点到平面的距离公式]
+    d=\frac{\abs{Ax_0+By_0+Cz_0+D}}{\sqrt{A^2+B^2+C^2}}
+\end{Equation}
+上式即为点到平面的距离公式，对于两个平行的平面，例如$$\Pi_1:Ax+By+Cz+D_1=0$$$$\Pi_2:Ax+By+Cz+D_2=0$$平行平面间的距离问题可以转化为平面上一点到另一平面的距离，我们不妨取$D=D_1$，而点$(x_0,y_0,z_0)$是$\Pi_2$上一点，那么关注到式\ref{式:点到平面的距离公式}又有$Ax_0+By_0+Cz_0=-D_2$，代入得
+\begin{Equation}[平行平面间的距离公式]
+    d=\frac{\abs{D_1-D_2}}{\sqrt{A^2+B^2+C^2}}
+\end{Equation}
+
+\section{空间直线及其方程}
+本节讨论空间直线方程的各种形式，以及直线与直线，直线与平面之间的位置关系。
+
+\subsection{空间直线的方程}
+
+\subsubsection{空间直线的一般式方程}
+空间直线$L$可以看作空间中两个平面$\Pi_1,\Pi_2$的交线，设平面的一般式方程为
+\begin{align*}
+    &A_1x+B_1y+C_1z+D_1=0\\
+    &A_2x+B_2y+C_2z+D_2=0
+\end{align*}
+空间直线$L$上的点必然同时在这两个平面上，因此直线满足方程组
+\begin{Equation}[直线的一般式方程]
+    \begin{cases}
+        A_1x+B_1y+C_1z+D_1=0\\
+        A_2x+B_2y+C_2z+D_2=0
+    \end{cases}
+\end{Equation}
+上式称为\uwave{直线的一般式方程}，但是一般式方程的参数意义十分不明确，并未反映直线的方向和直线经过的点，不利于我们对直线的研究，此外，同一直线的一般式方程形式非常多样，从而难以辨别两个方程组是否描述相同直线\footnote{此处的多样是体现在可以通过变换相交于该直线的平面（有无穷多这样的平面）来构造不同的方程。}，可以证明满足下式的平面
+\begin{equation*}
+    \lambda(A_1x+B_1y+C_1z+D_1)+\mu(A_2x+B_2y+C_2z+D_2)=0\qquad\lambda,\mu\neq 0
+\end{equation*}
+均经过式\ref{式:直线的一般式方程}给出的直线$L$\footnote{因为直线$L$上的点会使得$A_1x+B_1y+C_1z+D_1$和$A_2x+B_2y+C_2z+D_2$均为零，从而使得式子中的$\lambda,\mu$两项为零。}，几何上表现为一系列围绕直线$L$旋转的平面，称为\uwave{平面束}。
+
+\subsubsection{空间直线的对称式方程}
+在空间中，过一点作且只能作一条直线与已知非零向量平行。
+
+我们将与直线平行的非零向量称为\uwave{方向向量}，设点$M_0(x_0,y_0,z_0)$是直线$L$上一点，而直线的方向向量$\vb*{s}=(m,n,p)$为直线$L$的方向向量，那么，对于直线上任意一点$M(x,y,z)$，根据方向向量的定义，均有$\vec{M_0M}\para\vb*{s}$，因此两者的坐标成比例，即
+\begin{Equation}[直线的对称式方程]
+    \frac{x-x_0}{m}=\frac{y-y_0}{n}=\frac{z-z_0}{p}
+\end{Equation}
+上式称为\uwave{直线的对称式方程}。
+
+我们可能会感到困惑，为何空间中的直线不能像平面中的直线一样通过一个方程确定，而是必须使用繁琐的方程组或连等式表达，这是因为每一个等式可以相较于空间降低一个维度
+\begin{enumerate}
+    \item 在二维空间中，例如等式$x^2+y^2=1$确定了一维图形——圆（曲线）。
+    \item 在三维空间中，例如等式$x^2+y^2+z^2=1$确定了二维图形——球（曲面）。
+\end{enumerate}
+类似的，同为一次方程，$x+y=0$在平面上确定直线，$x+y+z=0$在空间上确定平面，如果要在空间中确定一条直线，需要跨越两个维度，就必须给出两个等式予以约束。
+
+如果将式\ref{式:直线的对称式方程}的比例记为$t$，那么直线$L$可以用参数方程表达
+\begin{equation*}
+    \begin{cases}
+        x=x_0+mt\\
+        y=y_0+nt\\
+        z=z_0+pt
+    \end{cases}\quad t\in\R
+\end{equation*}
+
+\subsubsection{直线与直线的夹角}
+\begin{Definition}[直线与直线的夹角]
+    设直线$L_1,L_2$，将两直线间较小的角定义\uwave{直线与直线的夹角}。
+\end{Definition}
+根据\Refx{定义}{直线与直线的夹角}，设$L_1,L_2$的方向向量分别为$\vb*{s_1},\vb*{s_2}$，记夹角为$\varphi$，则
+\begin{Equation}
+    \cos\varphi=\cos\vang{s_1}{s_2}=\frac{|m_1m_2+n_1n_2+p_1p_2|}{\sqrt{m_1^2+n_1^2+p_1^3}\sqrt{m_2^2+n_2^2+p_2^2}}
+\end{Equation}
+$L_1\perp L_2$的充要条件是
+\begin{equation*}
+    m_1m_2+n_1n_2+p_1p_2=0
+\end{equation*}
+$L_1\para L_2$的充要条件是
+\begin{equation*}
+    \frac{m_1}{m_2}=\frac{n_1}{n_2}=\frac{p_1}{p_2}
+\end{equation*}
+
+\subsubsection{平面与直线的夹角}
+\begin{Definition}[平面与直线的夹角]
+    设直线$L$与平面$\Pi$，若直线与平面不垂直，则将直线与其在平面上的投影直线的夹角，定义为\uwave{平面与直线的夹角}，若直线与平面垂直则夹角为$\frac{\pi}{2}$。
+\end{Definition}
+根据\Refx{定义}{平面与直线的夹角}，设$L,\Pi$的方向向量和法向量为$\vb*{s},\vb*{n}$，记夹角为$\varphi$，则
+\begin{Equation}
+    \sin\varphi=\sin\vang{s}{n}=\frac{|Am+Bn+Bp|}{\sqrt{A^2+B^2+C^3}\sqrt{m^2+n^2+p^2}}
+\end{Equation}
+$L\perp\Pi$的充要条件是
+\begin{equation*}
+    \frac{A}{m}=\frac{B}{n}=\frac{B}{p}
+\end{equation*}
+$L\para\Pi$的充要条件是
+\begin{equation*}
+    Am+Bn+Bp=0
+\end{equation*}
+注意，直线和法向量平行即和平面垂直，直线和法向量垂直即和平面平行。
+
+\subsection{空间中的距离公式}
+设平面$\Pi$的法向量为$\vb*{n}$，平面上一点$M_0$，平面外一点$M_1$，那么$M_1$到$\Pi$的距离$d$为
+\begin{Equation}[点到平面的距离]
+    d=\frac{\abs{\vb*{n}\cdot\vec{M_0M_1}}}{|\vb*{n}|}
+\end{Equation}
+设直线$L$的方向向量为$\vb*{s}$，直线上一点$M_0$，直线外一点$M_1$，那么$M_1$到$L$的距离$d$为
+\begin{Equation}[点到直线的距离]
+    d=\frac{\abs{\vb*{s}\times\vec{M_0M_1}}}{|\vb*{n}|}
+\end{Equation}
+以上两个公式\footnote{上一节中的\ref{式:点到平面的距离公式}与此处的式\ref{式:点到平面的距离}并不矛盾，前者是后者代入坐标的结果。}的结果均可以通过投影解释
+\begin{Figure}{空间中点到平面和直线的距离}
+    \subfigure[点到平面的距离]
+    {
+        \label{图:点到平面的距离}
+        \begin{tikzpicture}
+            \lPoint{O}{0,0}
+            \lShift{M0}{O}{20:1.5}[below][M_0]
+            \lShift{X}{O}{20:4.0}[right][\Pi]
+            \lShift{M1}{M0}{80:2.5}[above][M_1]
+            \lProject{H}{M1}{M0}{X}
+
+            \draw (O)--(X) (M1)--(H);
+            \draw[-latex] (M0)--(M1);
+            \lRightAngle{M1}{H}{X}
+            \lAngle[\theta]{M0}{M1}{H}[0.35][1.8]
+
+            \lRatio{d}{M1}{H}{0.4}[right]
+            \lRatio{n}{H}{M1}{0.25}[left][\vb*{n}]
+
+            \draw[-latex](H)--(n);
+        \end{tikzpicture}
+    }\qquad
+    \subfigure[点到直线的距离]
+    {
+        \label{图:点到直线的距离}
+        \begin{tikzpicture}
+            \lPoint{O}{0,0}
+            \lShift{M0}{O}{20:1.5}[below][M_0]
+            \lShift{X}{O}{20:4.0}[right][L]
+            \lShift{M1}{M0}{80:2.5}[above][M_1]
+            \lProject{H}{M1}{M0}{X}
+
+            \draw (O)--(X) (M1)--(H);
+            \draw[-latex] (M0)--(M1);
+            \lRightAngle{M1}{H}{X}
+            \lAngle[\theta]{H}{M0}{M1}
+
+            \lRatio{d}{M1}{H}{0.4}[right]
+            \lRatio{s}{H}{X}{0.7}[below][\vb*{s}]
+
+            \draw[-latex](H)--(s);
+        \end{tikzpicture}
+    }
+\end{Figure}
+根据\Refx{图}{点到平面的距离}
+\begin{equation*}
+    d=\abs*{\vec{M_0M}}\cdot\cos\theta\xlongequal{\text{\Refx{定义}{向量的数量积}}}\abs*{\vec{M_0M}}\cdot\frac{\abs*{\vb*{n}\cdot\vec{M_0M}}}{\abs*{\vb*{n}}\cdot\abs*{\vec{M_0M}}}=\frac{\abs*{\vb*{n}\cdot\vec{M_0M}}}{\abs{\vb*{n}}}
+\end{equation*}
+根据\Refx{图}{点到直线的距离}
+\begin{equation*}
+    d=\abs*{\vec{M_0M}}\cdot\sin\theta\xlongequal{\text{\Refx{定义}{向量的向量积}}}\abs*{\vec{M_0M}}\cdot\frac{\abs*{\vb*{s}\times\vec{M_0M}}}{\abs*{\vb*{s}}\cdot\abs*{\vec{M_0M}}}=\frac{\abs*{\vb*{s}\times\vec{M_0M}}}{\abs{\vb*{s}}}
+\end{equation*}
+对于空间中两条异面直线$L_1,L_2$，异面直线间的距离$d$也是可求的（定义为公垂线的距离），设其方向向量分别为$\vb*{s_1},\vb*{s_2}$，且$L_1$上有一点$M_1$，而$L_2$上有一点$M_2$，那么
+\begin{Equation}[异面直线间的距离]
+    d=\frac{\abs{(\vb*{s_1}\times\vb*{s_2})\cdot\vec{M_1M_2}}}{\abs{\vb*{s_1}\times\vb*{s_2}}}=\frac{\abs{\vmix*{\vb*{s_1}}{\vb*{s_2}}{\vec{M_1M_2}}}}{\abs{\vb*{s_1}\times\vb*{s_2}}}
+\end{Equation}
+这是因为
+\begin{Tikz}{空间中异面直线间的距离}
+    \lPoint{L2A}{0,0}
+    \lShift{L1A}{L2A}{100:2}
+    \lShift{L2B}{L2A}{-10:4}[right][L_2]
+    \lShift{L1B}{L1A}{15:4}[right][L_1]
+
+    \lRatio{d2}{L2A}{L2B}{0.2}
+    \lRatio{d1}{L1A}{L1B}{0.2}
+    \lRatio{M2}{d2}{L2B}{0.35}[below][M_2]
+    \lRatio{M1}{d1}{L1B}{0.85}[above][M_1]
+    \lRatio{s2}{M2}{L2B}{0.7}[below][\vb*{s_2}]
+    \lRatio{s1}{d1}{M1}{0.6}[above][\vb*{s_1}]
+
+    \draw (L1A)--(L1B) (L2A)--(L2B);
+    \draw[-latex] (d2)--(d1);
+    \draw[-latex] (M1)--(M2);
+    \draw[-latex] (L1A)--(s1);
+    \draw[-latex] (L2A)--(s2);
+
+    \lRatio{d}{d1}{d2}{0.7}[left]
+    \lRatio{st}{d1}{d2}{0.3}[right][\vb*{s_1}\times\vb*{s_2}]
+
+    \lRightAngle{d2}{d1}{L1B}[0.12]
+    \lRightAngle{d1}{d2}{L2B}[0.12]
+\end{Tikz}
+异面直线的距离$d$，实际上是两条直线的公垂线的距离，而公垂线上的方向向量是同时垂直于$L_1,L_2$，故可以表达为$\vb*{s_1}\times\vb*{s_2}$，进而$d$就可以用$\vec{M_1M_2}$到$\vb*{s_1}\times\vb*{s_2}$的投影来表示。
+
+\section{空间曲面}
+
+一般的空间曲面$S$是由满足三元方程$F(x,y,z)=0$的点的轨迹构成。
+
+\subsection{旋转曲面方程}
+\begin{Definition}[旋转曲面]
+    将一条平面曲线$C$绕其所在平面上的一定直线$L$旋转一周所构成的曲面称为\uwave{旋转曲面}，其中，曲线$C$称为\uwave{母线}，定直线$L$称为\uwave{旋转轴}。
+\end{Definition}
+
+设在$xOz$平面上有一条曲线$C$，它的方程是$f(x,z)=0$，若将曲线$C$绕$z$轴旋转一周，将得到一个$z$轴为旋转轴的曲面$S$，设$M(x,y,z)$是曲面上任意一点。
+
+由于曲面$S$是由曲线$C$上的点$M_0(x_0,0,z_0)$绕$z$轴旋转得到
+\begin{equation*}
+    z_0=z\qquad \abs{x_0}=\sqrt{x^2+y^2}
+\end{equation*}
+这是因为，曲面上凡是由$M_0(x_0,0,z_0)$旋转得到的点，其高均于$M_0$相同，其到原点的距离即为$M_0$的横坐标（严格来说是横坐标的绝对值，考虑到$x_0$为负的情况）。
+
+同时$x_0,z_0$自身还满足$f(x_0,z_0)=0$的函数关系，代入得到
+\begin{Equation}
+    f(\pm\sqrt{x^2+y^2},z)
+\end{Equation}
+上式就是$xOz$上的曲线$C:f(x,z)$绕$z$轴旋转所构成的曲面方程。
+
+类似的可以得到绕$x$轴旋转的情况
+\begin{Equation}
+    f(x,\pm\sqrt{y^2+z^2})
+\end{Equation}
+上式就是$xOz$上的曲线$C:f(x,z)$绕$x$轴旋转所构成的曲面方程。
+
+\subsection{柱面方程}
+\begin{Definition}[柱面]
+    设曲线$C$和一条与之不平行\footnote{大部分情况下，此处的定直线是垂直于曲线$C$所在平面。}的定直线$l$，将由平行于$l$的动直线$l'$沿着曲线$C$的轨迹所构成的曲面称为\uwave{柱面}，其中，曲线$C$称为\uwave{准线}，全体动直线$l'$称为\uwave{母线}。
+\end{Definition}
+设在$xOy$平面上有一条曲线$C$，它的方程是$f(x,y)=0$，那么其由$z$轴构成的柱面方程为
+\begin{Equation}
+    f(x,y)=0
+\end{Equation}
+关注到式子的形式没有发生变化，这是因为方程的图形描绘空间由平面直角坐标$Oxy$转换为了空间直角坐标$Oxyz$，新增的自变量$z$未出现在方程中，这就意味着无论$z$的取值，在对应高度的平面上$x,y$均依$f(x,y)=0$构成图形，换言之，曲面在每一个高度上的切片与其在$xOy$上的准线$C$的形状都是完全相同的，这符合\Refx{定义}{柱面}。
+
+因此空间中由仅包含两个变量的方程确定的曲面，均可以视为相同方程在对应平面上的直线，沿另一变量方向拉伸构成的柱面（即两个变量确定的曲面均为柱面）。
+
+例如柱面$f(x,y)=0$可以视作$xOy$平面上的曲线$f(x,y)=0$沿着$z$轴拉伸的结果。
+
+\subsection{二次曲面}
+\begin{Definition}[二次曲面]
+    由三元二次方程所表示的曲面，称为\uwave{二次曲面}。
+\end{Definition}
+
+\subsubsection{椭圆型二次曲面}
+椭圆型二次曲面仅包含\uwave{椭球面}，其特征是在三个轴向的切片截痕均为椭圆。
+
+椭球面的方程和图形\footnote{关注到椭球面的参数方程包含两个参数$\theta,\varphi$，而平面直线或空间直线都只需要一个参数就可以确定，这是因为参数的数量表征了图形的自由度，曲线（无论是平面上的还是空间中的）都只有一个自由度，曲面则有两个方向的自由度，因此需要两个参数来确定。从另外一个角度看，方程（从空间总自由度上）降低自由度，参数（从零）赋予自由度。}
+\begin{Equation}[椭球面]
+    \begin{cases}
+        x=a\sin\theta\cos\varphi\\
+        y=b\sin\theta\sin\varphi\\ 
+        z=c\cos\theta
+    \end{cases}\qquad
+    \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1
+\end{Equation}
+\begin{Figure}{椭球面}
+    \includegraphics{build/Chapter06C_Figure01.pdf}
+\end{Figure}
+% \begin{Tikz}{椭球面}
+%     \begin{axis}[colormap/cool]
+%         \addplot3 [mesh,samples=60] ({sin(deg(x))*cos(deg(y))},{sin(deg(x))*sin(deg(y))},{2*cos(deg(x))});
+%         \addlegendentry{\small $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$}
+%     \end{axis}
+% \end{Tikz}
+椭球面可以根据其参数特点分为三类
+\begin{itemize}
+    \item 若椭球面$a=b=c$，那么可以称为\uwave{球面}，其在三个方向上的截痕都是圆。
+    \item 若椭球面$a=b\neq c$，那么可以称为\uwave{类球面}，其在一个方向上的截痕是圆。
+    \begin{itemize}
+        \item 如果$a=b>c$，那么图形表现的较扁，称为\uwave{扁球面}（形似平放的椭圆盘子）。
+        \item 如果$a=b<c$，那么图形表现的较长，称为\uwave{长球面}（形似竖起的长条面包）。
+    \end{itemize}
+\end{itemize}
+椭球面可以视为$xOz$平面上的椭圆$\mathlarger{\frac{x^2}{a^2}+\frac{z^2}{c^2}}$围绕$z$轴旋转得到的$\mathlarger{\frac{x^2}{a^2}+\frac{y^2}{a^2}+\frac{z^2}{c^2}}$，再在$y$轴方向上伸缩$\dfrac{a}{b}$倍的结果，因此椭球面可以由旋转曲面伸缩变换构造。
+
+椭球面在各方向上的截痕方程为
+\begin{Table}{椭球面的截痕方程}{llll}
+    \hline
+    图形&截面方程&截痕方程&截痕形状\\
+    \hline
+    \multirow{3}{*}
+    {
+        \makecell*[c]{椭球面\\[5mm] $\mathlarger{\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1}$}
+    }
+    &平行于$xOy$，$z=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}+\frac{y^2}{b^2})=1-\frac{t^2}{c^2}}$&椭圆\\
+    &平行于$yOz$，$x=t$&\tspc$\mathlarger{\qty(\frac{y^2}{b^2}+\frac{z^2}{c^2})=1-\frac{t^2}{b^2}}$&椭圆\\
+    &平行于$zOx$，$y=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}+\frac{z^2}{c^2})=1-\frac{t^2}{a^2}}$&椭圆\\
+    \hline
+\end{Table}
+
+\subsubsection{双曲型二次曲面}
+双曲型二次曲面包含\uwave{单叶双曲面}和\uwave{双叶双曲面}。
+
+双曲型二次曲面的特征是两个轴向的截痕为双曲线，另外一个轴向的截痕为椭圆。
+
+单叶双曲面的方程和图形
+\begin{Equation}[单叶双曲面]
+    \begin{cases}
+        x=a\sec\theta\cos\varphi\\
+        y=b\sec\theta\sin\varphi\\ 
+        z=c\tan\theta
+    \end{cases}\qquad
+    \frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1
+\end{Equation}
+双叶双曲面的方程和图形
+\begin{Equation}[双叶双曲面]
+    \begin{cases}
+        x=a\sec\theta\sec\varphi\\
+        y=b\sec\theta\tan\varphi\\ 
+        z=c\tan\theta
+    \end{cases}\qquad
+    \frac{x^2}{a^2}-\frac{y^2}{b^2}-\frac{z^2}{c^2}=1
+\end{Equation}
+\begin{Figure}{双曲型二次曲面}
+    \subfigure[单叶双曲面]
+    {
+        \label{图:单叶双曲面}
+        \includegraphics{build/Chapter06C_Figure02.pdf}
+    }
+    \subfigure[双叶双曲面]
+    {
+        \label{图:双叶双曲面}
+        \includegraphics{build/Chapter06C_Figure03.pdf}
+    }
+\end{Figure}
+单叶双曲面是一种直纹曲面，即整个曲面可以通过直线通过连续运动构成（想象一个圆柱，连接上底$\theta$和下底$\theta+\varphi$的点，构成的就是单叶双曲面），这在工程上是十分便捷的，因为直纹曲面意味着可以用直的钢梁建造，许多热力发电厂的冷却塔都是单叶双曲面的构型。
+
+单叶双曲面可以视为$xOz$平面上的双曲线$\mathlarger{\frac{x^2}{a^2}-\frac{z^2}{c^2}}$绕$z$轴（虚轴）旋转得到的$\mathlarger{\frac{x^2}{a^2}+\frac{y^2}{a^2}-\frac{z^2}{c^2}}$，再在$y$轴方向上伸缩$\dfrac{a}{b}$倍的结果，因此单叶双曲面可以由旋转曲面伸缩变换构造。
+
+双叶双曲面可以视为$xOz$平面上的双曲线$\mathlarger{\frac{x^2}{a^2}-\frac{z^2}{c^2}}$绕$x$轴（实轴）旋转得到的$\mathlarger{\frac{x^2}{a^2}-\frac{y^2}{a^2}-\frac{z^2}{c^2}}$，再在$y$轴方向上伸缩$\dfrac{a}{b}$倍的结果，因此双叶双曲面可以由旋转曲面伸缩变换构造。
+
+如果将构成单叶双曲面的双曲线的参数表示为$c=\lambda a$，那么当$a\rightarrow 0$时，双曲线$\mathlarger{\frac{x^2}{a^2}-\frac{z^2}{c^2}=1}$将退化为其渐近线$\mathlarger{\frac{x}{a}-\frac{z}{c}=0}$，此时得到的曲面称为\uwave{简并双曲面}或\uwave{椭圆锥面}。
+
+椭圆锥面的方程和图形
+\begin{Equation}
+    \frac{x^2}{a^2}+\frac{y^2}{b^2}=z^2
+\end{Equation}
+\begin{Figure}{椭圆锥面}
+    \includegraphics{build/Chapter06C_Figure04.pdf}
+\end{Figure}
+椭圆锥面也可以由双叶双曲面简并而来，但可以通过旋转与由单叶双曲面构成的重合。
+
+椭圆锥面中，如果满足$a=b$，那么该曲面也称为\uwave{圆锥面}。
+
+双曲型二次曲面在各方向上的截痕方程为
+\begin{Table}{双曲型二次曲面的截痕方程}{llll}
+    \hline
+    图形&截面方程&截痕方程&截痕形状\\
+    \hline
+    \multirow{3}{*}
+    {
+        \makecell*[c]{单叶双曲面\\[5mm] $\mathlarger{\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1}$}
+    }
+    &平行于$xOy$，$z=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}+\frac{y^2}{b^2})=1+\frac{t^2}{c^2}}$&椭圆\\
+    &平行于$yOz$，$x=t$&\tspc$\mathlarger{\qty(\frac{y^2}{b^2}-\frac{z^2}{c^2})=1-\frac{t^2}{a^2}}$&双曲线\\
+    &平行于$zOx$，$y=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}-\frac{z^2}{c^2})=1-\frac{t^2}{b^2}}$&双曲线\\
+    \hline
+    \multirow{3}{*}
+    {
+        \makecell*[c]{双叶双曲面\\[5mm] $\mathlarger{\frac{x^2}{a^2}-\frac{y^2}{b^2}-\frac{z^2}{c^2}=1}$}
+    }
+    &平行于$xOy$，$z=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}-\frac{y^2}{b^2})=\frac{t^2}{c^2}+1}$&双曲线\\
+    &平行于$yOz$，$x=t$&\tspc$\mathlarger{\qty(\frac{y^2}{b^2}+\frac{z^2}{c^2})=\frac{t^2}{a^2}-1}$&椭圆\\
+    &平行于$zOx$，$y=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}-\frac{z^2}{c^2})=\frac{t^2}{b^2}+1}$&双曲线\\
+    \hline
+\end{Table}
+椭圆锥面在各方向上的截痕方程为
+\begin{Table}{双曲型二次曲面的截痕方程}{llll}
+    \hline
+    图形&截面方程&截痕方程&截痕形状\\
+    \hline
+    \multirow{3}{*}
+    {
+        \makecell*[c]{椭圆锥面\\[5mm] $\mathlarger{\frac{x^2}{a^2}+\frac{y^2}{b^2}=z^2}$}
+    }
+    &平行于$xOy$，$z=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}+\frac{y^2}{b^2})=t^2}$&椭圆（当$t=0$时退化为点）\\
+    &平行于$yOz$，$x=t$&\tspc$\mathlarger{\qty(\frac{y^2}{b^2}-z^2)=-\frac{t^2}{a^2}}$&双曲线（当$t=0$时退化为两条直线）\\
+    &平行于$zOx$，$y=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}-z^2)=-\frac{t^2}{b^2}}$&双曲线（当$t=0$时退化为两条直线）\\
+    \hline
+\end{Table}
+\subsubsection{抛物型二次曲面}
+抛物型二次曲面包含\uwave{椭圆抛物面}和\uwave{双曲抛物面}。
+
+抛物型二次曲面的特征是两个轴向的截痕为抛物线，另外一个轴向的截痕为椭圆或双曲线。
+
+椭圆抛物面的方程和图形
+\begin{Equation}[椭圆抛物面]
+    \begin{cases}
+        x=at\cos\theta\\
+        y=bt\sin\theta\\ 
+        z=t^2
+    \end{cases}\qquad
+    \frac{x^2}{a^2}+\frac{y^2}{b^2}=z
+\end{Equation}
+双曲抛物面的方程和图形
+\begin{Equation}[双曲抛物面]
+    \begin{cases}
+        x=at\sec\theta\\
+        y=bt\tan\theta\\ 
+        z=t^2
+    \end{cases}\qquad
+    \frac{x^2}{a^2}-\frac{y^2}{b^2}=z
+\end{Equation}
+\begin{Figure}{抛物型二次曲面}
+    \subfigure[椭圆抛物面]
+    {
+        \label{图:椭圆抛物面}
+        \includegraphics{build/Chapter06C_Figure05.pdf}
+    }
+    \subfigure[双曲抛物面]
+    {
+        \label{图:双曲抛物面}
+        \includegraphics{build/Chapter06C_Figure06.pdf}
+    }
+\end{Figure}
+椭圆抛物面可以视为$xOz$平面上的抛物线$z=\dfrac{x^2}{a^2}$绕$z$轴旋转得到的$\dfrac{x^2}{a^2}+\dfrac{y^2}{a^2}=z$，进而再在$y$轴方向上伸缩$\dfrac{a}{b}$倍的结果，因此椭圆抛物面可以由旋转曲面伸缩变换构造。
+
+双曲抛物面较为特殊，其不能通过旋转构造，上方的$z=\dfrac{x^2}{a^2}$如果改绕$x$轴旋转
+\begin{equation*}
+    \dfrac{x^2}{a^2}=\sqrt{y^2+z^2}
+\end{equation*}
+所得的并不是双曲抛物面，而是另一个四次曲面（将上式平方后$x$达到$4$次项）。
+
+双曲抛物面具有良好的力学特性，品客薯片即为双曲抛物面，因此其薯片不容易碎裂。
+
+双曲抛物面的形状较难想象，在\Refx{图}{双曲抛物面}中添加了两条额外的辅助线，构成四个象限，前后方向的两个象限中的曲面低于辅助线，左右两个象限中的曲面高于辅助线。
+
+双曲抛物面在垂直面（平行于$yOz$和$xOz$）上的截面均为抛物线（这也是其得名原因）。
+\begin{itemize}
+    \item 平行于$xOz$的截面（前后运动）得到的截线是开口向上的抛物线（顶点在下）。
+    \item 平行于$yOz$的截面（左右运动）得到的截线是开口向下的抛物线（顶点在上）。
+\end{itemize}
+这一点可以通过观察\Refx{图}{双曲抛物面}的曲面在边界垂直面处的截断图形得到。
+
+双曲抛物面在水平面（平行于$xOy$）上的截面均为双曲线，图中所示的两条辅助线实际上也均在曲面上，是直接由$xOy$截得，这可以认为是双曲线的简并结果。
+\begin{itemize}
+    \item 当水平截面高于$xOy$时，双曲线是左右开口的（辅助线交点被拽开为左右顶点）。
+    \item 当水平截面低于$xOy$时，双曲线是前后开口的（辅助线交点被拽开为前后顶点）。
+\end{itemize}
+
+\begin{Table}{双曲型二次曲面的截痕方程}{llll}
+    \hline
+    图形&截面方程&截痕方程&截痕形状\\
+    \hline
+    \multirow{3}{*}
+    {
+        \makecell*[c]{椭圆抛物面\\[5mm] $\mathlarger{\frac{x^2}{a^2}+\frac{y^2}{b^2}=z}$}
+    }
+    &平行于$xOy$，$z=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}+\frac{y^2}{b^2})=t}$&椭圆\\
+    &平行于$yOz$，$x=t$&\tspc$\mathlarger{z=\frac{t^2}{a^2}+\frac{y^2}{b^2}}$&抛物线（向上开口）\\
+    &平行于$zOx$，$y=t$&\tspc$\mathlarger{z=\frac{x^2}{a^2}+\frac{t^2}{b^2}}$&抛物线（向上开口）\\
+    \hline
+    \multirow{3}{*}
+    {
+        \makecell*[c]{双曲抛物面\\[5mm] $\mathlarger{\frac{x^2}{a^2}-\frac{y^2}{b^2}=z}$}
+    }
+    &平行于$xOy$，$z=t$&\tspc$\mathlarger{\qty(\frac{x^2}{a^2}-\frac{y^2}{b^2})=t}$&双曲线\\
+    &平行于$yOz$，$x=t$&\tspc$\mathlarger{z=\frac{t^2}{a^2}-\frac{y^2}{b^2}}$&抛物线（向下开口）\\
+    &平行于$zOx$，$y=t$&\tspc$\mathlarger{z=\frac{x^2}{a^2}-\frac{t^2}{b^2}}$&抛物线（向上开口）\\
+    \hline
+\end{Table}
+
+\subsubsection{柱面型二次曲面}
+柱面型二次曲面包含\uwave{椭圆柱面}和\uwave{双曲柱面}以及\uwave{抛物柱面}。
+
+椭圆柱面的方程和图形
+\begin{Equation}[椭圆柱面]
+    \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+\end{Equation}
+
+双曲柱面的方程和图形
+\begin{Equation}[双曲柱面]
+    \frac{x^2}{a^2}-\frac{y^2}{b^2}=1
+\end{Equation}
+
+抛物柱面的方程和图形
+\begin{Equation}[抛物柱面]
+    x^2=ay
+\end{Equation}
+
+\begin{Figure}{柱面型二次曲面}
+    \subfigure[椭圆柱面]
+    {
+        \label{图:椭圆柱面}
+        \includegraphics{build/Chapter06C_Figure07.pdf}
+    }
+    \subfigure[双曲柱面]
+    {
+        \label{图:双曲柱面}
+        \includegraphics{build/Chapter06C_Figure08.pdf}
+    }
+    \subfigure[抛物柱面]
+    {
+        \label{图:抛物柱面}
+        \includegraphics{build/Chapter06C_Figure09.pdf}
+    }
+\end{Figure}
+柱面型二次曲面均可以视为对应的二次曲线简单拉伸的结果，是一种退化的二次曲面。

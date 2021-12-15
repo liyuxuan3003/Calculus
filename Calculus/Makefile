@@ -12,6 +12,8 @@ TEXS:=\
 	lib/ExtensionMathEnv.tex \
 	lib/ExtensionMathSymb.tex \
 	lib/ExtensionTable.tex \
+	local/LocalCommand.tex \
+	local/LocalPackage.tex \
 	${PROJECT}.tex \
 	Chapter01.tex \
 	Chapter01A.tex \
@@ -32,13 +34,29 @@ TEXS:=\
 	Chapter05C.tex \
 	Chapter06.tex \
 	Chapter06A.tex \
-	Chapter06B.tex
+	Chapter06B.tex \
+	Chapter06C.tex \
+	Chapter06D.tex
+
+FIGS:=\
+	build/Chapter06C_Figure01.pdf \
+	build/Chapter06C_Figure02.pdf \
+	build/Chapter06C_Figure03.pdf \
+	build/Chapter06C_Figure04.pdf \
+	build/Chapter06C_Figure05.pdf \
+	build/Chapter06C_Figure06.pdf \
+	build/Chapter06C_Figure07.pdf \
+	build/Chapter06C_Figure08.pdf \
+	build/Chapter06C_Figure09.pdf
 
 default: ${BUILD_DIR} ${OUTPUT}
 	@echo Makefile: Done!
 
-${OUTPUT}: ${TEXS}
+${OUTPUT}: ${TEXS} ${FIGS}
 	latexmk ${FLAGS} ${PROJECT}.tex 
+
+${BUILD_DIR}/%.pdf:%.tex
+	latexmk ${FLAGS} $<
 
 ${BUILD_DIR}:
 	mkdir -p ${BUILD_DIR}
@@ -48,6 +66,7 @@ run:default
 
 clean:
 	rm ${BUILD_DIR}/${PROJECT}.*
+	rm ${BUILD_DIR}/*Figure*.*
 
 output:
 	@echo ${OUTPUT}

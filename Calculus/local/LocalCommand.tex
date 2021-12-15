@@ -4,7 +4,18 @@
 
 \newcommand{\vang}[2]{\qty(\vb*{#1}\hat{,}\vb*{#2})}
 
-\newcommand{\vmix}[3]{[\vb*{#1}~\vb*{#2}~\vb*{#3}]}
+\NewDocumentCommand{\vmix}{smmm}
+{
+    \IfBooleanTF{#1}
+    {
+        [#2~#3~#4]
+    }
+    {
+        [\vb*{#2}~\vb*{#3}~\vb*{#4}]
+    } 
+}
+
+% \newcommand{\vmix}[3]{[\vb*{#1}~\vb*{#2}~\vb*{#3}]}
 
 \newcommand{\vi}{\vb*{i}}
 \newcommand{\vj}{\vb*{j}}
@@ -19,3 +30,13 @@
 
 \DeclareMathOperator{\Project}{Prj}
 \newcommand{\Prj}[2]{\Project_{#1}#2}
+
+\NewDocumentCommand{\lAngle}{O{}mmmO{0.25}O{2.3}D(){}}
+{
+    \draw pic["$#1$",draw=black,angle radius=#5cm,angle eccentricity=#6,#7]{angle=#2--#3--#4};
+}
+
+\NewDocumentCommand{\lRightAngle}{O{}mmmO{0.1}O{2.3}D(){}}
+{
+    \draw pic["$#1$",draw=black,angle radius=#5cm,angle eccentricity=#6,#7]{right angle=#2--#3--#4};
+}

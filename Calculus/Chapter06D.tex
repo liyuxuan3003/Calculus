@@ -1,0 +1,80 @@
+\section{空间曲线}
+空间曲线$C$可以看作空间中两个曲面$F,G$的交线，设曲面的一般方程为
+\begin{equation*}
+    F(x,y,z)=0\qquad G(x,y,z)=0
+\end{equation*}
+空间曲线$C$的点必然同时在这两个曲面上，因此曲线满足方程组
+\begin{equation*}
+    \begin{cases}
+        F(x,y,z)=0\\
+        G(x,y,z)=0
+    \end{cases}
+\end{equation*}
+特别的，如果$F(x,y,z)$和$G(x,y,z)$均为三元一次方程，那么联立得到的即为直线。
+
+例如，如果曲线$C$是由圆锥和平面的交线
+\begin{enumerate}
+    \item 如果平面与圆锥的一侧相交，那么截线通常是椭圆，但特别的
+    \begin{itemize}
+        \item 若平面与圆锥的中轴垂直，那么截线为圆。
+        \item 若平面与圆锥的母线平行，那么截线为抛物线。
+    \end{itemize}
+    \item 如果平面与圆锥的两侧相交，那么截线是双曲线。
+\end{enumerate}
+\begin{Figure}{圆锥和平面的交线}
+    \includegraphics[scale=0.1]{image/1.png}
+\end{Figure}
+
+空间曲线也可以使用参数方程表示
+\begin{equation*}
+    \begin{cases}
+        x=x(t)\\
+        y=y(t)\\
+        z=z(t)
+    \end{cases}\qquad t\in\R
+\end{equation*}
+\begin{Example}[旋螺线]
+    设空间一点$M$在圆柱面$x^2+y^2=a^2$上以角速度$\omega$绕$z$轴旋转，同时又以线速度$v$向平行于$z$轴方向上升，那么此时点$M$形成的轨迹称为\uwave{旋螺线}。
+
+    试求旋螺线的方程。
+\end{Example}
+\begin{Solution}
+    取时间$t$为参数，当$t=0$时动点位于$x$轴上的$A(a,0,0)$处，经过时间$t$动点旋转到$M(x,y,z)$处，设点$M(x,y,z)$在$xOy$平面上的投影$M'(x,y,0)$。
+
+    由于动点以角速度$\omega$绕$z$轴旋转，经过时间$t$后$\angle AOM'=\omega t$，故
+    \begin{align*}
+        &x=\abs{OM'}\cos\angle AOM'=a\cos\omega t\\
+        &y=\abs{OM'}\sin\angle AOM'=a\sin\omega t
+    \end{align*}
+    由于动点以线速度$v$沿$z$轴上升，因此$z=vt$，如果设$\theta=\omega t$，那么$vt=\dfrac{v\theta}{\omega}$，记速度和角速度的比为$b$，那么$v=b\theta$，因此旋螺线方程可以表示为
+    \begin{Equation}[旋螺线的方程]
+        \begin{cases}
+            x=a\cos\theta\\
+            y=a\sin\theta\\
+            z=b\theta
+        \end{cases}\qquad\theta\in\R
+    \end{Equation}
+\end{Solution}
+旋螺线是实际生活中常见的曲线，例如平头螺丝钉的外缘曲线。
+
+旋螺线的动点旋转角度增加$2\pi$时，动点高速就增加$2b\pi$，工业上称$2b\pi$为\uwave{螺距}。
+
+\subsection{空间曲线在坐标面上的投影}
+设空间曲线$C$的一般方程是
+\begin{equation*}
+    \begin{cases}
+        F(x,y,z)=0\\
+        G(x,y,z)=0 
+    \end{cases}
+\end{equation*}
+设在上式中消去$z$后得到的方程为
+\begin{equation*}
+    \Gamma:H(x,y)=0
+\end{equation*}
+根据\Refx{定义}{柱面}可知，曲面$\Gamma$表示以$z$轴为母线的柱面，由于曲面$\Gamma$是通过曲线$C$消元得到，因此曲线$C$必然是在曲面$\Gamma$上，所以曲线$C$事实上是曲面$\Gamma$的准线\footnote{只不过此时的准线不在于$xOy$平面平行}。
+
+将柱面$\Gamma$称为曲线$C$关于$xOy$平面的\uwave{投影柱面}。
+
+将柱面$\Gamma$和$xOy$平面的交线$\Gamma,z=0$称为曲线$C$关于$xOy$平面的\uwave{投影曲线}，简称\uwave{投影}。
+
+类似的，也可以定义曲线在$yOz$和$zOx$平面上的投影柱面和投影。

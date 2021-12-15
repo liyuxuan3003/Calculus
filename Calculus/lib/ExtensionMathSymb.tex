@@ -1,4 +1,4 @@
-% Version:2021-11-25
+% Version:2021-12-12
 % Extension MathSymb
 
 \usepackage{amssymb}        %引入特殊的数学符号
@@ -55,12 +55,12 @@
 \newcommand{\LimbDX}[1]{\Limb{\Delta x}{0}{#1}}                     % delt{x} -> 0
 
 %微分符号\dif
-\newcommand*{\differential}{\mathop{}\!\mathrm{d}}                  %微分运算符的定义
-\NewDocumentCommand{\dif}{gE{^}{{}}}                                %微分运算符的使用命令
+\newcommand*{\differentialx}{\mathop{}\!\mathrm{d}}                 %微分运算符的定义
+\NewDocumentCommand{\dif}{g}                                        %微分运算符的使用命令
 {
     \IfNoValueTF{#1}
-    {\differential^{#2}}             %若使用\dif     代表d
-    {\differential^{#2} #1}          %若使用\dif{x}  代表dx
+    {\differentialx}                                                %若使用\dif     代表d
+    {\differentialx #1}                                             %若使用\dif{x}  代表dx
 }
 \newcommand{\dx}{\dif{x}}
 \newcommand{\dy}{\dif{y}}
@@ -70,11 +70,11 @@
 \NewDocumentCommand{\Fdif}{ggE{^}{{}}}      %微分的比
 {
     \IfValueTF{#2}
-    {\dfrac{\dif^{#3}#1}{\dif{#2}^{#3}}}
+    {\dfrac{\dif^{#3}{#1}}{\dif{#2}^{#3}}}
     {
         \IfValueTF{#1}
         {\dfrac{\dif^{#3}}{\dif{#1}^{#3}}}
-        {\dfrac{\dif^{#3}y}{\dif{x}^{#3}}}
+        {\dfrac{\dif^{#3}{y}}{\dif{x}^{#3}}}
     }
 }
 

@@ -1,0 +1,16 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=7cm,compat=1.17}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[colormap/cool]
+        \addplot3 [mesh,samples=50] ({4*cos(deg(x))},{4*sin(deg(x))},{y});
+        \addlegendentry{\small $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$}
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}

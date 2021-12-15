@@ -1,0 +1,16 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=7cm,compat=1.17}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[colormap/cool]
+        \addplot3 [mesh,samples=60] ({sin(deg(x))*cos(deg(y))},{sin(deg(x))*sin(deg(y))},{2*cos(deg(x))});
+        \addlegendentry{\small $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$}
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}

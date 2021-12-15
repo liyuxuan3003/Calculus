@@ -1,0 +1,16 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=7cm,compat=1.17}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[colormap/cool,restrict y to domain=-4.5:4.5,restrict x to domain=-4.5:4.5]
+        \addplot3 [mesh,samples=40] ({sec(deg(x))*cos(deg(y))},{sec(deg(x))*sin(deg(y))},{tan(deg(x))});
+        \addlegendentry{\small $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1$}
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}
