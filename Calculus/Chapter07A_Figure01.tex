@@ -1,0 +1,18 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=7cm,compat=1.17}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[colormap/cool,restrict z to domain=-5:5]
+        \addplot3[mesh,domain=0:1,color=black]({x},{x},{0});
+        \addplot3[mesh,samples=65,domain=-1:1]{(x*y)/(x+y)};
+        \addlegendentry{\small $f(x,y)=\frac{xy}{x+y}$}
+        \addplot3[mesh,domain=-1:0,color=black]({x},{x},{0});
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}

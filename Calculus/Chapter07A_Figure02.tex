@@ -1,0 +1,17 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=7cm,compat=1.17}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[colormap/cool,restrict z to domain=-10:10]
+        \addplot3[mesh,domain=-5:5,color=black]({x},{x},{0.5});
+        \addplot3[mesh,samples=60,domain=-5:5]{(x*y)/(x^2+y^2)};
+        \addlegendentry{\small $f(x,y)=\frac{xy}{x^2+y^2}$}
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}

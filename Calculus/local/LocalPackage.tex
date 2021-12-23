@@ -4,10 +4,15 @@
 
 \usepackage{pgfplots}
 
-% \usepackage[mode=buildnew]{standalone}
-
 \usetikzlibrary{quotes,angles}
-% \usetikzlibrary{external}
-% \tikzexternalize
 
 \pgfplotsset{width=7cm,compat=1.17}
+
+\usetikzlibrary{graphs}
+\usetikzlibrary{positioning}
+
+\tikzset{global scale/.style={
+    scale=#1,
+    every node/.append style={scale=#1}
+  }
+}

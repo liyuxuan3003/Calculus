@@ -1,0 +1,1261 @@
+\section{多元函数的基本概念}
+
+\subsection{平面点集}
+研究一元函数需要用到实直线上的邻域和区间的概念，那么讨论多元函数时，就需要将这些概念向更高维推广，本节将介绍这些概念推广至二维上的情形。
+
+由平面解析几何的知识可知，当在平面上引入了一个直角坐标系后，平面上的点$P$与二元有序实数组$(x,y)$之间就建立了一一对应的映射关系，两者可以视为等同，我们将建立了坐标系的平面称为\uwave{坐标平面}，二元有序实数组$(x,y)$的全体表示了整个坐标平面，记作
+\begin{equation*}
+    \R^2=\R\times\R=\set{(x,y)}{x,y\in\R}
+\end{equation*}
+\begin{Definition}[平面点集]
+    \uwave{平面点集}是指坐标平面上具有某种性质$p$的点组成的集合，记作
+    \begin{equation*}
+        E=\set{(x,y)}{(x,y)~\text{具有性质}~p}
+    \end{equation*}
+\end{Definition}
+现在，我们将在坐标平面$\R^2$上推广\Refx{定义}{邻域}的概念。
+\begin{Definition}[平面上的邻域]
+    设$P_0(x_0,y_0)$是坐标平面上的一个点，而$\delta>0$，将与点$P_0(x_0,y_0)$的距离小于$\delta$的点$P(x,y)$的全体，称为点$P_0$的$\delta$\uwave{邻域}，记作$U(P_0,\delta)$，即
+    \begin{equation*}
+        U(P_0,\delta)=\set{(x,y)}{\sqrt{(x-x_0)^2+(y-y_0)^2}<\delta}
+    \end{equation*}
+    在点$P_0$的$\delta$邻域中去除点$P_0$自身，称为点$P_0$的$\delta$\uwave{去心邻域}，记作$\Ur(P_0,\delta)$，即
+    \begin{equation*}
+        \Ur(P_0,\delta)=\set{(x,y)}{0<\sqrt{(x-x_0)^2+(y-y_0)^2}<\delta}
+    \end{equation*}
+    如果邻域半径$\delta$是不重要的，那么可以简单的称$P_0$的邻域或去心邻域，记作$U(P_0),\Ur(P_0)$。
+\end{Definition}
+\Refx{定义}{平面上的邻域}指出，邻域$U(P_0,\delta)$在几何上表现为平面上，以点$P_0(x_0,y_0)$为圆心，以$\delta$为半径的圆内部的点的全体，去心邻域$\Ur(P_0,\delta)$则在此基础上挖去圆心。
+
+\Refx{定义}{平面上的邻域}给出的邻域和去心邻域概念是一种推广方式，还存在这样的定义
+\begin{equation*}
+    U(P_0,\delta)=\set{(x,y)}{|x-x_0|<\delta,|y-y_0|<\delta}
+\end{equation*}
+\begin{equation*}
+    \Ur(P_0,\delta)=\set{(x,y)}{0<|x-x_0|<\delta,0<|y-y_0|<\delta}
+\end{equation*}
+这样的推广方式得到的概念称为\uwave{方邻域}和\uwave{方去心邻域}，为了便于区分，原先\Refx{定义}{平面上的邻域}的概念也称为\uwave{圆邻域}和\uwave{圆去心邻域}，两者的差异在于推广时抓取的要点不同
+\begin{itemize}
+    \item 圆邻域的推广依据是，点到邻域中心的距离小于邻域半径的。
+    \item 方邻域的推广依据是，点在任一坐标轴上和邻域中心的距离都应小于邻域半径。
+\end{itemize}
+原先在一维情况下只有一根坐标轴，因此“点在坐标轴和邻域中心的距离”和“点到邻域中心的距离”是等效的，但这样的不同理解在推广到二维空间后就会出现不同结果，不过虽然邻域半径相同的方邻域和圆邻域表达的集合不同，但可以证明，在大部分情况下（例如二元函数的极限定义，例如偏导要求邻域内有定义）可以不加区分的使用两者。
+
+\subsubsection{点与点集的关系}
+点与点集的关系是简单的，对于点$P$和平面点集$E$，其可能的关系只有$P\in E$和$P\notin E$，但有时这样的分类是不够细致的，例如对于$\set{(x,y)}{x^2+y^2\leq 4}$，尽管$(0,0),(2,0)\in E$，但是从图形上，点$(0,0)$在点集“内部”，点$(2,0)$在点集“边缘”。因此仅仅是通过属于和不属于来刻画点和点集的关系是不够细致的，我们需要研究点的邻域和点集的关系。
+
+设任意一个平面点集$E\subseteq\R^2$，对于任意一点$P\in\R^2$，存在以下五种关系。
+
+\begin{Definition}[内点]
+    如果点$P$满足下式，则称点$P$为平面点集$E$的\uwave{内点}
+    \begin{equation*}
+        \exists\delta>0, U(P,\delta)\cap E=U(P,\delta)
+    \end{equation*}
+\end{Definition}
+\begin{Definition}[外点]
+    如果点$P$满足下式，则称点$P$为平面点集$E$的\uwave{外点}
+    \begin{equation*}
+        \exists\delta>0, U(P,\delta)\cap E=\emptyset
+    \end{equation*}
+\end{Definition}
+\begin{Definition}[界点]
+    如果点$P$满足下式，则称点$P$为平面点集$E$的\uwave{界点}
+    \begin{equation*}
+        \forall\delta>0,
+        \begin{cases}
+            U(P,\delta)\cap E\neq U(P,\delta)\\
+            U(P,\delta)\cap E\neq\emptyset
+        \end{cases}
+    \end{equation*}
+\end{Definition}
+从几何的角度看，内点和外点的概念即是总能找到一个邻域（通常需要找到一个较小的邻域半径$\delta$），使得该点和其邻域完全的在$E$的内部或在$E$的外部，界点的概念则是对于点的任意邻域而言，总是有一部分在$E$的内部，同时又有一部分在$E$的外部。
+
+对于良态的点集，三者的概念是基本符合几何直观的，例如$E=\set{(x,y)}{x^2+y^2\leq 4}$
+\begin{enumerate}
+    \item 点$(0,0)$是$E$的内点。
+    \item 点$(2,0)$是$E$的界点。
+    \item 点$(4,0)$是$E$的外点。
+\end{enumerate}
+对于病态的点集，则要谨慎的从定义考量，例如对于$D=\set{(x,y)}{\sqrt{x^2-y^2}\in\Q}$（类似于狄利克雷函数的病态性），我们会惊讶的发现，对于$\forall P\in\R^2$，其均为$D$的界点。
+
+根据定义，内点$P$总有$P\in E$，外点$P$总有$P\notin E$，界点$P$则都有可能，例如对于$$E_1=\set{(x,y)}{x^2+y^2\leq 4}\qquad E_2=\set{(x,y)}{x^2+y^2<4}$$点$P(2,0)$同时为$E_1,E_2$的界点，但有$P\in E_1$和$P\notin E_2$。
+
+因此对于界点而言，其既有可能属于点集，也有可能不属于点集。
+\begin{Definition}[边界]
+    将点集$E$的边界点的全体称为$E$的边界，记作$\pdif{E}$。
+\end{Definition}
+根据\Refx{定义}{边界}，上述例子中，$\pdif{E_1}=\pdif{E_2}=\set{(x,y)}{x^2+y^2=2}$，$\pdif{D}=\R^2$。
+
+\begin{Lemma}[第一互斥性]
+    内点，界点，外点的概念是互斥的，且任何点都必然可以归为三者中的一种，换言之，内点，界点，外点三者的概念可以互不重合的覆盖所有的点。
+\end{Lemma}
+\begin{Proof}
+    由于$U(P,\delta)\neq\emptyset$，因此内点和外点是显然互斥的。
+
+    从定义上可以看出，内点和界点，外点是界点，均是互斥的，前者可以视为后者任意性中的一个反例，下面证明如果一个点不是内点也不是外点，它一定是界点
+    \begin{itemize}
+        \item 若一个点不是内点，根据\Refx{定义}{内点}，该点满足$\forall \delta>0, U(P,\delta)\cap E\neq U(P,\delta)$
+        \item 若一个点不是外点，根据\Refx{定义}{外点}，该点满足$\forall \delta>0, U(P,\delta)\cap E\neq\emptyset$
+    \end{itemize}
+    那么当一个点既不是内点也不是外点，上两式同时成立，恰符合\Refx{定义}{界点}，因此一定是界点，这就意味着所有的点一定是内点，外点，界点中的一个。
+\end{Proof}
+
+\begin{Definition}[聚点]
+    如果点$P$满足下式，则称点$P$为平面点集$E$的\uwave{聚点}
+    \begin{equation*}
+        \forall\delta>0, \Ur(P,\delta)\cap E\neq\emptyset        
+    \end{equation*}
+\end{Definition}
+\begin{Definition}[孤点]
+    如果点$P$满足下式，则称点$P$为平面点集$E$的\uwave{孤点}
+    \begin{equation*}
+        \exists\delta>0, \Ur(P,\delta)\cap E=\emptyset, P\in E
+    \end{equation*}
+\end{Definition}
+\Refx{定义}{聚点}的几何意义是，以聚点$P$为中心的任意去心邻域中总有属于平面点集$E$的部分，这一定义是为稍后的二重极限所准备的，如果一个点是聚点，那就意味着我们一定能找到从其去心邻域内任意一点到该聚点的路径，即趋近路径总是存在的。
+
+\Refx{定义}{孤点}的几何意义是，虽然孤点$P$自身又在平面点集$E$内，但是能找到孤点$P$的一个去心领域，使得其中的点均不在点集$E$中，从图形上看，孤点附近的一定范围会有一定面积的“空白”区域，孤点就好像是被图形主体用空白“孤立”了一样。
+
+\begin{Lemma}[第二互斥性]
+    聚点，孤点，外点的概念是互斥的，且任何点都必然可以归为三者中的一种，换言之，聚点，孤点，外点三者的概念可以互不重合的覆盖所有的点。
+\end{Lemma}
+\begin{Proof}
+    三者的互斥性是显然成立的，下面证明三者的概念可以覆盖所有的点。
+
+    根据定义，如果点$P$不是聚点，那么其应满足$\exists\delta>0,\Ur(P,\delta)\cap E=\emptyset$，此时
+    
+    如果$P\in E$，即有$\Ur(P,\delta)\cap E=\emptyset,P\in E$，符合\Refx{定义}{孤点}。
+    
+    如果$P\notin E$，即有$U(P,\delta)\cap E=\emptyset$，符合\Refx{定义}{外点}。
+\end{Proof}
+根据\Refx{引理}{第一互斥性}和\Refx{引理}{第二互斥性}，外点和其他四个概念都是互斥的，因此下面我们只需要讨论内点，界点，聚点，孤点四者的关系（非外点的关系）。
+
+\begin{Theorem}[聚点的二元性]
+    如果一个点是聚点，那么它必然同时为内点或界点中的一个。
+\end{Theorem}
+\begin{Proof}
+    设点$P$是一个聚点，那么有以下推出关系
+    \begin{equation}
+        \label{式:聚点的推出条件}
+        \forall\delta>0, \Ur(P,\delta)\cap E\neq \emptyset\quad\Rightarrow\quad\forall\delta>0, U(P,\delta)\cap E\neq\emptyset
+    \end{equation}
+    那么在这种情况下
+    \begin{enumerate}
+        \item 假如有$\exists\delta>0, U(P,\delta)\cap E=U(P,\delta)$
+        
+        根据\Refx{定义}{内点}，点$P$是一个内点。
+        \item 反之有$\forall\delta>0, U(P,\delta)\cap E\neq U(P,\delta)$，结合式\ref{式:聚点的推出条件}的$\forall\delta>0, U(P,\delta)\cap E\neq\emptyset$
+        
+        根据\Refx{定义}{界点}，点$P$是一个界点。
+    \end{enumerate}
+\end{Proof}
+
+\begin{Theorem}[界点的二元性]
+    如果一个点是界点，那么它必然同时为聚点或孤点中的一个。
+\end{Theorem}
+\begin{Proof}
+    设点$P$是一个界点，那么有下式成立
+    \begin{equation*}
+        \forall\delta>0, U(P,\delta)\cap E\neq 0
+    \end{equation*}
+    那么在这种情况下
+    \begin{enumerate}
+        \item 假如有$\exists\delta>0, U(P,\delta)\cap E=\qty{P}$
+        
+        根据\Refx{定义}{孤点}，点$P$是一个孤点。
+        \item 反之有$\forall\delta>0, U(P,\delta)\cap E\neq\qty{P}$，这等同于$\forall\delta>0, \Ur(P,\delta)\cap E\neq\emptyset$
+        
+        根据\Refx{定义}{聚点}，点$P$是一个聚点。
+    \end{enumerate}
+\end{Proof}
+
+最后两个定理我们不加证明的给出
+\begin{Theorem}[内点必为聚点]
+    如果一个点是内点，那它必然是聚点。
+\end{Theorem}
+\begin{Theorem}[孤点必为界点]
+    如果一个点是孤点，那它必然是界点。
+\end{Theorem}
+
+根据以上定理的讨论，我们可以得出以下结论，平面上的点可以互不重合的分为以下四类：外点，内点聚点，界点聚点，界点孤点，使用图示可以表达为
+\begin{Tikz}{平面点的分类}
+    \newcommand{\LabelRec}[5]
+    {
+        \lRatio{TEMP_X}{#1}{#2}{0.5}
+        \lRatio{TEMP_Y}{#3}{#4}{0.5}
+        \lRatio{CENT}{TEMP_X}{TEMP_Y}{0.5}[center][\text{#5}]
+    }
+
+    \lPoint{O}{0,0}
+    \lShift{A1}{O}{-2,-2}
+    \lShift{A2}{O}{+2,-2}
+    \lShift{A3}{O}{-2,+2}
+    \lShift{A4}{O}{+2,+2}
+
+    \lRatio{C1}{A1}{A3}{0.333}
+    \lRatio{C2}{A2}{A4}{0.333}
+    \lRatio{B1}{A3}{A4}{0.5}
+    \lRatio{B2}{B1}{A4}{0.5}
+    \lRatio{D1}{C1}{C2}{0.5}
+    \lRatio{D2}{D1}{C2}{0.5}
+    \lRatio{M1}{B1}{D1}{0.5}
+    \lRatio{M2}{B2}{D2}{0.5}
+
+    \fill[fill=blue,fill opacity=0.1] (C1) rectangle (B2);
+    \fill[fill=red,fill opacity=0.1] (C2) rectangle (B2);
+
+    \draw[thick] (A1)--(A2)--(A4)--(A3)--cycle;
+    \draw[thick] (C1)--(C2) (D1)--(D2) (B1)--(D1);
+    \draw[dashed] (B2)--(D2) (M1)--(M2);
+
+    \LabelRec{C1}{C2}{A1}{A2}{\large \textbf{外点}}
+    \LabelRec{C1}{D1}{A3}{B1}{\large \textbf{内点}}
+    \LabelRec{C2}{D1}{A4}{B1}{\large \textbf{界点}}
+
+    \lRatio{t1}{A3}{B1}{0.2}[below][\text{\scriptsize $P\in E$}]
+    \lRatio{t2}{A1}{A2}{0.1}[above][\text{\scriptsize $P\notin E$}]
+    \lRatio{t3}{B1}{B2}{0.4}[below][\text{\scriptsize $P\in E$}]
+    \lRatio{t4}{B2}{A4}{0.4}[below][\text{\scriptsize $P\in E$}]
+    \lRatio{t5}{D1}{D2}{0.4}[above][\text{\scriptsize $P\notin E$}]
+
+    \lShift{ab2}{C1}{0.2,0.2}
+    \lShift{ab1}{ab2}{-1,0}[left][\textbf{聚点}]
+    \draw[->,blue!30!white] (ab1)--(ab2);
+
+    \lShift{ar2}{C2}{-0.2,0.2}
+    \lShift{ar1}{ar2}{+1,0}[right][\textbf{孤点}]
+    \draw[->,red!30!white] (ar1)--(ar2);
+\end{Tikz}
+考虑以下示例
+\begin{Table}{平面点的示例}{|llc|c|}
+    \hline
+    类型&关系&标记&示意图\\ \hline
+    \rule{0pt}{23pt}外点&$P\notin E$&$A$&\multirow{5}{*}
+    {
+        \makecell*[c]
+        {
+            \begin{tikzpicture}[scale=0.9]
+                \lPoint{O}{0,0}
+                \draw[fill=black!20!white,thick] (O) circle (2);
+                \draw[fill=white,dashed,thick] (O) circle(1);
+                \lShift{A}{O}{-20:2.5}[below left][A]
+                \lShift{B}{O}{0:1.5}[below left][B]
+                \lShift{C2}{O}{135:1}[above left][C_2]
+                \lShift{C1}{O}{135:2}[above left][C_1]
+                \lShift{D}{O}{+25:2.8}[below left][D]
+                \fill[black!20!white] (D) circle (0.03);
+                \foreach \p in {A,B,C1,C2,D}
+                {
+                    \draw[thin,blue!50!white,fill=blue!90!green,fill opacity=0.05] (\p) circle (0.1);
+                }
+            \end{tikzpicture}
+        }
+    } \\ \cline{1-3}
+    \rule{0pt}{23pt}内点聚点&$P\in E$&$B$& \\ \cline{1-3}
+    \rule{0pt}{23pt}\multirow{2}{*}{界点聚点}&$P\in E$&$C_1$& \\ \cline{2-3}
+    \rule{0pt}{23pt}&$P\notin E$&$C_2$& \\ \cline{1-3}
+    \rule{0pt}{23pt}界点孤点&$P\in E$&$D$& \\ \hline
+\end{Table}
+
+\subsubsection{点集的类别}
+\begin{Definition}[点集的余集]
+    定义“点集$E$的余集”为“点集$E$关于$\R^2$的余集”，记作$E^c=\complement_{\R^2}E$。
+\end{Definition}
+\begin{Definition}[开集]
+    如果点集$E$中的任意点$P$都是其内点，那么称$E$为\uwave{开集}。
+
+    这等价于点集$E$不含其边界，即
+    \begin{equation*}
+        \forall P\in\pdif{E}, P\in E
+    \end{equation*}
+\end{Definition}
+\begin{Definition}[闭集]
+    如果点集$E$的余集$E^C$是开集，那么称$E$为\uwave{闭集}。
+
+    这等价于点集$E$包含其边界，即
+    \begin{equation*}
+        \forall P\in\pdif{E}, P\notin E
+    \end{equation*}
+\end{Definition}
+形象的说，\Refx{定义}{开集}即不含边界，\Refx{定义}{闭集}即包含边界
+\begin{itemize}
+    \item 集合$\set{(x,y)}{1<x^2+y^2<9}$是开集。
+    \item 集合$\set{(x,y)}{1\leq x^2+y^2\leq 9}$是闭集。
+\end{itemize}
+应当注意，点集可以既不是开集又不是闭集，例如，集合$\set{(x,y)}{1\leq x^2+y^2< 9}$只包含了其部分边界（内边界为闭，外边界为开），集合$D=\set{(x,y)}{\sqrt{x^2-y^2}\in\Q}$的畸形构造使得其边界$\pdif{D}=\R^2$，而$D$既不能完全包含$\R^2$也不能完全不含$\R^2$，因此也是非开非闭。
+
+应当指出，存在且仅存在两个点集，可以同时为开集和闭集，两者分别是空集$\emptyset$和全集$\R^2$，可以简单论证如下，因为$\R^2$中的一切点均为其内点，因此$\R^2$中不存在界点，既$\pdif{\R^2}=\emptyset$，这就导致根本无法取到任何的点$P$，那么无论进行什么样的判断（$P\in \R^2, P\notin \R^2$）都是正确的，对于空集$\emptyset$的情况，也可以类似的通过空集不含界点，既$\pdif{\emptyset}=\emptyset$论证。
+
+\subsubsection{点集的连通性}
+\begin{Definition}[点集的连通性]
+    如果点集$E$中的任意两点$P_1,P_2$都可以用一条完全包含在$E$中的折线连接起来，则称点集$E$为\uwave{连通集}（或称点集$E$是\uwave{连通}的）。
+
+    如果点集$E$是一个连通的开集，则称$E$为\uwave{开区域}，简称\uwave{区域}。
+
+    如果点集$E$是要给连通的闭集，则称$E$为\uwave{闭区域}。
+\end{Definition}
+\Refx{定义}{点集的连通性}的主要目的在于，将图形表现为“一块”和“多块”的点集区分开来，并将前者称为连通集，因为非连通集并不是微积分的研究对象，不过连通集仅要求图形“连为一块”，对图形是“有洞”还是“无洞”并没有要求，后者实际上对应了两个连通性的细分概念，既“复连通”和“单连通”，这将在后续章节中进行更为详细的讨论。
+
+\Refx{定义}{点集的连通性}并不是一个很严格的定义\footnote{在拓扑学上有更为严格的连通性定义。}（因为其目的仅是为微积分的研究对象划定范围），这就导致圆$\set{(x,y)}{x^2+y^2=1}$和正方形$\set{(x,y)}{|x|+|y|=1}$等“线状点集”的连通性界定时产生问题，为此我们对定理中的论述做以下补充
+\begin{enumerate}
+    \item 表述中的“折线”必须是由有限个线段组成的，不可以是曲线，因此虽然圆上的两点都可以通过圆弧连接在一起，但是由于圆弧并非折线，因此圆并不是连通集。
+    \item 表述中的“完全包含”指的是折线段除了起点和终点外的部分必须始终经过内点，折线不被允许通过界点，因此正方形上的两点虽然可以沿着轮廓用折线相连接，但是因为折线上通过的点均为界点，因此正方形也不是连通集。
+    \item 当然，折线段的起点和终点可以是界点，这是考虑到在我们讨论闭集的连通性中，当我们任意选取的点落在边界上的情况，这显然并不影响连通过程。
+    \item 类似，如果图形的两个部分由“线”或“点”连接\footnote{试想两个包含其内部的三角形，以线连接即用线段连接两个三角形的顶点，以点连接即两个三角形以顶点相接。}，那么其也是不连通的，因此形象的说，所谓连通，就是折线必须要走“有宽度的道路”而不能走“没有宽度的钢丝”。
+\end{enumerate}
+\Refx{定义}{点集的连通性}给出了开区域和闭区域的概念，这和实数轴上的开区间和闭区间的概念是相对应的，但需注意，实数轴上的$\R=(-\infty,+\infty)$是开区间，平面上的$\R^2$同时为开区域和闭区域（这是因为$\R^2$同时为开集和闭集，又具有显然的连通性）。
+
+\subsubsection{点集的有界性}
+\begin{Definition}[点集的有界性]
+    对于平面点集$E$，如果存在某一正数$r>0$，使得$E\subseteq U(O,r)$，其中$O$为坐标原点，则称点集$E$为\uwave{有界集}，否则称点集$E$为\uwave{无界集}。
+\end{Definition}
+根据\Refx{定义}{点集的连通性}和\Refx{定义}{点集的有界性}
+\begin{itemize}
+    \item 集合$\set{(x,y)}{x^2+y^2\leq 4}$是有界闭区域。
+    \item 集合$\set{(x,y)}{x^2+y^2>4}$是无界开区域。
+\end{itemize}
+
+\subsection{高维空间}
+记$\R$为实数全体，而$n$元有序实数组$(x_1,x_2,\cdots,x_n)$的全体所组成的集合记作$\R^n$，即
+\begin{equation*}
+    \R^n=\R\times\R\times\R\times\cdots\times\R=\set{(x_1,x_2,\cdots,x_n)}{x_i\in\R,i=1,2,\cdots,n}
+\end{equation*}
+在$\R^n$中的元素通常用单个字母$\vb*{x}$来表示，即$\vb*{x}=(x_1,x_2,\cdots,x_n)$
+\begin{enumerate}
+    \item $\vb*{x}$可以称为~\uwave{$n$维向量}，其中的$x_i$表示第$i$个坐标。
+    \item $\vb*{x}$可以称为~\uwave{$n$维空间中的点}，其中的$x_i$表示第$i$个分量。
+\end{enumerate}
+当所有的$x_i$均为零时，称该元素为$\R^n$中的\uwave{零元素}，记为$\vb*{x}=\vb*{0}$。
+
+在$\R^n$中的零元素$\vb*{0}$，可以称为$n$维空间中的坐标原点，也可以称为$n$维零向量。
+
+在$\R^n$中定义以下线性运算，对于$\vb*{x}=(x_1,x_2,\cdots,x_n),\vb*{y}=(y_1,y_2,\cdots,y_n)$和$\lambda\in\R$
+\begin{enumerate}
+    \item 向量的加法运算：$\vb*{x}+\vb*{y}=(x_1+y_1,x_2+y_2,\cdots,x_n+y_n)$
+    \item 向量的数乘运算：$\lambda\vb*{x}=(\lambda x_1,\lambda x_2,\cdots,\lambda x_n)$
+\end{enumerate}
+我们将定义了线性运算的集合$\R^n$称为~\uwave{$n$维空间}。
+
+在$\R^n$中点$\vb*{x}=(x_1,x_2,\cdots,x_n),\vb*{y}=(y_1,y_2,\cdots,y_n)$间的距离，记作$\rho(x,y)$，规定
+\begin{equation*}
+    \rho(x,y)=\sqrt{(x_1-y_1)^2+(x_2-y_2)^2+\cdots+(x_n-y_n)^2}
+\end{equation*}
+在$\R^n$中点$\vb*{x}=(x_1,x_2,\cdots,x_n)$与零元$\vb*{0}$之间的距离$\rho(x,0)$记作$\norm{x}$，即
+\begin{equation*}
+    \rho(x,0)=\norm{x}=\sqrt{x_1^2+x_2^2+\cdots+x_n^2}
+\end{equation*}
+特别的，在$\R^1,\R^2,\R^3$中我们将$\norm{x}$记作$\abs{x}$。
+
+\subsection{多元函数}
+\begin{Definition}[二元函数]
+    设$D$是$\R^2$的一个非空子集，称以下映射为定义在$D$上的\uwave{二元函数}$$f:D\rightarrow\R$$
+    
+    通常记作
+    \begin{equation*}
+        z=f(x,y),\quad (x,y)\in D
+    \end{equation*}
+    或记为
+    \begin{equation*}
+        z=f(P),\quad P\in D
+    \end{equation*}
+    其中点集$D$称为函数的\uwave{定义域}，$x$和$y$称为\uwave{自变量}，$z$称为\uwave{因变量}。
+
+    其中将二元有序实数组$(x,y)$相对应的因变量$z$的值，称为$f$在点$(x,y)$处的\uwave{函数值}，并记作$f(x,y)$，函数值$f(x,y)$的全体所构成的集合称为函数$f$的\uwave{值域}，记作$f(D)$，即
+    \begin{equation*}
+        f(D)=\set{z}{z=f(x,y),(x,y)\in D}
+    \end{equation*}
+\end{Definition}
+\Refx{定义}{二元函数}中应注意，类似于一元函数，记号$f$和$f(x,y)$的的意义是有区别的，前者代表映射关系，后者代表$(x,y)$处的函数值，但我们仍常常用$z=f(x,y)$或$f(x,y)$来表示二元函数$f$。另外二元函数的记号$f$也是可以任意选取的（例如$g,h,\varphi$等）。
+
+\Refx{定义}{二元函数}中，如果二元函数定义域$D$没有被显式的给出，我们约定，使用使得算式有意义的$(x,y)$构成的点集，作为该\uwave{二元函数的自然定义域}。
+
+\Refx{定义}{二元函数}中继承了一元函数陪域为$\R$的特点，其不同之处在于，函数的定义域由$\R$的非空子集变为$\R^2$的非空子集，即函数的多元性体现在定义域的空间维度的提高，但映射到实数集的特点是始终不会改变的，换言之，函数对应的总是一个实数。
+
+类似的，如果将\Refx{定义}{二元函数}中的“$\R^2$的非空子集”替换为“$\R^n$的非空子集”，那么对于$\R^n$中的非空子集$D$，就可以将映射$f:D\rightarrow \R$定义为~\uwave{$n$元函数}，记作
+\begin{equation*}
+    u=f(x_1,x_2,\cdots,x_n),\quad (x_1,x_2,\cdots,x_n)\in D
+\end{equation*}
+也可以用$n$维向量或$n$维空间中的点简记
+\begin{equation*}
+    u=f(\vb*{x}),~~\vb*{x}=(x_1,x_2,\cdots,x_n)\in D\qquad u=f(P),~~P(x_1,x_2,\cdots,x_n)\in D
+\end{equation*}
+当$n=1$时，$n$元函数就是一元函数，当$n\geq 2$时，$n$元函数统称为\uwave{多元函数}，特别的，对于二元函数和三元函数的情况，我们有一些特定的习惯，例如将自变量记为$(x,y)$和$(x,y,z)$以符合$\R^2$和$\R^3$中的坐标表示习惯，对应的函数则分别记为$z=f(x,y)$和$u=f(x,y,z)$。
+
+多元函数的自变量通常不能随意交换顺序，即通常来说$f(x,y,z)\neq f(z,x,y)\neq f(y,z,x)$以及$f(x,y)\neq f(y,x)$，但如果某个多元函数能使得其相等，那么我们称其具有\uwave{轮换对称性}。
+
+设定义域为$D$的二元函数$z=f(x,y)$，对于任意取定的点$(x,y)\in D$，可以与其对应的函数值$z=f(x,y)$组成一个$\R^3$中的点$M(x,y,z)$，当$(x,y)$取遍$D$时$M$就组成了一个空间点集
+\begin{equation*}
+    \set{(x,y,z)}{z=f(x,y), (x,y)\in D}
+\end{equation*}
+这个空间点集称为\uwave{二元函数的图形}，通常我们也说二元函数的图形是一张曲面。
+
+\subsection{多元函数的极限}
+\begin{Definition}[二元函数的极限]
+    设二元函数$f(x,y)$的定义域为$D$，且$P_0(x_0,y_0)$是$D$的聚点，如果存在常数$A$，对于$\forall\varepsilon>0$，总有$\exists\delta>0$，使得对于$\forall P(x,y)\in D\cap\Ur(P_0,\delta)$时，都有
+    \begin{equation*}
+        |f(x,y)-A|<\varepsilon
+    \end{equation*}
+    那么就称常数$A$是函数$f(x,y)$当$(x,y)\rightarrow (x_0,y_0)$时的\uwave{二重极限}，记作
+    \begin{equation*}
+        \Lim{(x,y)}{(x_0,y_0)}{f(x,y)}=A\qquad \Lim{P}{P_0}{f(P)}=A
+    \end{equation*}
+    类似的也可以记作“$f(x,y)\rightarrow A,((x,y)\rightarrow (x_0,y_0))$”或“$f(P)\rightarrow A, (P\rightarrow P_0)$”。
+\end{Definition}
+
+\Refx{定义}{二元函数的极限}对于$\Ur(P_0,\delta)$被解读为圆去心邻域或方去心邻域都是等价的。
+
+\Refx{定义}{二元函数的极限}和\Refx{定义}{函数极限}在定义上有所不同，一元函数的极限要求在去心邻域内有定义，二元函数的极限只要求是聚点，即在任意小的去心邻域内都总有属于定义域内的点即可，这样的差异是由以下原因导致的
+\begin{enumerate}
+    \item 对于一元函数的极限，通常的在区间内的点都可以满足在去心邻域内有定义的要求，只有在区间边界上的点才无法满足，但对于区间而言，这样的边界点有且仅有两类
+    \begin{itemize}
+        \item 对于区间左端点，其仅在右去心邻域内有定义，为此特别定义“右极限”的概念。
+        \item 对于区间右端点，其仅在左去心邻域内有定义，为此特别定义“左极限”的概念。
+    \end{itemize}
+    因此一元函数的极限是十分严格的，如果去心邻域有定义的要求不能满足，那么极限就是不存在的，我们只能退而研究单侧极限，换言之，单侧极限存在不代表极限存在。
+
+    \item 对于二元函数的极限，由于去心邻域的概念由一维推广至二维，尽管这对于内点并没有影响（内点总能使得有定义的去心邻域存在），但是对于界点，由于二维上的边界不再只有“左”和“右”两类，而是随着边界的形状和界点的位置具有无限种可能性。
+    
+    因此二元函数中我们不再能为内点定义一个“去心邻域有定义的严格极限”，再根据界点的类型逐一定义诸如“去心邻域的一部分有定义的极限”（这会有无限种）。
+    
+    为此，我们选择泛化极限概念，即将极限的标准降低至“去心邻域内一部分有定义”，同时，为了确保极限的趋近过程是可以实现完成无限逼近的，我们还要求“去心邻域无论多小都始终具有有定义的点”，对于这一要求的抽象概括即为\Refx{定义}{聚点}，这事实上也是我们定义聚点的主要目的——描述什么样的点是可以求极限的。
+
+    这样，对于二元函数，无论是内点还是界点，都可以求相同的极限，只不过极限趋近过程种所涉及的范围根据其情况自适应的变化，即“去心邻域里有多少点，极限就研究多少点，多则多研究，少则少研究”。若以二元函数极限的观点考察一元函数，那么
+    \begin{itemize}
+        \item 如果在去心邻域内有定义，那么就以该点的“极限”作为其极限。
+        \item 如果只在左去心邻域内有定义，那么就以该点的“右极限”作为其极限。
+        \item 如果只在右去心邻域内有定义，那么就以该点的“左极限”作为其极限。
+    \end{itemize}
+\end{enumerate}
+\Refx{定义}{二元函数的极限}对极限概念的泛化，成功的统一了对内点和界点的极限研究，在区域的范畴下是良好推广的，但是概念的延拓也导致了意料之外的情况被引入，例如
+\begin{equation}
+    \label{式:反例L二元函数}
+    L(x,y)=x,\quad x\in Q,x\geq 0,y=0
+\end{equation}
+其定义域是十分畸形的（仅包含正有理数，从某种意义上看其定义域是一系列离散点），但是从定义上考量，因为任意小的范围上都有无限多的有理数，我们不仅会发现$(0,0)$是的聚点，而且还很容易证明$(0,0)$甚至具有极限$0$。但是对应的一元函数
+\begin{equation}
+    \label{式:反例L一元函数}
+    L(x)=x,\quad x\in Q,x\geq 0
+\end{equation}
+则显然没有极限，因为无法找到任何一个去心邻域使得其中所有点的都有定义\footnote{包含两方面因素，首先其仅对右侧的正数有定义，其次还只对有理数有定义，此处强调后者的影响。}。
+
+因此我们要关注到二元和一元函数在极限定义上的差异\footnote{我们可以将二元函数的极限推广到一般的$n$元函数中，此时这种差异就会导致$n=1$时与原始定义不相同，但这种不和谐性是无关紧要的，如果我们真正具有研究诸如$L(x)$这样的函数的需求，届时我们可以将一元函数的极限的定义一并予以延拓。}，前者的不仅使得区域上的内点和界点都具有了极限，也同时使得某些畸形的“界点”不可思议般的具有了极限。
+
+\Refx{定义}{二元函数的极限}中，可以研究“以某种特定方式趋近”的极限，但是就像一元函数的极限中，单侧极限存在并不一定代表极限存在一样，如果通过某种特定方式趋近时存在二重极限，并不一定能说明二重极限就是存在的，只有证明全部趋近方式下的二重极限都存在且相等，那么二重极限才是存在的，相反，如果可以证明
+\begin{enumerate}
+    \item 某种趋近方式下的二重极限不存在。
+    \item 两种趋近方式下的二重极限存在，但极限不相等。
+\end{enumerate}
+那么可以证明二重极限不存在，考量以下函数在$(0,0)$处的极限情况
+\begin{equation*}
+    f(x,y)=\frac{x^2y}{x^4+y^2}
+\end{equation*}
+当点沿$y=2x$趋近于$(0,0)$时，有
+\begin{equation*}
+    \lim_{x\rightarrow 0,~y=2x}f(x,y)=\Lim{x}{0}{\frac{2x^3}{x^4+4x^2}}=0
+\end{equation*}
+当点沿$y=3x$趋近于$(0,0)$时，有
+\begin{equation*}
+    \lim_{x\rightarrow 0,~y=3x}f(x,y)=\Lim{x}{0}{\frac{3x^3}{x^4+9x^2}}=0
+\end{equation*}
+尽管两者极限存在且相等，但在二重极限中可能的趋近方式是无限的，因而两种特定路径下的极限存在且相等并不能说明任何问题，事实上如果沿抛物线$y=kx^2$趋近$(0,0)$，会有
+\begin{equation*}
+    \lim_{x\rightarrow 0,~y=kx^2}f(x,y)=\Lim{x}{0}{\frac{kx^4}{x^4+k^2x^4}}=\frac{k}{1+k^2}
+\end{equation*}
+关注到对于不同的$k$求出了不同的极限，因此$f(x,y)$在$(0,0)$处事实上没有极限。
+
+应当注意，尽管我们会说“沿着$y=kx^2$的轨迹趋近”，但是其确切的含义是将二重极限定义中的$\forall P(x,y)\in D\cap\Ur(P_0,\delta)$替换为$\forall P(x,y)\in D\cap\Ur(P_0,\delta)\cap\set{(x,y)}{y=kx^2}$，即将极限考虑的点的范围予以进一步限定，始终需要牢记，二重极限的意义是“在越来越小的去心邻域中的点与极限值的差距越来越小”，而不是“沿着各种可能的轨迹靠近极限点”。
+
+因此，对于$L(x,y)$，我们不能因为无法找到一条通向$(0,0)$的连续轨迹，就称该其在$(0,0)$没有极限，二重极限从来和轨迹毫无关系，二重极限的对象是越来越小的去心邻域，当然我们可以对沿着某些特定轨迹的趋近方式进行研究，但这本质只是在去心邻域上加上限定而已。
+
+最后，我们指出，\textbf{二重极限也满足所有极限的四则运算法则}。
+
+\subsection{多元函数的连续性}
+通过\Refx{定义}{二元函数的极限}，我们可以通过“极限与函数值相等”推广连续性。
+
+\begin{Definition}[二元函数的连续性]
+    设二元函数$f(x,y)$定义域为$D$，且$P_0(x_0,y_0)$是$D$的聚点
+    
+    如果$P_0\in D$，且有下式成立
+    \begin{equation*}
+        \Lim{(x,y)}{(x_0,y_0)}{f(x,y)}=f(x_0,y_0)
+    \end{equation*}
+    那么我们称$P_0$为$f(x,y)$的\uwave{连续点}，或$f(x,y)$在$P_0$~\uwave{连续}。
+
+    否则我们称$P_0$为$f(x,y)$的\uwave{间断点}，或$f(x,y)$在$P_0$~\uwave{间断}。
+
+    如果函数$f(x,y)$在$D$的每一点都连续，那么称$f(x,y)$为$D$内的\uwave{连续函数}。
+\end{Definition}
+\Refx{定义}{二元函数的连续性}继承了一元函数连续性的含义——极限与函数值相同。
+
+\Refx{定义}{二元函数的连续性}由\Refx{定义}{二元函数的极限}给出，因此也会有相同的问题，例如尽管由式\ref{式:反例L二元函数}给出的$L(x,y)=x,x\in Q,x\geq 0,y=0$的定义域是一系列离散点，但其在$(0,0)$处却是连续的，因为$L(0,0)=0$，同时$\Lim{(x,y)}{(0,0)}{L(x,y)}=0$。
+
+二元函数的间断情况要比一元函数复杂很多，不仅有间断点，还有间断曲线，例如
+\begin{Figure}{二元函数的间断}
+    \subfigure[间断曲线的情况（裂缝）]
+    {
+        \label{图:间断曲线的情况}
+        \includegraphics{build/Chapter07A_Figure01.pdf}
+    }
+    \subfigure[间断点的情况（点洞）]
+    {
+        \label{图:间断点的情况}
+        \includegraphics{build/Chapter07A_Figure02.pdf}
+    }
+\end{Figure}
+一元基本初等函数作为二元函数时（例如$z=\sin $或$z=e^y$），其在定义域内也是连续的。
+
+根据二重极限的运算法则可以证明，连续函数经过有限次四则运算和复合运算，所得函数仍然是连续的，因此，如果我们将不同自变量的一元基本初等函数经过有限次四则运算和复合运算得到的函数称为\uwave{多元初等函数}，那么可以得到以下的重要结论
+\begin{center}
+    一切多元初等函数在其定义域内都是连续的。
+\end{center}
+当然这并不是说明多元初等函数在$\R^2$上是连续的，正如\Refx{图}{二元函数的间断}中所示，尽管$\dfrac{xy}{x+y}$和$\dfrac{xy}{x^2+y^2}$均为多元初等函数，但是其仍然分别在$x+y=0$和$x,y=0$处间断，因此多元初等函数允许出现间断，但这种间断只被允许出现在定义域之外。
+
+最后，我们不加证明的给出的以下结论
+\begin{Theorem}[多元函数的最值定理]
+    若多元函数$f(x,y)$在有界闭区域$D$上连续
+    
+    那么该函数在$D$上必定有界，且能取得最大值和最小值，即$\forall P\in D$，$\exists M>0$，使得$$|f(P)|\leq M$$
+    
+    那么该函数在$D$上必定能取得最小值和最大值，即$\exists P_1,P_2\in D$，使得
+    \begin{equation*}
+        f(P_1)=\min_{P\in D}f(P)\qquad f(P_2)=\max_{P\in D}f(P)
+    \end{equation*}
+\end{Theorem}
+
+\begin{Theorem}[多元函数的介值定理]
+    若多元函数$f(x,y)$在有界闭区域$D$上连续
+
+    那么对于$\forall c\in[P_1,P_2]$，总是$\exists P\in D$，使得
+    \begin{equation*}
+        f(P)=c
+    \end{equation*}
+\end{Theorem}
+以上两个定理可以视作\Refx{定理}{闭区间上的连续函数的最值性}和\Refx{定理}{介值定理}在多元函数中的推广，同时关注到条件是有界闭区域，这主要是为了排除无界闭区域$\R^2$。
+
+\section{偏导数}
+研究一元函数时，我们从研究函数的变化率引入了导数的概念，在实际问题中，我们常常需要了解多种因素影响的变量只随一种因素变化时的变化率问题，在数学中，即为研究多元函数在自变量固定不变时，函数随一个自变量变化的变化率问题，这就引出了偏导数。
+
+\begin{Definition}[偏导数]
+    设函数$z=f(x,y)$在点$(x_0,y_0)$的某一邻域内有定义\footnote{这等价于$(x_0,y_0)$是函数$f(x,y)$的定义域$D$的内点。}。
+    
+    当$y=y_0$不变，而$x$在$x_0$取得增量$\delt{x}$，函数相应也有\uwave{偏增量}$\delt_x{z}$
+    \begin{equation*}
+        \delt_x{z}=f(x_0+\delt{x},y_0)-f(x_0,y_0)
+    \end{equation*}
+    当$x=x_0$不变，而$y$在$y_0$取得增量$\delt{y}$，函数相应也有\uwave{偏增量}$\delt_y{z}$
+    \begin{equation*}
+        \delt_y{z}=f(y_0+\delt{x},y_0)-f(x_0,y_0)
+    \end{equation*}
+    对于增量$\delt_x{z}$和$\delt_y{z}$，如果下式的两个极限分别存在
+    \begin{equation*}
+        \Lim{\delt{x}}{0}{\frac{\delt_x{z}}{\delt{x}}}\qquad\Lim{\delt{y}}{0}{\frac{\delt_y{z}}{\delt{y}}}
+    \end{equation*}
+    那么称极限值分别为$z=f(x,y)$在$(x_0,y_0)$处对$x$和对$y$的\uwave{偏导数}，分别记作
+    \begin{equation*}
+        \pdv{z}{x}\mid_{(x_0,y_0)},~f_x(x_0,y_0)\qquad \pdv{z}{y}\mid_{(x_0,y_0)},~f_y(x_0,y_0)
+    \end{equation*}
+    进而如果函数$z=f(x,y)$在区域$D$内每一点$(x,y)$处对$x$或对$y$的偏导数都存在，那么这些偏导数也构成了二元函数，称为\uwave{偏导函数}，在不引起误解的情况仍可称为偏导数，记作\footnote{偏导数还可以记作$f_x(x,y)=f_1'(x,y)$和$f_y(x,y)=f_2'(x,y)$，其中的$1,2$下标代表自变量的编号顺序，这种形式在自变量较为复杂时较为方便，偏导数的记号是否加撇均是可以接受的，但通常，用字母下标表示时不加撇，用数字下标表示时加撇。}
+    \begin{equation*}
+        f_x(x,y)=\pdv{z}{x}=\Lim{\delt{x}}{0}{\frac{f(x+\delt{x},y)-f(x,y)}{\delt{x}}}
+    \end{equation*}
+    \begin{equation*}
+        f_y(x,y)=\pdv{z}{y}=\Lim{\delt{y}}{0}{\frac{f(x,y+\delt{y})-f(x,y)}{\delt{y}}}
+    \end{equation*}
+\end{Definition}
+% \Refx{定义}{偏导数}记号中的$f_x(x,y)$和$f_y(x,y)$的下标$x,y$已经包含了求导的含义了，不需要像一元函数通过加撇表示求导，即使用$f_x'(x,y)$或$f_y'(x,y)$的记号是错误的。
+
+\Refx{定义}{偏导数}的运算并不需要新的方法，因为在偏导数种，只有一个自变量在变动，另一个自变量是固定的，因此仍然可以适用一元函数的求导方法，具体而言
+\begin{enumerate}
+    \item 当求对$x$的偏导数$\Fpif{z}{x}$，只要将$y$暂时看作常量，而对$x$求导数即可。
+    \item 当求对$y$的偏导数$\Fpif{z}{y}$，只要将$x$暂时看作常量，而对$y$求导数即可。
+\end{enumerate}
+
+% \Refx{定义}{偏导数}给出了偏导数的极限定义，但没有给出偏导数的计算方法，如果我们建立一元函数$\varphi_1(x)=f(x,y_0)$和$\varphi_2(y)=f(x_0,y)$，那么容易关注到
+% \begin{equation*}
+%     \Fpif{f(x,y)}{x}\mid_{(x_0,y_0)}
+%     =\Lim{\delt{x}}{0}
+%     {\frac{f(x_0+\delt{x},y_0)-f(x_0,y_0)}{\delt{x}}}
+%     =\Lim{\delt{x}}{0}
+%     {\frac{\varphi_1(x_0+\delt{x})-\varphi_1(x_0)}{\delt{x}}}
+%     =\Fdif{\varphi_1(x)}{x}\mid_{x=x_0}
+% \end{equation*}
+% \begin{equation*}
+%     \Fpif{f(x,y)}{y}\mid_{(x_0,y_0)}
+%     =\Lim{\delt{y}}{0}
+%     {\frac{f(x_0,y_0+\delt{y})-f(x_0,y_0)}{\delt{y}}}
+%     =\Lim{\delt{y}}{0}
+%     {\frac{\varphi_2(y_0+\delt{y})-\varphi_2(y_0)}{\delt{y}}}
+%     =\Fdif{\varphi_2(y)}{y}\mid_{y=y_0}
+% \end{equation*}
+% 即二元函数对某个变量的偏导函数，实际上等同于\textbf{将其余变量为常数}时的一元函数的导数，换言之，偏导数的本质是沿着某个自变量的变化方向下的导数，偏导数也是一种导数。
+% \begin{enumerate}
+%     \item 当对$x$求偏导时，将$y$视作常数，以关于$x$的函数对$x$求导。
+%     \item 当对$y$求偏导时，将$x$视为常数，以关于$y$的函数对$y$求导。
+% \end{enumerate}
+
+\Refx{定义}{偏导数}刻画了空间曲面沿求导方向的切线斜率，这即是偏导数的几何意义。
+
+\Refx{定义}{偏导数}要求比\Refx{定义}{二元函数的极限}和\Refx{定义}{二元函数的连续性}更高，后两者仅要求聚点，前者则要求内点（在邻域内有定义即内点），这就使得在式\ref{式:反例L二元函数}中的$L(x,y)=x,x\in Q,x\geq 0,y=0$虽然在$(0,0)$处有极限且连续，但是不存在导数。
+
+而且由于界点均（不仅限于$L(x,y)$中畸形的界点）被排除在偏导数的定义之外，即便对于闭区域边界上的界点，例如$\set{(x,y)}{x^2+y^2\leq 1}$边界上的$(1,0)$点，也都无法定义偏导数。
+
+\begin{Example}[热力学公式与偏微分]
+    根据气体方程$PV=RT$验证热力学公式
+    \begin{equation}
+        \label{式:热力学偏微分方程}
+        \Fpif{P}{V}\cdot\Fpif{V}{T}\cdot\Fpif{T}{P}=-1
+    \end{equation}
+\end{Example}
+\begin{Solution}
+    依次将气体方程进行变换
+
+    变换为$P=\dfrac{RT}{V}$，求其对$V$的偏导数（此时$T$视为常数）
+    \begin{equation*}
+        \Fpif{P}{V}=\Fpif{V}\qty(\frac{RT}{V})=-\frac{RT}{V^2}
+    \end{equation*}
+    变换为$V=\dfrac{RT}{P}$，求其对$T$的偏导数（此时$P$视为常数）
+    \begin{equation*}
+        \Fpif{V}{T}=\Fpif{V}\qty(\frac{RT}{P})=\frac{R}{P}
+    \end{equation*}
+    变换为$T=\dfrac{PV}{R}$，求其对$P$的偏导数（此时$V$视为常数）
+    \begin{equation*}
+        \Fpif{T}{P}=\Fpif{P}\qty(\frac{PV}{R})=\frac{V}{R}
+    \end{equation*}
+    将上三式相乘即得式\ref{式:热力学偏微分方程}。
+\end{Solution}
+我们知道，对于一元函数而言，导数$\Fdif$最初是一个完整的记号，但是后来可以被证明是微分$\dy$和$\dx$的商，然而，对于二元函数而言，偏导数的记号$\Fpif{P}{V},\Fpif{V}{T},\Fpif{T}{P}$则是不可拆分的，试想，如果我们将\vphantom{$\dfrac{1}{1}$}这些偏导数其视作$\pdif{P},\pdif{V},\pdif{T}$的商，那么式\ref{式:热力学偏微分方程}中的左式可以两两消去，最后得到矛盾的结果$1=-1$，这是十分荒谬的，这就说明偏导数的记号是一个整体符号。
+
+\subsection{偏导与连续的关系}
+在一元函数中，根据\Refx{定理}{可导性和连续性的关系}可知，函数可导是比函数连续更强的条件，即有“可导必连续”，但是在多元函数中，却是“可偏导未必连续”，给出以下反例。
+
+沿用\Refx{图}{间断点的情况}中的函数，我们知道其在$(0,0)$处是间断的，现补充定义
+\begin{Equation}[可偏导不连续的例子]
+    f(x,y)=
+    \begin{cases}
+        \dfrac{xy}{x^2+y^2}, &x\neq 0,y\neq 0\\
+        0, &x=0,y=0   
+    \end{cases}
+\end{Equation}
+由于定义补充，这就使得$f(x,0)=0$和$f(0,y)=0$可以对$x,y\in\R$成立，因此
+\begin{equation*}
+    f_x(0,0)=0\qquad f_y(0,0)=0
+\end{equation*}
+因此该函数在$(0,0)$处可求偏导，但是其在$(0,0)$处是否连续？答案是否定的。
+
+我们知道，如果一个二元函数在某点是连续的，那么以任意方式趋近于该点，其极限均应于该点的函数值相同，但是如果以$y=x$的方式趋近\footnote{参见\Refx{图}{间断点的情况}中的辅助白线。}，则这一过程中函数值恒为$f(x,y)=0.5$，从而$f(x,y)$在$(0,0)$处的极限也为$0.5$，这就与$f(0,0)=0$不相同，因此$(0,0)$是间断的。
+
+偏导无法推出连续的本质原因是，偏导存在只能说明在$x,y$两个方向上曲面的截曲线的可导性和连续性，其定义并不涉及曲面在其他方向上的截曲线，但二元函数的连续又要求所有方向的截曲线（即任意方式趋近该点）都连续，因此偏导存在不能推出连续。
+
+偏导数继承了一元函数中的导数的定义形式，但并没有继承其全部的性质。
+
+当然，连续无法推出可求偏导则是必然的，因为连续说明了在包含$x,y$方向上的所有截曲线都是连续的，但我们知道，在$x,y$方向上的截曲线连续，在$x,y$方向上的截曲线可导则不一定是正确的（即连续未必可导），因此偏导数也不一定存在。
+
+一元函数中我们通过$y=\sqrt{x^2}$说明连续未必可导，二元函数中可类似的用
+\begin{equation*}
+    z=\sqrt{x^2+y^2}
+\end{equation*}
+即上半圆锥面，这是一个二元初等函数，因此其在定义域内应是处处连续的，但很容易关注到其在$x,y$方向上的截曲线均为绝对值函数$z=|x|,z=|y|$，绝对值函数在自变量为零处存在不可导的尖点，故该函数在$(0,0)$处的对$x,y$偏导均不存在，即“连续未必可偏导”。
+
+以上可以说明，在二元函数中，函数在某一点可求偏导与函数在该点连续并无直接联系。
+
+\subsection{高阶偏导数}
+\begin{Definition}[高阶偏导数]
+    设函数$z=f(x,y)$在区域$D$内具有偏导数
+    \begin{equation*}
+        \Fpif{z}{x}=f_x(x,y)\qquad \Fpif{z}{y}=f_y(x,y)
+    \end{equation*}
+    那么在$D$内$f_x(x,y)$和$f_y(x,y)$都是关于$x,y$的二元函数，如果这两个函数的偏导数存在，那么称其为函数$z=f(x,y)$的\uwave{二阶偏导数}，按照变量求导次序的不同有以下四个二阶偏导数
+    \begin{align*}
+        &\Fpif{x}\qty(\Fpif{z}{x})=\Fpif{z}{x}^2=f_{xx}(x,y)\\[2mm]
+        &\Fpif{y}\qty(\Fpif{z}{x})=\frac{\pdif^2{z}}{\pdif{x}\pdif{y}}=f_{xy}(x,y)\\[2mm]
+        &\Fpif{x}\qty(\Fpif{z}{y})=\frac{\pdif^2{z}}{\pdif{y}\pdif{x}}=f_{yx}(x,y)\\[2mm]
+        &\Fpif{y}\qty(\Fpif{z}{y})=\Fpif{z}{y}^2=f_{yy}(x,y)
+    \end{align*}
+    其中第二和第三个偏导数统称为\uwave{混合偏导数}。
+    
+    类似的可以定义$n$阶的偏导数，将二阶及二阶以上的偏导数称为\uwave{高阶偏导数}。
+\end{Definition}
+\Refx{定义}{高阶偏导数}中的混合偏导数的记号，遵循依照求导顺序从左到右书写的规律。
+\begin{Example}[混合偏导数的示例]
+    求解$z=\sin^2(x+2y)$的二阶混合偏导数。
+\end{Example}
+\begin{Solution}
+    首先求得一阶的偏导数
+    \begin{align*}
+        &\Fpif{z}{x}=2\sin(x+2y)\cos(x+2y)=\sin(2x+4y)\\[2mm]
+        &\Fpif{z}{y}=4\sin(x+2y)\cos(x+2y)=2\sin(2x+4y)
+    \end{align*}
+    对于$x,y$顺序的二阶混合偏导数（最终$4y$求导取得系数$4$）
+    \begin{equation*}
+        \frac{\pdif^2{z}}{\pdif{x}\pdif{y}}=\Fpif{y}\qty(\Fpif{z}{x})=\Fpif{y}\qty(\sin(2x+4y))=4\cos(2x+4y)
+    \end{equation*}
+    对于$y,x$顺序的二阶混合偏导数（最终$2x$求导取得系数$2$）
+    \begin{equation*}
+        \frac{\pdif^2{z}}{\pdif{y}\pdif{x}}=\Fpif{x}\qty(\Fpif{z}{y})=\Fpif{x}\qty(2\sin(2x+4y))=4\cos(2x+4y)
+    \end{equation*}
+\end{Solution}
+\Refx{例}{混合偏导数的示例}中，关注到两个二阶混合偏导数是相同的，这并不是一个巧合。
+\begin{Theorem}[克莱罗定理]
+    如果二元函数$z=f(x,y)$的两个混合偏导数$f_{xy}(x,y)$和$f_{yx}(x,y)$在区域$D$内连续，那么在该区域内，这两个混合偏导数必相等，即
+    \begin{equation*}
+        f_{xy}(x,y)=f_{yx}(x,y)\qquad\frac{\pdif^2{z}}{\pdif{x}\pdif{y}}=\frac{\pdif^2{z}}{\pdif{y}\pdif{x}}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
+\Refx{定理}{克莱罗定理}指出，如果二元函数的二阶混合偏导数连续，那么其求导结果与求导的次序无关，该定理对于多元函数的高阶混合偏导也均是成立的。
+
+
+\subsection{拉普拉斯方程}
+\begin{Definition}[拉普拉斯方程]
+    设二元函数$z=f(x,y)$和三元函数$u=f(x,y,z)$。
+    
+    定义二维和三维的\uwave{拉普拉斯方程}
+    \begin{equation}
+        \Fpif{z}{x}^2+\Fpif{z}{y}^2=0\qquad\Fpif{u}{x}^2+\Fpif{u}{y}^2+\Fpif{u}{z}^2=0        
+    \end{equation}
+\end{Definition}
+\Refx{定义}{拉普拉斯方程}在物理中有很多重要应用，因为很多物理系统均符合该变化规律。
+
+\Refx{定义}{拉普拉斯方程}中，我们可以分别提取出$\qty(\Fpif{x}^2+\Fpif{y}^2)z$和$\qty(\Fpif{x}^2+\Fpif{y}^2+\Fpif{z}^2)u$，其中括号内的部分可以视作是对函数$z=f(x,y),u=f(x,y,z)$的一种微分运算符号，我们将这样一类的运算符号称为\uwave{微分算子}，同时关注到，此处的微分算子的形式会随着其所运算的函数的自变量数目而有规律的变化，正式的，我们给出以下定义。
+
+\begin{Definition}[拉普拉斯算子]
+    设二元函数$z=f(x,y)$和三元函数$u=f(x,y,z)$。
+    
+    定义二维和三维的\uwave{拉普拉斯算子}
+    \begin{equation}
+        \nabla^2z=\Fpif{z}{x}^2+\Fpif{z}{y}^2\qquad\nabla^2u=\Fpif{u}{x}^2+\Fpif{u}{y}^2+\Fpif{u}{z}^2
+    \end{equation}
+\end{Definition}
+\Refx{定义}{拉普拉斯算子}可以简洁的表达拉普拉斯方程，即$\nabla^2z=0,\nabla^2u=0$。
+
+下面将分别给出二维和三维的拉普拉斯方程的解。
+\begin{Example}[二维拉普拉斯方程的解]
+    证明函数$z=\dfrac{1}{2}\ln(x^2+y^2)$
+    \begin{equation*}
+        \nabla^2z=0
+    \end{equation*}
+    是上式所示的二维拉普拉斯方程的解。
+\end{Example}
+\begin{Proof}
+    首先分别求一阶偏导数
+    \begin{equation*}
+        \Fpif{z}{x}=\frac{1}{2}\frac{2x}{x^2+y^2}=\frac{x}{x^2+y^2}\qquad
+        \Fpif{z}{y}=\frac{1}{2}\frac{2y}{x^2+y^2}=\frac{y}{x^2+y^2}
+    \end{equation*}
+    运用导数的除法法则，求对$x$的二阶偏导数
+    \begin{equation*}
+        \Fpif{z}{x}^2=\Fpif{x}\qty(\Fpif{z}{x})=\frac{x^2+y^2-x\cdot(2x)}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}
+    \end{equation*}
+    运用导数的除法法则，求对$y$的二阶偏导数
+    \begin{equation*}
+        \Fpif{z}{y}^2=\Fpif{y}\qty(\Fpif{z}{y})=\frac{x^2+y^2-y\cdot(2y)}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}
+    \end{equation*}
+    将上两式的结果相加得到
+    \begin{equation*}
+        \Fpif{z}{x}^2+\Fpif{z}{y}^2=\frac{y^2-x^2}{(x^2+y^2)^2}+\frac{x^2-y^2}{(x^2+y^2)^2}=0
+    \end{equation*}
+    即$\nabla^2z=0$，例题得证。
+\end{Proof}
+\begin{Example}[三维拉普拉斯方程的解]
+    证明函数$u=\dfrac{1}{\sqrt{x^2+y^2+z^2}}$
+    \begin{equation*}
+        \nabla^2u=0
+    \end{equation*}
+    是上式所示的三维拉普拉斯方程的解。
+\end{Example}
+\begin{Proof}
+    令$r=\sqrt{x^2+y^2+z^2}$，则
+    \begin{equation*}
+        \Fdif{u}{r}=-\frac{1}{r^2}\qquad\Fpif{r}{x}=\frac{1}{2}\frac{2x}{\sqrt{x^2+y^2+z^2}}=\frac{x}{r}
+    \end{equation*}
+    求对$x$的一阶偏导数
+    \begin{equation*}
+        \Fpif{u}{x}=\Fdif{u}{r}\cdot\Fpif{r}{x}=-\frac{1}{r^2}\cdot\frac{x}{r}=-\frac{x}{r^3}
+    \end{equation*}
+    求对$x$的二阶偏导数
+    \begin{equation*}
+        \Fpif{u}{x}^2=\Fpif{x}\qty(-\frac{x}{r^3})=-\frac{r^3-x\cdot 3r^2\cdot\Fpif{r}{x}}{r^6}=-\frac{1}{r^3}+\frac{3x}{r^4}\cdot\Fpif{r}{x}
+    \end{equation*}
+    上式第二个等号是将$\dfrac{x}{r^3}$视作$\dfrac{u(x)}{v(x)}$的形式，运用导数的除法法则得出，进而代入$\Fpif{r}{x}$得
+    \begin{equation*}
+        \Fpif{u}{x}^2=-\frac{1}{r^3}+\frac{3x^2}{r^5}
+    \end{equation*}
+    根据函数$u$对于$x,y,z$的轮换对称性
+    \begin{equation*}
+        \Fpif{u}{y}^2=-\frac{1}{r^3}+\frac{3y^2}{r^5}
+    \end{equation*}
+    \begin{equation*}
+        \Fpif{u}{z}^2=-\frac{1}{r^3}+\frac{3z^2}{r^5}
+    \end{equation*}
+    三者相加即得
+    \begin{equation*}
+        \Fpif{u}{x}^2+\Fpif{u}{y}^2+\Fpif{u}{z}^2=-\frac{3}{r^3}+\frac{3(x^2+y^2+z^2)}{r^5}=-\frac{3}{r^3}+\frac{3r^2}{r^5}=0
+    \end{equation*}
+    即$\nabla^2u=0$，例题得证。
+\end{Proof}
+
+\section{全微分}
+
+\subsection{偏微分的定义}
+根据\Refx{定义}{偏导数}，二元函数对某个自变量的偏导数表示为当另一个自变量固定时，因变量对该自变量的变化率，因此偏导数的本质仍是一元函数的导数。
+
+根据一元函数中的\Refx{定义}{函数的微分}，对于二元函数$z=f(x,y)$
+\begin{equation*}
+    \delt_xz=f(x+\delt{x},y)-f(x,y)\qquad \delt_xz=f_x(x,y)\dx+o(\dx)
+\end{equation*}
+\begin{equation*}
+    \delt_yz=f(x,y+\delt{y})-f(x,y)\qquad \delt_yz=f_y(x,y)\dy+o(\dy)
+\end{equation*}
+上式中的增量$\delt_xz,\delt_yz$分别称为二元函数$z=f(x,y)$对$x,y$的\uwave{偏增量}。
+
+上式中的线性部分$f_x(x,y)\dx,f_y(x,y)\dy$分别称为二元函数$z=f(x,y)$对$x,y$的\uwave{偏微分}。
+
+偏微分取决于选取的偏导数的记号，有两种常见的写法
+\begin{equation*}
+    f_x(x,y)\dx=\Fpif{z}{x}\dx\qquad f_y(x,y)\dy=\Fpif{z}{y}\dy
+\end{equation*}
+偏微分没有特定的记号，即我们始终需要通过偏导数和自变量微分乘积的形式表达偏微分，将偏导数符号拆开得到的符号$\pdif{x},\pdif{y},\pdif{z}$是没有任何意义的，并不是偏微分的记号。
+
+应当注意，形如“二元函数$f(x,y)$的偏微分”的说法是没有意义的，偏微分从某种意义上，并不是二元函数具有的一个变化特征，而是二元函数在某个自变量方向上的变化特征，因此必须要指明偏微分是“在$x$方向上的偏微分”还是“在$y$方向上的偏微分”。\footnote{这也是为何我们不能也不可能使用$\pdif{z}$表示偏微分的原因，这一记号没有包含“对哪个方向的偏微分”的信息。}
+
+\subsection{全微分的定义}
+在实际问题中，有时仅研究多元函数在某一个自变量上的变化是不够的，我们需要研究各个自变量都取得增量时，因变量所获得的增量，这就引出了全增量和全微分的概念。
+\begin{Definition}[全微分]
+    设函数$z=f(x,y)$在点$(x,y)$的某一邻域内有定义。
+
+    我们定义函数在$(x,y)$处的\uwave{全增量}$\delt{z}$
+    \begin{equation*}
+        \delt{z}=f(x+\delt{x},y+\delt{y})-f(x,y)
+    \end{equation*}
+    我们令$\rho=\sqrt{(\delt{x})^2+(\delt{y})^2}$，如果全增量可以表示为
+    \begin{equation*}
+        \delt{z}=A\delt{x}+B\delt{y}+o(\rho)
+    \end{equation*}
+    其中$A,B$是不依赖$\delt{x},\delt{y}$仅随$(x,y)$变化的常量，那么我们称$z=f(x,y)$在点$(x,y)$\uwave{可微}，并将上式中的线性部分$A\delt{x}+B\delt{y}$称为函数$z=f(x,y)$在点$(x,y)$处的\uwave{全微分}，即
+    \begin{equation*}
+        \dif{z}=A\delt{x}+B\delt{y}
+    \end{equation*}
+    为了形式上的统一，我们用$\dx,\dy$表示$\delt{x},\delt{y}$，称为自变量的微分，则
+    \begin{equation*}
+        \dif{z}=A\dx+B\dy
+    \end{equation*}
+    如果二元函数$f(x,y)$在区域$D$上的每一点都可微，那么称该函数在区域$D$内可微。
+\end{Definition}
+\Refx{定义}{全微分}中与\Refx{定义}{函数的微分}类似，全微分$\dz$是全增量的$\delt{z}$的线性近似，误差是比$\rho=\sqrt{(\delt{x})^2+(\delt{y})^2}$更高阶的无穷小，即$\dz\approx\delt{z}$但通常$\dz\neq\delt{z}$，而自变量的微分是为了形式统一引入的，本质就是自变量的增量，因此有$\dx=\delt{x}$和$\dy=\delt{y}$。
+
+\Refx{定义}{全微分}中需注意，全微分$\dz$本质是一个二元线性函数，是全增量的线性主部，全微分$\dz$\textbf{绝对不是}所谓的非常小的全增量$\delt{z}$，两者之间\textbf{没有任何关系}。
+
+\Refx{定义}{全微分}继承了一元函数中\Refx{定义}{函数的微分}中的以直代曲思想，这在二元函数中表现为用平面近似替代曲面，之后将会证明，此处的平面即为切平面。
+
+\subsection{可微的必要条件}
+\begin{Theorem}[可微的第一必要条件]
+    如果$f(x,y)$在$(x,y)$可微，则函数在点$(x,y)$处连续。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{全微分}，如果$f(x,y)$在$(x,y)$可微，则存在$A,B$使得
+    \begin{equation*}
+        \delt{z}=A\delt{x}+B\delt{y}+o(\rho)
+    \end{equation*}
+    由于$(\delt{x},\delt{y})\rightarrow(0,0)$与$\rho\rightarrow 0$是等价的，因此
+    \begin{equation*}
+        \Lim{(\delt{x},\delt{y})}{(0,0)}{\delt{z}}=\Lim{(\delt{x},\delt{y})}{(0,0)}{A\delt{x}+B\delt{y}+o(\rho)}=0
+    \end{equation*}
+    进而根据\Refx{定义}{全微分}中关于全增量的定义
+    \begin{equation*}
+        \Lim{(\delt{x},\delt{y})}{(0,0)}{[f(x+\delt{x},y+\delt{y})]}=\Lim{(\delt{x},\delt{y})}{(0,0)}{[f(x,y)+\delt{z}]}=f(x,y)
+    \end{equation*}
+    因而根据\Refx{定义}{二元函数的连续性}，极限与函数值相同，故函数在$(x,y)$连续。
+\end{Proof}
+\Refx{定理}{可微的第一必要条件}指出“可微必连续”，这是因为函数的全微分存在和函数的连续性的层级相同，两者均是考虑了各个自变量在变化时得出的概念，而先前的偏导数只考虑一个自变量的变化，仍然停留在一元函数的层级上，即有“可偏导未必连续”。
+
+\begin{Theorem}[可微的第二必要条件]
+    如果$f(x,y)$在$(x,y)$处可微，则函数在点$(x,y)$处对的两个偏导数均存在，且有$A=f_x(x,y)$和$B=f_y(x,y)$，即全微分可以表达为
+    \begin{Equation}[全微分是偏微分之和]
+        \dz=\Fpif{z}{x}\dx+\Fpif{z}{y}\dy
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{全微分}，如果$f(x,y)$在$(x,y)$可微，则存在$A,B$使得
+    \begin{equation*}
+        \delt{z}=A\delt{x}+B\delt{y}+o(\rho)
+    \end{equation*}
+    由于上式对于任意的$\delt{x},\delt{y}$都成立，特别的，我们考察$\delt{y}=0$的情况，此时
+    \begin{equation*}
+        \rho=|\delt{x}|
+    \end{equation*}
+    将全增量$\delt{z}$分别用定义形式和全微分形式表达，则有
+    \begin{Equation}[可微第二必要条件中间式]
+        \delt{z}=f(x+\delt{x},y)-f(x,y)=A\delt{x}+o(\abs{\delt{x}})
+    \end{Equation}
+    等式两侧同除以$\delt{x}$，再取$\delt{x}\rightarrow 0$的极限，则分别有
+    \begin{equation*}
+        \Lim{\delt{x}}{0}{\frac{f(x+\delt{x},y)-f(x,y)}{\delt{x}}}=f_x(x,y)
+        \qquad
+        \Lim{\delt{x}}{0}{\frac{A\delt{x}+o(\abs{\delt{x}})}{\delt{x}}}=A
+    \end{equation*}
+    根据式\ref{式:可微第二必要条件中间式}，上式中的两个极限应相等，即有$A=f_x(x,y)$，类似有$B=f_y(x,y)$。
+\end{Proof}
+
+\Refx{定理}{可微的第二必要条件}指出“可微必可偏导”，且根据式\ref{式:全微分是偏微分之和}，全微分可以表达为偏导数和自变量的微分之积，换言之，\textbf{全微分是各偏微分之和}，我们将这一性质称为\uwave{叠加原理}。
+
+在一元函数中，可微和可导是充要的，在二元函数中，可微则仅是可偏导的充分条件，偏导数存在并不一定意味着全微分存在，尽管我们在偏导数存在时，总能形式的写出$$\Fpif{z}{x}\dx+\Fpif{z}{y}\dy$$但全增量$\delt{z}$与其之差未必是高阶无穷小$o(\rho)$\footnote{考虑到可微必定可求偏导，这也同时意味着没有二元线性函数可以使得其与$\delt{z}$之差为$o(\rho)$。}，因此上式子未必总是代表全微分$\dz$。
+
+例如，在讨论偏导与连续的关系时出现过的式\ref{式:可偏导不连续的例子}，在此处仍可以作为反例，在先前的讨论中，我们已经论证了式\ref{式:可偏导不连续的例子}中的函数$f(x,y)$在$(0,0)$处偏导数存在但不连续，根据\Refx{定理}{可微的第一必要条件}，可以进而推出$f(x,y)$在$(0,0)$处不存在全微分。
+
+在一元函数中的“微分-导数-连续”的三元关系是非常简单明确的，但在多元函数中其关系却表现的愈发混乱，这是因为多元函数中，默认导数所指“偏导数”和微分所指“全微分”是对于微分学概念是在两个不同层级上的推广所导致的，而不是概念自身的问题。
+\begin{itemize}
+    \item \textbf{偏系微分学概念}考量二元函数在某一个方向上的变化情况，是用一元函数微分学方法研究二元函数在有限的两个方向上的特征，偏导数对应的微分概念是偏微分，如果添加上未予以正式定义的“偏连续”（可以认为是函数沿着$x$和$y$方向上的曲线的连续性）的概念，三者事实上仍然是符合一元函数中的“微分-导数-连续”关系的。
+    \item \textbf{全系微分学概念}考量二元函数各个自变量的变化，是真正意义上的二元函数微分学方法，全微分对应的连续性概念“全连续”即为一般所称的二元函数的连续性，这也是二元函数可微必定连续的原因，两者仍然符合一元函数中的“微分-连续”关系。
+    \item 由此可见“微分-导数-连续”的三元关系在各个体系内部都仍然是正确的，混乱的根源来自于“偏导数”和“全微分”作为导数和微分最为常用，久而久之，两个来自不同体系的概念在认知上被泛化为多元函数的“导数”和“微分”，从而使我们感到困惑。
+\end{itemize}
+
+\subsection{可微的充分条件}
+我们知道，偏导数存在不一定意味着可微，但事实上，偏导数如果存在且连续，那么可以证明全微分也是存在的，正式的，我们给出以下定理。
+\begin{Theorem}[可微的充分条件]
+    如果$f(x,y)$存在偏导数$f_x,f_y$，且偏导数均
+    在点$(x,y)$处连续，那么函数在点$(x,y)$处可微（即偏导数存在连续则可微）。
+\end{Theorem}
+\begin{Proof}
+    由于全增量$\delt{z}$可以表示为两个偏增量之和，即
+    \begin{align*}
+        &\delt{z}=f(x+\delt{x},y+\delt{y})-f(x,y)\\
+        &\delt{z}=[f(x+\delt{x},y+\delt{y})-f(x,y+\delt{y})]+[f(x,y+\delt{y})-f(x,y)]
+    \end{align*}
+    其中，第一项代表$y+\delt{y}$时对$x$的偏增量，第二项代表$x$时$y$的偏增量，均可以视为一个一元函数在两个位置的函数值之差，因此根据\Refx{定理}{拉格朗日中值定理}
+    \begin{align*}
+        \exists\theta_x\in(0,1),\quad f(x+\delt{x},y+\delt{y})-f(x,y+\delt{y})&=f_x(x+\theta_x\delt{x}+y+\delt{y})\delt{x}\\
+        \exists\theta_y\in(0,1),\quad f(x,y+\delt{y})-f(x,y)&=f_y(x,y+\theta_y\delt{y})\delt{y}
+    \end{align*}
+    由于条件中偏导数$f_x,f_y$在$(x,y)$连续，根据\Refx{定义}{二元函数的连续性}
+    \begin{align*}
+        &\Lim{(\delt{x},\delt{y})}{(0,0)}{f(x+\theta_x\delt{x},y+\delt{y})}=f_x(x,y)\\
+        &\Lim{(\delt{x},\delt{y})}{(0,0)}{f(x,y+\theta_y\delt{y})}=f_y(x,y)\\
+    \end{align*}
+    根据\Refx{定理}{无穷小和极限的等价形式}，上式可以改写为
+    \begin{align*}
+        &f_x(x,y)+\alpha=f(x+\theta_x\delt{x},y+\delt{y})\\
+        &f_y(x,y)+\beta=f(x,y+\theta_y\delt{y})
+    \end{align*}
+    其中$\alpha,\beta$是$(\detx,\dety)\rightarrow(0,0)$时的无穷小，将上两式代回得
+    \begin{equation*}
+        \detz=f_x(x,y)\detx+f_y(x,y)\dety+\alpha\detx+\beta\dety
+    \end{equation*}
+    参见\Refx{定义}{全微分}，关注到上式已经与微分的定义式非常接近，只需要证明当$\rho\rightarrow 0$时有$\alpha\delt{x}+\beta\delt{y}=o(\rho)$，为此我们将$|\alpha\delt{x}+\beta\delt{y}|$与$\rho$做比得到
+    \begin{equation*}
+        0\leq\frac{\abs{\alpha\detx+\beta\dety}}{\rho}
+        =\frac{\abs{\alpha\detx+\beta\dety}}{\sqrt{(\detx)^2+(\dety)^2}}
+        \leq
+        \frac{|\alpha\detx|}{\sqrt{(\detx)^2+(\dety)^2}}+
+        \frac{|\beta\dety|}{\sqrt{(\detx)^2+(\dety)^2}}
+        \leq|\alpha|+|\beta|
+    \end{equation*}
+    其中，第二个不等号运用了绝对值不等式，第三个等号是由$|\detx|,|\dety|\leq\sqrt{(\detx)^2+(\dety)^2}$得到，由于$\alpha,\beta$均为$(\detx,\dety)\rightarrow(0,0)$即$\rho\rightarrow 0$时的无穷小，因此
+    \begin{equation*}
+        \Lim{\rho}{0}{|\alpha|+|\beta|}=0
+    \end{equation*}
+    根据\Refx{定理}{函数的夹逼定理}\footnote{可以证明夹逼定理在二元函数的极限中也是正确的。}
+    \begin{equation*}
+        \Lim{\rho}{0}{\frac{\abs{\alpha\detx+\beta\dety}}{\sqrt{(\detx)^2+(\dety)^2}}}=0
+    \end{equation*}
+    根据\Refx{定义}{高阶无穷小}，即有$\alpha\delt{x}+\beta\delt{y}=o(\rho)$，故$f(x,y)$在$(x,y)$可微。
+\end{Proof}
+\Refx{定理}{可微的充分条件}指出，偏导数存在未必可微，偏导数连续则必可微，但是偏导数连续是更强的条件，换言之，可微未必使得偏导数连续，例如函数
+\begin{equation*}
+    f(x,y)=
+    \begin{cases}
+        xy\sin\dfrac{1}{\sqrt{x^2+y^2}}, &(x,y)\neq (0,0)\\
+        0, &(x,y)=(0,0)
+    \end{cases}
+\end{equation*}
+可以证明其在$(0,0)$处可微，且偏导数$f_x,f_y$存在，但$f_x,f_y$在$(0,0)$并不连续。
+
+\section{多元复合函数的求导法则}
+在一元函数中我们有\Refx{定理}{复合函数的求导法则}，在多元函数中我们也会遇到复合函数求偏导的问题，例如二元函数$z=e^{xy}\sin(x+y)$可以视作以下函数的复合
+\begin{Equation}[多元复合函数的示例]
+    z=e^{u}\sin v,\quad u=xy,\quad v=x+y
+\end{Equation}
+但是由于偏导数的本质仍然是将其余自变量视为常数的一元函数的导数，因此即便没有新的法则，这些问题也都可以解决，然而考虑下式偏导的求解过程
+\begin{equation*}
+    z=e^{xy}\sin(x+y)
+\end{equation*}
+如果我们运用\Refx{定理}{复合函数的求导法则}
+\begin{enumerate}
+    \item 求解$\Fpif{z}{x}$时，需要分别求出$e^{xy}$和$\sin(x+y)$对$x$的导数以应用乘法法则
+    \begin{itemize}
+        \item 对$e^{xy}$对$x$求导，即用~\dashuline{$e^{xy}$对$xy$的导数}，乘$xy$对$x$的导数。
+        \item 对$\sin(x+y)$对$x$求导，即用~\dashuline{$\sin(x+y)$对$x+y$的导数}，乘$x+y$对$x$的导数。
+    \end{itemize}
+    \item 求解$\Fpif{z}{y}$时，需要分别求出$e^{xy}$和$\sin(x+y)$对$y$的导数以应用乘法法则
+    \begin{itemize}
+        \item 对$e^{xy}$对$y$求导，即用~\dashuline{$e^{xy}$对$xy$的导数}，乘$xy$对$y$的导数。
+        \item 对$\sin(x+y)$对$y$求导，即用~\dashuline{$\sin(x+y)$对$x+y$的导数}，乘$x+y$对$y$的导数。
+    \end{itemize}
+\end{enumerate}
+利用\Refx{定理}{复合函数的求导法则}，求出该函数在$x,y$方向上的偏导数需要八次求导，但关注到划有下划线的部分所求导数是两两相同的，且均是对中间变量$u=xy,~v=x+y$的导数，如果我们可以恰当的利用这一特性，我们可以将求导次数降低至六次。
+
+多元复合函数的求导法则的主要目的，就是通过系统研究对于一般的多元复合函数，如何利用中间变量简化和规整求导过程，此外，部分抽象多元函数的求导问题必须要使用该法则。
+
+\subsection{多元函数的链式求导法则}
+\begin{Theorem}[多元复合函数的求导法则]
+    设$z=f(u,v)$，其中$u=\varphi(x,y)$和$v=\psi(x,y)$，且
+    \begin{enumerate}
+        \item 外函数$z=f(u,v)$在点$(u,v)$处存在全微分。
+        \item 内函数$u=\varphi(x,y)$和$z=\psi(x,y)$在点$(x,y)$处均存在偏导数。
+    \end{enumerate}
+    则复合函数$z=z(x,y)=f[\varphi(x,y),\psi(x,y)]$在点$(x,y)$处的两个偏导数均存在，且有
+    \begin{Equation}[多元复合对x偏导]
+        \Fpif{z}{x}=\Fpif{f}{u}\cdot\Fpif{u}{x}+\Fpif{f}{v}\cdot\Fpif{v}{x}
+    \end{Equation}
+    \begin{Equation}[多元复合对y偏导]
+        \Fpif{z}{y}=\Fpif{f}{u}\cdot\Fpif{u}{y}+\Fpif{f}{v}\cdot\Fpif{v}{y}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    以对$x$的偏导数为例予以证明，对$y$的偏导的情况可以类似证明。
+
+    根据条件1，由于$z=f(u,v)$可微，根据\Refx{定义}{全微分}
+    \begin{Equation}[多元复合函数的求导法则中间式一]
+        \delt{z}=\Fpif{f}{u}\delt{u}+\Fpif{f}{v}\delt{v}+o(\rho)
+    \end{Equation}
+    其中$\rho=\sqrt{(\delt{u})^2+(\delt{v})^2}$，而$\delt{u},\delt{v}$分别为$u=\varphi(x,y),v=\varphi(x,y)$关于$x,y$的全增量，同时，虽然$z$是关于$u,v$的函数$z=f(u,v)$，但是经过函数复合后，其最终仍然可以表达为关于变量$x,y$的二元函数，因此$\delt{z}$也可以认为是$z$关于$x,y$的全增量。
+
+    全增量代表$x,y$同时变化时对应函数值的变化，既然式\ref{式:多元复合函数的求导法则中间式一}中的全增量$\delt{z},\delt{u},\delt{v}$适用于任意的$x,y$的变化情况都成立，那么对于其中只有$x$变化而$y$被固定的特殊情况，式\ref{式:多元复合函数的求导法则中间式一}也是成立，此时三者变为对$x$的偏增量$\delt_x{z},\delt_x{u},\delt_x{v}$，代入式子中得
+    \begin{equation*}
+        \delt_x{z}=\Fpif{f}{u}\delt_x{u}+\Fpif{f}{v}\delt_x{v}+o(\rho)
+    \end{equation*}
+    两侧同除以$\delt{x}$可得
+    \begin{equation*}
+        \frac{\delt_x{z}}{\detx}=\Fpif{f}{u}\cdot\frac{\delt_x{u}}{\detx}+\Fpif{f}{v}\cdot\frac{\delt_x{v}}{\detx}+\frac{o(\rho)}{\detx}
+    \end{equation*}
+    两侧同时取$\delt{x}\rightarrow 0$的极限，根据\Refx{定义}{偏导数}和条件2
+    \begin{Equation}[多元链式法则式二]
+        \Fpif{z}{x}=\Fpif{f}{u}\cdot\Fpif{u}{x}+\Fpif{f}{v}\cdot\Fpif{v}{x}+\Lim{\delt{x}}{0}{\frac{o(\rho)}{\delt{x}}}
+    \end{Equation}
+    至此，问题被转化为如何证明
+    \begin{Equation}[多元链式法则式三]
+        \Lim{\delt{x}}{0}{\frac{o(\rho)}{\delt{x}}}=\Lim{\delt{x}}{0}{\frac{o(\sqrt{(\delt_x{u})^2+(\delt_x{v})^2})}{\delt{x}}}=0
+    \end{Equation}
+    当$\rho=0$时\footnote{这是可能的，如果$u,v$是常值函数，对应增量$\delt_x{u},\delt_x{v}$恒为零，此时$\rho=0$。}，恒有$o(\rho)=0$，进而有$\dfrac{o(\rho)}{\delt{x}}=0$，故此时式\ref{式:多元链式法则式三}成立。
+
+    当$\rho\neq 0$时，构造如下
+    \begin{equation*}
+        \frac{o(\rho)}{\delt{x}}=\frac{o(\rho)}{\rho}\cdot\frac{\rho}{|\delt{x}|}\cdot\frac{|\delt{x}|}{\delt{x}}
+    \end{equation*}
+    将右式第二项$\rho$展开得到
+    \begin{align*}
+        &\frac{o(\rho)}{\delt{x}}=\frac{o(\rho)}{\rho}\cdot\frac{\sqrt{(\delt_x{u})^2+(\delt_x{v})^2}}{|\delt{x}|}\cdot\frac{|\delt{x}|}{\delt{x}}\\
+        &\frac{o(\rho)}{\delt{x}}=\frac{o(\rho)}{\rho}\cdot\sqrt{\qty(\frac{\delt_x{u}}{\delt{x}})^2+\qty(\frac{\delt_x{v}}{\delt{x}})^2}\cdot\frac{|\delt{x}|}{\delt{x}}
+    \end{align*}
+    当$\delt{x}\rightarrow 0$时，有$\delt_x{u}\rightarrow 0$和$\delt_x{v}\rightarrow 0$，故此时有$\rho\rightarrow 0$，根据\Refx{定义}{高阶无穷小}，右式第一项的极限为零，右式第二项中根号下的两项，根据\Refx{定义}{偏导数}和条件2
+    \begin{equation*}
+        \LimDX{\frac{\delt_x{u}}{\delt{x}}}=\Fpif{u}{x}\qquad\LimDX{\frac{\delt_x{v}}{\delt{x}}}=\Fpif{v}{x}
+    \end{equation*}
+    因此右式第二项的极限为有限值，而右式第三项的值恒为$\pm 1$也是有限值，故
+    \begin{equation*}
+        \LimDX{\frac{o(\rho)}{\rho}}=0
+    \end{equation*}
+    因而式\ref{式:多元链式法则式三}总是成立的，代入式\ref{式:多元链式法则式二}，法则即得证。
+\end{Proof}
+
+\Refx{定理}{多元复合函数的求导法则}中的记号$\Fpif{f}{u}$和$\Fpif{f}{v}$分别表示
+\begin{equation*}
+    \Fpif{f}{u}=\Fpif{f(u,v)}{u}=\Fpif{z}{u}
+    \qquad
+    \Fpif{f}{v}=\Fpif{f(u,v)}{v}=\Fpif{z}{v}
+\end{equation*}
+即此处的$\pdif{f}$均可以替换为$\pdif{z}$，但是我们在定理表述时没有这么做，这是有原因的，在稍后的一些更为复杂的例子中，两种记号将具有不同的意义。
+
+\Refx{定理}{多元复合函数的求导法则}中的式\ref{式:多元复合对x偏导}指出
+\begin{equation*}
+    \Fpif{z}{x}\neq\Fpif{z}{u}\cdot\Fpif{u}{x}
+    \qquad
+    \Fpif{z}{x}\neq\Fpif{z}{v}\cdot\Fpif{v}{x}
+\end{equation*}
+上式表明，之所以$\Fpif{z}{x}$是$\Fpif{z}{u}\cdot\Fpif{u}{x}$与$\Fpif{z}{v}\cdot\Fpif{v}{x}$的和，而不等于两者中的任何一个，是因为当考察$z$对$x$的偏导数时，自变量$x$的变化会导致中间变量$u,v$的同时变化，因此由中间变量表达的偏导都只能反映$x$的一部分变化，只有两者的和才能反映$x$的全部变化特性。
+
+上式也再次验证了偏导数并不是某种$\pdif{z},\pdif{u},\pdif{v},\pdif{x}$的记号的商，约去$\pdif{u},\pdif{v}$将导致错误。
+
+\Refx{定理}{多元复合函数的求导法则}指出，当研究存在复合关系的两个变量$z$与$x$之间的偏导数时，需要将由$z$至$x$的每一条可能的复合路径上的相邻变量逐级的求偏导并相乘，而后将每一条路径上的偏导积相加，这样的思想可以用链式图形象表达
+\begin{Tikz}{多元复合函数的求导法则的链式图}
+    \node                   (z){$z$};
+    \node[above right=of z] (u){$u$};
+    \node[below right=of z] (v){$v$};
+    \node[right=of u]       (x){$x$};
+    \node[right=of v]       (y){$y$};
+    \graph
+    {
+        (z)->(u)->(x);
+        (z)->(v)->(y);
+        (v)->(x);
+        (u)->(y);
+    };
+\end{Tikz}
+\Refx{图}{多元复合函数的求导法则的链式图}是一张有向图，如果要考察图中某两个变量间的偏导数，那么只要找到这两个变量之间的所有链，先将链上的相邻变量的偏导数相乘，再将各链的偏导积相加，这也是\Refx{定理}{多元复合函数的求导法则}称为链式法则的原因。
+
+上述思想不仅成立于\Refx{定理}{多元复合函数的求导法则}的复合方式，对于一般的复合方式都是成立，也都可以用链式图表达，现将较为常用的复合方式整理为下表
+{
+\NewDocumentCommand{\tabl}{mmm}
+{
+    \makecell*[l]
+    {
+        #1
+    }&
+    \makecell*[l]
+    {
+        #2
+    }&
+    \makecell*[c]
+    {
+        \small
+        \begin{tikzpicture}[scale=1.25]
+            #3
+        \end{tikzpicture}
+    }
+    \\ \hline
+}
+\begin{TableLong}{常见的复合关系的偏导数}{|l|l|l|}{\small 函数关系&\small 偏导关系&\small 链式图}
+    %----------------%
+    \tabl
+    {
+        \small $y=f(u)$\\\small $u=g(x)$
+    }
+    {
+        \small $\Fdif=\Fdif{f}{u}\cdot\Fdif{u}{x}$
+    }
+    {
+        \node                   (y){$y$};
+        \node[right=20pt of y]       (u){$u$};
+        \node[right=20pt of u]       (x){$x$};
+        \graph
+        {
+            (z)->(u)->(x);
+        };
+    }
+    %----------------%
+    \tabl
+    {
+        \small $y=f(u,v)$\\ \small $u=\varphi(x)$\\ \small $v=\psi(x)$
+    }
+    {
+        \small $\Fdif=\Fpif{f}{u}\cdot\Fdif{u}{x}+\Fpif{f}{v}\cdot\Fdif{v}{x}$
+    }
+    {
+        \node                         (y){$y$};
+        \node[above right=20pt of y]       (u){$u$};
+        \node[below right=20pt of y]       (v){$v$};
+        \node[below right=20pt of u]       (x){$x$}; 
+        \graph
+        {
+            (y)->(u)->(x);
+            (y)->(v)->(x);
+        };
+    }
+    %----------------%
+    \tabl
+    {
+        \small $z=f(u,v)$\\ \small $u=\varphi(x,y)$\\ \small $v=\psi(x,y)$
+    }
+    {
+        \small $\Fpif{z}{x}=\Fpif{f}{u}\cdot\Fpif{u}{x}+\Fpif{f}{v}\cdot\Fpif{v}{x}$\\[5mm]
+        \small $\Fpif{z}{y}=\Fpif{f}{u}\cdot\Fpif{u}{y}+\Fpif{f}{v}\cdot\Fpif{v}{y}$
+    }
+    {
+        \node                   (z){$z$};
+        \node[above right=20pt of z] (u){$u$};
+        \node[below right=20pt of z] (v){$v$};
+        \node[right=20pt of u]       (x){$x$};
+        \node[right=20pt of v]       (y){$y$};
+        \graph
+        {
+            (z)->(u)->(x);
+            (z)->(v)->(y);
+            (v)->(x);
+            (u)->(y);
+        };
+    }
+    %----------------%
+    \tabl
+    {
+        \small $z=f(u,v,w)$\\ \small $u=\varphi(x,y)$\\ \small $v=\psi(x,y)$\\ \small $w=\omega(x,y)$
+    }
+    {
+        \small $\Fpif{z}{x}=\Fpif{f}{u}\cdot\Fpif{u}{x}+\Fpif{f}{v}\cdot\Fpif{v}{x}+\Fpif{u}{w}\cdot\Fpif{w}{x}$\\[5mm]
+        \small $\Fpif{z}{y}=\Fpif{f}{u}\cdot\Fpif{u}{y}+\Fpif{f}{v}\cdot\Fpif{v}{y}+\Fpif{u}{w}\cdot\Fpif{w}{y}$
+    }
+    {
+        \node                   (z){$z$};
+        \node[above right=20pt of z] (u){$u$};
+        \node[right =20pt of z]      (v){$v$};
+        \node[below right=20pt of z] (w){$w$};
+        \node[right=20pt of u]       (x){$x$};
+        \node[right=20pt of w]       (y){$y$};
+        \graph
+        {
+            (z)->(u)->(x);
+            (z)->(v)->(x);
+            (z)->(w)->(x);
+            (v)->(y);
+            (u)->(y);
+            (w)->(y);
+        };
+    }
+    %----------------%
+    \tabl
+    {
+        \small $z=f(u,v)$\\ \small $u=\varphi(x,y)$\\ \small $v=\psi(y)$
+    }
+    {
+        \small $\Fpif{z}{x}=\Fpif{f}{u}\cdot\Fpif{u}{x}$\\[5mm]
+        \small $\Fpif{z}{y}=\Fpif{f}{u}\cdot\Fpif{u}{y}+\Fpif{f}{v}\cdot\Fdif{v}{y}$
+    }
+    {
+        \node                   (z){$z$};
+        \node[above right=20pt of z] (u){$u$};
+        \node[below right=20pt of z] (v){$v$};
+        \node[right=20pt of u]       (x){$x$};
+        \node[below right=20pt of u]       (y){$y$};
+        \graph
+        {
+            (z)->(u)->(x);
+            (z)->(v)->(y);
+            (u)->(y);
+        };
+    }
+    %----------------%
+    \tabl
+    {
+        \small $z=f(u,x,y)$\\ \small $u=\varphi(x,y)$
+    }
+    {
+        \small $\Fpif{z}{x}=\Fpif{f}{u}\cdot\Fpif{u}{x}+\Fpif{f}{x}$\\[5mm]
+        \small $\Fpif{z}{y}=\Fpif{f}{u}\cdot\Fpif{u}{y}+\Fpif{f}{y}$
+    }
+    {
+        \node                   (z){$z$};
+        \node[right=20pt of z] (u){$u$};
+        \node[above right=20pt of u]       (x){$x$};
+        \node[below right=20pt of u]       (y){$y$};
+        \graph
+        {
+            (z)->(u)->(x);
+            (z)->(x);
+            (z)->(y);
+            (u)->(y);
+        };
+    }
+\end{TableLong}
+}
+
+\Refx{表}{常见的复合关系的偏导数}中应当注意，当自变量只有有一个时，对应的偏导数应改写为导数（一元函数的偏导数就是导数），此外我们也关注到，一元函数中的\Refx{定理}{复合函数的求导法则}本质是\Refx{定理}{多元复合函数的求导法则}的一种特殊情况。
+
+\Refx{表}{常见的复合关系的偏导数}的最后一个示例十分复杂，第三层级的$x,y$不仅作为第二层级的$u$的自变量，还同时充当了第一层级$z$的自变量，这就使得$\pdif{f}$与$\pdif{z}$的意义不同
+\begin{equation*}
+    \Fpif{f}{x}=\Fpif{f(u,x,y)}{x}\qquad \Fpif{z}{x}=\Fpif{f(\varphi(x,y),x,y)}{x}
+\end{equation*}
+\begin{enumerate}
+    \item $\Fpif{f}{x}$将$u,x,y$视为三个独立的变量，当对$x$求偏导时，$x$变化，$u,y$则固定。
+    \item $\Fpif{z}{x}$在$u,x,y$中需考虑$u=\varphi(x,y)$，当对$x$求偏导时，$x$变化，$u$随之变化，$y$固定。
+\end{enumerate}
+因此，此处的$\Fpif{f}{u}$不仅不能被$\Fpif{z}{y}$替换，后者也是没有意义的，因为后者代表使得$u$变化，但又要考虑$u=\varphi(x,y)$导致的对$x,y$的变化，但这是无法推定的\footnote{$z$可以对$x$求偏导，因为此时$y$不变是确定的，而$u$的变化可以通过$u=\varphi(x,y)$唯一确定，但对于相反的情况则不行，$z$不能对$u$求偏导，因为由$u=\varphi(x,y)$，不能确定$u$的变化中，哪些是由$x$造成，哪些是由$y$造成，有无限种可能性，所以没有意义。}，所以没有意义。

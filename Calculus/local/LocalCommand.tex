@@ -40,3 +40,24 @@
 {
     \draw pic["$#1$",draw=black,angle radius=#5cm,angle eccentricity=#6,#7]{right angle=#2--#3--#4};
 }
+
+\NewDocumentCommand{\pdif}{g}                                        %偏微分运算符的使用命令
+{
+    \IfNoValueTF{#1}
+    {\partial}
+    {\partial #1}
+}
+
+\NewDocumentCommand{\Fpif}{mgE{^}{{}}}      %微分的比
+{
+    \IfValueTF{#2}
+    {\dfrac{\pdif^{#3}{#1}}{\pdif{#2}^{#3}}}
+    {
+        \dfrac{\pdif^{#3}}{\pdif{#1}^{#3}}
+    }
+}
+
+\newcommand{\dz}{\dif{z}}
+\newcommand{\detx}{\delt{x}}
+\newcommand{\dety}{\delt{y}}
+\newcommand{\detz}{\delt{z}}
