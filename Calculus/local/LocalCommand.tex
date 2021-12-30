@@ -48,7 +48,7 @@
     {\partial #1}
 }
 
-\NewDocumentCommand{\Fpif}{mgE{^}{{}}}      %微分的比
+\NewDocumentCommand{\Fpif}{mgE{^}{{}}}      %偏微分的比
 {
     \IfValueTF{#2}
     {\dfrac{\pdif^{#3}{#1}}{\pdif{#2}^{#3}}}
@@ -61,3 +61,7 @@
 \newcommand{\detx}{\delt{x}}
 \newcommand{\dety}{\delt{y}}
 \newcommand{\detz}{\delt{z}}
+
+\DeclareMathOperator*{\Grad}{\textbf{grad}}
+\DeclareMathOperator*{\Div}{\textbf{div}}
+\DeclareMathOperator*{\Rot}{\textbf{rot}}

@@ -38,7 +38,9 @@ TEXS:=\
 	Chapter06C.tex \
 	Chapter06D.tex \
 	Chapter07.tex \
-	Chapter07A.tex
+	Chapter07A.tex \
+	Chapter07B.tex \
+	Chapter07C.tex
 
 FIGS:=\
 	build/Chapter06C_Figure01.pdf \

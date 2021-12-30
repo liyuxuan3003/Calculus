@@ -725,76 +725,77 @@
     
     定义二维和三维的\uwave{拉普拉斯算子}
     \begin{equation}
-        \nabla^2z=\Fpif{z}{x}^2+\Fpif{z}{y}^2\qquad\nabla^2u=\Fpif{u}{x}^2+\Fpif{u}{y}^2+\Fpif{u}{z}^2
+        \nabla^2f=\Fpif{f}{x}^2+\Fpif{f}{y}^2\qquad\nabla^2f=\Fpif{f}{x}^2+\Fpif{f}{y}^2+\Fpif{f}{z}^2
     \end{equation}
 \end{Definition}
-\Refx{定义}{拉普拉斯算子}可以简洁的表达拉普拉斯方程，即$\nabla^2z=0,\nabla^2u=0$。
+\Refx{定义}{拉普拉斯算子}可以简洁的表达拉普拉斯方程，即$\nabla^2f=0$。
 
 下面将分别给出二维和三维的拉普拉斯方程的解。
-\begin{Example}[二维拉普拉斯方程的解]
-    证明函数$z=\dfrac{1}{2}\ln(x^2+y^2)$
+\begin{Example}[二维拉普拉斯方程的一个解]
+    证明函数$f(x,y)=\dfrac{1}{2}\ln(x^2+y^2)$
     \begin{equation*}
-        \nabla^2z=0
+        \nabla^2f=0
     \end{equation*}
-    是上式所示的二维拉普拉斯方程的解。
+    是上式所示的二维拉普拉斯方程的一个解。
 \end{Example}
 \begin{Proof}
     首先分别求一阶偏导数
     \begin{equation*}
-        \Fpif{z}{x}=\frac{1}{2}\frac{2x}{x^2+y^2}=\frac{x}{x^2+y^2}\qquad
-        \Fpif{z}{y}=\frac{1}{2}\frac{2y}{x^2+y^2}=\frac{y}{x^2+y^2}
+        \Fpif{f}{x}=\frac{1}{2}\frac{2x}{x^2+y^2}=\frac{x}{x^2+y^2}\qquad
+        \Fpif{f}{y}=\frac{1}{2}\frac{2y}{x^2+y^2}=\frac{y}{x^2+y^2}
     \end{equation*}
     运用导数的除法法则，求对$x$的二阶偏导数
     \begin{equation*}
-        \Fpif{z}{x}^2=\Fpif{x}\qty(\Fpif{z}{x})=\frac{x^2+y^2-x\cdot(2x)}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}
+        \Fpif{f}{x}^2=\Fpif{x}\qty(\Fpif{f}{x})=\frac{x^2+y^2-x\cdot(2x)}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}
     \end{equation*}
     运用导数的除法法则，求对$y$的二阶偏导数
     \begin{equation*}
-        \Fpif{z}{y}^2=\Fpif{y}\qty(\Fpif{z}{y})=\frac{x^2+y^2-y\cdot(2y)}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}
+        \Fpif{f}{y}^2=\Fpif{y}\qty(\Fpif{f}{y})=\frac{x^2+y^2-y\cdot(2y)}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}
     \end{equation*}
     将上两式的结果相加得到
     \begin{equation*}
-        \Fpif{z}{x}^2+\Fpif{z}{y}^2=\frac{y^2-x^2}{(x^2+y^2)^2}+\frac{x^2-y^2}{(x^2+y^2)^2}=0
+        \Fpif{f}{x}^2+\Fpif{f}{y}^2=\frac{y^2-x^2}{(x^2+y^2)^2}+\frac{x^2-y^2}{(x^2+y^2)^2}=0
     \end{equation*}
-    即$\nabla^2z=0$，例题得证。
+    即$\nabla^2f=0$，例题得证。
 \end{Proof}
-\begin{Example}[三维拉普拉斯方程的解]
-    证明函数$u=\dfrac{1}{\sqrt{x^2+y^2+z^2}}$
+\begin{Example}[三维拉普拉斯方程的一个解]
+    证明函数$f(x,y,z)=\dfrac{1}{\sqrt{x^2+y^2+z^2}}$
     \begin{equation*}
-        \nabla^2u=0
+        \nabla^2f=0
     \end{equation*}
-    是上式所示的三维拉普拉斯方程的解。
+    是上式所示的三维拉普拉斯方程的一个解。
 \end{Example}
 \begin{Proof}
     令$r=\sqrt{x^2+y^2+z^2}$，则
     \begin{equation*}
-        \Fdif{u}{r}=-\frac{1}{r^2}\qquad\Fpif{r}{x}=\frac{1}{2}\frac{2x}{\sqrt{x^2+y^2+z^2}}=\frac{x}{r}
+        \Fdif{f}{r}=-\frac{1}{r^2}\qquad\Fpif{r}{x}=\frac{1}{2}\frac{2x}{\sqrt{x^2+y^2+z^2}}=\frac{x}{r}
     \end{equation*}
     求对$x$的一阶偏导数
     \begin{equation*}
-        \Fpif{u}{x}=\Fdif{u}{r}\cdot\Fpif{r}{x}=-\frac{1}{r^2}\cdot\frac{x}{r}=-\frac{x}{r^3}
+        \Fpif{f}{x}=\Fdif{f}{r}\cdot\Fpif{r}{x}=-\frac{1}{r^2}\cdot\frac{x}{r}=-\frac{x}{r^3}
     \end{equation*}
     求对$x$的二阶偏导数
     \begin{equation*}
-        \Fpif{u}{x}^2=\Fpif{x}\qty(-\frac{x}{r^3})=-\frac{r^3-x\cdot 3r^2\cdot\Fpif{r}{x}}{r^6}=-\frac{1}{r^3}+\frac{3x}{r^4}\cdot\Fpif{r}{x}
+        \Fpif{f}{x}^2=\Fpif{x}\qty(-\frac{x}{r^3})=-\frac{r^3-x\cdot 3r^2\cdot\Fpif{r}{x}}{r^6}=-\frac{1}{r^3}+\frac{3x}{r^4}\cdot\Fpif{r}{x}
     \end{equation*}
     上式第二个等号是将$\dfrac{x}{r^3}$视作$\dfrac{u(x)}{v(x)}$的形式，运用导数的除法法则得出，进而代入$\Fpif{r}{x}$得
     \begin{equation*}
-        \Fpif{u}{x}^2=-\frac{1}{r^3}+\frac{3x^2}{r^5}
+        \Fpif{f}{x}^2=-\frac{1}{r^3}+\frac{3x^2}{r^5}
     \end{equation*}
     根据函数$u$对于$x,y,z$的轮换对称性
     \begin{equation*}
-        \Fpif{u}{y}^2=-\frac{1}{r^3}+\frac{3y^2}{r^5}
+        \Fpif{f}{y}^2=-\frac{1}{r^3}+\frac{3y^2}{r^5}
     \end{equation*}
     \begin{equation*}
-        \Fpif{u}{z}^2=-\frac{1}{r^3}+\frac{3z^2}{r^5}
+        \Fpif{f}{z}^2=-\frac{1}{r^3}+\frac{3z^2}{r^5}
     \end{equation*}
     三者相加即得
     \begin{equation*}
-        \Fpif{u}{x}^2+\Fpif{u}{y}^2+\Fpif{u}{z}^2=-\frac{3}{r^3}+\frac{3(x^2+y^2+z^2)}{r^5}=-\frac{3}{r^3}+\frac{3r^2}{r^5}=0
+        \Fpif{f}{x}^2+\Fpif{f}{y}^2+\Fpif{f}{z}^2=-\frac{3}{r^3}+\frac{3(x^2+y^2+z^2)}{r^5}=-\frac{3}{r^3}+\frac{3r^2}{r^5}=0
     \end{equation*}
-    即$\nabla^2u=0$，例题得证。
+    即$\nabla^2f=0$，例题得证。
 \end{Proof}
+应当指出，上述的两个例子中仅证明了所给函数是拉普拉斯方程的一个解，事实上拉普拉斯方程具有很多的解，我们将所有满足拉普拉斯方程的函数称为\uwave{调和函数}。
 
 \section{全微分}
 
@@ -802,12 +803,10 @@
 根据\Refx{定义}{偏导数}，二元函数对某个自变量的偏导数表示为当另一个自变量固定时，因变量对该自变量的变化率，因此偏导数的本质仍是一元函数的导数。
 
 根据一元函数中的\Refx{定义}{函数的微分}，对于二元函数$z=f(x,y)$
-\begin{equation*}
-    \delt_xz=f(x+\delt{x},y)-f(x,y)\qquad \delt_xz=f_x(x,y)\dx+o(\dx)
-\end{equation*}
-\begin{equation*}
-    \delt_yz=f(x,y+\delt{y})-f(x,y)\qquad \delt_yz=f_y(x,y)\dy+o(\dy)
-\end{equation*}
+\begin{align*}
+    &\delt_xz=f(x+\delt{x},y)-f(x,y)\qquad \delt_xz=f_x(x,y)\dx+o(\dx)\\
+    &\delt_yz=f(x,y+\delt{y})-f(x,y)\qquad \delt_yz=f_y(x,y)\dy+o(\dy)
+\end{align*}
 上式中的增量$\delt_xz,\delt_yz$分别称为二元函数$z=f(x,y)$对$x,y$的\uwave{偏增量}。
 
 上式中的线性部分$f_x(x,y)\dx,f_y(x,y)\dy$分别称为二元函数$z=f(x,y)$对$x,y$的\uwave{偏微分}。
@@ -1073,9 +1072,9 @@
     \qquad
     \Fpif{z}{x}\neq\Fpif{z}{v}\cdot\Fpif{v}{x}
 \end{equation*}
-上式表明，之所以$\Fpif{z}{x}$是$\Fpif{z}{u}\cdot\Fpif{u}{x}$与$\Fpif{z}{v}\cdot\Fpif{v}{x}$的和，而不等于两者中的任何一个，是因为当考察$z$对$x$的偏导数时，自变量$x$的变化会导致中间变量$u,v$的同时变化，因此由中间变量表达的偏导都只能反映$x$的一部分变化，只有两者的和才能反映$x$的全部变化特性。
-
 上式也再次验证了偏导数并不是某种$\pdif{z},\pdif{u},\pdif{v},\pdif{x}$的记号的商，约去$\pdif{u},\pdif{v}$将导致错误。
+
+上式表明，之所以$\Fpif{z}{x}$是$\Fpif{z}{u}\cdot\Fpif{u}{x}$与$\Fpif{z}{v}\cdot\Fpif{v}{x}$的和，而不等于两者中的任何一个，是因为当考察$z$对$x$的偏导数时，自变量$x$的变化会导致中间变量$u,v$的同时变化，因此由中间变量表达的偏导都只能反映$x$的一部分变化，只有两者的和才能反映$x$的全部变化特性。
 
 \Refx{定理}{多元复合函数的求导法则}指出，当研究存在复合关系的两个变量$z$与$x$之间的偏导数时，需要将由$z$至$x$的每一条可能的复合路径上的相邻变量逐级的求偏导并相乘，而后将每一条路径上的偏导积相加，这样的思想可以用链式图形象表达
 \begin{Tikz}{多元复合函数的求导法则的链式图}
@@ -1250,7 +1249,7 @@
 
 \Refx{表}{常见的复合关系的偏导数}中应当注意，当自变量只有有一个时，对应的偏导数应改写为导数（一元函数的偏导数就是导数），此外我们也关注到，一元函数中的\Refx{定理}{复合函数的求导法则}本质是\Refx{定理}{多元复合函数的求导法则}的一种特殊情况。
 
-\Refx{表}{常见的复合关系的偏导数}的最后一个示例十分复杂，第三层级的$x,y$不仅作为第二层级的$u$的自变量，还同时充当了第一层级$z$的自变量，这就使得$\pdif{f}$与$\pdif{z}$的意义不同
+\Refx{表}{常见的复合关系的偏导数}的最后一个示例较为复杂，第三层级的$x,y$不仅作为第二层级的$u$的自变量，还同时充当了第一层级$z$的自变量，这就使得$\pdif{f}$与$\pdif{z}$的意义不同
 \begin{equation*}
     \Fpif{f}{x}=\Fpif{f(u,x,y)}{x}\qquad \Fpif{z}{x}=\Fpif{f(\varphi(x,y),x,y)}{x}
 \end{equation*}
@@ -1258,4 +1257,54 @@
     \item $\Fpif{f}{x}$将$u,x,y$视为三个独立的变量，当对$x$求偏导时，$x$变化，$u,y$则固定。
     \item $\Fpif{z}{x}$在$u,x,y$中需考虑$u=\varphi(x,y)$，当对$x$求偏导时，$x$变化，$u$随之变化，$y$固定。
 \end{enumerate}
-因此，此处的$\Fpif{f}{u}$不仅不能被$\Fpif{z}{y}$替换，后者也是没有意义的，因为后者代表使得$u$变化，但又要考虑$u=\varphi(x,y)$导致的对$x,y$的变化，但这是无法推定的\footnote{$z$可以对$x$求偏导，因为此时$y$不变是确定的，而$u$的变化可以通过$u=\varphi(x,y)$唯一确定，但对于相反的情况则不行，$z$不能对$u$求偏导，因为由$u=\varphi(x,y)$，不能确定$u$的变化中，哪些是由$x$造成，哪些是由$y$造成，有无限种可能性，所以没有意义。}，所以没有意义。
+更为具体的说，记号$\pdif{f}$是对关于$u,x,y$的三元函数求偏导，记号$\pdif{z}$是对关于$x,y$的二元函数求偏导，因此在此处记号$\Fpif{z}{u}$是没有意义的，必须使用记号$\Fpif{f}{u}$表示。
+
+为了形式上的统一，即便在通常情况下记号$\pdif{f}$和记号$\pdif{z}$的意义是一样的，如果我们希望表达“$z$对其相邻层级变量的偏导”的含义，则总是用$\pdif{f}$替代$\pdif{z}$书写。
+
+另外，对于某些抽象复合多元函数，例如
+\begin{equation*}
+    z=f(x^2+y^2,xy)
+\end{equation*}
+其未显式的给出$u=x^2+y^2$和$v=xy$的中间变量的名称，为了表达的简洁，引入以下记号
+\begin{equation*}
+    f_1'=f_u=\Fpif{f(u,v)}{u}\qquad
+    f_2'=f_v=\Fpif{f(u,v)}{v}
+\end{equation*}
+其中，下标$1$代表对第一个中间变量求偏导，下标$2$代表对第二中间变量求偏导，这就使得我们在不命名中间变量的情况下表达对中间变量求偏导的含义，仍以$z=f(x+y,xy)$为例
+\begin{equation*}
+    \Fpif{z}{x}=f_1'\cdot 2x+f_2'\cdot y\qquad
+    \Fpif{z}{y}=f_2'\cdot 2y+f_2'\cdot x
+\end{equation*}
+此处的$f_1'$和$f_2'$仍然是关于$u,v$的函数，因此还可以再对$u,v$求偏导，例如$f_1'$对$u,v$求偏导的结果可以分别记为$f_{11}''$和$f_{12}''$，这可能在研究$z$关于$x,y$的二阶偏导数时遇到。
+
+\subsection{全微分的形式不变性}
+设函数$z=f(u,v)$具有连续偏导数（偏导数连续的目的是为了推出可微）。
+
+当$u,v$为自变量时，由于偏导数连续，根据\Refx{定理}{可微的充分条件}
+\begin{Equation}[全微分不变性自变量情况]
+    \dif{z}=\Fpif{z}{u}\dif{u}+\Fpif{z}{v}\dif{v}
+\end{Equation}
+当$u,v$为中间变量，且$u=u(x,y)$以及$v=v(x,y)$仍具有连续偏导数，那么
+\begin{Equation}[全微分不变性中间式]
+    \dif{u}=\Fpif{u}{x}\dif{x}+\Fpif{u}{y}\dif{y}\qquad
+    \dif{v}=\Fpif{v}{x}\dif{x}+\Fpif{v}{y}\dif{y}
+\end{Equation}
+对于复合函数$z=f[u(x,y),v(x,y)]$，其全微分为
+\begin{equation*}
+    \dif{z}=\Fpif{z}{x}\dx+\Fpif{z}{y}\dy
+\end{equation*}
+根据\Refx{定理}{多元复合函数的求导法则}
+\begin{align*}
+    \dif{z}
+    &=
+    \qty(\Fpif{z}{u}\cdot\Fpif{u}{x}+\Fpif{z}{v}\cdot\Fpif{v}{x})\dx+
+    \qty(\Fpif{z}{u}\cdot\Fpif{u}{y}+\Fpif{z}{v}\cdot\Fpif{v}{y})\dy\\
+    &=
+    \Fpif{z}{u}\qty(\Fpif{u}{x}\dx+\Fpif{u}{y}\dy)+
+    \Fpif{z}{v}\qty(\Fpif{v}{x}\dx+\Fpif{v}{y}\dy)
+\end{align*}
+根据式\ref{式:全微分不变性中间式}，代入上式得
+\begin{Equation}[全微分不变性中间变量情况]
+    \dz=\Fpif{z}{u}\dif{u}+\Fpif{z}{v}\dif{v}
+\end{Equation}
+关注到$u,v$作为自变量的式\ref{式:全微分不变性自变量情况}和$u,v$作为中间变量的式\ref{式:全微分不变性中间变量情况}的一样的，这就意味着$u,v$无论是自变量还是中间变量，全微分的都具有相同的表达形式，称为\uwave{全微分的形式不变性}。

@@ -1,0 +1,456 @@
+\section{隐函数存在定理}
+\subsection{方程的情形}
+在一元函数微分学中，通过\Refx{定义}{隐函数}和\Refx{例}{隐函数求导法}，我们已经掌握了不经显化，直接计算隐函数的导数的方法，然而这样的方法存在两个问题
+\begin{enumerate}
+    \item 求导方法无法总结为一条定理或一条公式，而是表述为计算流程。
+    \item 求导时总是首先假定方程是可以确定一个隐函数的，但这并不总是成立的，如何判断一个方程是否可以确定一个隐函数，这是尚且无法得知的。
+\end{enumerate}
+为了解决这两个问题，我们现通过二元函数的方法来研究确定一元隐函数的方程。
+\begin{Theorem}[一元函数的隐函数存在定理]
+    设二元函数$F(x,y)$在点$P(x_0,y_0)$的某一邻域内具有连续偏导数，且点$P$是函数$F(x,y)$上一点，即满足
+    \begin{equation*}
+        F(x_0,y_0)=0
+    \end{equation*}
+    同时二元函数在点$P$处关于$y$的偏导数不为零，即满足
+    \begin{equation*}
+        F_y(x_0,y_0)\neq 0
+    \end{equation*}
+    那么方程$F(x,y)=0$在点$(x_0,y_0)$的某一邻域内，可以唯一确定一个连续且具有连续导数的一元隐函数$y=f(x)$，且该隐函数$y=f(x)$的导数满足
+    \begin{Equation}[一元隐函数的导数公式]
+        \Fdif=-\frac{F_x}{F_y}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    该定理不予证明，但就式\ref{式:一元隐函数的导数公式}进行推导\footnote{即我们首先不加证明的承认如果二元函数$F(x,y)$满足定理相关条件，那么方程$F(x,y)=0$可以确定连续且具有连续导数的隐函数$y=f(x)$，在此基础上，我们给出$y=f(x)$的导数的计算公式，下面两个定理中的对应说法也有类似含义。}。
+
+    将所确定的隐函数$y=f(x)$代入方程$F(x,y)=0$，得到
+    \begin{equation*}
+        F[x,f(x)]=0
+    \end{equation*}
+    上式左侧可以视为一个最终关于$x$的复合函数。
+    
+    根据\Refx{定理}{多元复合函数的求导法则}，将等式两侧对$x$求偏导，得到
+    \begin{equation*}
+        \Fpif{F}{x}+\Fpif{F}{y}\cdot\Fdif=0
+    \end{equation*}
+
+    由于$F(x,y)$具有连续偏导数，因此$F_y(x,y)$连续，且由条件可知$F_y(x_0,y_0)\neq 0$。
+    
+    根据\Refx{定理}{连续函数的保号性}\footnote{可以证明该定理在二元函数中也是成立的。}，取其中$\theta=0$的情况，则
+    \begin{enumerate}
+        \item 若$F_y(x_0,y_0)>0$，则存在$(x_0,y_0)$的一个邻域，使得$F_y(x,y)>0$。
+        \item 若$F_y(x_0,y_0)<0$，则存在$(x_0,y_0)$的一个邻域，使得$F_y(x,y)<0$。
+    \end{enumerate}
+    因此，存在$(x_0,y_0)$的一个邻域使得$F_y(x,y)\neq 0$，这就使得等式两侧可以同除以$\Fpif{F}{y}$，即
+    \begin{equation*}
+        \Fdif=-\frac{F_x}{F_y}
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{一元函数的隐函数存在定理}指出，研究隐函数上一点$(x_0,y_0)$处的导数，只需要保证方程$F(x,y)=0$的轨迹在$(x_0,y_0)$的一个邻域中可以确定一个函数，而不要求$F(x,y)=0$在其整个定义域上可以确定一个函数。这是合理的，因为导数本质是函数在局部的性质，如果方程中的点在局部上可以用函数来描述，那么就可以用函数的观点来研究该点的导数。
+
+例如对于圆的方程$x^2+y^2=1$，很明显在$(-1,1)$上的每一个$x$都对应两个$y$，但是
+\begin{itemize}
+    \item 在$x\neq\pm 1$的点上，我们总能找到以该点为中心的一小段圆弧（即圆的方程位于所取邻域内的部分），在这段圆弧上一个$x$总是对应一个$y$，因此可以确定一个函数，例如
+    \begin{enumerate}
+        \item 在点$(0,+1)$处可以确定的函数是上半圆弧。
+        \item 在点$(0,-1)$处可以确定的函数在下半圆弧。
+    \end{enumerate}
+    不同点确定的函数可以是不同的，因为我们的目的是研究导数，而导数是函数局部的性质，因此在不同的位置我们可以选取不同的函数用于研究。
+    \item 在$x=\pm 1$的点上，关注到对于无论多小的邻域，总有一个$x$对应两个$y$（此处邻域上的圆弧是上下对称的），因此就无法确定函数，因而也无法研究其导数，我们从圆的图形上也可以看出在$(\pm 1,0)$处的导数是无穷大，即$(\pm 1,0)$处的导数不存在。
+\end{itemize}
+\Refx{定理}{一元函数的隐函数存在定理}明确了什么样的点的邻域上可以根据$F(x,y)=0$确定隐函数，首先$(x_0,y_0)$必须在方程的轨迹上，其次$(x_0,y_0)$处对$y$的偏导数非零。
+
+上述例子中圆的方程对应的二元函数$F(x,y)=x^2+y^2-1$对$y$的偏导数即为$F_y=2y$，关注到代入$(\pm 1,0)$时有$F_y=0$，不符合隐函数存在的条件，与上方的分析结果一致。
+
+\Refx{定理}{一元函数的隐函数存在定理}通过二元函数，研究二元方程确定的一元隐函数，先用二元函数的偏导判断隐函数是否存在，再用二元函数的偏导数表示一元隐函数的导数，类似的，我们也可以用三元函数，研究三元方程确定的二元隐函数。
+
+\begin{Theorem}[二元函数的隐函数存在定理]
+    设三元函数$F(x,y,z)$在点$P(x_0,y_0,z_0)$的某一邻域内具有连续偏导数，且点$P$是函数$F(x,y,z)$上一点，即满足
+    \begin{equation*}
+        F(x_0,y_0,z_0)=0
+    \end{equation*}
+    同时三元函数在点$P$处关于$z$的偏导数不为零，即满足
+    \begin{equation*}
+        F_y(x_0,y_0,z_0)\neq 0
+    \end{equation*}
+    那么方程$F(x,y,z)=0$在点$(x_0,y_0,z_0)$的某一邻域内，可以唯一确定一个连续且具有连续偏导数的二元隐函数$z=f(x,y)$，且该隐函数$z=f(x,y)$的导数满足
+    \begin{Equation}[二元隐函数的导数公式]
+        \Fpif{z}{x}=-\frac{F_x}{F_z}\qquad
+        \Fpif{z}{y}=-\frac{F_y}{F_z}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    该定理不予证明，而式\ref{式:二元隐函数的导数公式}的推导与\Refx{定理}{一元函数的隐函数存在定理}类似。
+\end{Proof}
+
+\subsection{方程组的情形}
+隐函数不仅可以由方程确定，也可以由方程组确定，例如
+\begin{equation*}
+    \begin{cases}
+        x+y+u+v=0\\
+        x+y+2u+3v=0\\
+    \end{cases}
+\end{equation*}
+就可以确定两个二元函数$u=-2x-2y$和$v=x+y$，更为一般的，对于$F(x,y,u,v)=0$和$G(x,y,u,v)=0$构成的方程组确定的函数，我们可以通过函数$F$和$G$的性质判断方程组能否确定两个二元函数，以及两个二元函数的偏导数。为此，先给出以下定义。
+\begin{Definition}[雅可比式]
+    将由$F(x,y,u,v)$和$G(x,y,u,v)$的偏导数按以下顺序组成的行列式
+    \begin{equation*}
+        J=\Fpif{(F,G)}{(u,v)}=
+        \begin{vmatrix}
+            \Fpif{F}{u}&\Fpif{F}{v}\\[4mm]
+            \Fpif{G}{u}&\Fpif{G}{v}
+        \end{vmatrix}
+    \end{equation*}
+    称为$F,G$的\uwave{雅可比式}，记作$J$。
+\end{Definition}
+\Refx{定义}{雅可比式}中应注意，记号$\Fpif{(F,G)}{(u,v)}$是对其所代表的行列式的一种简写，不应通过偏导的角度进行理解。同时根据符号的对应关系，也可以通过诸如$\Fpif{(F,G)}{(u,x)}$和$\Fpif{(F,G)}{(u,y)}$的记号表示对应行列式，但应注意，不能将其记作$J$，符号$J$的意义仅限于代表$\Fpif{(F,G)}{(u,v)}$。
+
+\begin{Theorem}[方程组的隐函数存在定理]
+    设$F(x,y,u,v)$和$G(x,y,u,v)$在点$P(x_0,y_0,u_0,v_0)$的某一邻域内具有连续偏导数，且点$P$是函数$F(x,y,u,v)$和$G(x,y,u,v)$上一点，即满足
+    \begin{equation*}
+        F(x_0,y_0,u_0,v_0)=0\qquad
+        G(x_0,y_0,u_0,v_0)=0
+    \end{equation*}
+    同时$F,G$的雅可比式$J$在点$P$处不为零，即满足
+    \begin{equation*}
+        \eval{\Fpif{(F,G)}{(u,v)}}_{P}\neq 0
+    \end{equation*}
+    那么方程组
+    \begin{equation*}
+        \begin{cases}
+            F(x,y,u,v)=0\\
+            G(x,y,u,v)=0
+        \end{cases}
+    \end{equation*}
+    在点$P(x_0,y_0,u_0,v_0)$的某一邻域内，始终可以唯一确定一组连续且具有连续偏导数的函数$u=u(x,y)$和$v=v(x,y)$，且两者关于$x,y$偏导数满足\footnote{可以这样记忆，等式右侧的分母可以视为$\pdif{u,v}$替换的结果，例如$u$对$x$的偏导，就将$u$的位置替换为$x$，得到$\pdif(u,x)$。}
+    \begin{equation}
+        \label{式:方程组隐函数的导数公式}
+        \begin{aligned}
+            &\Fpif{u}{x}=-\frac{1}{J}\cdot\Fpif{(F,G)}{(x,v)}\qquad
+            \Fpif{u}{y}=-\frac{1}{J}\cdot\Fpif{(F,G)}{(y,v)}\\[4mm]
+            &\Fpif{v}{x}=-\frac{1}{J}\cdot\Fpif{(F,G)}{(u,x)}\qquad
+            \Fpif{v}{y}=-\frac{1}{J}\cdot\Fpif{(F,G)}{(u,y)}
+        \end{aligned}
+    \end{equation}
+\end{Theorem}
+\begin{Proof}
+    该定理不予证明，但就式\ref{式:方程组隐函数的导数公式}进行推导。
+
+    将所确定的隐函数$u=u(x,y)$和$v=v(x,y)$代入方程组中，得到
+    \begin{equation*}
+        \begin{cases}
+            F[x,y,u(x,y),v(x,y)]=0\\
+            G[x,y,u(x,y),v(x,y)]=0
+        \end{cases}
+    \end{equation*}
+    先研究式\ref{式:方程组隐函数的导数公式}中关于$x$的偏导数，将上式两侧对$x$求偏导，并移项
+    \begin{equation*}
+        \begin{cases}
+            F_u\hspace{2pt}\Fpif{u}{x}+F_v\hspace{2pt}\Fpif{v}{x}=-F_x\\[3mm]
+            G_u\Fpif{u}{x}+G_v\Fpif{v}{x}=-G_x
+        \end{cases}
+    \end{equation*}
+    这是关于$\Fpif{u}{x},\Fpif{v}{x}$的线性方程组，关注到系数行列式$D$恰为$F,G$的雅可比式\footnote{条件仅保证$F,G$的雅可比式在点$P$不为零，但是可以利用类似于\Refx{定理}{一元函数的隐函数存在定理}中的方法，论证这同时意味着在一个邻域内的雅可比式均不为零，条件给出雅可比式非零的目的就是为了此处证明系数行列式非零，这才能使得线性方程中始终有唯一解（$D\neq 0$有解，$D=0$无界或具有无穷解）。}
+    \begin{equation*}
+        D=\begin{vmatrix}
+            F_u&F_v\\
+            G_u&G_v\\
+        \end{vmatrix}=\Fpif{(F,G)}{(u,v)}=J\neq 0
+    \end{equation*}
+    而自变量$\Fpif{u}{x},\Fpif{v}{x}$对应的行列式（第二个等号运用了行列式的性质）
+    \begin{align*}
+        D_{\pdv{u}{x}}=
+        \begin{vmatrix}
+            -F_x&F_v\\
+            -G_x&G_v
+        \end{vmatrix}=-
+        \begin{vmatrix}
+            F_x&F_v\\
+            G_x&G_v
+        \end{vmatrix}=-
+        \Fpif{(F,G)}{(x,v)}\\[3mm]
+        D_{\pdv{v}{x}}=
+        \begin{vmatrix}
+            F_u&-F_x\\
+            G_u&-G_x
+        \end{vmatrix}=-
+        \begin{vmatrix}
+            F_u&F_x\\
+            G_u&G_x
+        \end{vmatrix}=-
+        \Fpif{(F,G)}{(u,x)}
+    \end{align*}
+    因此，根据二元一次线性方程的理论，可以解出
+    \begin{equation*}
+        \Fpif{u}{x}=\frac{D_{\pdv{u}{x}}}{D}=-\frac{1}{J}\cdot\Fpif{(F,G)}{(x,v)}\qquad
+        \Fpif{v}{x}=\frac{D_{\pdv{v}{x}}}{D}=-\frac{1}{J}\cdot\Fpif{(F,G)}{(u,x)}
+    \end{equation*}
+    这就证明了对$x$的偏导的两个公式，类似的也可以证明对$y$的偏导的两个公式。
+\end{Proof}
+\Refx{定理}{方程组的隐函数存在定理}的结论看似较为复杂，但是如果我们将式\ref{式:二元隐函数的导数公式}中的$\Fpif{z}{x}$和式\ref{式:方程组隐函数的导数公式}中的$\Fpif{u}{x}$在展开后进行对比，关注到其形式上还是十分相似的
+\begin{equation*}
+    \Fpif{z}{x}=-\frac{\Fpif{F}{x}}{\Fpif{F}{z}}\qquad\Fpif{u}{x}=-\frac{\Fpif{(F,G)}{(x,v)}}{\Fpif{(F,G)}{(u,v)}}
+\end{equation*}
+后者的规律性不易看出的原因是其分母部分在定理中以$-\dfrac{1}{J}$的形式出现。
+
+\section{多元函数微分学的几何应用}
+
+\subsection{向量值函数及其导数}
+函数最初被定义为形如$f:D\subseteq \R\rightarrow \R$的映射，本章我们将一元函数推广到了多元函数，这一过程，本质上就是将函数对应的映射形式推广至
+$$f:D\subseteq \R^n\rightarrow\R$$
+这是将定义域的范围由$\R$推广至$\R^n$，那么能否将值域的范围也由$\R$推广至$\R^n$，即
+$$f:D\subseteq\R\rightarrow\R^n$$
+这就是该子节即将提出的概念——一元向量值函数。
+\begin{Definition}[向量值函数]
+    设数集$D\subseteq\R$，则称映射$\vb*{f}:D\rightarrow\R^n$为\uwave{一元向量值函数}，记为
+    \begin{equation*}
+        \vb*{r}=\vb*{f}(t), t\in D
+    \end{equation*}
+    其中，数集$D$称为函数的\uwave{定义域}，$\vb*{t}$称为\uwave{自变量}，$\vb*{r}$称为\uwave{因变量}。
+\end{Definition}
+\begin{itemize}
+    \item 一元函数的定义域范围由$\R$推广至$\R^n$，即得到了多元函数的概念。
+    \item 一元函数的值域的范围由$\R$推广至$\R^n$，即得到了一元向量值函数的概念。
+\end{itemize}
+对于向量值函数，我们只讨论其中的一元向量值函数，并且主要研究向量维度$n=3$的情形，简单起见，将一元向量值函数称为\uwave{向量值函数}，将普通的一元和多元函数称为\uwave{数量值函数}。
+
+对于$\R^3$中的向量值函数$\vb*{f}(t),t\in D$，习惯上将其三个分量函数依次记为$f_1(t),f_2(t),f_3(t)$。
+
+因此$\R^3$中的向量值函数$\vb*{f}$可以用其分量函数表示为
+\begin{align*}
+    &\vb*{f}(t)=f_1(t)\vi+f_2(t)\vj+f_3(t)\vk, t\in D\\
+    &\vb*{f}(t)=\qty(f_1(t),f_2(t),f_3(t)), t\in D
+\end{align*}
+\begin{Definition}[终端曲线]
+    设向量值函数$\vb*{r}=\vb*{f}(t)$，假定$\vb*{r}$的起点取在坐标系原点$O$，而将$\vb*{r}$的终点记为$M$，即令$\vb*{r}=\vec{OM}$，那么当$t$改变时$\vb*{r}$随之改变，此时终点$M$形成的轨迹，称为向量值函数$\vb*{r}=\vb*{f}(t)$的\uwave{终端曲线}，记作$\Gamma$，曲线$\Gamma$也称为向量值函数$\vb*{r}=\vb*{f}(t)$的\uwave{图形}。
+\end{Definition}
+根据\Refx{定义}{终端曲线}，平面曲线和空间曲线如果可以表达为参数方程
+\begin{equation*}
+    \begin{cases}
+        x=\varphi(t),\\
+        y=\psi(t),
+    \end{cases}t\in D
+    \qquad
+    \begin{cases}
+        x=\varphi(t),\\
+        y=\psi(t),\\
+        z=\omega(t),
+    \end{cases}t\in D
+\end{equation*}
+那么这条曲线就可以视为对应的向量值函数$\vb*{r}=\vb*{f}(t)$的终端曲线。
+
+事实上，终端曲线作为向量值函数的图形，其有一个维度是被隐藏的，这对于$\R^3$下的向量值函数不易察觉，例如位矢函数$\vb*{r}(t)$通常用质点在空间中的运动轨迹来表示，但实际上仅凭轨迹我们不能判断质点到达此处的时间$t$，由此可见，被隐藏的维度正是自变量$t$。
+
+尽管在$\R^3$中我们没有多余维度可供$t$的展开，但在$\R^2$中的向量值函数则是可以的，例如考虑圆的参数方程$x=\cos(t),y=\sin(t)$，如果将$t$也作为一个数轴与$x,y$共同绘制，则图形会表现为一个绕$t$轴的螺旋线，而圆实际上是该螺旋线在$xOy$平面上的投影。
+
+这就会引发一些思考，二维向量值函数$f:D\subseteq\R\rightarrow\R^2$与二元数量值函数$f:D\subseteq\R^2\rightarrow\R$均可以在三维空间中绘制图形，为何前者表现为曲线，而后者表现为曲面？
+\begin{itemize}
+    \item 自变量的维度，决定了图形自身的维度。
+    \begin{itemize}
+        \item 向量值函数的自变量始终只有一个，因此其对应的图形总是一维曲线。
+        \item 多元函数的自变量逐渐增加，一元函数表现为曲线，二元函数表现为曲面。
+    \end{itemize}
+    \item 自变量和因变量的维度和，决定了图形存在于何种维度，尽管一元向量值函数的图形总是一维曲线，但是随着维度的增加，对应曲线将会存在于越来越高的维度中
+    \begin{itemize}
+        \item 一元二维向量值函数$f:D\subseteq\R\rightarrow\R^2$表示\textbf{三}维空间中的曲线。
+        \item 一元三维向量值函数$f:D\subseteq\R\rightarrow\R^3$表示\textbf{四}维空间中的曲线。
+    \end{itemize}
+    因此，二元函数对应的曲面是存在于三维空间中。
+\end{itemize}
+
+向量值函数也可以类似的定义极限，连续，导数等概念。
+
+\subsubsection{向量值函数的导数}
+\begin{Definition}[向量值函数的极限]
+    设向量值函数$\vb*{f}(t)$在点$t_0$的某一去心邻域内有定义，如果存在一个常向量$\vb*{r}_0$，对于$\forall\varepsilon>0$，总是$\exists\delta>0$，使得对于$\forall t\in\Ur(t_0,\delta)$，都有
+    \begin{equation*}
+        |\vb*{f}(t)-\vb*{r}_0|<\varepsilon
+    \end{equation*}
+    那么就称常向量$\vb*{r}_0$是向量值函数$\vb*{f}(t)$当$t\rightarrow t_0$的\uwave{极限}，记作
+    \begin{equation*}
+        \Lim{t}{t_0}{\vb*{f(t)}=\vb*{r}_0}\qquad
+        \vb*{f}(t)\rightarrow\vb*{r}_0~(t\rightarrow t_0)
+    \end{equation*}
+\end{Definition}
+\Refx{定义}{向量值函数的极限}与通常极限不同的地方在于其函数值与常数的差$\vb*{f}(t)-\vb*{r}_0$为一个向量，因此其模$|\vb*{f}(t)-\vb*{r}_0|$小于$\varepsilon$的含义是，当自变量$t\in\Ur(t_0,\delta)$，总能使向量$\vb*{f}(t)$的终点，落在以$\varepsilon$为半径以向量$\vb*{r_0}$的终点为球心的球\footnote{此处假定是三维的向量值函数。}内（即落在$\vb*{r_0}$的$\vb*{\varepsilon}$邻域内）。
+
+容易证明，向量值函数$\vb*{f}(t)$当$t\rightarrow t_0$的极限存在的充要条件是，向量值函数$\vb*{f}(t)$的三个分量函数$f_1(t),f_2(t),f_3(t)$当$t\rightarrow t_0$的极限都存在，且满足
+\begin{equation*}
+    \Lim{t}{t_0}{\vb*{f}(t)}=\qty(\Lim{t}{t_0}{f_1(t)},~\Lim{t}{t_0}{f_2(t)},~\Lim{t}{t_0}{f_3(t)})
+\end{equation*}
+
+\begin{Definition}[向量值函数的连续]
+    设向量值函数$\vb*{f}(t)$在点$t_0$的某一邻域内有定义，如果
+    \begin{equation*}
+        \Lim{t}{t_0}{\vb*{f}(t)}=\vb*{f}(t_0)
+    \end{equation*}
+    则称向量值函数$\vb*{f}(t)$在$t_0$\uwave{连续}，若向量值函数$\vb*{f}(t)$在其定义域的子集$I\subseteq D$上的每一点处都连续，那么我们称$\vb*{f}(t)$在$I$上连续，同时称$\vb*{f}(t)$为$I$上的\uwave{连续函数}。
+\end{Definition}
+容易证明，向量值函数$\vb*{f}(t)$在$t_0$连续的充要条件是，分量函数$f_1(t),f_2(t),f_3(t)$在$t_0$均连续。
+
+\begin{Definition}[导向量]
+    设向量值函数$\vb*{r}=\vb*{f}(t)$在点$t_0$的某一邻域内有定义，若以下极限存在
+    \begin{equation*}
+        \Lim{\delt{t}}{0}{\frac{\delt{\vb*{r}}}{\delt{t}}}=\Lim{\delt{t}}{0}{\frac{\vb*{f}(t_0+\delt{t})-\vb*{f}(t_0)}{\delt{t}}}
+    \end{equation*}
+    则称该极限向量为向量值函数$\vb*{r}=\vb*{f}(t)$在$t_0$处的\uwave{导数}或\uwave{导向量}，记作
+    \begin{equation*}
+        \vb*{f}'(t_0)\qquad\Fdif{\vb*{r}}{t}\mid_{t=t_0}
+    \end{equation*}
+    若向量值函数$\vb*{r}=\vb*{f}(t)$在其定义域的子集$I\subseteq D$上的每一点处的导向量都存在，那么我们称$\vb*{f}(t)$在$D$上可导，导向量构成的函数仍然可以称为导向量，记作
+    \begin{equation*}
+        \vb*{f}'(t)=\Fdif{\vb*{r}}{t}=\Lim{\delt{t}}{0}{\frac{\vb*{f}(t+\delt{t})-\vb*{f}(t)}{\delt{\vb*{t}}}}
+    \end{equation*}
+\end{Definition}
+容易证明，向量值函数$\vb*{f}(t)$在$t_0$处的导数存在的的充要条件是，向量值函数$\vb*{f}(t)$的三个分量函数$f_1(t),f_2(t),f_3(t)$在$t_0$处的导数都存在，且满足
+\begin{equation*}
+    \vb*{f}'(t_0)=f_1'(t_0)\vi+f_2'(t_0)\vj+f_3'(t_0)\vb*{k}
+\end{equation*}
+向量值函数中的$f_1'(t)$的记号代表$\vb*{f}(t)$第一个分量函数$f_1(t)$的导数，与先前在多元函数中，代表对多元函数$f(x,y,z)$的第一个变量求偏导的$f_1'(x,y,z)=f_x'(x,y,z)$的记号没有联系。
+
+向量值函数的导数运算法则与普通函数的导数运算法则形式相同，但特别列出
+\begin{align*}
+    &\Fdif{t}\qty[\varphi(t)\vb*{u}(t)]=\varphi'(t)\vb*{u}(t)+\varphi(t)\vb*{u}(t)\\[3mm]
+    &\Fdif{t}\qty[\vb*{u}(t)\hspace{2.7pt}\cdot\hspace{2.7pt}\vb*{v}(t)]=\vb*{u}'(t)\hspace{2.7pt}\cdot\hspace{2.7pt}\vb*{v}'(t)+\vb*{u}(t)\hspace{2.7pt}\cdot\hspace{2.7pt}\vb*{v}'(t)\\[3mm]
+    &\Fdif{t}\qty[\vb*{u}(t)\times\vb*{v}(t)]=\vb*{u}'(t)\times\vb*{v}'(t)+\vb*{u}(t)\times\vb*{v}'(t)
+\end{align*}
+即向量的数乘，点乘，叉乘，在求导时均有普通函数的乘法法则的形式（证明略去）。
+
+下面，我们将讨论向量值函数$\vb*{r}=\vb*{f}(t)$的导向量的几何意义。
+
+设空间曲线$\Gamma$是向量值函数$\vb*{r}=\vb*{f}(t)$的终端曲线，记$\vec{OM}=\vb*{f}(t_0)$，而$\vec{ON}=\vb*{f}(t_0+\delt{t})$。
+
+现考虑向量值函数的变化量$\delt{\vb*{r}}=\vb*{f}(t_0+\delt{t})-\vb*{f}(t_0)=\vec{MN}$
+\begin{itemize}
+    \item 当$\delt{t}>0$时，向量$\delt{\vb*{r}}$的指向与$t$的增长方向相同。\footnote{所谓$t$的增长方向，可以认为是$t$在增长时，对应的点$M$的移动方向。}
+    \item 当$\delt{t}<0$时，向量$\delt{\vb*{r}}$的指向与$t$的增长方向相反。
+\end{itemize}
+因此向量$\dfrac{\delt{\vb*{r}}}{\delt{t}}$的方向总是与$t$的增长方向，所以导向量$\vb*{f}'(t_0)=\mathlarger{\Lim{\delt{t}}{0}{\Fdet{\vb*{r}}{t}}}$的方向也总是指向$t$的增长方向，而根据\Refx{定义}{切线}，我们知道当$\delt{t}\rightarrow 0$时，直线$MN$将构成$(x_0,y_0)$的切线，因此导向量$f'(t_0)$即为切线上一个指向$t$的增加方向的向量，也称为\uwave{切向量}。
+
+设向量值函数$\vb*{r}=\vb*{f}(t)$表示沿着空间光滑曲线运动的质点$M$的\uwave{位置向量}，那么，向量值函数$\vb*{r}=\vb*{f}(t)$的一阶导向量和二阶导向量将依次具有以下的物理意义
+\begin{enumerate}
+    \item 一阶导数$\vb*{v}=\Fdif{\vb*{r}}{t}$是质点$M$的\uwave{速度向量}，与运动轨迹相切。
+    \item 二阶导数$\vb*{a}=\Fdif{\vb*{r}}{t}^2$是质点$M$的\uwave{加速度向量}。
+\end{enumerate}
+
+\subsection{空间曲线的切线与法平面}
+设空间曲线$\Gamma$的参数方程为
+\begin{Equation}[求切线的空间曲线方程]
+    \begin{cases}
+        x=\varphi(t),\\
+        y=\psi(t),\\
+        z=\omega(t),
+    \end{cases}t\in[\alpha,\beta]
+\end{Equation}
+设$\varphi(t),\psi(t),\omega(t)$三个函数在$[\alpha,\beta]$上可导，且在$t_0$处的导数不同时为零。
+
+现在研究曲线$\Gamma$上一点$M(x_0,y_0,z_0)$处的切线以及法平面方程，设与点$M$对应的参数为$t_0$，记向量值函数$\vb*{f}(t)=\qty(\varphi(t),\psi(t),\omega(t))$，而导向量$\vb*{f}'(t)=\qty(\varphi'(t),\psi'(t),\omega'(t))$根据上一节的讨论，即为曲线$\Gamma$在点$M$处的一个切向量，使用记号$\vb*{T}$表示，即
+\begin{equation}
+    \vb*{T}=\qty(\varphi'(t),\psi'(t),\omega'(t))
+\end{equation}
+过点$M$，并以切向量$\vb*{T}$作为方向向量的直线，称为曲线$\Gamma$在点$M$处的切线
+\begin{Equation}[空间曲线的切线]
+    \frac{x-x_0}{\varphi'(t_0)}=\frac{y-y_0}{\psi'(t_0)}=\frac{z-z_0}{\omega'(t_0)}
+\end{Equation}
+过点$M$，并以切向量$\vb*{T}$作为法向量的平面，称为曲线$\Gamma$在点$M$处的\uwave{法平面}
+\begin{Equation}[空间曲线的法平面]
+    \varphi'(t_0)(x-x_0)+\psi'(t_0)(y-y_0)+\omega'(t_0)(z-z_0)=0
+\end{Equation}
+如果空间曲线$\Gamma$的方程以$\begin{cases}
+    y=\psi(x),\\
+    z=\omega(x),
+\end{cases}$的形式给出，只需要将$x$作为参数，即令$\varphi(x)=x$，就可以化为式\ref{式:求切线的空间曲线方程}的情况，进而由$\varphi'(x)=1$即可求出相应的切线和法平面。\vspace{10
+pt}
+
+如果空间曲线$\Gamma$的方程以$\begin{cases}
+    F(x,y,z)=0,\\
+    G(x,y,z)=0,
+\end{cases}$的形式给出，假定将$y,z$看作因变量，那么如果方程组中的$F,G$存在对各个变量的连续偏导数，且$F,G$关于因变量$y,z$的雅可比式$J\neq 0$，那么根据\Refx{定理}{方程组的隐函数存在定理}，其确定了两个隐函数$y=\psi(x),z=\omega(x)$，此时尽管我们无法确定$\psi(x),\omega(x)$的表达式，但是其导数$\psi'(x),\omega'(x)$是可以根据定理得到的，这就可以化归到上一种情况（切线和法平面的表达式中只需要导函数），因此
+\begin{equation*}
+    \vb*{T}=\qty(1,-\frac{1}{J}\Fpif{(F,G)}{(x,z)},-\frac{1}{J}\Fpif{(F,G)}{(y,x)})
+\end{equation*}
+为了便于记忆，将向量数乘$J=\Fpif{(F,G)}{(y,z)}$并代入，同时根据行列式理论，交换行列式中的两列会产生一个负号，因此将第二第三项的分母分别变为$\pdif{(z,x)}$和$\pdif{(x,y)}$，负号被消去，即
+\begin{equation*}
+    \vb*{T}=\qty(\Fpif{(F,G)}{(y,z)},\Fpif{(F,G)}{(z,x)},\Fpif{(F,G)}{(x,y)})
+\end{equation*}
+这样的形式就简单很多，分母依照$x,y,z$的顺序轮换即可。
+
+\subsection{空间曲面的切平面与法线}
+设空间曲面$\Sigma$的参数方程为
+\begin{Equation}[求切面的空间曲面方程]
+    F(x,y,z)=0
+\end{Equation}
+设$F(x,y,z)$的偏导数均存在，且在$(x_0,y_0,z_0)$处的偏导数不同时为零。
+
+现研究曲面$\Sigma$上一点$M(x_0,y_0,z_0)$处的切平面与法线方程，设$F(x,y,z)$的偏导数在点$M$处连续，通过点$M$任意引一条曲线$\Gamma$，假定曲线$\Gamma$的方程为
+\begin{equation*}
+    \begin{cases}
+        x=\varphi(t),\\
+        y=\psi(t),\\
+        z=\omega(t),
+    \end{cases}t\in[\alpha,\beta]
+\end{equation*}
+且当参数$t=t_0$时，上式对应$M(x_0,y_0,z_0)$，且导数$\varphi'(t_0),\psi'(t_0),\omega'(t_0)$不为零。
+
+那么根据式\ref{式:空间曲线的切线}，曲线$\Gamma$的切线方程为
+\begin{equation*}
+    \frac{x-x_0}{\varphi'(t_0)}=\frac{y-y_0}{\psi'(t_0)}=\frac{z-z_0}{\omega'(t_0)}
+\end{equation*}
+我们现在要证明，曲面$\Sigma$上通过点$M$的任意满足上述要求的曲线$\Gamma$，其在点$M$处的切线均在同一平面上\footnote{这就是说，无论选取哪一过点$M$的曲线，尽管这些曲线在点$M$处具有不同的切线，但是这些切线都在同一平面上。}，事实上，因为曲线$\Gamma$完全在曲面$\Sigma$上，因此
+\begin{equation*}
+    F\qty[\varphi(t),\psi(t),\omega(t)]=0
+\end{equation*}
+根据条件，由于$F(x,y,z)$在点$(x_0,y_0,z_0)$处具有连续偏导数，且$\varphi'(t_0),\psi'(t_0),\omega'(t_0)$均存在，这就使得上等式左侧的复合函数具有在$t=t_0$时的导数，且
+\begin{equation*}
+    \eval{\Fdif{t} F\qty[\varphi(t),\psi(t),\omega(t)]}_{t=t_0}=0
+\end{equation*}
+根据\Refx{定理}{多元复合函数的求导法则}，即有
+\begin{equation*}
+    F_x(x_0,y_0,z_0)\varphi'(t_0)+
+    F_y(x_0,y_0,z_0)\psi'(t_0)+
+    F_z(x_0,y_0,z_0)\omega'(t_0)=0
+\end{equation*}
+关注到等式左侧可以视为两个向量的点积，其中一个向量是曲线$\Gamma$在点$M$处的切向量$$\vb*{T}=\qty(\varphi'(t_0),\psi'(t_0),\omega'(t_0))$$而另一个向量记作$$\vb*{n}=\qty(F_x(x_0,y_0,z_0),F_y(x_0,y_0,z_0),F_z(x_0,y_0,z_0))$$因此有$\vb*{n}\cdot\vb*{T}=0$，根据\Refx{定理}{向量垂直的数量积表示}，这意味着$\vb*{n}\perp\vb*{T}$。
+
+由于$F(x,y,z)$在一点的偏导数不会随曲线$\Gamma$的取法而变，因此向量$\vb*{n}$可以视作常量，那么无论$\Gamma$如何选取，对应的切向量$\vb*{T}$如何变化，曲线切线的切向量总是与同一向量$\vb*{n}$垂直。
+
+这就说明，曲线的切线始终是在一个相同平面上
+\begin{itemize}
+    \item 该平面称为曲面$\Gamma$在点$M$处的\uwave{切平面}。
+    \item 切平面的法向量即为$\vb*{n}$，称为曲面$\Gamma$在点$M$处的\uwave{法向量}。
+    \item 切平面上作过点$M$的垂线，称为曲面$\Gamma$在点$M$处的\uwave{法线}。
+\end{itemize}
+过点$M$，并以法向量$\vb*{n}$作为法向量的平面，即为曲线$\Gamma$在点$M$处的切平面
+\begin{Equation}[空间曲面的切平面]
+    F_x(x_0,y_0,z_0)(x-x_0)+
+    F_y(x_0,y_0,z_0)(y-y_0)+
+    F_z(x_0,y_0,z_0)(z-z_0)=0
+\end{Equation}
+过点$M$，并以法向量$\vb*{n}$作为方向性向量的直线，即为曲线$\Gamma$在点$M$处的法线
+\begin{Equation}[空间曲面的法线]
+    \frac{x-x_0}{F_x(x_0,y_0,z_0)}=\frac{y-y_0}{F_y(x_0,y_0,z_0)}=\frac{z-z_0}{F_z(x_0,y_0,z_0)}
+\end{Equation}
+对于$z=f(x,y)$确定的曲面，其可以转化为$F(x,y,z)=f(x,y)-z$，进而有
+\begin{equation*}
+    F_x(x,y,z)=f_x(x,y)\quad F_y(x,y,z)=f_y(x,y)\quad F_z(x,y,z)=-1
+\end{equation*}
+因此$z=f(x,y)$在点$(x_0,y_0)$处的切线方程即为
+\begin{equation*}
+    z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)
+\end{equation*}
+根据\Refx{定理}{可微的第二必要条件}，上式即为\footnote{此处的$z=f(x,y)$也需对等满足偏导数$f_x,f_y$在$(x_0,y_0)$连续，根据\Refx{定理}{可微的充分条件}，在$(x_0,y_0)$的全微分存在。}全微分$\dz=f_x(x_0,y_0)\delt{x}+f_y(x_0,y_0)\delt{y}$的方程，这就说明，\textbf{全微分的几何意义是曲面在对应点的切平面}，这与一元函数的微分是类似的的，一元函数的微分用切线近似曲线，二元函数的全微分用切平面近似曲面。
+
+如果$\alpha,\beta,\gamma$被用于表达法向量$\vb*{n}$的方向角，且我们假定法向量的方向是向上的，即假定法向量与$z$正轴所成的角$\gamma$总是锐角，那么法向量的方向余弦可以表达为
+\begin{Equation}[法向量的方向余弦]
+    \cos\alpha=\frac{-f_x}{\sqrt{1+f_x^2+f_y^2}}
+    \qquad
+    \cos\beta=\frac{-f_y}{\sqrt{1+f_x^2+f_y^2}}
+    \qquad
+    \cos\gamma=\frac{1}{\sqrt{1+f_x^2+f_y^2}}
+\end{Equation}
+最后，我们给出空间中光滑曲线和光滑曲面的概念
+\begin{itemize}
+    \item 如果曲线$\Gamma$上的点都存在切线，且曲线的切向量是连续变化的，即表示曲线的各个参数方程对参量的导数是连续的，那么，我们称曲线$\Gamma$为\uwave{光滑曲线}。
+    \item 如果曲面$\Sigma$上的点都有切平面，且曲线的法向量是连续变化的，即表示曲面的三元函数对各变量的偏导数是连续的，那么，我们称曲线$\Sigma$为\uwave{光滑曲面}。
+\end{itemize}
+所谓光滑，就是导数或偏导数存在且连续的性质在几何上的反映。
