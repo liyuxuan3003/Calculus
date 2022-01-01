@@ -48,12 +48,22 @@
     {\partial #1}
 }
 
-\NewDocumentCommand{\Fpif}{mgE{^}{{}}}      %偏微分的比
+\NewDocumentCommand{\Fpif}{mgsE{^}{{}}}      %偏微分的比
 {
-    \IfValueTF{#2}
-    {\dfrac{\pdif^{#3}{#1}}{\pdif{#2}^{#3}}}
+    \IfBooleanTF{#3}
     {
-        \dfrac{\pdif^{#3}}{\pdif{#1}^{#3}}
+        \IfValueTF{#2}
+        {\dfrac{\pdif^{#4}{#1}}{\pdif{#2}}}
+        {
+            \dfrac{\pdif^{#4}}{\pdif{#1}}
+        }
+    }
+    {
+        \IfValueTF{#2}
+        {\dfrac{\pdif^{#4}{#1}}{\pdif{#2}^{#4}}}
+        {
+            \dfrac{\pdif^{#4}}{\pdif{#1}^{#4}}
+        }
     }
 }
 
