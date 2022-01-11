@@ -68,10 +68,26 @@
 }
 
 \newcommand{\dz}{\dif{z}}
+\newcommand{\ds}{\dif{\sigma}}
 \newcommand{\detx}{\delt{x}}
 \newcommand{\dety}{\delt{y}}
 \newcommand{\detz}{\delt{z}}
+\newcommand{\dets}{\delt{\sigma}}
 
 \DeclareMathOperator*{\Grad}{\textbf{grad}}
 \DeclareMathOperator*{\Div}{\textbf{div}}
 \DeclareMathOperator*{\Rot}{\textbf{rot}}
+
+\newcommand{\pxy}{x_0,y_0}
+\newcommand{\pxyd}{x_0+h,y_0+k}
+\newcommand{\pxydt}{x_0+h\theta,y_0+k\theta}
+
+\NewDocumentCommand{\Idnt}{O{D}m}
+{
+    \iint\limits_{#1}{#2}
+}
+
+\NewDocumentCommand{\Itnt}{O{\Omega}m}
+{
+    \iiint\limits_{#1}{#2}
+}

@@ -1,0 +1,287 @@
+\section{二重积分}
+\begin{Definition}[闭区域的直径]
+    将闭区域$D$中任意两点距离最大者称为\uwave{闭区域的半径}。
+\end{Definition}
+
+\begin{Definition}[二重积分]
+    设$f(x,y)$是有界闭区域$D$上的有界函数。
+    
+    将闭区域$D$任意分成$n$个闭区域，分别记作
+    \begin{equation*}
+        \dets_1,\dets_2,\dets_3,\cdots,\dets_n
+    \end{equation*}
+    其中我们用$\dets_k$表示第$k$个小闭区域，记号$\dets_k$也同时表示其面积。
+
+    在每一个$\dets_k$上任取一点$(\xi_k,\eta_k)$，作乘积$f(\xi_k,\eta_k)\dets_k$并求和，称为\uwave{积分和}
+    \begin{equation*}
+        \Sum{k=1}{n}{f(\xi_k,\eta_k)\dets_k}
+    \end{equation*}
+    记各个小闭区域的直径的最大值为$\lambda$，那么当$\lambda\rightarrow 0$时，如果上式和的极限总是存在，且极限的值与闭区域$D$的分法和$\dets_k$中的点$(\xi_k,\eta_k)$的取法无关。
+    
+    那么称此极限为二元函数$f(x,y)$在闭区域$D$上的\uwave{二重积分}，记作
+    \begin{equation*}
+        \Idnt{f(x,y)\ds}=\Lim{\lambda}{0}{\Sum{k=1}{n}{f(\xi_k,\eta_k)\dets_k}}
+    \end{equation*}
+    其中，$f(x,y)$称为\uwave{被积函数}，$f(x,y)\ds$称为\uwave{被积表达式}，$\ds$称为\uwave{面积元素}。
+    
+    同时，$x,y$称为\uwave{积分变量}，$D$称为\uwave{积分区域}。
+\end{Definition}
+
+\Refx{定义}{二重积分}与\Refx{定义}{定积分}的定义形式是类似的，都经历“分割，取点，求和，取极限”的过程，都是“和式的极限”，其几何意义也是类似的
+\begin{itemize}
+    \item 定积分中的$f(\xi_i)\detx_i$表示小矩形的面积，定积分整体即为曲线下的面积。
+    \item 二重积分中的$f(\xi_k,\eta_k)\dets_k$表示细柱体的体积，二重积分整体即为曲面下的面积。
+\end{itemize}
+\Refx{定义}{二重积分}存在的充要条件是很难的问题，但是类似于定积分中的\Refx{定理}{可积的第一充分条件}，如果二元函数在闭区域上连续，那么它一定存在二重积分。
+
+\Refx{定义}{二重积分}和\Refx{定义}{定积分}的几何意义整理如下\footnote{三重积分是二重积分的进一步推广，正式定义将在后续节中给出。}\footnote{二重积分中的面密度$\sigma$是物理上的惯用记法，在此处的地位是被积函数$\sigma(x,y)$，与面积微元$\ds$毫无关系。}
+\begin{Table}{重积分和定积分的几何意义}{lccc}
+    \hline
+    积分&记号&当函数值表示长度&当函数值表示密度\\
+    \hline
+    \tspc 定积分&$\mathlarger{\IntAB{f(x)\dx}}$&曲边梯形的面积&一维细杆的质量（函数值称为\uwave{线密度}，记作$\lambda$）\\
+    \tspc 二重积分&$\mathlarger{\Idnt{f(x,y)\ds}}$&曲顶柱体的体积&二维薄片$D$的质量（函数值称为\uwave{面密度}，记作$\sigma$）\\
+    \tspc 三重积分&$\mathlarger{\Itnt{f(x,y,z)\dif{v}}}$&四维超体积&三维实体$\Omega$的质量（函数值称为\uwave{体密度}，记作$\rho$）\\
+    \hline
+\end{Table}
+\Refx{表}{重积分和定积分的几何意义}中可见，积分过程总是能使得积分结果的几何意义相较于积分区域，上升一个维度，例如二维区域的积分的结果是三维的体积，如果函数值的意义不是“长度”而是“密度”，那么积分带来的新维度将会隐藏在“质量”这样的属性中。
+
+\subsection{二重积分的性质}
+\Refx{定义}{二重积分}与\Refx{定义}{定积分}具有许多相似的性质，现列举如下。
+
+\begin{Theorem}[二重积分的线性可加性]
+    设$\alpha,\beta$为常数，则
+    \begin{equation*}
+        \Idnt{[\alpha f(x,y)+\beta g(x,y)]\ds}=\alpha\Idnt{f(x,y)\ds}+\beta\Idnt{g(x,y)\ds}
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[二重积分的区域可加性]
+    设闭区域$D$可以分为\footnote{这就是说，闭区域$D$可以表示为两个无公共内点的闭区域$D_1,D_2$的并，即$D=D_1\cap D_2$。}两个闭区域$D_1,D_2$，则
+    \begin{equation*}
+        \Idnt{f(x,y)\ds}=\Idnt[D_1]{f(x,y)\ds}+\Idnt[D_2]{f(x,y)\ds}
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[二重积分的保序性]
+    设闭区域$D$上的两个二元函数满足$f(x,y)\leq g(x,y)$，则
+    \begin{equation*}
+        \Idnt{f(x,y)\ds}\leq\Idnt{g(x,y)\ds}
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[二重积分的估值定理]
+    设$f(x,y)$在闭区域$D$上的最小值和最大值分别为$m_1,m_2$
+    \begin{equation*}
+        m_1\sigma\leq\Idnt{f(x,y)\ds}\leq m_2\sigma
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[二重积分的中值定理]
+    设$f(x,y)$在闭区域$D$上连续，那么
+    \begin{equation*}
+        \exists(\xi,\eta)\in D\quad\Idnt{f(x,y)\ds}=f(\xi,\eta)\sigma
+    \end{equation*}
+\end{Theorem}
+其中最后两个定理中的$\sigma$代表闭区域$D$的面积。
+
+\section{二重积分的计算法}
+\Refx{定义}{二重积分}给出了二重积分形式化的定义，但是这对于计算二重积分并没有帮助
+\begin{enumerate}
+    \item 我们不知道如何计算任意划分下的小闭区域面积$\dets_k$，需要一种简单的特殊划分。
+    \item 我们难以计算二重积分代表的和式极限，需要想办法化归为已知问题。
+\end{enumerate}
+寻求二重积分的计算方法，就是在解决上方的两个问题。
+
+\subsection{在直角坐标系下计算二重积分}
+我们考虑这样一种划分方式，假定在直角坐标系下有一个区域$D$
+\begin{itemize}
+    \item 任意的选取若干垂直于$x$轴的直线，记作$x=x_1,x_2,\cdots,x_i,\cdots$，记$\delt{x_i}=\delt_{x_{i+1}}-\delt{x_i}$。
+    \item 任意的选取若干垂直于$y$轴的直线，记作$y=y_1,y_2,\cdots,y_j,\cdots$，记$\delt{y_j}=\delt_{y_{j+1}}-\delt{y_j}$。
+    \item 上述的图线将平面划分为若干的小闭区域，我们仅考量那些完全落在闭区域$D$内的小闭区域，设这样的小闭区域有$n$个，依次记作$\dets_1,\dets_2,\cdots,\dets_k,\cdots,\dets_n$。
+    \item 设$\dets_k$的一个顶点\footnote{选取使得$i,j$均最小的那个顶点。}由$x=x_i$和$y=y_j$构成，根据矩形的面积公式
+    \begin{equation*}
+        \dets_k=\dets_{i,j}=\detx_i\cdot\dety_j
+    \end{equation*}
+    \item 仍用$\lambda$表示$\dets_k$中的最大直径，则当$\lambda\rightarrow 0$时，定义以下和式极限为
+    \begin{Equation}[直角坐标系下的二重积分]
+        \Idnt{f(x,y)\dx\dy}=\Lim{\lambda}{0}{\Sum{k=0}{n}{f(x,y)\detx_i\dety_j}}
+    \end{Equation}
+\end{itemize}
+\begin{Tikz}{直角坐标系的划分}
+    \lPoint{O}{0,0}
+    \lShift{X}{O}{7.2,0}[above][x]
+    \lShift{Y}{O}{0,6.2}[right][y]
+    \draw[thick,->] (O)--(X);
+    \draw[thick,->] (O)--(Y);
+    \foreach \i/\a in {1/x_1,2/x_2,3/x_3,4/\cdots,5/x_i}
+    {
+        \lShift{X\i}{O}{\i,0}[below][\a]
+        \lShift{Xa\i}{X\i}{0,5.5}
+        \draw[gray](X\i)--(Xa\i);
+    }
+    \foreach \i/\a in {1/y_1,2/y_2,3/y_3,4/\vdots,5/y_j}
+    {
+        \lShift{Y\i}{O}{0,\i}[left][\a]
+        \lShift{Ya\i}{Y\i}{5.5,0}
+        \draw[gray](Y\i)--(Ya\i);
+    }
+    \foreach \i in {1,2,...,5}
+    {
+        \foreach \j in {1,2,...,5}
+        {
+            \path[name path=XP] (X\i)--(Xa\i);
+            \path[name path=YP] (Y\j)--(Ya\j);
+            \coordinate[name intersections={of=XP and YP,by={P\i\j}}];
+        }
+    }
+    \lRatio{dx1}{P11}{P21}{0.5}[below][\text{\tiny $\detx_1$}]
+    \lRatio{dy1}{P11}{P12}{0.5}[left][\text{\tiny $\dety_1$}]
+    \lRatio{dy2}{P12}{P13}{0.5}[left][\text{\tiny $\dety_2$}]
+
+    \lRatio{s11}{P11}{P22}{0.5}[center][\dets_{1,1}]
+    \lRatio{s12}{P12}{P23}{0.5}[center][\dets_{1,2}]
+
+    \lRatio{s34}{P34}{P45}{0.5}[center][\dets_{k}]
+\end{Tikz}
+
+我们关注到，上述划分方式并不能视为\Refx{定义}{二重积分}中的一种特殊划分方式，因为在$D$中，总会有一些不能被“小方格区域”覆盖的角落，即$D$并不是被完全的划分，因此积分记号$\Idnt{f(x,y)\ds}$和$\Idnt{f(x,y)\dx\dy}$严格来说表示的是两个不同的和式极限。
+
+然而对于大部分定义良好的闭区域而言，在极限$\lambda\rightarrow 0$下，小方格对区域的填充是越来越精确的（即相差高阶无穷小），因此我们可以认为这两种积分是相同的，并不加区分的使用
+\begin{equation*}
+    \Idnt{f(x,y)\ds}=\Idnt{f(x,y)\dx\dy}
+\end{equation*}
+上式中的$\dx\dy$称为\uwave{直角坐标系中的面积元素}，这是一个不可拆分的完整记号，不能视作两个微分$\dx$和$\dy$的乘积，我们将在涉及到坐标变换时关注到这种差异。
+
+通过这样一种较为简单的划分方式，我们对二重积分有了更为清晰的图景，在积分过程中，小闭区域变为矩形使得面积$\ds$可以计算，小曲顶柱体也总是较为简单的四棱柱，但这对二重积分的计算并没有直接帮助，式\ref{式:直角坐标系下的二重积分}的极限同样难以计算，为此，给出以下定义和定理。
+\begin{Definition}[直角坐标下的特殊区域]
+    如果积分区域$D_1,D_2$可以分别表示为以下形式，同时，函数$y=\varphi_1(x),y=\varphi_2(x)$在$[x_1,x_2]$上连续，函数$x=\psi_1(y),x=\psi_2(y)$在$[y_1,y_2]$上连续。
+    \begin{align*}
+        &D_1=\set{(x,y)}{x\in[x_1,x_2],~\varphi_1(x)\leq y\leq \varphi_2(x)}\\
+        &D_2=\set{(x,y)}{y\in[y_1,y_2],~\psi_1(y)\leq x\leq \psi_2(y)}
+    \end{align*}
+    那么我们可以分别称$D_1,D_2$为\uwave{$X$型区域}和\uwave{$Y$型区域}。
+
+    在$X$型区域$D_1$中，我们称$y=\varphi_1(x)$为\uwave{下曲线}，而称$y=\varphi_2(x)$为\uwave{上曲线}。
+
+    在$Y$型区域$D_2$中，我们称$x=\psi_1(x)$为\uwave{左曲线}，而称$x=\psi_2(x)$为\uwave{右曲线}。
+\end{Definition}
+\begin{Figure}{直角坐标下的累次积分}
+    \subfigure[$X$型区域]
+    {
+        \label{图:X型区域}
+        \begin{tikzpicture}
+            \lPoint{O}{0,0}[below left]
+            \lShift{X}{O}{4.8,0}[above][x]
+            \lShift{Y}{O}{0,4.8}[right][y]
+            \draw[thick,->] (O)--(X);
+            \draw[thick,->] (O)--(Y);
+            \foreach \i/\a in {1/x_1,2/x,3/x_2}
+            {
+                \lPoint{L\i}{\i,0}[below][\a]
+                \lPoint{La\i}{\i,3.75}
+                \draw[dashed,gray] (L\i)--(La\i);
+            }
+            \lRatio{Dc}{L2}{La2}{0.5}
+            \begin{scope}
+                \clip (L1) rectangle (La3);
+                \draw[fill=black!10!white] (Dc) ellipse (1.4 and 1);
+            \end{scope}
+            \begin{scope}
+                \clip (Dc) ellipse (1.4 and 1);
+                \draw (L1)--(La1);
+                \draw[ultra thick] (L2)--(La2);
+                \draw (L3)--(La3);
+            \end{scope}
+            \lShift{D}{Dc}{0.5,0.3}[center]
+            \lRatio{A}{L2}{La2}{0.35}[left][\text{\small $A(x)$}]
+
+            \lRatio{l1}{L2}{La2}{0.10}
+            \lRatio{la1}{L2}{La2}{0.90}
+            \draw[->,thin,color=red!50!white](l1)--(la1);
+            \node[red!50!white,right] at (la1){\tiny 第1次积分};
+            \node[red!50!white,right] at (l1){\tiny 先$y$};
+
+            \lRatio{c2}{L1}{La1}{0.50}
+            \lRatio{ca2}{L3}{La3}{0.50}
+            \lRatio{l2}{c2}{ca2}{-0.35}
+            \lRatio{la2}{c2}{ca2}{1.15}
+            \draw[->,thin,color=blue!50!white](l2)--(la2);
+            \node[blue!50!white,above right] at (la2){\tiny 第2次积分};
+            \node[blue!50!white,above right] at (l2){\tiny 后$x$};
+
+            \lRatio{p1}{L3}{La3}{0.32}[right][\text{\tiny 下曲线$\varphi_1(x)$}]
+            \lRatio{p1}{La3}{L3}{0.32}[right][\text{\tiny 上曲线$\varphi_2(x)$}]
+        \end{tikzpicture}
+    }
+    \qquad
+    \subfigure[$Y$型区域]
+    {
+        \label{图:Y型区域}
+        \begin{tikzpicture}
+            \lPoint{O}{0,0}[below left]
+            \lShift{X}{O}{4.8,0}[above][x]
+            \lShift{Y}{O}{0,4.8}[right][y]
+            \draw[thick,->] (O)--(X);
+            \draw[thick,->] (O)--(Y);
+            \foreach \i/\a in {1/y_1,2/y,3/y_2}
+            {
+                \lPoint{L\i}{0,\i}[left][\a]
+                \lPoint{La\i}{3.75,\i}
+                \draw[dashed,gray] (L\i)--(La\i);
+            }
+            \lRatio{Dc}{L2}{La2}{0.5}
+            \begin{scope}
+                \clip (L1) rectangle (La3);
+                \draw[fill=black!10!white] (Dc) ellipse (1 and 1.6);
+            \end{scope}
+            \begin{scope}
+                \clip (Dc) ellipse (1 and 1.6);
+                \draw (L1)--(La1);
+                \draw[ultra thick] (L2)--(La2);
+                \draw (L3)--(La3);
+            \end{scope}
+            \lShift{D}{Dc}{0.5,0.3}[center]
+            \lRatio{A}{L2}{La2}{0.35}[below][\text{\small $A(y)$}]
+
+            \lRatio{l1}{L2}{La2}{0.10}
+            \lRatio{la1}{L2}{La2}{0.90}
+            \draw[->,thin,color=red!50!white](l1)--(la1);
+            \node[red!50!white,above right] at (la1){\tiny 第1次积分};
+            \node[red!50!white,above] at (l1){\tiny 先$x$};
+
+            \lRatio{c2}{L1}{La1}{0.50}
+            \lRatio{ca2}{L3}{La3}{0.50}
+            \lRatio{l2}{c2}{ca2}{-0.35}
+            \lRatio{la2}{c2}{ca2}{1.15}
+            \draw[->,thin,color=blue!50!white](l2)--(la2);
+            \node[blue!50!white,right] at (la2){\tiny 第2次积分};
+            \node[blue!50!white,right] at (l2){\tiny 后$y$};
+
+            \lRatio{p1}{L1}{La1}{0.32}[below][\text{\tiny 左曲线$\psi_1(x)$}]
+            \lRatio{p1}{La1}{L1}{0.32}[below][\text{\tiny 右曲线$\psi_2(x)$}]
+        \end{tikzpicture}
+    }
+\end{Figure}
+\Refx{图}{X型区域}指出，$X$型区域的边界与垂直于$x$轴的直线的交点不多于两点。
+
+\Refx{图}{Y型区域}指出，$Y$型区域的边界与垂直于$y$轴的直线的交点不多于两点。
+
+下面，我们给出在$X$型区域和$Y$型区域中计算二重积分的定理。
+
+\begin{Theorem}[富比尼定理]
+    设二元函数$f(x,y)$在闭区域$D$上连续。
+
+    如果$D$是一个$X$型区域$\set{(x,y)}{x\in[x_1,x_2],~\varphi_1(x)\leq y\leq \varphi_2(x)}$，那么
+    \begin{Equation}[X型区域的富比尼定理]
+        \Idnt{f(x,y)\dx\dy}=
+        \Int[x_1][x_2]{\dx\qty[\Int[\varphi_1(x)][\varphi_2(x)]{f(x,y)\dy}]}=
+        \Int[x_1][x_2]{\dx\Int[\varphi_1(x)][\varphi_2(x)]{f(x,y)\dy}}
+    \end{Equation}
+    如果$D$是一个$Y$型区域$\set{(x,y)}{y\in[y_1,y_2],~\psi_1(y)\leq x\leq \psi_2(y)}$，那么
+    \begin{Equation}[Y型区域的富比尼定理]
+        \Idnt{f(x,y)\dx\dy}=
+        \Int[y_1][y_2]{\dy\qty[\Int[\psi_1(y)][\psi_2(y)]{f(x,y)\dx}]}=
+        \Int[y_1][y_2]{\dy\Int[\psi_1(y)][\psi_2(y)]{f(x,y)\dx}}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    不予证明。
+\end{Proof}
+\Refx{定理}{富比尼定理}的证明是困难的，因为它事实上要证明二重积分对应的和式极限，与两次定积分对应的累次的和式极限是相同的，但我们可以从几何直观上理解该定理。
