@@ -285,3 +285,123 @@
     不予证明。
 \end{Proof}
 \Refx{定理}{富比尼定理}的证明是困难的，因为它事实上要证明二重积分对应的和式极限，与两次定积分对应的累次的和式极限是相同的，但我们可以从几何直观上理解该定理。
+
+以$X$型区域的式\ref{式:X型区域的富比尼定理}为例，外层对$x$定积分，外层的被积函数是由内层对$y$的变限积分提供，对于外层每一取定的$x=x_1,x_a,x_b,x_c,\cdots,x_2$，在内层中我们都要计算函数$z=f(x,y)$在$x$不变的前提下$y$由$y=\varphi_1(x)$到$y=\varphi_2(x)$的定积分，即
+\begin{Equation}[内层积分]
+    A(x)=\Int[\varphi_1(x)][\varphi_2(x)]{f(x,y)\dy}
+\end{Equation}
+
+对于每一个$x$内层的定积分均有一个数值$A$，这就构成了一个关于$x$的变限积分函数$A(x)$，而这个函数对$x$的积分即二重积分的结果，如果将二重积分的结果记为$V$，那么
+\begin{Equation}[外层积分]
+    V=\Int[x_1][x_2]{A(x)\dx}
+\end{Equation}
+从几何意义上考察，试想二元函数$z=f(x,y)$确定的曲顶柱体的，式\ref{式:内层积分}代表平行于$yOz$的平面与曲顶柱体截得的一系列截面的面积，式\ref{式:外层积分}代表将这些截面面积沿$x$积分，根据先前由微元法推出的\Refx{定理}{一般几何体的切片法}可知，这一系列截面的积分即曲顶柱体的体积，而二元函数的二重积分的几何意义恰是曲顶柱体的体积。
+
+\Refx{定理}{富比尼定理}指出，我们可以将二重积分的计算化归为两次定积分的计算，后者可以称为\uwave{二次积分}或更一般的\uwave{累次积分}，这一转化就使得二重积分可以真正的被计算。
+
+\Refx{定理}{富比尼定理}只能处理$X$型区域和$Y$型区域的情况，对于一般区域，虽然其本身可能不是$X,Y$型区域，但通过适当的划分，我们总可以将其分为若干$X,Y$型区域，然后在每一个子区域上分别计算二重积分，再由\Refx{定理}{二重积分的区域可加性}得到结果。
+
+下面我们来看在计算二重积分中的一些常用技巧。
+
+\begin{Example}[二重积分的积分顺序选取]
+    求解二重积分
+    \begin{equation*}
+        \Idnt{\frac{\sin x}{x}\dx\dy}
+    \end{equation*}
+    其中$D$是由直线$y=x$和$y=0$以及$x<\pi$构成的闭区域。
+\end{Example}
+\begin{Solution}
+    由于$D$同时为$X,Y$型区域，我们可以尝试不同的积分顺序。
+
+    如果将$D$作为$Y$型区域，那么首先将对$x$积分
+    \begin{equation*}
+        \Idnt{\frac{\sin x}{x}\dx\dy}=\Int[0][\pi]{\dy\Int[y][\pi]{\frac{\sin x}{x}\dx}}
+    \end{equation*}
+    然而，我们关注到$\dfrac{\sin x}{x}$对$x$的积分不能表达为初等函数，因此这一积分顺序是不可行的。
+
+    如果将$D$作为$X$型区域，那么首先将对$y$积分
+    \begin{equation*}
+        \Idnt{\frac{\sin x}{x}\dx\dy}=\Int[0][\pi]{\dx\Int[0][x]{\frac{\sin x}{x}\dy}}
+    \end{equation*}
+    内层的被积函数仅关于$x$，这对于内层关于$y$的积分而言可以视为常数，因此
+    \begin{equation*}
+        \Int[0][\pi]{\dx\Int[0][x]{\frac{\sin x}{x}\dy}}=\Int[0][\pi]{\frac{\sin x}{x}(x-0)\dx}=\Int[0][\pi]{\sin x\dx}=-\cos x\mid^\pi_0=2
+    \end{equation*}
+    内层的积分将$\dfrac{\sin x}{x}$的分母$x$约去，这就使得外层关于$x$的积分可以完成。
+\end{Solution}
+
+\Refx{例}{二重积分的积分顺序选取}指出，选取的累次积分顺序，对于计算的复杂度乃至计算是否能完成，有着十分显著的影响。较为一般的说，如果二元函数$z=f(x,y)$，对一个变量的积分较复杂，对一个变量的积分较简单（最极端的情况是二元函数与该变量无关），那么我们倾向于首先完成较简单的积分，而将较难的积分放在较靠后的位置。
+
+\begin{Theorem}[二重积分的轮换对称性]
+    ~
+
+    如果积分区域$D$关于$y=x$对称，即对于$\forall(x,y)\in D$，均有$(y,x)\in D$，那么
+    \begin{equation*}
+        \Idnt{f(x,y)\dx\dy}=\Idnt{f(y,x)\dx\dy}
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[二重积分的轴对称性]
+    ~
+
+    如果积分区域$D$关于$x$轴对称，即对于$\forall(x,y)\in D$，均有$(x,-y)\in D$，那么
+    \begin{equation*}
+        \Idnt{f(x,y)\dx\dy}=\Idnt{f(x,-y)\dx\dy}
+    \end{equation*}
+    如果积分区域$D$关于$y$轴对称，即对于$\forall(x,y)\in D$，均有$(-x,y)\in D$，那么
+    \begin{equation*}
+        \Idnt{f(x,y)\dx\dy}=\Idnt{f(-x,y)\dx\dy}
+    \end{equation*}
+    特别的，如果积分区域关于$x,y$轴对称时二元函数自身还具有对称性时
+    \begin{Equation}[轴对称与奇偶性的结合1]
+        \Idnt{f(x,y)\dx\dy}\xlongequal{\text{$D$关于$x$轴对称}}
+        \begin{cases}
+            2\mathlarger{\Idnt[D_{x}]{f(x,y)\dx\dy}},&\text{\small $f(x,y)$是$y$方向的偶函数}\\
+            0,&\text{\small $f(x,y)$是$y$方向的奇函数}
+        \end{cases}
+    \end{Equation}
+    \begin{Equation}[轴对称与奇偶性的结合2]
+        \Idnt{f(x,y)\dx\dy}\xlongequal{\text{$D$关于$y$轴对称}}
+        \begin{cases}
+            2\mathlarger{\Idnt[D_{y}]{f(x,y)\dx\dy}},&\text{\small $f(x,y)$是$x$方向的偶函数}\\
+            0,&\text{\small $f(x,y)$是$x$方向的奇函数}
+        \end{cases}
+    \end{Equation}
+    其中$D_x,D_y$分别代表积分区域$D$在$x$轴或$y$轴任意一侧的子区域。
+\end{Theorem}
+\Refx{定理}{二重积分的轴对称性}在使用时应特别注意，只有同时满足“区域对称”和“函数具有奇偶性”的条件时才能应用式\ref{式:轴对称与奇偶性的结合1}和式\ref{式:轴对称与奇偶性的结合2}，因此，既不能看到区间对称就只算一半，也不能在积分式中看到奇函数就当作零处理，这都将导致错误的答案。
+
+在实践中应用较多的对称性是“轴对称下的奇函数”和“轮换对称性”，考虑以下例子。
+
+\begin{Example}[二重积分的对称性应用]
+    分析二重积分
+    \begin{equation*}
+        \Idnt{(2xy+4xy^2+x^2)\dx\dy}
+    \end{equation*}
+    其中$D$是由半径为$1$的圆及其内部，即$D=\set{(x,y)}{x^2+y^2\leq 1}$。
+\end{Example}
+\begin{Solution}
+    由于$D$为圆形区域，具有全部的轴对称性和轮换对称性，因此
+    \begin{enumerate}
+        \item 第一项$2xy^3$是关于$y$方向的奇函数，因此其积分结果为零。
+        \item 第二项$4xy^2$是关于$x$方向的奇函数，因此其积分结果为零。
+        \item 第三项$x^2$根据轮换对称性
+    \end{enumerate}
+    \begin{equation*}
+        \Idnt{x^2\dx\dy}=\Idnt{y^2\dx\dy}
+    \end{equation*}
+    因此
+    \begin{equation*}
+        \Idnt{(2xy^3+4xy^2+x^2)\dx\dy}=
+        \Idnt{x^2\dx\dy}=
+        \frac{1}{2}\Idnt{(x^2+y^2)\dx\dy}
+    \end{equation*}
+    尽管$x^2+y^2$的积分似乎反而比$x^2$更复杂，但是在学习下一节的极坐标下二重积分计算法后，形如$x^2+y^2$的二重积分将变得尤为容易，像这样将单个变量的平方，通过积分区域的轮换对称性，转化为多个变量的平方和，是求解二重积分中非常常用的技巧。
+\end{Solution}
+本子节的最后，我们指出，根据直角坐标系下基于面积元素$\dx\dy$的二重积分的定义，在被积二元函数$f(x,y)=1$的情况下，积分的过程，事实上就是将填充区域所使用的越来越小的矩形的面积加和，且随着小区域的直径趋近零，这样的填充是愈发的精确的，再联系面积的可加性，我们可以十分合理的将这一二重积分的结果，正式的定义为闭区域$D$的面积。
+\begin{Definition}[平面区域的面积]
+    将平面区域$D$的\uwave{面积}定义为
+    \begin{equation*}
+        S=\Idnt{\ds}=\Idnt{\dx\dy}
+    \end{equation*}
+\end{Definition}
+\Refx{定义}{平面区域的面积}是十分普适的\footnote{相较于定积分时，我们只能处理曲边梯形的面积。}，对于任意区域$D$，我们都可以用二重积分形式化的将其面积予以表达（尽管实际计算仍然要退回至定积分），同时可以证明，这一定义与先前所有涉及到的面积概念均是不冲突的，也符合面积应有的全部特性。
