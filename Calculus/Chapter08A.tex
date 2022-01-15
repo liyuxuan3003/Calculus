@@ -509,3 +509,174 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
     \Int[-\infty][+\infty]{\frac{1}{\sqrt{2\pi}\sigma_x}\exp\qty[-\frac{1}{2}\qty(\frac{x-x_0}{\sigma_x})^2]}=1
 \end{equation*}
 上式证明的关键就是\Refx{定理}{高斯函数的积分}的结论。
+
+\subsection{二重积分的一般换元法}
+在上一小节中，我们研究了如何将直角坐标系下的二重积分变换至极坐标系下计算，这事实上可以视为一种换元过程，即令$x=\rho\cos\theta$并令$y=\rho\sin\theta$。
+
+下面我们将这种换元过程一般化，通常我们会将极坐标系以\Refx{图}{特殊的表示法}展现，这样做有许多好处，在这样一种表示方式下，直角坐标系中的图形变换至极坐标系后，看起来是完全相同的，例如$x^2+y^2=1$变换后为$\rho=1$，尽管方程的形式发生了变换，但所绘制出来的图形均是一个半径为$1$的圆。换言之，这一表示方法可以反映图形的\textbf{真形}。
+
+因此当我们计算\Refx{图}{特殊的表示法}中的区域$A,B$的面积时，我们所计算的面积就是其几何直观上反映出的“瓦片区域”的面积，这是我们上一小节中已经解决的问题。
+\begin{Figure}{极坐标表示的一般化}
+    \subfigure[特殊的表示法]
+    {
+        \label{图:特殊的表示法}
+        \includegraphics{build/Chapter08A_Figure07.pdf}
+    }
+    \quad
+    \subfigure[一般的表示法]
+    {
+        \label{图:一般的表示法}
+        \includegraphics{build/Chapter08A_Figure08.pdf}
+    }
+\end{Figure}
+然而，对于一般的换元过程，我们未必能像极坐标变换一样，找到一种可以反映图形真形的绘制方法，因此我们会采用\Refx{图}{一般的表示法}，即无论换元后的新自变量的意义，都形式的用直角坐标的方式绘制出来，这会导致许多反直觉的现象。
+\begin{itemize}
+    \item \Refx{图}{一般的表示法}中，圆$\rho=1$绘制出的直观几何图像是，一根位于$\rho=1$上的水平线段，线段起始点为$\theta=0$，线段终止点为$\theta=2\pi$。
+    \item \Refx{图}{一般的表示法}中，区域$A,B$看起来是面积完全相同的矩形，但参照左图可知，其实际是两个形状不同的瓦片形区域，且面积也不遵循长乘以宽。
+\end{itemize}
+但是，这也会带来补偿优势，由此我们可以洞悉极坐标变换可以简化某些二重积分计算的真正原因，二重积分的复杂度由被积函数和积分区域的复杂度决定，但通过恰当的坐标变换，函数和区域将变的简单，例如直角坐标下的圆$x^2+y^2=1$是极坐标下$\rho=1$的线段。
+
+探寻二重积分的一般换元法的目的，就是能为了不同的复杂函数和区域，找到一种与之相适应的坐标变换，使其在新的坐标系下具有更简单的形式，从而简化二重积分的过程。
+
+当然为了实现目的，我们首先需要找到一般坐标系下的“矩形面积公式”，考虑到积分最终需要求和式的极限，问题可以被简化为寻找区域半径趋于零\footnote{就像在上一小节极坐标变换中那样，我们最终使用的并不是瓦片区域的面积，而是瓦片区域略去了高阶无穷小的面积}时的“矩形面积公式”。
+
+\begin{Theorem}[二重积分的换元法]
+    设$f(x,y)$在$x,y$坐标系上的闭区域$D$上连续，且变换
+    \begin{equation*}
+            T:G(u,v)\rightarrow D(x,y),~x=x(u,v),~y=y(u,v)
+    \end{equation*}
+    将$u,v$坐标系上的闭区域$G$变换为$x,y$坐标系上的闭区域$D$，且满足
+    \begin{enumerate}
+        \item 函数$x=x(u,v)$在$G$上具有一阶连续偏导数。
+        \item 函数$y=y(u,v)$在$G$上具有一阶连续偏导数。
+        \item 对于$\forall(u,v)\in G$，满足下式成立
+        \begin{equation*}
+            \Fpif{(x,y)}{(u,v)}\neq 0
+        \end{equation*}
+        \item 变换$T:G(u,v)\rightarrow D(x,y)$是一个单射。
+    \end{enumerate}
+    那么，存在以下二重积分换元公式
+    \begin{Equation}[二重积分的换元法]
+        \Idnt{f(x,y)\dx\dy}=\Idnt[G]{f[x(u,v),y(u,v)]\qty|\Fpif{(x,y)}{(u,v)}|\dif{u}\dif{v}}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    由于$f(x,y)$连续，而$x=x(u,v),y=y(u,v)$连续，根据\Refx{定理}{复合函数的连续性}\footnote{可以证明该定理在二元函数中也是成立的。}，复合函数$f[x(u,v),y(u,v)]$也是连续的，故式\ref{式:二重积分的换元法}两侧的二重积分都是存在的。
+
+    根据先前的讨论，证明的关键在于找寻$u,v$坐标系下的矩形面积公式，由于划分方式是无关紧要的，为了证明的简洁，我们采取$u,v$坐标系中一系列等距的直线$u=u_0,u_0+t,u_0+2t$和直线$v=v_0,v_0+t,v_0+2t$对区域进行划分，这就得到了若干面积\footnote{区域的面积不应随着坐标变换而变化，而$\sigma_D$和$\sigma_G$表示的是同一块区域，因此$\sigma_D$和$\sigma_G$的面积应是相同的，但是这里为了表述上的清晰，我们用$\sigma_G$代表在$u,v$坐标系下区域的“表观面积”，而用$\sigma_D$代表区域的“真实面积”。}为$\sigma_G$的正方形区域。
+
+    我们考察其中的一个正方形区域$\dets_G$，其在$u,v$坐标系下的顶点为
+    \begin{equation*}
+        B_1(u,v)\quad B_2(u+t,v)\quad B_3(u+t,v+t)\quad B_4(u,v+t)
+    \end{equation*}
+    在$u,v$坐标系下的正方形区域$\dets_G:B_1B_2B_3B_4$经过变换$T:G\rightarrow D$后，将得到$x,y$坐标系下的曲边四边形$\dets_D:A_1A_2A_3A_4$，其中$A_1,A_2,A_3,A_4$是区域$\dets_D$的四个顶点，坐标为
+    \begin{Table}{曲边四边形的顶点坐标}{llll}
+        \hline
+        点&坐标&展开前&展开后 \\ 
+        \hline
+        \multirow{2}{*}{$A_1$}
+        &$x_1$&$x(u,v)$&$x(u,v)$\\
+        &$y_1$&$y(u,v)$&$y(u,v)$\\
+        \hline
+        \multirow{2}{*}{$A_2$}
+        &$x_2$&$x(u+t,v)$&$x(u,v)+x_u(u,v)t+o(t)$\\
+        &$y_2$&$y(u+t,v)$&$y(u,v)+y_u(u,v)t+o(t)$\\
+        \hline
+        \multirow{2}{*}{$A_3$}
+        &$x_3$&$x(u,v+t)$&$x(u,v)+x_u(u,v)t+x_v(u,v)t+o(t)$\\
+        &$y_3$&$y(u,v+t)$&$y(u,v)+y_u(u,v)t+y_v(u,v)t+o(t)$\\
+        \hline
+        \multirow{2}{*}{$A_4$}
+        &$x_4$&$x(u,v+t)$&$x(u,v)+x_v(u,v)t+o(t)$\\
+        &$y_4$&$y(u,v+t)$&$y(u,v)+y_v(u,v)t+o(t)$\\
+        \hline
+    \end{Table}
+    此处展开是运用了一阶的\Refx{定理}{带有佩亚诺余项的二元泰勒公式}。
+
+    为了计算$\dets_D$的面积，我们不加证明的假定
+    \begin{enumerate}
+        \item 曲边四边形$A_1A_2A_3A_4$与直边四边形$A_1A_2A_3A_4$的面积仅相差高阶无穷小$o(\sigma_G)$。
+        \item 直边四边形$A_1A_2A_3A_4$与各顶点坐标不计$o(t)$时的面积仅相差高阶无穷小$o(\sigma_G)$。
+    \end{enumerate}
+    同时又关注到，当$o(t)$不记时
+    \begin{align*}
+        &x_2-x_1=x_3-x_4=x_u(u,v)t
+        &x_3-x_2=x_4-x_1=x_v(u,v)t\\
+        &y_2-y_1=y_3-y_4=y_u(u,v)t
+        &y_3-y_2=y_4-y_1=y_v(u,v)t
+    \end{align*}
+    这就是说，当$o(t)$不计时的直边四边形$A_1A_2A_3A_4$的各对边是相等的，这是一个平行四边形，其面积等于$o(t)$不计时的三角形$A_1A_2A_3$的面积的两倍，根据解析几何
+    \begin{equation*}
+        \dets_D=
+        \qty|
+        \begin{vmatrix}
+            x_2-x_1&x_3-x_2\\
+            y_2-y_1&y_3-y_2\\
+        \end{vmatrix}|+o(\dets_G)=
+        \qty|
+        \begin{vmatrix}
+            x_u(u,v)t&x_v(u,v)t\\
+            y_u(u,v)t&y_v(u,v)t
+        \end{vmatrix}|+o(\dets_G)
+    \end{equation*}
+    根据线性代数中行列式的相关理论
+    \begin{equation*}
+        \dets_D=
+        \qty|
+        \begin{vmatrix}
+            x_u(u,v)&x_v(u,v)\\
+            y_u(u,v)&y_v(u,v)
+        \end{vmatrix}|t^2+o(\dets_G)
+    \end{equation*}
+    根据\Refx{定义}{雅可比式}，并代入$\dets_G=t^2$
+    \begin{equation*}
+        \dets_D=\qty|\Fpif{(x,y)}{(u,v)}|\dets_G+o(t^2)
+    \end{equation*}
+    上式两侧分别乘以$f(x,y)=f[x(u,v),y(u,v)]$，对于每一区域累加，求$t\rightarrow 0$的极限
+    \begin{equation*}
+        \Lim{t}{0}{\Sum{k=1}{n}{f(x,y)\dets_{D,k}}}=\Lim{t}{0}{\Sum{k=1}{n}{f[x(u,v),y(u,v)]\qty|\Fpif{(x,y)}{(u,v)}|\dets_{G,k}}}
+    \end{equation*}
+    上式左侧可以视为在$x,y$坐标系下的一种特殊划分方式下的和式极限，此时由$u,v$坐标系下的等距直线变换而来的曲线划分区域，当$t\rightarrow 0$时，其即为$D$上$f(x,y)$的二重积分。
+
+    上式右侧可以视为在$u,v$坐标系下由一系列等距直线划分下的和式极限，此时要将$u,v$坐标系当成一个普通的直角坐标系，只不过此时被积函数上额外乘了一个雅可比式的系数。
+
+    上式表明，这两个二重积分是相同的，因此
+    \begin{equation*}
+        \Idnt{f(x,y)\dx\dy}=\Idnt[G]{f[x(u,v),y(u,v)]\qty|\Fpif{(x,y)}{(u,v)}|\dif{u}\dif{v}}
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{二重积分的换元法}中，我们需要注意，当区域从$x,y$坐标系变换至$u,v$坐标系时，尽管我们认为面积是不应随着坐标变换而发生变化的，但是区域在两个坐标系下的面积度量结果确实是不同的，为了调和这一矛盾，我们认为$x,y$坐标下的面积是“真实面积”，而在$u,v$坐标下的面积为“表观面积”，先前我们寻求的一般坐标系下的“矩形面积公式”，事实上是在寻求$u,v$坐标系下的矩形的“真实面积”，定理证明了两者间的倍数为雅可比式。
+
+同时，我们也需要强调，$u,v$坐标系可以当作普通的直角坐标系，$u,v$坐标系中也可以依照长乘宽计算面积，并进而计算二重积分，就像结论中右式的积分一样，只不过如果没有在面积上乘以额外的雅可比式系数，那么，计算出的区域面积和二重积分与一般认知是不符的。
+
+此外，我们指出，如果在区域$G$中雅可比式仅在有限的点和曲线上为零，结论仍然成立。
+
+最后，作为一个验证，对于极坐标中$x=\rho\cos\theta$和$y=\rho\sin\theta$的变换，雅可比式
+\begin{equation*}
+    \Fpif{(x,y)}{(\rho,\theta)}=
+    \begin{vmatrix}
+        \Fpif{x}{\rho}&\Fpif{x}{\theta}\\[2mm]
+        \Fpif{y}{\rho}&\Fpif{y}{\theta}\\
+    \end{vmatrix}=
+    \begin{vmatrix}
+        \cos\theta&-\rho\sin\theta\\
+        \sin\theta&\rho\cos\theta\\
+    \end{vmatrix}=
+    \rho
+\end{equation*}
+雅克比式仅在$\rho=0$的点为零，因此定理是适用的，代入式\ref{式:二重积分的换元法}即有
+\begin{equation*}
+    \Idnt{f(x,y)\dx\dy}=\Idnt[G]{f(\rho\cos\theta,\rho\sin\theta)\rho\dif{\rho}\dif{\theta}}
+\end{equation*}
+这与式\ref{式:二重积分的直角坐标极坐标变换公式}的结果是相同的，这就验证了\Refx{定理}{二重积分的换元法}的正确性。
+
+在本节的末尾，我们将解释为何$\dx\dy$不能视为两个微分的乘积并适用微分的运算法则，以极坐标系的变换为例，令$x=\rho\cos\theta$和$y=\rho\sin\theta$，代入微分中
+\begin{align*}
+    &\dx=\dif{(\rho\cos\theta)}=\dif{\rho}\cos\theta+\rho\sin\theta\dif{\theta}\\
+    &\dy=\dif{(\rho\sin\theta)}=\dif{\rho}\sin\theta-\rho\cos\theta\dif{\theta}
+\end{align*}
+两者相乘得到
+\begin{equation*}
+    \dx\dy=(\dif{\rho})^2\sin\theta\cos\theta+(\rho\dif\rho\dif\theta)\cdot(\sin^2\theta-\cos^2\theta)-(\dif{\theta})\rho^2\sin\theta\cos\theta
+\end{equation*}
+这就与已知结论中$\dx\dy$对于$\rho\dif{\rho}\dif{\theta}$不符，因此$\dx\dy$只能视作不可分割的面积元素，因而任何涉及$\dx\dy$的拆分（富比尼定理）和变换（换元公式）都应遵循相应定理的指导。

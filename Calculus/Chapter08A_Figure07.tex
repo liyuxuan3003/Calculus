@@ -1,0 +1,41 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+    \lPoint{O}{0,0}
+    \lShift{X}{O}{6.0,0}[above][\rho]
+    \lShift{Y}{O}{0,6.0}[right][\vphantom{\rho}]
+    \draw[thick,->] (O)--(X);
+    \draw[very thin,dashed] (O)--(Y);
+    \foreach \i/\p in {1/15,2/30,3/45,4/60,5/75}
+    {
+        \lShift{X\i}{O}{\p:5.5}[above][\theta_{\i}]
+        \draw[gray](O)--(X\i);
+    }
+    \foreach \i in {1,2,3,4,5}
+    {
+        \lShift{Y\i}{O}{\i,0}[below][\rho_{\i}\vphantom{\theta}]
+        \draw[gray](Y\i) arc (0:90:\i);
+    }
+    \foreach \i in {1,2,...,5}
+    {
+        \foreach \j in {1,2,...,5}
+        {
+            \path[name path=XP] (O)--(X\i);
+            \path[name path=YP] (Y\j) arc (0:90:\j);
+            \coordinate[name intersections={of=XP and YP,by={P\i\j}}];
+            % \node[left] at(P\i\j){$(\i,\j)$};
+        }
+    }
+
+    \lRatio{s22}{P22}{P33}{0.5}[center][\text{\scriptsize $A$}]
+    \lRatio{s44}{P33}{P44}{0.5}[center][\text{\scriptsize $B$}]
+\end{tikzpicture}
+\end{document}

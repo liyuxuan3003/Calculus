@@ -1,0 +1,40 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+    \lPoint{O}{0,0}
+    \lShift{X}{O}{6.0,0}[above][\theta]
+    \lShift{Y}{O}{0,6.0}[right][\rho]
+    \draw[thick,->] (O)--(X);
+    \draw[thick,->] (O)--(Y);
+    \foreach \i in {1,2,3,4,5}
+    {
+        \lShift{X\i}{O}{\i,0}[below][\theta_{\i}]
+        \lShift{Xa\i}{X\i}{0,5.3}
+        \draw[gray](X\i) -- (Xa\i);
+
+        \lShift{Y\i}{O}{0,\i}[left][\rho_{\i}]
+        \lShift{Ya\i}{Y\i}{5.3,0}
+        \draw[gray](Y\i) -- (Ya\i);
+    }
+    \foreach \i in {1,2,...,5}
+    {
+        \foreach \j in {1,2,...,5}
+        {
+            \path[name path=XP] (X\i)--(Xa\i);
+            \path[name path=YP] (Y\j)--(Ya\j);
+            \coordinate[name intersections={of=XP and YP,by={P\i\j}}];
+        }
+    }
+
+    \lRatio{s22}{P22}{P33}{0.5}[center][\text{\scriptsize $A$}]
+    \lRatio{s44}{P33}{P44}{0.5}[center][\text{\scriptsize $B$}]
+\end{tikzpicture}
+\end{document}
