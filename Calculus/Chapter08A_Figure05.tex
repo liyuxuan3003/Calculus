@@ -1,0 +1,52 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.1]
+    \lPoint{O}{0,0}[below left]
+    \lShift{X}{O}{4.8,0}[above][\rho]
+    \lShift{Y}{O}{0,4.35}
+    \draw[thick,->] (O)--(X);
+    \draw[very thin,dashed] (O)--(Y);
+    \foreach \i/\p/\a in {1/15/\theta_1,2/45/\theta,3/75/\theta_2}
+    {
+        \lPoint{L\i}{\p:3.75}[above][\a]
+        \draw[dashed,gray] (O)--(L\i);
+    }
+    \lRatio{Dc}{O}{L2}{0.5}
+    \begin{scope}
+        \clip (O)--(L1)--(L3)--cycle;
+        \draw[fill=black!10!white] (Dc) ellipse (1.4 and 1);
+    \end{scope}
+    \begin{scope}
+        \clip (Dc) ellipse (1.4 and 1);
+        \draw (O)--(L1);
+        \draw[ultra thick] (O)--(L2);
+        \draw (O)--(L3);
+    \end{scope}
+    \lShift{D}{Dc}{0.8,0.3}[center]
+    \lRatio{A}{O}{L2}{0.35}
+    \node[right] at (A) {\small $A(\theta)$};
+
+    \lRatio{l1}{O}{L2}{0.10}
+    \lRatio{la1}{O}{L2}{0.9}
+    \draw[->,thin,color=red!50!white](l1)--(la1);
+    \node[red!50!white,right] at (la1){\tiny 第1次积分};
+    \node[red!50!white,right] at (l1){\tiny 先$\rho$};
+
+    \lShift{l2}{O}{2.3,0}
+    \lShift{la2}{O}{0,2.3}
+    \draw[->,thin,color=blue!50!white] (l2) arc (0:90:2.3);
+    \node[blue!50!white,above right] at (la2){\tiny 第2次积分};
+    \node[blue!50!white,above right] at (l2){\tiny 后$\theta$};
+
+    \lRatio{p1}{L1}{O}{0.6}
+    \node[below] at (p1) {\tiny 内曲线$\rho_1(\theta)$};
+    \lRatio{p2}{L1}{O}{0.32}
+    \node[right] at (p2) {\tiny 外曲线$\rho_2(\theta)$};
+\end{tikzpicture}
+\end{document}

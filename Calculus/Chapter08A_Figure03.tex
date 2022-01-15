@@ -1,0 +1,54 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.1]
+    \lPoint{O}{0,0}[below left]
+    \lShift{X}{O}{4.8,0}[above][x]
+    \lShift{Y}{O}{0,4.8}[right][y]
+    \draw[thick,->] (O)--(X);
+    \draw[thick,->] (O)--(Y);
+    \foreach \i/\a in {1/y_1,2/y,3/y_2}
+    {
+        \lPoint{L\i}{0,\i}[left][\a]
+        \lPoint{La\i}{3.75,\i}
+        \draw[dashed,gray] (L\i)--(La\i);
+    }
+    \lRatio{Dc}{L2}{La2}{0.5}
+    \begin{scope}
+        \clip (L1) rectangle (La3);
+        \draw[fill=black!10!white] (Dc) ellipse (1 and 1.6);
+    \end{scope}
+    \begin{scope}
+        \clip (Dc) ellipse (1 and 1.6);
+        \draw (L1)--(La1);
+        \draw[ultra thick] (L2)--(La2);
+        \draw (L3)--(La3);
+    \end{scope}
+    \lShift{D}{Dc}{0.5,0.3}[center]
+    \lRatio{A}{L2}{La2}{0.35}[below][\text{\small $A(y)$}]
+
+    \lRatio{l1}{L2}{La2}{0.10}
+    \lRatio{la1}{L2}{La2}{0.90}
+    \draw[->,thin,color=red!50!white](l1)--(la1);
+    \node[red!50!white,above right] at (la1){\tiny 第1次积分};
+    \node[red!50!white,above] at (l1){\tiny 先$x$};
+
+    \lRatio{c2}{L1}{La1}{0.50}
+    \lRatio{ca2}{L3}{La3}{0.50}
+    \lRatio{l2}{c2}{ca2}{-0.35}
+    \lRatio{la2}{c2}{ca2}{1.15}
+    \draw[->,thin,color=blue!50!white](l2)--(la2);
+    \node[blue!50!white,right] at (la2){\tiny 第2次积分};
+    \node[blue!50!white,right] at (l2){\tiny 后$y$};
+
+    \lRatio{p1}{L1}{La1}{0.32}[below][\text{\tiny 左曲线$\psi_1(x)$}]
+    \lRatio{p1}{La1}{L1}{0.32}[below][\text{\tiny 右曲线$\psi_2(x)$}]
+\end{tikzpicture}
+\end{document}

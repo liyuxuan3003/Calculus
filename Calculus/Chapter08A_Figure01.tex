@@ -1,0 +1,47 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+    \lPoint{O}{0,0}
+    \lShift{X}{O}{7.2,0}[above][x]
+    \lShift{Y}{O}{0,6.2}[right][y]
+    \draw[thick,->] (O)--(X);
+    \draw[thick,->] (O)--(Y);
+    \foreach \i/\a in {1/x_1,2/x_2,3/x_3,4/\cdots,5/x_i}
+    {
+        \lShift{X\i}{O}{\i,0}[below][\a]
+        \lShift{Xa\i}{X\i}{0,5.5}
+        \draw[gray](X\i)--(Xa\i);
+    }
+    \foreach \i/\a in {1/y_1,2/y_2,3/y_3,4/\vdots,5/y_j}
+    {
+        \lShift{Y\i}{O}{0,\i}[left][\a]
+        \lShift{Ya\i}{Y\i}{5.5,0}
+        \draw[gray](Y\i)--(Ya\i);
+    }
+    \foreach \i in {1,2,...,5}
+    {
+        \foreach \j in {1,2,...,5}
+        {
+            \path[name path=XP] (X\i)--(Xa\i);
+            \path[name path=YP] (Y\j)--(Ya\j);
+            \coordinate[name intersections={of=XP and YP,by={P\i\j}}];
+        }
+    }
+    \lRatio{dx1}{P11}{P21}{0.5}[below][\text{\tiny $\detx_1$}]
+    \lRatio{dy1}{P11}{P12}{0.5}[left][\text{\tiny $\dety_1$}]
+    \lRatio{dy2}{P12}{P13}{0.5}[left][\text{\tiny $\dety_2$}]
+
+    \lRatio{s11}{P11}{P22}{0.5}[center][\text{\small$\dets_{1,1}$}]
+    \lRatio{s12}{P12}{P23}{0.5}[center][\text{\small$\dets_{1,2}$}]
+
+    \lRatio{s34}{P34}{P45}{0.5}[center][\text{\small$\dets_{k}$}]
+\end{tikzpicture}
+\end{document}

@@ -92,8 +92,8 @@
 \subsection{在直角坐标系下计算二重积分}
 我们考虑这样一种划分方式，假定在直角坐标系下有一个区域$D$
 \begin{itemize}
-    \item 任意的选取若干垂直于$x$轴的直线，记作$x=x_1,x_2,\cdots,x_i,\cdots$，记$\delt{x_i}=\delt_{x_{i+1}}-\delt{x_i}$。
-    \item 任意的选取若干垂直于$y$轴的直线，记作$y=y_1,y_2,\cdots,y_j,\cdots$，记$\delt{y_j}=\delt_{y_{j+1}}-\delt{y_j}$。
+    \item 任意的选取若干垂直于$x$轴的直线，记作$x=x_1,x_2,\cdots,x_i,\cdots$，记$\delt{x_i}=\delt{x_{i+1}}-\delt{x_i}$。
+    \item 任意的选取若干垂直于$y$轴的直线，记作$y=y_1,y_2,\cdots,y_j,\cdots$，记$\delt{y_j}=\delt{y_{j+1}}-\delt{y_j}$。
     \item 上述的图线将平面划分为若干的小闭区域，我们仅考量那些完全落在闭区域$D$内的小闭区域，设这样的小闭区域有$n$个，依次记作$\dets_1,\dets_2,\cdots,\dets_k,\cdots,\dets_n$。
     \item 设$\dets_k$的一个顶点\footnote{选取使得$i,j$均最小的那个顶点。}由$x=x_i$和$y=y_j$构成，根据矩形的面积公式
     \begin{equation*}
@@ -104,42 +104,9 @@
         \Idnt{f(x,y)\dx\dy}=\Lim{\lambda}{0}{\Sum{k=0}{n}{f(x,y)\detx_i\dety_j}}
     \end{Equation}
 \end{itemize}
-\begin{Tikz}{直角坐标系的划分}
-    \lPoint{O}{0,0}
-    \lShift{X}{O}{7.2,0}[above][x]
-    \lShift{Y}{O}{0,6.2}[right][y]
-    \draw[thick,->] (O)--(X);
-    \draw[thick,->] (O)--(Y);
-    \foreach \i/\a in {1/x_1,2/x_2,3/x_3,4/\cdots,5/x_i}
-    {
-        \lShift{X\i}{O}{\i,0}[below][\a]
-        \lShift{Xa\i}{X\i}{0,5.5}
-        \draw[gray](X\i)--(Xa\i);
-    }
-    \foreach \i/\a in {1/y_1,2/y_2,3/y_3,4/\vdots,5/y_j}
-    {
-        \lShift{Y\i}{O}{0,\i}[left][\a]
-        \lShift{Ya\i}{Y\i}{5.5,0}
-        \draw[gray](Y\i)--(Ya\i);
-    }
-    \foreach \i in {1,2,...,5}
-    {
-        \foreach \j in {1,2,...,5}
-        {
-            \path[name path=XP] (X\i)--(Xa\i);
-            \path[name path=YP] (Y\j)--(Ya\j);
-            \coordinate[name intersections={of=XP and YP,by={P\i\j}}];
-        }
-    }
-    \lRatio{dx1}{P11}{P21}{0.5}[below][\text{\tiny $\detx_1$}]
-    \lRatio{dy1}{P11}{P12}{0.5}[left][\text{\tiny $\dety_1$}]
-    \lRatio{dy2}{P12}{P13}{0.5}[left][\text{\tiny $\dety_2$}]
-
-    \lRatio{s11}{P11}{P22}{0.5}[center][\dets_{1,1}]
-    \lRatio{s12}{P12}{P23}{0.5}[center][\dets_{1,2}]
-
-    \lRatio{s34}{P34}{P45}{0.5}[center][\dets_{k}]
-\end{Tikz}
+\begin{Figure}{直角坐标系的划分}
+    \includegraphics{build/Chapter08A_Figure01.pdf}
+\end{Figure}
 
 我们关注到，上述划分方式并不能视为\Refx{定义}{二重积分}中的一种特殊划分方式，因为在$D$中，总会有一些不能被“小方格区域”覆盖的角落，即$D$并不是被完全的划分，因此积分记号$\Idnt{f(x,y)\ds}$和$\Idnt{f(x,y)\dx\dy}$严格来说表示的是两个不同的和式极限。
 
@@ -166,102 +133,18 @@
     \subfigure[$X$型区域]
     {
         \label{图:X型区域}
-        \begin{tikzpicture}
-            \lPoint{O}{0,0}[below left]
-            \lShift{X}{O}{4.8,0}[above][x]
-            \lShift{Y}{O}{0,4.8}[right][y]
-            \draw[thick,->] (O)--(X);
-            \draw[thick,->] (O)--(Y);
-            \foreach \i/\a in {1/x_1,2/x,3/x_2}
-            {
-                \lPoint{L\i}{\i,0}[below][\a]
-                \lPoint{La\i}{\i,3.75}
-                \draw[dashed,gray] (L\i)--(La\i);
-            }
-            \lRatio{Dc}{L2}{La2}{0.5}
-            \begin{scope}
-                \clip (L1) rectangle (La3);
-                \draw[fill=black!10!white] (Dc) ellipse (1.4 and 1);
-            \end{scope}
-            \begin{scope}
-                \clip (Dc) ellipse (1.4 and 1);
-                \draw (L1)--(La1);
-                \draw[ultra thick] (L2)--(La2);
-                \draw (L3)--(La3);
-            \end{scope}
-            \lShift{D}{Dc}{0.5,0.3}[center]
-            \lRatio{A}{L2}{La2}{0.35}[left][\text{\small $A(x)$}]
-
-            \lRatio{l1}{L2}{La2}{0.10}
-            \lRatio{la1}{L2}{La2}{0.90}
-            \draw[->,thin,color=red!50!white](l1)--(la1);
-            \node[red!50!white,right] at (la1){\tiny 第1次积分};
-            \node[red!50!white,right] at (l1){\tiny 先$y$};
-
-            \lRatio{c2}{L1}{La1}{0.50}
-            \lRatio{ca2}{L3}{La3}{0.50}
-            \lRatio{l2}{c2}{ca2}{-0.35}
-            \lRatio{la2}{c2}{ca2}{1.15}
-            \draw[->,thin,color=blue!50!white](l2)--(la2);
-            \node[blue!50!white,above right] at (la2){\tiny 第2次积分};
-            \node[blue!50!white,above right] at (l2){\tiny 后$x$};
-
-            \lRatio{p1}{L3}{La3}{0.32}[right][\text{\tiny 下曲线$\varphi_1(x)$}]
-            \lRatio{p1}{La3}{L3}{0.32}[right][\text{\tiny 上曲线$\varphi_2(x)$}]
-        \end{tikzpicture}
+        \includegraphics{build/Chapter08A_Figure02.pdf}
     }
     \qquad
     \subfigure[$Y$型区域]
     {
         \label{图:Y型区域}
-        \begin{tikzpicture}
-            \lPoint{O}{0,0}[below left]
-            \lShift{X}{O}{4.8,0}[above][x]
-            \lShift{Y}{O}{0,4.8}[right][y]
-            \draw[thick,->] (O)--(X);
-            \draw[thick,->] (O)--(Y);
-            \foreach \i/\a in {1/y_1,2/y,3/y_2}
-            {
-                \lPoint{L\i}{0,\i}[left][\a]
-                \lPoint{La\i}{3.75,\i}
-                \draw[dashed,gray] (L\i)--(La\i);
-            }
-            \lRatio{Dc}{L2}{La2}{0.5}
-            \begin{scope}
-                \clip (L1) rectangle (La3);
-                \draw[fill=black!10!white] (Dc) ellipse (1 and 1.6);
-            \end{scope}
-            \begin{scope}
-                \clip (Dc) ellipse (1 and 1.6);
-                \draw (L1)--(La1);
-                \draw[ultra thick] (L2)--(La2);
-                \draw (L3)--(La3);
-            \end{scope}
-            \lShift{D}{Dc}{0.5,0.3}[center]
-            \lRatio{A}{L2}{La2}{0.35}[below][\text{\small $A(y)$}]
-
-            \lRatio{l1}{L2}{La2}{0.10}
-            \lRatio{la1}{L2}{La2}{0.90}
-            \draw[->,thin,color=red!50!white](l1)--(la1);
-            \node[red!50!white,above right] at (la1){\tiny 第1次积分};
-            \node[red!50!white,above] at (l1){\tiny 先$x$};
-
-            \lRatio{c2}{L1}{La1}{0.50}
-            \lRatio{ca2}{L3}{La3}{0.50}
-            \lRatio{l2}{c2}{ca2}{-0.35}
-            \lRatio{la2}{c2}{ca2}{1.15}
-            \draw[->,thin,color=blue!50!white](l2)--(la2);
-            \node[blue!50!white,right] at (la2){\tiny 第2次积分};
-            \node[blue!50!white,right] at (l2){\tiny 后$y$};
-
-            \lRatio{p1}{L1}{La1}{0.32}[below][\text{\tiny 左曲线$\psi_1(x)$}]
-            \lRatio{p1}{La1}{L1}{0.32}[below][\text{\tiny 右曲线$\psi_2(x)$}]
-        \end{tikzpicture}
+        \includegraphics{build/Chapter08A_Figure03.pdf}
     }
 \end{Figure}
-\Refx{图}{X型区域}指出，$X$型区域的边界与垂直于$x$轴的直线的交点不多于两点。
+$X$型区域在$x$上具有常数边界，且区域与任意$x=c$的交点不多于两点。
 
-\Refx{图}{Y型区域}指出，$Y$型区域的边界与垂直于$y$轴的直线的交点不多于两点。
+$Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多于两点。
 
 下面，我们给出在$X$型区域和$Y$型区域中计算二重积分的定理。
 
@@ -405,3 +288,224 @@
     \end{equation*}
 \end{Definition}
 \Refx{定义}{平面区域的面积}是十分普适的\footnote{相较于定积分时，我们只能处理曲边梯形的面积。}，对于任意区域$D$，我们都可以用二重积分形式化的将其面积予以表达（尽管实际计算仍然要退回至定积分），同时可以证明，这一定义与先前所有涉及到的面积概念均是不冲突的，也符合面积应有的全部特性。
+
+\subsection{在极坐标系下计算二重积分}
+我们知道，有一些二元函数，在直角坐标系下的表示很复杂，在极坐标系下则非常简单，例如直角坐标系下的$f(x,y)=x^2+y^2$在极坐标下可以表达为$g(\rho,\theta)=\rho^2$，同时，有些积分区域在极坐标系也会较为简单，因此研究极坐标系下二元函数的二重积分是非常必要的。
+
+类似于直角坐标系，在极坐标系下我们也要找到一种特殊的方式用以划分区域$D$
+\begin{itemize}
+    \item 任意的选取若干$\theta$为常数的射线，记作$\theta=\theta_1,\theta_2,\cdots,\theta_i,\cdots$\hspace{2pt}，记$\delt{\theta_i}=\delt{\theta_{i+1}}-\delt{\theta_i}$。
+    \item 任意的选取若干$\rho$为常数的圆环，记作$\rho=\rho_1,\rho_2,\cdots,\rho_j,\cdots$，记$\delt{\rho_j}=\delt{\rho_{j+1}}-\delt{\rho_j}$。
+    \item 上述的图线将平面划分为若干的小闭区域，我们仅考量那些完全落在闭区域$D$内的小闭区域，设这样的小闭区域有$n$个，依次记作$\dets_1,\dets_2,\cdots,\dets_k,\cdots,\dets_n$。
+\end{itemize}
+\begin{Figure}{极坐标系的划分}
+    \includegraphics{build/Chapter08A_Figure04.pdf}
+\end{Figure}
+然而在极坐标系的划分下，小区域$\dets_{i,j}$是瓦片形的，小区域的面积$\dets_{i,j}\neq \delt{\theta}_i\delt{\rho}_j$，因此瓦片形区域面积的计算方式，就是探寻极坐标系下二重积分的面积元素形式的关键。
+
+关注到瓦片区域$\dets_{i,j}$，是由两个夹角均为$\delt{\theta}_i$，而半径分别为$\rho_j$和$\rho_j+\delt{\rho}_j$的扇形相减得到，根据扇形的面积公式（可以验证扇形面积公式符合\Refx{定义}{平面区域的面积}）
+\begin{align*}
+    \dets_k
+    &=\dets_{i,j}\\
+    &=\frac{1}{2}\qty(\rho_j+\delt{\rho_j})^2\cdot\delt{\theta}_i-\frac{1}{2}\rho_j^2\delt{\theta_i}\\
+    &=\frac{1}{2}\qty(\rho_j^2+2\rho_j\delt{\rho_j}+\delt{\rho_i}^2)\cdot\delt{\theta_i}-\frac{1}{2}\rho_j^2\delt{\theta_i}\\
+    &=\rho_j\delt{\rho_j}\delt{\theta_i}+\frac{1}{2}\delt{\rho_j}^2\delt{\theta_i}
+\end{align*}
+在求和过程中，当最大的瓦片区域的直径$\lambda\rightarrow 0$，同时有$\delt{\theta}_i\rightarrow 0$和$\delt{\rho}_j\rightarrow 0$，由于$\delt{\rho_j}^2\delt{\theta_i}$是$\delt{\rho_j}\delt{\theta_i}$的高阶无穷小（这在求和中是可以被忽略的），因此瓦片区域的面积可以表达为
+\begin{equation*}
+    \dets_k=\dets_{i,j}=\rho_j\delt{\rho_j}\delt{\theta_i}+o(\delt{\rho_j}\delt{\theta_i})
+\end{equation*}
+从而，定义以下和式的极限
+\begin{Equation}[极坐标系下的二重积分]
+    \Idnt{f(\rho,\theta)\rho\dif{\rho}\dif{\theta}}=\Lim{\lambda}{0}{\Sum{k=0}{n}{f(\rho,\theta)\rho_j\delt{\rho_j}\delt{\theta_i}}}
+\end{Equation}
+上式中的$\rho\dif{\rho}\dif{\theta}$称为\uwave{极坐标系中的面积元素}。
+
+我们从以上的定义可知，以$\ds,\dx\dy,\rho\dif{\rho}\dif{\theta}$作为面积元素的二重积分，事实上是三类不同的和式极限，但是对于通常定义良好的区域来说，这些和式极限的结果是相同的。
+
+因此二重积分中，有以下从直角坐标系到极坐标系的变化公式
+\begin{Equation}[二重积分的直角坐标极坐标变换公式]
+    \Idnt{f(x,y)\dx\dy}=\Idnt[G]{f(\rho\cos\theta,\rho\sin\theta)\rho\dif{\rho}\dif{\theta}}
+\end{Equation}
+我们可能会困惑，为什么极坐标系下的面积元素要写作$\rho\dif{\rho}\dif{\theta}$而不是简单的$\dif{\rho}\dif{\theta}$，这是因为，二重积分是关于面积的，图形的面积是客观的，图形的面积与描述图形所选取的坐标系无关，而坐标系是多样的，因此，不同坐标系下的面积遵循关于自变量的不同的规律，例如，在直角坐标系下面积$\dets=\detx\dety$，在极坐标系下面积$\dets=\rho\delt{\rho}\delt{\theta}$，总结的说
+\begin{center}
+    面积元素的形式，决定了被积变量的意义，因为其表征了何为面积。
+\end{center}
+因此如果在\ref{式:二重积分的直角坐标极坐标变换公式}的坐标变化中，仅仅是将面积元素由$\dx\dy$替换为$\dif{\rho},\dif{\theta}$，那么$\rho,\theta$表示的仅仅是一个自变量名称有些古怪的直角坐标系，与极坐标系毫无关系，这显然是错误的。
+
+\begin{Definition}[极坐标下的特殊区域]
+    如果积分区域$D_1,D_2$可以分别表示为以下的形式，同时，函数$\rho=\rho_1(\theta),\rho=\rho_2(\theta)$在$[\theta_1,\theta_2]$上连续，函数$\theta=\theta_1(\rho),\theta=\theta_2(\rho)$在$[\rho_1,\rho_2]$上连续。
+    \begin{align*}
+        &D_1=\set{(\theta,\rho)}{\theta\in[\theta_1,\theta_2],~\rho_1(\theta)\leq \rho\leq \rho_2(\theta)}\\
+        &D_2=\set{(\theta,\rho)}{\rho\in[\rho_1,\rho_2],~\theta_1(\rho)\leq \theta\leq \theta_2(\rho)}
+    \end{align*}
+    那么我们可以分别称$D_1,D_2$为\uwave{$\theta$型区域}和\uwave{$\rho$型区域}。
+
+    在$\theta$型区域$D_1$中，我们称$\rho=\rho_1(\theta)$为\uwave{内曲线}，而称$\rho=\rho_2(\theta)$为\uwave{外曲线}。
+
+    在$\rho$型区域$D_2$中，我们称$\theta=\theta_1(\theta)$为\uwave{小角曲线}，而称$\theta=\theta_2(\theta)$为\uwave{大角曲线}。
+\end{Definition}
+\begin{Figure}{极坐标下的累次积分}
+    \subfigure[$\theta$型区域]
+    {
+        \includegraphics{build/Chapter08A_Figure05.pdf}
+    }
+    \qquad
+    \subfigure[$\rho$型区域]
+    {
+        \includegraphics{build/Chapter08A_Figure06.pdf}
+    }
+\end{Figure}
+\Refx{定义}{极坐标下的特殊区域}与稍早前给出的\Refx{定义}{直角坐标下的特殊区域}是类似的，$\theta$型区域中$\theta$具有常数边界，$\rho$型区域中$\rho$具有常数边界，只不过极坐标中“自变量为常数”未必是直线，$\theta=\theta_0$代表角度为$\theta_0$射线，$\rho=\rho_0$代表角度为$\rho_0$的圆弧。
+
+\Refx{定义}{极坐标下的特殊区域}上的二重积分，也可以转化为累次积分计算。
+
+如果$D$是一个$\theta$型区域$\set{(\theta,\rho)}{\theta\in[\theta_1,\theta_2],~\rho_1(\theta)\leq \rho\leq \rho_2(\theta)}$，那么
+\begin{Equation}[R型区域的富比尼定理]
+    \Idnt{f(\rho,\theta)\rho\dif{\rho}\dif{\theta}}=
+    \Int[\theta_1][\theta_2]{\dif{\theta}\qty[\Int[\rho_1(\theta)][\rho_2(\theta)]{f(\rho,\theta)\rho\dif{\rho}}]}=
+    \Int[\rho_1(\theta)][\rho_2(\theta)]{\dif{\theta}\Int[\theta_1(x)][\theta_2(x)]{f(\rho,\theta)\rho\dif{\rho}}}
+\end{Equation}
+如果$D$是一个$\rho$型区域$\set{(\theta,\rho)}{\rho\in[\rho_1,\rho_2],~\theta_1(\rho)\leq \theta\leq \theta_2(\rho)}$，那么
+\begin{Equation}[T型区域的富比尼定理]
+    \Idnt{f(\rho,\theta)\rho\dif{\rho}\dif{\theta}}=
+    \Int[\rho_1][\rho_2]{\rho\dif{\rho}\qty[\Int[\theta_1(\rho)][\theta_2(\rho)]{f(\rho,\theta)\dif{\theta}}]}=
+    \Int[\rho_1][\rho_2]{\rho\dif{\rho}\Int[\theta_1(\rho)][\theta_2(\rho)]{f(\rho,\theta)\dif{\theta}}}
+\end{Equation}
+以上两个公式与\Refx{定理}{富比尼定理}中的式\ref{式:X型区域的富比尼定理}和式\ref{式:Y型区域的富比尼定理}是对应的。
+
+在直角坐标系下的二重积分中，如果被积函数和积分区域包含$x^2+y^2$，那么可以转换为极坐标系计算，这会显著的降低运算的复杂程度，考虑以下例子。
+\begin{Example}[转换为极坐标系的二重积分]
+    求解以下二重积分
+    \begin{equation*}
+        \Idnt[x^2+y^2\leq 1]{(x^2+y^2)\dx\dy}
+    \end{equation*}
+\end{Example}
+\begin{Solution}
+    根据变换公式\ref{式:二重积分的直角坐标极坐标变换公式}
+    \begin{equation*}
+        \Idnt[x^2+y^2\leq 1]{(x^2+y^2)\dx\dy}=\Idnt[\rho\leq 1]{\rho^2\rho\dif{\rho}\dif{\theta}}
+    \end{equation*}
+    如果选用极坐标系下的二重积分计算
+    \begin{equation*}
+        \Idnt[\rho\leq 1]{\rho^2\rho\dif{\rho}\dif{\theta}}
+        =\Int[0][1]{\rho\dif{\rho}\Int[0][2\pi]{\rho^2\dif{\theta}}}
+        =\Int[0][1]{\rho^32\pi\dif{\rho}}
+        =\frac{1}{4}\rho^42\pi\mid_0^1=\frac{\pi}{2}
+    \end{equation*}
+    如果用直角坐标系下的二重积分计算
+    \begin{equation*}
+        \Idnt[x^2+y^2\leq 1]{(x^2+y^2)\dx\dy}
+        =4\Int[0][1]{\dx\Int[0][\sqrt{1-x^2}]{(x^2-y^2)\dy}}
+        =4\Int[0][1]{\eval{\qty(x^2y+\frac{1}{3}y^3)}_0^{\sqrt{1-x^2}}\dx}
+    \end{equation*}
+    将右式展开后即
+    \begin{equation*}
+        4\Int[0][1]{\qty(x^2\sqrt{1-x^2}+\frac{1}{3}(1-x^2)\sqrt{1-x^2})\dx}
+        =4\Int[0][1]{\qty(\frac{2}{3}x^2\sqrt{1-x^2}+\frac{1}{3}\sqrt{1-x^2})\dx}
+    \end{equation*}
+    上式的定积分尽管可以求出，但需要使用一系列三角换元的复杂技巧，十分复杂。
+\end{Solution}
+
+\subsubsection{高斯函数的积分}
+\begin{Theorem}[高斯函数的积分]
+    证明广义积分
+    \begin{Equation}[高斯函数的积分]
+        \Int[-\infty][+\infty]{e^{-x^2}\dx}=\sqrt{\pi}
+    \end{Equation}
+    其中$f(x)=e^{-x^2}$称为\uwave{高斯函数}。
+\end{Theorem}
+\begin{Proof}
+    高斯函数的不定积分不能使用初等函数表示，事实上
+    \begin{equation*}
+        \Int{e^{-x^2}\dx}=\frac{\sqrt{\pi}}{2}\erf(x)
+    \end{equation*}
+    其中的$\erf(x)$称为\uwave{误差函数}，但这并不是初等函数，所以我们是无法求出高斯函数的原函数，因此式\ref{式:高斯函数的积分}不能通过\Refx{定理}{微积分学基本公式}和\Refx{定义}{无穷积分}得出。
+
+    我们不妨设
+    \begin{equation*}
+        I(R)=\Int[0][R]{e^{-x^2}\dx}
+    \end{equation*}
+    将其平方得
+    \begin{equation*}
+        I^2(R)=\qty(\Int[0][R]{e^{-x^2}\dx})\cdot\qty(\Int[0][R]{e^{-x^2}\dx})\xlongequal[\text{与被积变量的形式无关}]{\text{定积分的结果}}\qty(\Int[0][R]{e^{-x^2}\dx})\cdot\qty(\Int[0][R]{e^{-y^2}\dy})
+    \end{equation*}
+    关注到如果设区域$S=\set{(x,y)}{x\in[0,R],y\in[0,R]}$，那么以下的二重积分
+    \begin{align*}
+        \Idnt[S]{e^{-(x^2+y^2)}\dx\dy}
+        =&\Int[0][R]{\dx\Int[0][R]{e^{-(x^2+y^2)}\dy}}\\
+        =&\Int[0][R]{\dx\Int[0][R]{e^{-x^2}e^{-y^2}\dy}}\\
+        \xlongequal{\text{$e^{-x^2}$相对于$y$是常数}}&\Int[0][R]{e^{-x^2}\qty(\Int[0][R]{e^{-y^2}\dy})\dx}\\
+        \xlongequal{\text{$e^{-y^2}$的定积分相对于$x$是常数}}&\qty(\Int[0][R]{e^{-x^2}\dx})\cdot\qty(\Int[0][R]{e^{-y^2}\dy})
+    \end{align*}
+    因此有
+    \begin{equation*}
+        \Idnt[S]{e^{-(x^2+y^2)}\dx\dy}=I^2(R)
+    \end{equation*}
+    定义区域$D_1,D_2$分别为$x^2+y^2\leq R^2$以及$x^2+y^2\leq 2R^2$在第一象限的部分。
+    \begin{Tikz}{高斯函数的积分中的夹逼过程}
+        \lPoint{O}{0,0}
+        \lShift{X}{O}{4.5,0}[above][x]
+        \lShift{Y}{O}{0,4.5}[right][y]
+        \draw[->] (O)--(X);
+        \draw[->] (O)--(Y);
+        \lShift{A}{O}{2,0}[below][\vphantom{\sqrt{2}} R]
+        \lShift{B}{O}{2.82843,0}[below][\sqrt{2}R]
+        \lShift{C}{O}{45:2.82843}
+        \draw (A) arc (0:90:2);
+        \draw (B) arc (0:90:2.82843);
+        \draw (O) rectangle (C);
+
+        \node[above left] at (A){$D_1$};
+        \node[above left] at (B){$D_2$};
+        \node[below left] at (C){$S$};
+    \end{Tikz}
+    由于$e^{-(x^2+y^2)}>0$，且$D_1\subseteq S\subseteq D_2$，因此
+    \begin{Equation}[高斯函数的积分式一]
+        \Idnt[D_1]{e^{-(x^2+y^2)}}\leq I^2(R)\leq \Idnt[D_2]{e^{-(x^2+y^2)}} 
+    \end{Equation}
+    由于，较为一般的
+    \begin{align*}
+        \Idnt[x^2+y^2\leq a^2]{e^{-x^2+y^2}\dx\dy}
+        &=\Idnt[\rho<a]{e^{-\rho^2}\rho\dif{\rho}\dif{\theta}}\\
+        &=\Int[0][a]{\rho\dif{\rho}\Int[0][2\pi]{\rho e^{-\rho^2}\dif{\theta}}}\\
+        &=\Int[0][a]{2\pi\rho e^{-\rho^2}\dif{\rho}}\\
+        &=\Int[0][a]{\pi e^{-\rho^2}\dif{\rho^2}}\\
+        &=-\pi e^{-\rho^2}\mid_0^a\\
+        &=\pi-\pi e^{-a^2}
+    \end{align*}
+    考虑到$D_1,D_2$分别是半径为$R,\sqrt{2}R$的四分之一圆，且$e^{-x^2+y^2}$关于$x,y$轴均为偶函数，所以其在$D_1,D_2$上的二重积分即为上方结论在$a=R,\sqrt{2}R$时的四分之一，即
+    \begin{align*}
+        &\Idnt[D_1]{e^{-(x^2+y^2)}}=\frac{\pi}{4}\qty(1-e^{-R^2})\qquad
+        \Idnt[D_2]{e^{-(x^2+y^2)}}=\frac{\pi}{4}\qty(1-e^{-2R^2})
+    \end{align*}
+    故式\ref{式:高斯函数的积分式一}可以改写为
+    \begin{equation*}
+        \frac{\pi}{4}\qty(1-e^{-R^2})\leq I^2(R)\leq\frac{\pi}{4}\qty(1-e^{-2R^2})
+    \end{equation*}
+    关注到，当$R\rightarrow +\infty$时，上式两端均趋近于$\dfrac{\pi}{4}$，根据\Refx{定理}{函数的夹逼定理}
+    \begin{equation*}
+        \Lim{R}{+\infty}{I^2(R)}=\frac{\pi}{4}\qquad
+        \Lim{R}{+\infty}{I(R)}=\frac{\sqrt{\pi}}{2}
+    \end{equation*}
+    我们将$I(R)$代入，根据\Refx{定义}{无穷积分}
+    \begin{equation*}
+        \Int[0][+\infty]{e^{-x^2}\dx}=\Lim{R}{+\infty}{\Int[0][R]{e^{-x^2}\dif{x}}}=\Lim{R}{+\infty}{I(R)}=\frac{\sqrt{\pi}}{2}
+    \end{equation*}
+    而高斯函数$e^{-x^2}$是偶函数，因此
+    \begin{equation*}
+        \Int[-\infty][+\infty]{e^{-x^2}\dx}=2\Int[0][+\infty]{e^{-x^2}\dx}=\sqrt{\pi}
+    \end{equation*}
+    这就证明了式\ref{式:高斯函数的积分}，定理得证明。
+\end{Proof}
+\Refx{定理}{高斯函数的积分}指出，尽管我们无法用初等函数表示出某些函数的不定积分，但是对于其部分特定的定积分，我们可以通过化为二重积分等特殊手段求出。
+
+\Refx{定理}{高斯函数的积分}中的高斯函数$f(x)=e^{-x^2}$在工程中有许多重要运用，统计中的正态分布的概率密度函数本质上就是在高斯函数的基础上增加了若干系数
+\begin{equation*}
+    \frac{1}{\sqrt{2\pi}\sigma_x}\exp\qty[-\frac{1}{2}\qty(\frac{x-x_0}{\sigma_x})^2]
+\end{equation*}
+由于概率总和必须为$1$，正态分布函数在$-\infty$到$+\infty$的积分为显然应为$1$
+\begin{equation*}
+    \Int[-\infty][+\infty]{\frac{1}{\sqrt{2\pi}\sigma_x}\exp\qty[-\frac{1}{2}\qty(\frac{x-x_0}{\sigma_x})^2]}=1
+\end{equation*}
+上式证明的关键就是\Refx{定理}{高斯函数的积分}的结论。

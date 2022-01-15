@@ -1,0 +1,51 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.1]
+    \lPoint{O}{0,0}[below left]
+    \lShift{X}{O}{4.8,0}[above][\rho]
+    \lShift{Y}{O}{0,4.35}
+    \draw[thick,->] (O)--(X);
+    \draw[very thin,dashed] (O)--(Y);
+    \foreach \i/\p/\a in {1/1.5/\rho_1,2/2.5/\rho,3/3.5/\rho_2}
+    {
+        \lPoint{L\i}{\p,0}[below][\a]
+        \lPoint{La\i}{0,\p}
+        \draw[dashed,gray] (L\i) arc (0:90:\p);
+    }
+    \lRatio{Dc}{La2}{L2}{0.47}
+    \begin{scope}
+        \clip (L1) arc (0:90:1.5) -- (La3) arc (90:0:3.5) --cycle;
+        \draw[fill=black!10!white,rotate=49] (Dc) ellipse (2.0 and 0.8);
+    \end{scope}
+    \begin{scope}
+        \clip[rotate=49] (Dc) ellipse (2.0 and 0.8);
+        \draw (L1) arc (0:90:1.5);
+        \draw[ultra thick] (L2) arc (0:90:2.5);
+        \draw (L3) arc (0:90:3.5);
+    \end{scope}
+    \lShift{D}{Dc}{0.8,1.2}[center]
+    \lRatio{A}{La2}{L2}{0.4}
+    \node[above] at (A) {\small $A(\rho)$};
+
+    \draw[->,thin,color=red!50!white](L2) arc (0:90:2.5);
+    \node[red!50!white,above right] at (La2){\tiny 第1次积分};
+    \node[red!50!white,above right] at (L2){\tiny 先$\theta$};
+
+    \lShift{l2}{O}{45:3.75}
+    \draw[->,thin,color=blue!50!white] (O)--(l2);
+    \node[blue!50!white,right] at (l2){\tiny 第2次积分};
+    \lShift{l2b}{O}{0.2,0.15}
+    \node[blue!50!white,right] at (l2b){\tiny 后$\rho$};
+
+    \lShift{p1}{L1}{1,0.8}
+    \node at (p1) {\tiny 小角曲线$\theta_1(\rho)$};
+    \lShift{p2}{L2}{-0.8,3.05}
+    \node at (p2) {\tiny 大角曲线$\theta_2(\rho)$};
+\end{tikzpicture}
+\end{document}
