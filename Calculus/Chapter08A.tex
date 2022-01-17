@@ -4,7 +4,7 @@
 \end{Definition}
 
 \begin{Definition}[二重积分]
-    设$f(x,y)$是有界闭区域$D$上的有界函数。
+    设$f(x,y)$是平面有界闭区域$D$上的有界函数。
     
     将闭区域$D$任意分成$n$个闭区域，分别记作
     \begin{equation*}
@@ -154,13 +154,13 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
     如果$D$是一个$X$型区域$\set{(x,y)}{x\in[x_1,x_2],~\varphi_1(x)\leq y\leq \varphi_2(x)}$，那么
     \begin{Equation}[X型区域的富比尼定理]
         \Idnt{f(x,y)\dx\dy}=
-        \Int[x_1][x_2]{\dx\qty[\Int[\varphi_1(x)][\varphi_2(x)]{f(x,y)\dy}]}=
+        \Int[x_1][x_2]{\qty[\Int[\varphi_1(x)][\varphi_2(x)]{f(x,y)\dy}]\dx}=
         \Int[x_1][x_2]{\dx\Int[\varphi_1(x)][\varphi_2(x)]{f(x,y)\dy}}
     \end{Equation}
     如果$D$是一个$Y$型区域$\set{(x,y)}{y\in[y_1,y_2],~\psi_1(y)\leq x\leq \psi_2(y)}$，那么
     \begin{Equation}[Y型区域的富比尼定理]
         \Idnt{f(x,y)\dx\dy}=
-        \Int[y_1][y_2]{\dy\qty[\Int[\psi_1(y)][\psi_2(y)]{f(x,y)\dx}]}=
+        \Int[y_1][y_2]{\qty[\Int[\psi_1(y)][\psi_2(y)]{f(x,y)\dx}]\dy}=
         \Int[y_1][y_2]{\dy\Int[\psi_1(y)][\psi_2(y)]{f(x,y)\dx}}
     \end{Equation}
 \end{Theorem}
@@ -191,7 +191,7 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
     \begin{equation*}
         \Idnt{\frac{\sin x}{x}\dx\dy}
     \end{equation*}
-    其中$D$是由直线$y=x$和$y=0$以及$x<\pi$构成的闭区域。
+    其中$D$是由直线$y=x$和$y=0$以及$x=\pi$构成的闭区域。
 \end{Example}
 \begin{Solution}
     由于$D$同时为$X,Y$型区域，我们可以尝试不同的积分顺序。
@@ -215,7 +215,7 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
 
 \Refx{例}{二重积分的积分顺序选取}指出，选取的累次积分顺序，对于计算的复杂度乃至计算是否能完成，有着十分显著的影响。较为一般的说，如果二元函数$z=f(x,y)$，对一个变量的积分较复杂，对一个变量的积分较简单（最极端的情况是二元函数与该变量无关），那么我们倾向于首先完成较简单的积分，而将较难的积分放在较靠后的位置。
 
-\begin{Theorem}[二重积分的轮换对称性]
+\begin{Theorem}[二重积分的置换对称性]
     ~
 
     如果积分区域$D$关于$y=x$对称，即对于$\forall(x,y)\in D$，均有$(y,x)\in D$，那么
@@ -253,7 +253,7 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
 \end{Theorem}
 \Refx{定理}{二重积分的轴对称性}在使用时应特别注意，只有同时满足“区域对称”和“函数具有奇偶性”的条件时才能应用式\ref{式:轴对称与奇偶性的结合1}和式\ref{式:轴对称与奇偶性的结合2}，因此，既不能看到区间对称就只算一半，也不能在积分式中看到奇函数就当作零处理，这都将导致错误的答案。
 
-在实践中应用较多的对称性是“轴对称下的奇函数”和“轮换对称性”，考虑以下例子。
+在实践中应用较多的对称性是“轴对称下的奇函数”和“置换对称性”，考虑以下例子。
 
 \begin{Example}[二重积分的对称性应用]
     分析二重积分
@@ -263,11 +263,11 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
     其中$D$是由半径为$1$的圆及其内部，即$D=\set{(x,y)}{x^2+y^2\leq 1}$。
 \end{Example}
 \begin{Solution}
-    由于$D$为圆形区域，具有全部的轴对称性和轮换对称性，因此
+    由于$D$为圆形区域，具有全部的轴对称性和置换对称性，因此
     \begin{enumerate}
         \item 第一项$2xy^3$是关于$y$方向的奇函数，因此其积分结果为零。
         \item 第二项$4xy^2$是关于$x$方向的奇函数，因此其积分结果为零。
-        \item 第三项$x^2$根据轮换对称性
+        \item 第三项$x^2$根据置换对称性
     \end{enumerate}
     \begin{equation*}
         \Idnt{x^2\dx\dy}=\Idnt{y^2\dx\dy}
@@ -278,7 +278,7 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
         \Idnt{x^2\dx\dy}=
         \frac{1}{2}\Idnt{(x^2+y^2)\dx\dy}
     \end{equation*}
-    尽管$x^2+y^2$的积分似乎反而比$x^2$更复杂，但是在学习下一节的极坐标下二重积分计算法后，形如$x^2+y^2$的二重积分将变得尤为容易，像这样将单个变量的平方，通过积分区域的轮换对称性，转化为多个变量的平方和，是求解二重积分中非常常用的技巧。
+    尽管$x^2+y^2$的积分似乎反而比$x^2$更复杂，但是在学习下一节的极坐标下二重积分计算法后，形如$x^2+y^2$的二重积分将变得尤为容易，像这样将单个变量的平方，通过积分区域的置换对称性，转化为多个变量的平方和，是求解二重积分中非常常用的技巧。
 \end{Solution}
 本子节的最后，我们指出，根据直角坐标系下基于面积元素$\dx\dy$的二重积分的定义，在被积二元函数$f(x,y)=1$的情况下，积分的过程，事实上就是将填充区域所使用的越来越小的矩形的面积加和，且随着小区域的直径趋近零，这样的填充是愈发的精确的，再联系面积的可加性，我们可以十分合理的将这一二重积分的结果，正式的定义为闭区域$D$的面积。
 \begin{Definition}[平面区域的面积]
@@ -363,13 +363,13 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
 如果$D$是一个$\theta$型区域$\set{(\theta,\rho)}{\theta\in[\theta_1,\theta_2],~\rho_1(\theta)\leq \rho\leq \rho_2(\theta)}$，那么
 \begin{Equation}[R型区域的富比尼定理]
     \Idnt{f(\rho,\theta)\rho\dif{\rho}\dif{\theta}}=
-    \Int[\theta_1][\theta_2]{\dif{\theta}\qty[\Int[\rho_1(\theta)][\rho_2(\theta)]{f(\rho,\theta)\rho\dif{\rho}}]}=
+    \Int[\theta_1][\theta_2]{\qty[\Int[\rho_1(\theta)][\rho_2(\theta)]{f(\rho,\theta)\rho\dif{\rho}}]\dif{\theta}}=
     \Int[\rho_1(\theta)][\rho_2(\theta)]{\dif{\theta}\Int[\theta_1(x)][\theta_2(x)]{f(\rho,\theta)\rho\dif{\rho}}}
 \end{Equation}
 如果$D$是一个$\rho$型区域$\set{(\theta,\rho)}{\rho\in[\rho_1,\rho_2],~\theta_1(\rho)\leq \theta\leq \theta_2(\rho)}$，那么
 \begin{Equation}[T型区域的富比尼定理]
     \Idnt{f(\rho,\theta)\rho\dif{\rho}\dif{\theta}}=
-    \Int[\rho_1][\rho_2]{\rho\dif{\rho}\qty[\Int[\theta_1(\rho)][\theta_2(\rho)]{f(\rho,\theta)\dif{\theta}}]}=
+    \Int[\rho_1][\rho_2]{\qty[\Int[\theta_1(\rho)][\theta_2(\rho)]{f(\rho,\theta)\dif{\theta}}]\rho\dif{\rho}}=
     \Int[\rho_1][\rho_2]{\rho\dif{\rho}\Int[\theta_1(\rho)][\theta_2(\rho)]{f(\rho,\theta)\dif{\theta}}}
 \end{Equation}
 以上两个公式与\Refx{定理}{富比尼定理}中的式\ref{式:X型区域的富比尼定理}和式\ref{式:Y型区域的富比尼定理}是对应的。
