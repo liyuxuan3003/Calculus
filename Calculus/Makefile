@@ -43,7 +43,10 @@ TEXS:=\
 	Chapter07C.tex \
 	Chapter07D.tex \
 	Chapter08.tex \
-	Chapter08A.tex
+	Chapter08A.tex \
+	Chapter08B.tex \
+	Chapter09.tex \
+	Chapter09A.tex
 
 FIGS:=\
 	build/Chapter06C_Figure01.pdf \
@@ -56,7 +59,15 @@ FIGS:=\
 	build/Chapter06C_Figure08.pdf \
 	build/Chapter06C_Figure09.pdf \
 	build/Chapter07A_Figure01.pdf \
-	build/Chapter07A_Figure02.pdf
+	build/Chapter07A_Figure02.pdf \
+	build/Chapter08A_Figure01.pdf \
+	build/Chapter08A_Figure02.pdf \
+	build/Chapter08A_Figure03.pdf \
+	build/Chapter08A_Figure04.pdf \
+	build/Chapter08A_Figure05.pdf \
+	build/Chapter08A_Figure06.pdf \
+	build/Chapter08A_Figure07.pdf \
+	build/Chapter08A_Figure08.pdf
 
 default: ${BUILD_DIR} ${OUTPUT}
 	@echo Makefile: Done!

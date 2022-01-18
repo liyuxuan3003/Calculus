@@ -1,0 +1,51 @@
+\section{曲线积分}
+
+\subsection{第一类曲线积分}
+\begin{Definition}[第一类曲线积分]
+    设$L$是平面内的一条光滑曲线弧，起点为$A$，终点为$B$。
+    
+    设二元函数$f(x,y)$在$L$上有界，在$L$上任意插入$n-1$个点$M_1,M_2,\cdots M_{n-1}$，同时，记起点$A=M_0$，记终点$B=M_n$，这就将曲线弧$L$划分为$n$个小弧段
+    \begin{equation*}
+        \wideparen{M_0M_1},~\wideparen{M_1,M_2},~\cdots,~\wideparen{M_{n-1}M_n}
+    \end{equation*}
+    设第$i$个小弧段的长度为$\delt{s_i}$，即
+    \begin{equation*}
+        \delt{s_i}=\wideparen{M_{i-1},M_i}
+    \end{equation*}
+    在第$i$个小弧段上任意取定一点$(\xi_i,\eta_i)$，并作乘积$f(\xi_i,\eta_i)$，并求和
+    \begin{equation*}
+        \SumIN{f(\xi_1,\eta_i)\delt{s_i}}
+    \end{equation*}
+    设各小弧段的弧长的最大值为$\lambda$，即$\lambda=\max\qty{\delt{s_1},\delt{s_2},\cdots,\delt{s_3}}$。
+    
+    当$\lambda\rightarrow 0$，这和式的极限总上存在，且与曲线弧$L$的分发以及点$(\xi_i,\eta_i)$的取法无关，那么称此极限为函数$f(x,y)$在曲线弧$L$上的\uwave{第一类曲线积分}或称为\uwave{对弧长的曲线积分}，记作
+    \begin{equation*}
+        \Ilnt{f(x,y)\dif{s}}=\Lim{\lambda}{0}{\Sum{i=1}{n}{f(\xi_i,\eta_i)\delt{s_i}}}
+    \end{equation*}
+    当曲线弧$L$是一条封闭曲线时，我们称之为\uwave{环路积分}，并改记为
+    \begin{equation*}
+        \Ilot{f(x,y)\dif{s}}=\Lim{\lambda}{0}{\Sum{i=1}{n}{f(\xi_i,\eta_i)\delt{s_i}}}
+    \end{equation*}
+    其中$f(x,y)$称为\uwave{被积函数}，而$L$称为\uwave{积分弧段}。
+\end{Definition}
+
+\Refx{定义}{第一类曲线积分}的一个重要实例是\textbf{曲线形构件的质量}。如果曲线形构件可以用曲线弧$L$表示，且构件在$L$上任一点$(x,y)$处的线密度为$\lambda(x,y)$，那么其质量，就是线密度函数$\lambda(x,y)$对曲线弧$L$的第一类曲线积分。这与用定积分计算直杆的质量是相似的。
+
+\Refx{定义}{第一类曲线积分}中的环路积分记号$\Ilot{}$与通常的$\Ilnt{}$并没有定义上差别，前者只是为了突出积分弧段是一条封闭曲线，这一特性在某些定理中是必要的。
+
+第一类曲线积分也可以推广到空间曲线$\Gamma$和三元函数$f(x,y,z)$中
+\begin{equation*}
+    \Ilnt[\Gamma]{f(x,y,z)\dif{s}}=\Lim{\lambda}{0}{\SumIN{f(\xi_i,\eta_i,\zeta_i)\delt{s}_i}}
+\end{equation*}
+第一类曲线积分也具有积分的大部分通常性质。
+\begin{Theorem}[第一类曲线积分的线性可加性]
+    设$\lambda_1,\lambda_2$是常数，则
+    \begin{equation*}
+        \Ilnt{[\lambda_1f(x,y)+\lambda_2f(x,y)]\dif{s}}=
+        \lambda_1\Ilnt{f(x,y)\dif{s}}+
+        \lambda_2\Ilnt{f(x,y)\dif{s}}
+    \end{equation*}
+\end{Theorem}
+
+% 第一类曲线积分的应用
+% 第一类曲线积分是对弧长的积分 二重积分是对面积的积分（f(x,y)*\delt\sigma）不同之处，虽是对弧长s的积分 但是函数是关于x,y
