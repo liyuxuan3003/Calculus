@@ -8,21 +8,21 @@
     
     将闭区域$D$任意分成$n$个闭区域，分别记作
     \begin{equation*}
-        \dets_1,\dets_2,\dets_3,\cdots,\dets_n
+        \detsi_1,\detsi_2,\detsi_3,\cdots,\detsi_n
     \end{equation*}
-    其中我们用$\dets_k$表示第$k$个小闭区域，记号$\dets_k$也同时表示其面积。
+    其中我们用$\detsi_k$表示第$k$个小闭区域，记号$\detsi_k$也同时表示其面积。
 
-    在每一个$\dets_k$上任取一点$(\xi_k,\eta_k)$，作乘积$f(\xi_k,\eta_k)\dets_k$并求和，称为\uwave{积分和}
+    在每一个$\detsi_k$上任取一点$(\xi_k,\eta_k)$，作乘积$f(\xi_k,\eta_k)\detsi_k$并求和，称为\uwave{积分和}
     \begin{equation*}
-        \Sum{k=1}{n}{f(\xi_k,\eta_k)\dets_k}
+        \Sum{k=1}{n}{f(\xi_k,\eta_k)\detsi_k}
     \end{equation*}
-    记各个小闭区域的直径的最大值为$\lambda$，那么当$\lambda\rightarrow 0$时，如果上式和的极限总是存在，且极限的值与闭区域$D$的分法和$\dets_k$中的点$(\xi_k,\eta_k)$的取法无关。
+    记各个小闭区域的直径的最大值为$\lambda$，那么当$\lambda\rightarrow 0$时，如果上式和的极限总是存在，且极限的值与闭区域$D$的分法和$\detsi_k$中的点$(\xi_k,\eta_k)$的取法无关。
     
     那么称此极限为二元函数$f(x,y)$在闭区域$D$上的\uwave{二重积分}，记作
     \begin{equation*}
-        \Idnt{f(x,y)\ds}=\Lim{\lambda}{0}{\Sum{k=1}{n}{f(\xi_k,\eta_k)\dets_k}}
+        \Idnt{f(x,y)\dsi}=\Lim{\lambda}{0}{\Sum{k=1}{n}{f(\xi_k,\eta_k)\detsi_k}}
     \end{equation*}
-    其中，$f(x,y)$称为\uwave{被积函数}，$f(x,y)\ds$称为\uwave{被积表达式}，$\ds$称为\uwave{面积元素}。
+    其中，$f(x,y)$称为\uwave{被积函数}，$f(x,y)\dsi$称为\uwave{被积表达式}，$\dsi$称为\uwave{面积元素}。
     
     同时，$x,y$称为\uwave{积分变量}，$D$称为\uwave{积分区域}。
 \end{Definition}
@@ -30,17 +30,17 @@
 \Refx{定义}{二重积分}与\Refx{定义}{定积分}的定义形式是类似的，都经历“分割，取点，求和，取极限”的过程，都是“和式的极限”，其几何意义也是类似的
 \begin{itemize}
     \item 定积分中的$f(\xi_i)\detx_i$表示小矩形的面积，定积分整体即为曲线下的面积。
-    \item 二重积分中的$f(\xi_k,\eta_k)\dets_k$表示细柱体的体积，二重积分整体即为曲面下的面积。
+    \item 二重积分中的$f(\xi_k,\eta_k)\detsi_k$表示细柱体的体积，二重积分整体即为曲面下的面积。
 \end{itemize}
 \Refx{定义}{二重积分}存在的充要条件是很难的问题，但是类似于定积分中的\Refx{定理}{可积的第一充分条件}，如果二元函数在闭区域上连续，那么它一定存在二重积分。
 
-\Refx{定义}{二重积分}和\Refx{定义}{定积分}的几何意义整理如下\footnote{三重积分是二重积分的进一步推广，正式定义将在后续节中给出。}\footnote{二重积分中的面密度$\sigma$是物理上的惯用记法，在此处的地位是被积函数$\sigma(x,y)$，与面积微元$\ds$毫无关系。}
+\Refx{定义}{二重积分}和\Refx{定义}{定积分}的几何意义整理如下\footnote{三重积分是二重积分的进一步推广，正式定义将在后续节中给出。}\footnote{二重积分中的面密度$\sigma$是物理上的惯用记法，在此处的地位是被积函数$\sigma(x,y)$，与面积微元$\dsi$毫无关系。}
 \begin{Table}{重积分和定积分的几何意义}{lccc}
     \hline
     积分&记号&当函数值表示长度&当函数值表示密度\\
     \hline
     \tspc 定积分&$\mathlarger{\IntAB{f(x)\dx}}$&曲边梯形的面积&一维细杆的质量（函数值称为\uwave{线密度}，记作$\lambda$）\\
-    \tspc 二重积分&$\mathlarger{\Idnt{f(x,y)\ds}}$&曲顶柱体的体积&二维薄片$D$的质量（函数值称为\uwave{面密度}，记作$\sigma$）\\
+    \tspc 二重积分&$\mathlarger{\Idnt{f(x,y)\dsi}}$&曲顶柱体的体积&二维薄片$D$的质量（函数值称为\uwave{面密度}，记作$\sigma$）\\
     \tspc 三重积分&$\mathlarger{\Itnt{f(x,y,z)\dif{v}}}$&四维超体积&三维实体$\Omega$的质量（函数值称为\uwave{体密度}，记作$\rho$）\\
     \hline
 \end{Table}
@@ -52,31 +52,31 @@
 \begin{Theorem}[二重积分的线性可加性]
     设$\alpha,\beta$为常数，则
     \begin{equation*}
-        \Idnt{[\alpha f(x,y)+\beta g(x,y)]\ds}=\alpha\Idnt{f(x,y)\ds}+\beta\Idnt{g(x,y)\ds}
+        \Idnt{[\alpha f(x,y)+\beta g(x,y)]\dsi}=\alpha\Idnt{f(x,y)\dsi}+\beta\Idnt{g(x,y)\dsi}
     \end{equation*}
 \end{Theorem}
 \begin{Theorem}[二重积分的区域可加性]
     设闭区域$D$可以分为\footnote{这就是说，闭区域$D$可以表示为两个无公共内点的闭区域$D_1,D_2$的并，即$D=D_1\cap D_2$。}两个闭区域$D_1,D_2$，则
     \begin{equation*}
-        \Idnt{f(x,y)\ds}=\Idnt[D_1]{f(x,y)\ds}+\Idnt[D_2]{f(x,y)\ds}
+        \Idnt{f(x,y)\dsi}=\Idnt[D_1]{f(x,y)\dsi}+\Idnt[D_2]{f(x,y)\dsi}
     \end{equation*}
 \end{Theorem}
 \begin{Theorem}[二重积分的保序性]
     设闭区域$D$上的两个二元函数满足$f(x,y)\leq g(x,y)$，则
     \begin{equation*}
-        \Idnt{f(x,y)\ds}\leq\Idnt{g(x,y)\ds}
+        \Idnt{f(x,y)\dsi}\leq\Idnt{g(x,y)\dsi}
     \end{equation*}
 \end{Theorem}
 \begin{Theorem}[二重积分的估值定理]
     设$f(x,y)$在闭区域$D$上的最小值和最大值分别为$m_1,m_2$
     \begin{equation*}
-        m_1\sigma\leq\Idnt{f(x,y)\ds}\leq m_2\sigma
+        m_1\sigma\leq\Idnt{f(x,y)\dsi}\leq m_2\sigma
     \end{equation*}
 \end{Theorem}
 \begin{Theorem}[二重积分的中值定理]
     设$f(x,y)$在闭区域$D$上连续，那么
     \begin{equation*}
-        \exists(\xi,\eta)\in D\quad\Idnt{f(x,y)\ds}=f(\xi,\eta)\sigma
+        \exists(\xi,\eta)\in D\quad\Idnt{f(x,y)\dsi}=f(\xi,\eta)\sigma
     \end{equation*}
 \end{Theorem}
 其中最后两个定理中的$\sigma$代表闭区域$D$的面积。
@@ -84,7 +84,7 @@
 \section{二重积分的计算法}
 \Refx{定义}{二重积分}给出了二重积分形式化的定义，但是这对于计算二重积分并没有帮助
 \begin{enumerate}
-    \item 我们不知道如何计算任意划分下的小闭区域面积$\dets_k$，需要一种简单的特殊划分。
+    \item 我们不知道如何计算任意划分下的小闭区域面积$\detsi_k$，需要一种简单的特殊划分。
     \item 我们难以计算二重积分代表的和式极限，需要想办法化归为已知问题。
 \end{enumerate}
 寻求二重积分的计算方法，就是在解决上方的两个问题。
@@ -94,12 +94,12 @@
 \begin{itemize}
     \item 任意的选取若干垂直于$x$轴的直线，记作$x=x_1,x_2,\cdots,x_i,\cdots$，记$\delt{x_i}=\delt{x_{i+1}}-\delt{x_i}$。
     \item 任意的选取若干垂直于$y$轴的直线，记作$y=y_1,y_2,\cdots,y_j,\cdots$，记$\delt{y_j}=\delt{y_{j+1}}-\delt{y_j}$。
-    \item 上述的图线将平面划分为若干的小闭区域，我们仅考量那些完全落在闭区域$D$内的小闭区域，设这样的小闭区域有$n$个，依次记作$\dets_1,\dets_2,\cdots,\dets_k,\cdots,\dets_n$。
-    \item 设$\dets_k$的一个顶点\footnote{选取使得$i,j$均最小的那个顶点。}由$x=x_i$和$y=y_j$构成，根据矩形的面积公式
+    \item 上述的图线将平面划分为若干的小闭区域，我们仅考量那些完全落在闭区域$D$内的小闭区域，设这样的小闭区域有$n$个，依次记作$\detsi_1,\detsi_2,\cdots,\detsi_k,\cdots,\detsi_n$。
+    \item 设$\detsi_k$的一个顶点\footnote{选取使得$i,j$均最小的那个顶点。}由$x=x_i$和$y=y_j$构成，根据矩形的面积公式
     \begin{equation*}
-        \dets_k=\dets_{i,j}=\detx_i\cdot\dety_j
+        \detsi_k=\detsi_{i,j}=\detx_i\cdot\dety_j
     \end{equation*}
-    \item 仍用$\lambda$表示$\dets_k$中的最大直径，则当$\lambda\rightarrow 0$时，定义以下和式极限为
+    \item 仍用$\lambda$表示$\detsi_k$中的最大直径，则当$\lambda\rightarrow 0$时，定义以下和式极限为
     \begin{Equation}[直角坐标系下的二重积分]
         \Idnt{f(x,y)\dx\dy}=\Lim{\lambda}{0}{\Sum{k=0}{n}{f(x,y)\detx_i\dety_j}}
     \end{Equation}
@@ -108,15 +108,15 @@
     \includegraphics{build/Chapter08A_Figure01.pdf}
 \end{Figure}
 
-我们关注到，上述划分方式并不能视为\Refx{定义}{二重积分}中的一种特殊划分方式，因为在$D$中，总会有一些不能被“小方格区域”覆盖的角落，即$D$并不是被完全的划分，因此积分记号$\Idnt{f(x,y)\ds}$和$\Idnt{f(x,y)\dx\dy}$严格来说表示的是两个不同的和式极限。
+我们关注到，上述划分方式并不能视为\Refx{定义}{二重积分}中的一种特殊划分方式，因为在$D$中，总会有一些不能被“小方格区域”覆盖的角落，即$D$并不是被完全的划分，因此积分记号$\Idnt{f(x,y)\dsi}$和$\Idnt{f(x,y)\dx\dy}$严格来说表示的是两个不同的和式极限。
 
 然而对于大部分定义良好的闭区域而言，在极限$\lambda\rightarrow 0$下，小方格对区域的填充是越来越精确的（即相差高阶无穷小），因此我们可以认为这两种积分是相同的，并不加区分的使用
 \begin{equation*}
-    \Idnt{f(x,y)\ds}=\Idnt{f(x,y)\dx\dy}
+    \Idnt{f(x,y)\dsi}=\Idnt{f(x,y)\dx\dy}
 \end{equation*}
 上式中的$\dx\dy$称为\uwave{直角坐标系中的面积元素}，这是一个不可拆分的完整记号，不能视作两个微分$\dx$和$\dy$的乘积，我们将在涉及到坐标变换时关注到这种差异。
 
-通过这样一种较为简单的划分方式，我们对二重积分有了更为清晰的图景，在积分过程中，小闭区域变为矩形使得面积$\ds$可以计算，小曲顶柱体也总是较为简单的四棱柱，但这对二重积分的计算并没有直接帮助，式\ref{式:直角坐标系下的二重积分}的极限同样难以计算，为此，给出以下定义和定理。
+通过这样一种较为简单的划分方式，我们对二重积分有了更为清晰的图景，在积分过程中，小闭区域变为矩形使得面积$\dsi$可以计算，小曲顶柱体也总是较为简单的四棱柱，但这对二重积分的计算并没有直接帮助，式\ref{式:直角坐标系下的二重积分}的极限同样难以计算，为此，给出以下定义和定理。
 \begin{Definition}[直角坐标下的特殊区域]
     如果积分区域$D_1,D_2$可以分别表示为以下形式，同时，函数$y=\varphi_1(x),y=\varphi_2(x)$在$[x_1,x_2]$上连续，函数$x=\psi_1(y),x=\psi_2(y)$在$[y_1,y_2]$上连续。
     \begin{align*}
@@ -284,7 +284,7 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
 \begin{Definition}[平面区域的面积]
     将平面区域$D$的\uwave{面积}定义为
     \begin{equation*}
-        S=\Idnt{\ds}=\Idnt{\dx\dy}
+        S=\Idnt{\dsi}=\Idnt{\dx\dy}
     \end{equation*}
 \end{Definition}
 \Refx{定义}{平面区域的面积}是十分普适的\footnote{相较于定积分时，我们只能处理曲边梯形的面积。}，对于任意区域$D$，我们都可以用二重积分形式化的将其面积予以表达（尽管实际计算仍然要退回至定积分），同时可以证明，这一定义与先前所有涉及到的面积概念均是不冲突的，也符合面积应有的全部特性。
@@ -296,24 +296,24 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
 \begin{itemize}
     \item 任意的选取若干$\theta$为常数的射线，记作$\theta=\theta_1,\theta_2,\cdots,\theta_i,\cdots$\hspace{2pt}，记$\delt{\theta_i}=\delt{\theta_{i+1}}-\delt{\theta_i}$。
     \item 任意的选取若干$\rho$为常数的圆环，记作$\rho=\rho_1,\rho_2,\cdots,\rho_j,\cdots$，记$\delt{\rho_j}=\delt{\rho_{j+1}}-\delt{\rho_j}$。
-    \item 上述的图线将平面划分为若干的小闭区域，我们仅考量那些完全落在闭区域$D$内的小闭区域，设这样的小闭区域有$n$个，依次记作$\dets_1,\dets_2,\cdots,\dets_k,\cdots,\dets_n$。
+    \item 上述的图线将平面划分为若干的小闭区域，我们仅考量那些完全落在闭区域$D$内的小闭区域，设这样的小闭区域有$n$个，依次记作$\detsi_1,\detsi_2,\cdots,\detsi_k,\cdots,\detsi_n$。
 \end{itemize}
 \begin{Figure}{极坐标系的划分}
     \includegraphics{build/Chapter08A_Figure04.pdf}
 \end{Figure}
-然而在极坐标系的划分下，小区域$\dets_{i,j}$是瓦片形的，小区域的面积$\dets_{i,j}\neq \delt{\theta}_i\delt{\rho}_j$，因此瓦片形区域面积的计算方式，就是探寻极坐标系下二重积分的面积元素形式的关键。
+然而在极坐标系的划分下，小区域$\detsi_{i,j}$是瓦片形的，小区域的面积$\detsi_{i,j}\neq \delt{\theta}_i\delt{\rho}_j$，因此瓦片形区域面积的计算方式，就是探寻极坐标系下二重积分的面积元素形式的关键。
 
-关注到瓦片区域$\dets_{i,j}$，是由两个夹角均为$\delt{\theta}_i$，而半径分别为$\rho_j$和$\rho_j+\delt{\rho}_j$的扇形相减得到，根据扇形的面积公式（可以验证扇形面积公式符合\Refx{定义}{平面区域的面积}）
+关注到瓦片区域$\detsi_{i,j}$，是由两个夹角均为$\delt{\theta}_i$，而半径分别为$\rho_j$和$\rho_j+\delt{\rho}_j$的扇形相减得到，根据扇形的面积公式（可以验证扇形面积公式符合\Refx{定义}{平面区域的面积}）
 \begin{align*}
-    \dets_k
-    &=\dets_{i,j}\\
+    \detsi_k
+    &=\detsi_{i,j}\\
     &=\frac{1}{2}\qty(\rho_j+\delt{\rho_j})^2\cdot\delt{\theta}_i-\frac{1}{2}\rho_j^2\delt{\theta_i}\\
     &=\frac{1}{2}\qty(\rho_j^2+2\rho_j\delt{\rho_j}+\delt{\rho_i}^2)\cdot\delt{\theta_i}-\frac{1}{2}\rho_j^2\delt{\theta_i}\\
     &=\rho_j\delt{\rho_j}\delt{\theta_i}+\frac{1}{2}\delt{\rho_j}^2\delt{\theta_i}
 \end{align*}
 在求和过程中，当最大的瓦片区域的直径$\lambda\rightarrow 0$，同时有$\delt{\theta}_i\rightarrow 0$和$\delt{\rho}_j\rightarrow 0$，由于$\delt{\rho_j}^2\delt{\theta_i}$是$\delt{\rho_j}\delt{\theta_i}$的高阶无穷小（这在求和中是可以被忽略的），因此瓦片区域的面积可以表达为
 \begin{equation*}
-    \dets_k=\dets_{i,j}=\rho_j\delt{\rho_j}\delt{\theta_i}+o(\delt{\rho_j}\delt{\theta_i})
+    \detsi_k=\detsi_{i,j}=\rho_j\delt{\rho_j}\delt{\theta_i}+o(\delt{\rho_j}\delt{\theta_i})
 \end{equation*}
 从而，定义以下和式的极限
 \begin{Equation}[极坐标系下的二重积分]
@@ -321,13 +321,13 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
 \end{Equation}
 上式中的$\rho\dif{\rho}\dif{\theta}$称为\uwave{极坐标系中的面积元素}。
 
-我们从以上的定义可知，以$\ds,\dx\dy,\rho\dif{\rho}\dif{\theta}$作为面积元素的二重积分，事实上是三类不同的和式极限，但是对于通常定义良好的区域来说，这些和式极限的结果是相同的。
+我们从以上的定义可知，以$\dsi,\dx\dy,\rho\dif{\rho}\dif{\theta}$作为面积元素的二重积分，事实上是三类不同的和式极限，但是对于通常定义良好的区域来说，这些和式极限的结果是相同的。
 
 因此二重积分中，有以下从直角坐标系到极坐标系的变化公式
 \begin{Equation}[二重积分的直角坐标极坐标变换公式]
     \Idnt{f(x,y)\dx\dy}=\Idnt[G]{f(\rho\cos\theta,\rho\sin\theta)\rho\dif{\rho}\dif{\theta}}
 \end{Equation}
-我们可能会困惑，为什么极坐标系下的面积元素要写作$\rho\dif{\rho}\dif{\theta}$而不是简单的$\dif{\rho}\dif{\theta}$，这是因为，二重积分是关于面积的，图形的面积是客观的，图形的面积与描述图形所选取的坐标系无关，而坐标系是多样的，因此，不同坐标系下的面积遵循关于自变量的不同的规律，例如，在直角坐标系下面积$\dets=\detx\dety$，在极坐标系下面积$\dets=\rho\delt{\rho}\delt{\theta}$，总结的说
+我们可能会困惑，为什么极坐标系下的面积元素要写作$\rho\dif{\rho}\dif{\theta}$而不是简单的$\dif{\rho}\dif{\theta}$，这是因为，二重积分是关于面积的，图形的面积是客观的，图形的面积与描述图形所选取的坐标系无关，而坐标系是多样的，因此，不同坐标系下的面积遵循关于自变量的不同的规律，例如，在直角坐标系下面积$\detsi=\detx\dety$，在极坐标系下面积$\detsi=\rho\delt{\rho}\delt{\theta}$，总结的说
 \begin{center}
     面积元素的形式，决定了被积变量的意义，因为其表征了何为面积。
 \end{center}
@@ -565,11 +565,11 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
 
     根据先前的讨论，证明的关键在于找寻$u,v$坐标系下的矩形面积公式，由于划分方式是无关紧要的，为了证明的简洁，我们采取$u,v$坐标系中一系列等距的直线$u=u_0,u_0+t,u_0+2t$和直线$v=v_0,v_0+t,v_0+2t$对区域进行划分，这就得到了若干面积\footnote{区域的面积不应随着坐标变换而变化，而$\sigma_D$和$\sigma_G$表示的是同一块区域，因此$\sigma_D$和$\sigma_G$的面积应是相同的，但是这里为了表述上的清晰，我们用$\sigma_G$代表在$u,v$坐标系下区域的“表观面积”，而用$\sigma_D$代表区域的“真实面积”。}为$\sigma_G$的正方形区域。
 
-    我们考察其中的一个正方形区域$\dets_G$，其在$u,v$坐标系下的顶点为
+    我们考察其中的一个正方形区域$\detsi_G$，其在$u,v$坐标系下的顶点为
     \begin{equation*}
         B_1(u,v)\quad B_2(u+t,v)\quad B_3(u+t,v+t)\quad B_4(u,v+t)
     \end{equation*}
-    在$u,v$坐标系下的正方形区域$\dets_G:B_1B_2B_3B_4$经过变换$T:G\rightarrow D$后，将得到$x,y$坐标系下的曲边四边形$\dets_D:A_1A_2A_3A_4$，其中$A_1,A_2,A_3,A_4$是区域$\dets_D$的四个顶点，坐标为
+    在$u,v$坐标系下的正方形区域$\detsi_G:B_1B_2B_3B_4$经过变换$T:G\rightarrow D$后，将得到$x,y$坐标系下的曲边四边形$\detsi_D:A_1A_2A_3A_4$，其中$A_1,A_2,A_3,A_4$是区域$\detsi_D$的四个顶点，坐标为
     \begin{Table}{曲边四边形的顶点坐标}{llll}
         \hline
         点&坐标&展开前&展开后 \\ 
@@ -593,7 +593,7 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
     \end{Table}
     此处展开是运用了一阶的\Refx{定理}{带有佩亚诺余项的二元泰勒公式}。
 
-    为了计算$\dets_D$的面积，我们不加证明的假定
+    为了计算$\detsi_D$的面积，我们不加证明的假定
     \begin{enumerate}
         \item 曲边四边形$A_1A_2A_3A_4$与直边四边形$A_1A_2A_3A_4$的面积仅相差高阶无穷小$o(\sigma_G)$。
         \item 直边四边形$A_1A_2A_3A_4$与各顶点坐标不计$o(t)$时的面积仅相差高阶无穷小$o(\sigma_G)$。
@@ -607,34 +607,34 @@ $Y$型区域在$y$上具有常数边界，且区域与任意$y=c$的交点不多
     \end{align*}
     这就是说，当$o(t)$不计时的直边四边形$A_1A_2A_3A_4$的各对边是相等的，这是一个平行四边形，其面积等于$o(t)$不计时的三角形$A_1A_2A_3$的面积的两倍，根据解析几何
     \begin{equation*}
-        \dets_D=
+        \detsi_D=
         \qty|
         \begin{vmatrix}
             x_2-x_1&x_3-x_2\\
             y_2-y_1&y_3-y_2\\
-        \end{vmatrix}|+o(\dets_G)=
+        \end{vmatrix}|+o(\detsi_G)=
         \qty|
         \begin{vmatrix}
             x_u(u,v)t&x_v(u,v)t\\
             y_u(u,v)t&y_v(u,v)t
-        \end{vmatrix}|+o(\dets_G)
+        \end{vmatrix}|+o(\detsi_G)
     \end{equation*}
     根据线性代数中行列式的相关理论
     \begin{equation*}
-        \dets_D=
+        \detsi_D=
         \qty|
         \begin{vmatrix}
             x_u(u,v)&x_v(u,v)\\
             y_u(u,v)&y_v(u,v)
-        \end{vmatrix}|t^2+o(\dets_G)
+        \end{vmatrix}|t^2+o(\detsi_G)
     \end{equation*}
-    根据\Refx{定义}{雅可比式}，并代入$\dets_G=t^2$
+    根据\Refx{定义}{雅可比式}，并代入$\detsi_G=t^2$
     \begin{equation*}
-        \dets_D=\qty|\Fpif{(x,y)}{(u,v)}|\dets_G+o(t^2)
+        \detsi_D=\qty|\Fpif{(x,y)}{(u,v)}|\detsi_G+o(t^2)
     \end{equation*}
     上式两侧分别乘以$f(x,y)=f[x(u,v),y(u,v)]$，对于每一区域累加，求$t\rightarrow 0$的极限
     \begin{equation*}
-        \Lim{t}{0}{\Sum{k=1}{n}{f(x,y)\dets_{D,k}}}=\Lim{t}{0}{\Sum{k=1}{n}{f[x(u,v),y(u,v)]\qty|\Fpif{(x,y)}{(u,v)}|\dets_{G,k}}}
+        \Lim{t}{0}{\Sum{k=1}{n}{f(x,y)\detsi_{D,k}}}=\Lim{t}{0}{\Sum{k=1}{n}{f[x(u,v),y(u,v)]\qty|\Fpif{(x,y)}{(u,v)}|\detsi_{G,k}}}
     \end{equation*}
     上式左侧可以视为在$x,y$坐标系下的一种特殊划分方式下的和式极限，此时由$u,v$坐标系下的等距直线变换而来的曲线划分区域，当$t\rightarrow 0$时，其即为$D$上$f(x,y)$的二重积分。
 

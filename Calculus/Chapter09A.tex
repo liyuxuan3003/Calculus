@@ -46,6 +46,105 @@
         \lambda_2\Ilnt{f(x,y)\dif{s}}
     \end{equation*}
 \end{Theorem}
+\begin{Theorem}[第一类曲线积分的弧段可加性]
+    设$L$可以分为两端光滑弧段$L_1,L_2$，则
+    \begin{equation*}
+        \Ilnt{f(x,y)\ds}=\Ilnt[L_1]{f(x,y)\ds}+\Ilnt[L_2]{f(x,y)\ds}
+    \end{equation*}
+\end{Theorem}
+\Refx{定理}{第一类曲线积分的弧段可加性}指出，如果$L$并不是光滑曲线，但$L$可以划分为若干光滑弧段，那么在$L$上仍然可以定义第一类曲线积分，其值为各个弧段的积分的和。
+\begin{Theorem}[第一类曲线积分的保序性]
+    设$L$上有$f(x,y)\leq g(x,y)$，则
+    \begin{equation*}
+        \Ilnt{f(x,y)\ds}\leq\Ilnt{g(x,y)\ds}
+    \end{equation*}
+    特别的，分别取$g(x,y)=\pm f(x,y)$，则有
+    \begin{equation*}
+        \qty|\Ilnt{f(x,y)\ds}|\leq\Ilnt{\qty|f(x,y)|\ds}
+    \end{equation*}
+\end{Theorem}
+第一类曲线积分的定义未给出其计算方法，这将由以下定理给出。
+
+\begin{Theorem}[第一类曲线积分的计算法]
+    设$f(x,y)$在曲线弧$L$上有定义且连续。
+    
+    而曲线弧$L$由参数方程确定
+    \begin{equation*}
+        \begin{cases}
+            x=\varphi(t)\\
+            y=\psi(t)
+        \end{cases}\quad t\in[\alpha,\beta]
+    \end{equation*}
+    若$L$是光滑曲线，即$\varphi(t),\psi(t)$在区间$[\alpha,\beta]$上具有一阶连续导数，且$\varphi'(t),\psi'(t)$不同时为零，那么二元函数$f(x,y)$在$L$上的第一类曲线积分存在，且
+    \begin{Equation}[第一类曲线积分]
+        \Ilnt{f(x,y)\ds}=\Int[\alpha][\beta]{f[\varphi(t),\psi(t)]\sqrt{\varphi'^2(t)+\psi'^2(t)}\dt}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{第一类曲线积分}，有
+    \begin{Equation}[第一类曲线积分式1]
+        \Ilnt{f(x,y)\dif{s}}=\Lim{\lambda}{0}{\Sum{i=1}{n}{f(\xi_i,\eta_i)\delt{s_i}}}
+    \end{Equation}
+    对于极限过程中每一个取定的$n$，设所取的点列为$A=M_0,M_1,\cdots,M_n=B$，这将对应一列单调增加的参数值$\alpha=t_0<t_1<\cdots<t_{n}=\beta$，即点$M_i$对应的参数值为$t_i$。
+
+    对于弧段$\delt{s_i}=\wideparen{M_{i-1}M_i}$，其对应参数值$[t_{i-1},t_{i}]$，根据\Refx{定理}{光滑曲线的弧长公式}
+    \begin{equation*}
+        \delt{s_i}=\Int[t_{i-1}][t_i]{\sqrt{\varphi'^2(t)+\psi'^2(t)}\dt}
+    \end{equation*}
+    根据\Refx{定理}{积分中值定理}，存在$\kappa_i\in[t_{i-1},t_i]$，使得
+    \begin{Equation}[第一类曲线积分式2]
+        \delt{s_i}=\sqrt{\varphi'^2(\kappa_i)+\psi'^2(\kappa_i)}\delt{t}_i
+    \end{Equation}
+    设点$(\xi_i,\eta_i)$对应的参数值为$\tau_i$，即有$\xi_i=\varphi(\tau_i)$和$\eta_i=\psi(\tau_i)$，故
+    \begin{Equation}[第一类曲线积分式3]
+        f(\xi_i,\eta_i)=f[\varphi(\tau_i),\psi(\tau_i)]
+    \end{Equation}
+    由于$(\xi_i,\eta_i)$是任意取定自弧段$\dets_i=\wideparen{M_{i-1}M_i}$，因此有$\tau_i\in[t_{i-1},t_i]$。
+
+    将式\ref{式:第一类曲线积分式3}和\ref{式:第一类曲线积分式2}代入\ref{式:第一类曲线积分式1}得到
+    \begin{equation*}
+        \Ilnt{f(x,y)\ds}=\Lim{\lambda}{0}{\SumIN{f[\varphi(\tau_i),\psi(\tau_i)]\sqrt{\varphi'^2(\kappa_i)+\psi'^2(\kappa_i)}\delt{t}_i}}
+    \end{equation*}
+    由条件可知$\varphi'(t),\psi'(t)$在区间$[\alpha,\beta]$连续，因此函数$\sqrt{\varphi'^2(t)+\psi'^2(t)}$也在闭区间$[\alpha,\beta]$上连续，同时$\kappa_i,\tau_u\in[t_{i-1},t_i]$，所以\footnote{证明需要应用$\sqrt{\varphi'^2(t)+\psi'^2(t)}$的一致连续性，而闭区间上的连续函数总是一致连续的。}我们可以将上式中的$\kappa_i$均换为$\tau_i$，从而
+    \begin{equation*}
+        \Ilnt{f(x,y)\ds}=\Lim{\lambda}{0}{\SumIN{f[\varphi(\tau_i),\psi(\tau_i)]\sqrt{\varphi'^2(\tau_i)+\psi'^2(\tau_i)}\delt{t}_i}}
+    \end{equation*}
+    上式右端的和式极限就是关于$t$的一元函数$f[\varphi(\tau_i),\psi(\tau_i)]\sqrt{\varphi'^2(\tau_i)+\psi'^2(\tau_i)}$在区间$[\alpha,\beta]$上的定积分，由于该函数在$[\alpha,\beta]$上连续（因为$f(x),\varphi(x),\varphi'(x),\psi(x),\psi'(x)$均连续），所以式右端的定积分是存在的，故左端的曲线积分也是存在的，并且满足
+    \begin{equation*}
+        \Ilnt{f(x,y)\ds}=\Int[\alpha][\beta]{f[\varphi(t),\psi(t)]\sqrt{\varphi'^2(t)+\psi'^2(t)}\dt}
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{第一类曲线积分的计算法}首先指出第一类曲线积分的充分条件，即“曲线光滑，函数连续”，所谓二元函数$f(x,y)$在曲线$L$上连续，是指二元函数$f(x,y)$在曲线$L$上的点组成的平面区域内连续，我们可以将曲线视为一种特殊的线状区域。
+
+\Refx{定理}{第一类曲线积分的计算法}还指出，第一类曲线积分可以化为对参量的定积分进行计算。第一类曲线积分的特殊之处就在于，尽管积分区域是单自由度的曲线弧，被积函数却具有$x,y$两个自变量，在$x,y$间事实上隐式的包含了一项约束条件，即点$(x,y)$必须落在曲线$L$上，为了解出曲线积分，我们就必须要找到一个能恰当描述曲线上点的位置的变量，并将二元函数转化为关于该变量的一元函数，从而把问题转化为定积分。
+\begin{itemize}
+    \item 首先想到使用弧长$s$作为该变量，曲线上每一点都有唯一的弧长$s$与之对应，这样的想法是十分自然的，因为此处的被积变量即是弧长，然而问题在于，将$f(x,y)$转化为关于弧长的函数$g(s)$是非常困难的，因此我们必须选取其他的变量。
+    \item 随后想到使用参量$t$作为该变量，曲线上每一点也有唯一的参量$t$与之对应，而且函数$f(x,y)$可以非常容易的转化为关于参量的函数$g(t)=f[\varphi(t),\psi(t)]$。
+    \item 但此时所面临的仍是关于$s$的积分$f[\varphi(t),\psi(t)]\ds$，我们需要将其转化为关于$t$的积分，根据两者的关系，一系列的证明最终指出，此处的$\ds$可以视为\footnote{这只是定理被证明后观察到的形式上的相同，不能简单的将“弧微分公式代入”作为定理的证明。}弧微分$$\ds=\sqrt{\varphi'^2(t)+\psi'^2(t)}\dt$$这就使得曲线积分转化为对$t$的定积分$f[\varphi(t),\psi(t)]\sqrt{\varphi'^2(t)+\psi'^2(t)}\dt$
+    \begin{itemize}
+       \item 积分下限为“弧长$s=0$”处的参量$t=\alpha$。
+       \item 积分上限为“弧长$s=s$”处的参量$t=\beta$。
+    \end{itemize}
+    这一过程相当于依照\Refx{定理}{定积分的第二类换元积分法}将弧长$s$换元为参量$t$。
+\end{itemize}
+以上揭示了作为对弧长的积分，为何最后转化为“关于参量”而非“关于弧长”的定积分。
+
+\Refx{定理}{第一类曲线积分的计算法}的式\ref{式:第一类曲线积分}中\textbf{要求积分下限小于积分上限}，也就是说，对于定义在$t\in[a,b]$上的曲线$L$的第一类曲线积分，其对应的定积分是$\IntAB{}$而不是$\Int[b][a]{}$，因为关于曲线$L$的积分只能有一个结果，显然选取一个正的积分值是较为合理的。
+
+更为深层次的原因是\Refx{定义}{第一类曲线积分}中将记号$\delt{s_i}$为弧长，这就隐式的假定了弧长$\delt{s_i}>0$，但在\Refx{定理}{第一类曲线积分的计算法}又有$\delt{s_i}=\sqrt{\varphi'^2(\kappa_i)+\psi'^2(\kappa_i)}\delt{t}_i$，为满足隐式假定，此处需要有$\delt{t}_i>0$，即点的划分总是沿着参量$t$增大的方向进行，因而，将较小的$t=\alpha$作为起点即积分下限，将较大的$t=\beta$作为终点即积分上限。\footnote{也就是说，如果选取了相反的起点和终点，计算中的$\delt{s_i}$并不是弧长，计算结果也不符合第一类曲线积分的定义。}
+
+\Refx{定理}{第一类曲线积分的计算法}指出，当$f(x,y)=1$时，有
+\begin{equation*}
+    \Ilnt{\ds}=\Int[\alpha][\beta]{\sqrt{\varphi'^2(t)+\psi'^2(t)}\dt}=l
+\end{equation*}
+这表明，第一类曲线积分的值在$f(x,y)=1$时退化为曲线的长度。
+
+% 设参数$t$由$\alpha$增大至$\beta$时，曲线弧$L$上的点$M(x,y)$由$A$变化至$B$，顺此方向在$L$上取一列点$A=M_0,M_1,\cdots,M_n=B$，它们对应一列单调增加的参数值为
+% \begin{equation*}
+%     a=t_0<t_1<\cdots<t_n=\beta
+% \end{equation*}
+
+%在L上连续的含义
 
 % 第一类曲线积分的应用
 % 第一类曲线积分是对弧长的积分 二重积分是对面积的积分（f(x,y)*\delt\sigma）不同之处，虽是对弧长s的积分 但是函数是关于x,y
