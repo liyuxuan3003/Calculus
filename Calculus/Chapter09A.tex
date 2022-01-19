@@ -12,13 +12,13 @@
     \begin{equation*}
         \delt{s_i}=\wideparen{M_{i-1},M_i}
     \end{equation*}
-    在第$i$个小弧段上任意取定一点$(\xi_i,\eta_i)$，并作乘积$f(\xi_i,\eta_i)$，并求和
+    在第$i$个小弧段上任意取定一点$(\xi_i,\eta_i)$，并作乘积$f(\xi_i,\eta_i)\dets_i$，并求和
     \begin{equation*}
         \SumIN{f(\xi_1,\eta_i)\delt{s_i}}
     \end{equation*}
-    设各小弧段的弧长的最大值为$\lambda$，即$\lambda=\max\qty{\delt{s_1},\delt{s_2},\cdots,\delt{s_3}}$。
+    设各小弧段的弧长的最大值为$\lambda$，即$\lambda=\max\qty{\delt{s_1},\delt{s_2},\cdots,\delt{s_n}}$。
     
-    当$\lambda\rightarrow 0$，这和式的极限总上存在，且与曲线弧$L$的分发以及点$(\xi_i,\eta_i)$的取法无关，那么称此极限为函数$f(x,y)$在曲线弧$L$上的\uwave{第一类曲线积分}或称为\uwave{对弧长的曲线积分}，记作
+    当$\lambda\rightarrow 0$，若这和式的极限总是存在，且与曲线弧$L$的分法以及点$(\xi_i,\eta_i)$的取法无关，那么称此极限为函数$f(x,y)$在曲线弧$L$上的\uwave{第一类曲线积分}或称为\uwave{对弧长的曲线积分}，记作
     \begin{equation*}
         \Ilnt{f(x,y)\dif{s}}=\Lim{\lambda}{0}{\Sum{i=1}{n}{f(\xi_i,\eta_i)\delt{s_i}}}
     \end{equation*}
@@ -64,7 +64,6 @@
     \end{equation*}
 \end{Theorem}
 第一类曲线积分的定义未给出其计算方法，这将由以下定理给出。
-
 \begin{Theorem}[第一类曲线积分的计算法]
     设$f(x,y)$在曲线弧$L$上有定义且连续。
     
@@ -109,7 +108,7 @@
     \begin{equation*}
         \Ilnt{f(x,y)\ds}=\Lim{\lambda}{0}{\SumIN{f[\varphi(\tau_i),\psi(\tau_i)]\sqrt{\varphi'^2(\tau_i)+\psi'^2(\tau_i)}\delt{t}_i}}
     \end{equation*}
-    上式右端的和式极限就是关于$t$的一元函数$f[\varphi(\tau_i),\psi(\tau_i)]\sqrt{\varphi'^2(\tau_i)+\psi'^2(\tau_i)}$在区间$[\alpha,\beta]$上的定积分，由于该函数在$[\alpha,\beta]$上连续（因为$f(x),\varphi(x),\varphi'(x),\psi(x),\psi'(x)$均连续），所以式右端的定积分是存在的，故左端的曲线积分也是存在的，并且满足
+    上式右端的和式极限就是关于$t$的一元函数$f[\varphi(t),\psi(t)]\sqrt{\varphi'^2(t)+\psi'^2(t)}$在区间$[\alpha,\beta]$上的定积分，由于该函数在$[\alpha,\beta]$上连续（因为$f(x,y),\varphi(x),\varphi'(x),\psi(x),\psi'(x)$均连续），所以式右端的定积分是存在的，故左端的曲线积分也是存在的，并且满足
     \begin{equation*}
         \Ilnt{f(x,y)\ds}=\Int[\alpha][\beta]{f[\varphi(t),\psi(t)]\sqrt{\varphi'^2(t)+\psi'^2(t)}\dt}
     \end{equation*}
@@ -139,12 +138,228 @@
 \end{equation*}
 这表明，第一类曲线积分的值在$f(x,y)=1$时退化为曲线的长度。
 
-% 设参数$t$由$\alpha$增大至$\beta$时，曲线弧$L$上的点$M(x,y)$由$A$变化至$B$，顺此方向在$L$上取一列点$A=M_0,M_1,\cdots,M_n=B$，它们对应一列单调增加的参数值为
-% \begin{equation*}
-%     a=t_0<t_1<\cdots<t_n=\beta
-% \end{equation*}
+\subsection{第二类曲线积分}
+\begin{Definition}[第二类曲线积分]
+    设$L$是平面内的一条\textbf{有向}光滑曲线弧，起点为$A$，终点为$B$。
 
-%在L上连续的含义
+    设二元的二维向量值函数$\vb*{F}(x,y)$满足
+    \begin{equation*}
+        \vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj
+    \end{equation*}
+    且二元函数$P(x,y)$和$Q(x,y)$在$L$上有界，在$L$上任意插入$n-1$个点$M_1,M_2,\cdots M_{n-1}$，同时，记起点$A=M_0$，记终点$B=M_n$，这就将曲线弧$L$划分为$n$个\textbf{有向}小弧段
+    \begin{equation*}
+        \wideparen{M_0M_1},~\wideparen{M_1,M_2},~\cdots,~\wideparen{M_{n-1}M_n}
+    \end{equation*}
+    设第$i$个\textbf{有向}小弧段的值为$\delt{s_i}$，即
+    \begin{equation*}
+        \delt{s_i}=\wideparen{M_{i-1},M_i}
+    \end{equation*}
+    设第$i$个分点的坐标为$M_i(x_{i},y_{i})$，记$\delt{x_i},\delt{y_i}$为向量$\vec{M_{i-1}M_i}$的横坐标和纵坐标，即
+    \begin{equation*}
+        \vec{M_{i-1}M_i}=(\detx_i,\dety_i)\qquad
+        \detx_i=x_i-x_{i-1}\qquad
+        \dety_i=y_i-y_{i-1}
+    \end{equation*}
+    在第$i$个\textbf{有向}小弧段上任意取定一点$(\xi_i,\eta_i)$，作乘积$P(\xi_i,\eta_i)\detx_i,~Q(\xi_i,\eta_i)\dety_i$，分别求和
+    \begin{equation*}
+        \SumIN{P(\xi_1,\eta_i)\delt{x_i}}\qquad
+        \SumIN{Q(\xi_1,\eta_i)\delt{y_i}}
+    \end{equation*}
+    设各\textbf{有向}小弧段的值的最大绝对值为$\lambda$，即$\lambda=\max\qty{\abs{\delt{s_1}},\abs{\delt{s_2}},\cdots,\abs{\delt{s_n}}}$。
+    
+    当$\lambda\rightarrow 0$，若上述和式的极限总是存在，且与$L$的分法以及点$(\xi_i,\eta_i)$的取法无关，那么
+    \begin{itemize}
+        \item 称关于$P(x,y)$\hspace{4.5pt}的和式极限，为函数$P(x,y)$\hspace{4.5pt}在\textbf{有向}曲线弧$L$上\uwave{对坐标$x$的曲线积分}。
+        \item 称关于$Q(x,y)$的和式极限，为函数$Q(x,y)$在\textbf{有向}曲线弧$L$上\uwave{对坐标$y$的曲线积分}。
+    \end{itemize}
+    两者分别记作
+    \begin{equation*}
+        \Ilnt{P(x,y)\dx}=\Lim{\lambda}{0}{\SumIN{P(\xi_i,\eta_i)\delt{x_i}}}\qquad
+        \Ilnt{Q(x,y)\dy}=\Lim{\lambda}{0}{\SumIN{Q(\xi_i,\eta_i)\delt{y_i}}}
+    \end{equation*}
+    两者的和可以用向量点积的形式表示，其中$\dif{r}=\dx\vi+\dy\vj$
+    \begin{equation*}
+        \Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilnt{P(x,y)\dx+Q(x,y)\dy}=\Ilnt{P(x,y)\dx}+\Ilnt{Q(x,y)\dy}
+    \end{equation*}
+    称为$\vb*{F}(x,y)$在\textbf{有向}曲线弧$L$上的\uwave{第二类曲线积分}或\uwave{对坐标的曲线积分}。
 
-% 第一类曲线积分的应用
-% 第一类曲线积分是对弧长的积分 二重积分是对面积的积分（f(x,y)*\delt\sigma）不同之处，虽是对弧长s的积分 但是函数是关于x,y
+    如果$L$是闭合曲线，称之为\uwave{环路积分}，并改记为
+    \begin{equation*}
+        \Ilot{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilot{P(x,y)\dx+Q(x,y)\dy}=\Ilot{P(x,y)\dx}+\Ilot{Q(x,y)\dy}
+    \end{equation*}
+    其中$\vb*{F}(x,y),P(x,y),Q(x,y)$均称为\uwave{被积函数}，而\textbf{有向}曲线弧$L$称为\uwave{积分弧段}。
+\end{Definition}
+\Refx{定义}{第二类曲线积分}的一个重要实例就是\textbf{变力沿曲线所作的功}，由于有向曲线$L$被划分为由若干向量$\delt{\vb*{r}}_i=\delt{x_i}\vi+\delt{y_i}\vj$组成的有向折线，当划分足够精细时
+\begin{itemize}
+    \item 力$\vb*{F}(x,y)$在有向弧段$\delt{s_i}$上可以视为定值（以常代变）。
+    \item 力$\vb*{F}(x,y)$沿曲线路径$\delt{s_i}$的功也可以视作沿位移为$\delt{\vb*{r}_i}$的直线路径的功（以曲代直）。
+\end{itemize}
+即在每一小有向弧段$\delt{s_i}$的微小局部上“变力沿曲线的功”被转化为“恒力沿直线的功”，进而将每一小有向弧段上的功$\delt{W}_i=\vb*{F}(x,y)\cdot\delt{\vb*{r}}_i$求和求极限，即得变力沿曲线$L$的功，而这一和式的极限，事实上就是变力$\vb*{F}(x,y)$在有向曲线弧$L$上的第二类曲线积分。
+
+力在时间上的累积，即动量，为矢量，通过力$\vb*{F}(t)$在时间区间$[t_1,t_2]$上的定积分表达
+\begin{equation*}
+    \text{动量}=\vb*{p}=\Int[t_1][t_2]{\vb*{F}(t)\dt}=\Int[t_1][t_2]{F_x(t)\dt\vi}+\Int[t_1][t_2]{F_y(t)\dt\vj}
+\end{equation*}
+力在空间上的累积，即功，为标量，通过力$\vb*{F}(x,y)$在空间轨迹$L$上的第二类曲线积分表达
+\begin{equation*}
+    \text{功}=W=\Ilnt{\vb*{F}(x,y)\cdot\dif\vb*{r}}=\Ilnt{F_x(x,y)\dx}+\Ilnt{F_z(x,y)\dy}
+\end{equation*}
+\Refx{定义}{第二类曲线积分}应特别注意，尽管被积函数是向量函数，但是积分结果是标量，是各个分量函数在其坐标方向上的曲线积分的和（类似于向量的点积）。
+
+第二类曲线积分和第一类曲线积分间存在诸多差异，列举为下表
+\begin{Table}{两类曲线积分的对比}{lllll}
+    \hline
+    类型&积分弧段&划分结果&被积函数&乘积形式\\
+    \hline
+    第一类曲线积分&无向弧段&小弧段$\delt{s_1},\delt{s_2},\cdots,\delt{s_n}$&数量函数$f(x,y)$&数值的乘积$f(x,y)\delt{s_n}$\\
+    第二类曲线积分&有向弧段&小向量$\delt{\vb*{r}}_1,\delt{\vb*{r}}_2,\cdots,\delt{\vb*{r}}_n$&向量函数$\vb*{F}(x,y)$&向量的点积$\vb*{F}(x,y)\cdot\delt{\vb*{r}}_i$\\
+    \hline
+\end{Table}
+
+第二类曲线积分也可以推广到空间曲线$\Gamma$和三元函数$\vb*{F}(x,y,z)$
+\begin{equation*}
+    \Ilnt[\Gamma]{\vb*{F}(x,y,z)\dif\vb*{r}}=\Ilnt[\Gamma]{P(x,y,z)\dx+Q(x,y,z)\dy+R(x,y,z)\dz}
+\end{equation*}
+第二类曲线积分也具有积分的大部分通常性质。
+\begin{Theorem}[第二类曲线积分的线性可加性]
+    设$\lambda_1,\lambda_2$是常数，则
+    \begin{equation*}
+        \Ilnt{[\lambda_1\vb*{F}(x,y)+\lambda_2\vb*{F}(x,y)]\cdot\dif{\vb*{r}}}=
+        \lambda_1\Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}+
+        \lambda_2\Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[第二类曲线积分的弧段可加性]
+    设$L$可以分为两端光滑有向弧段$L_1,L_2$，则
+    \begin{equation*}
+        \Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilnt[L_1]{\vb*{F}(x,y)\ds}+\Ilnt[L_2]{\vb*{F}(x,y)\ds}
+    \end{equation*}
+\end{Theorem}
+第二类曲线积分是对\textbf{有向弧段}的积分，有向弧段同时包含“曲线方程，曲线方向”两项信息，我们将与有向弧段$L$方程相同方向相反的有向弧段，记作$L^{-}$并称为$L$的\uwave{反向弧段}。
+\begin{Theorem}[第二类曲线积分与反向弧段]
+    设$L$的反向曲线弧为$L^{-}$，则
+    \begin{equation*}
+        \Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=
+        -\Ilnt[L^{-}]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
+    \end{equation*}
+\end{Theorem}
+\Refx{定理}{第二类曲线积分与反向弧段}指出，当积分弧段的方向改变时，对坐标的曲线积分的符号也会发生变换，这一结果是合理的，因为曲线反向时$\delt{x_i},\delt{y_i}$均会变为其相反数。
+
+第一类曲线积分是对\textbf{无向弧段}，因此其不具有上述性质，因为$L$和$L^{-}$具有相同的曲线方程，仅方向相反，如果将其视为无向弧段，那么$L$和$L^{-}$是完全相同的弧段，积分结果也相同。
+
+换言之，无向弧段不包含曲线方向，因此其根本没有所谓的“弧段与反向弧段”的概念。
+
+第二类曲线积分的定义未给出其计算方法，这将由以下定理给出。
+\begin{Theorem}[第二类曲线积分的计算法]
+    设$\vb*{F}(x,y)$在有向曲线弧$L$上有定义且连续，且向量值函数满足$\vb*{F}(x,y)=P(x,y)\vb*{i}+Q(x,y)\vb*{j}$，而有向曲线弧$L$的参数方程为
+    \begin{equation*}
+        \begin{cases}
+            x=\varphi(t)\\
+            y=\psi(t)
+        \end{cases}\quad t\in[\alpha,\beta]
+    \end{equation*}
+    其中，设有向曲线弧$L$的方向是参量$t$单调增加的方向。
+
+    若$L$是光滑曲线，即$\varphi(t),\psi(t)$在区间$[\alpha,\beta]$上具有一阶连续导数，且$\varphi'(t),\psi'(t)$不同时为零，那么向量值函数$\vb*{F}(x,y)$在$L$上的第二类曲线积分存在，且
+    \begin{Equation}[第二类曲线积分]
+        \Ilnt{\vb*{F}(x,y)\cdot\dif\vb*{r}}=\Int[\alpha][\beta]{\Bigl(P[\varphi(t),\psi(t)]\varphi'(t)+Q[\varphi(t),\psi(t)]\psi'(t)\Bigr)\dt}
+    \end{Equation}
+
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{第二类曲线积分}，有
+    \begin{Equation}[第二类曲线积分式1]
+        \Ilnt{P(x,y)\dx}=\Lim{\lambda}{0}{\SumIN{P(\xi_i,\eta_i)\delt{x_i}}}\qquad
+        \Ilnt{Q(x,y)\dy}=\Lim{\lambda}{0}{\SumIN{Q(\xi_i,\eta_i)\delt{y_i}}}
+    \end{Equation}
+    对于极限过程中每一个取定的$n$，设所取的点列为$A=M_0,M_1,\cdots,M_n=B$，这将对应一列单调增加的参数值$\alpha=t_0<t_1<\cdots<t_{n}=\beta$，即点$M_i$对应的参数值为$t_i$。
+
+    对于向量$\delt{\vb*{r}_i}=(\detx_i,\dety_i)=\vec{M_{i-1}M_i}$，其始末点$M_{i-1},M_i$分别对应参数值$t_{i-1},t_{i}$
+    \begin{equation*}
+        \detx_i=x_i-x_{i-1}=\varphi(t_i)-\varphi(t_{i-1})\qquad\dety_i=y_i-y_{i-1}=\psi(t_i)-\psi(t_{i-1})
+    \end{equation*}
+    根据\Refx{定理}{拉格朗日中值定理}，存在$\kappa_{i}\in[t_{i-1},t_i]$，使得\footnote{左右两式的$\kappa_i$是相互独立的两个不同的变量}
+    \begin{Equation}[第二类曲线积分式2]
+        \detx_i=\varphi'(\kappa_{i})\delt{t_i}\qquad
+        \dety_i=\psi'(\kappa_{i})\delt{t_i}
+    \end{Equation}
+    设点$(\xi_i,\eta_i)$对应的参数值为$\tau_{i}\in[t_{i-1},t_i]$，故有\footnote{左右两式的$\tau_i$以及$\xi_i,\eta_i$是相互独立的两组不同的变量}
+    \begin{Equation}[第二类曲线积分式3]
+        P(\xi_{i},\eta_{i})=P[\varphi(\tau_{i}),\psi(\tau_i)]\qquad Q(\xi_{i},\eta_{i})=Q[\varphi(\tau_{i}),\psi(\tau_i)]
+    \end{Equation}
+    将式\ref{式:第二类曲线积分式3}和\ref{式:第二类曲线积分式2}代入\ref{式:第二类曲线积分式1}得到
+    \begin{align*}
+        \Ilnt{P(x,y)\dx}&=\Lim{\lambda}{0}{\SumIN{P[\varphi(\tau_i),\psi(\tau_i)]\varphi'(\kappa_i)\delt{t_i}}}\\
+        \Ilnt{Q(x,y)\dy}&=\Lim{\lambda}{0}{\SumIN{Q[\varphi(\tau_i),\psi(\tau_i)]\psi'(\kappa_i)\delt{t_i}}}
+    \end{align*}
+    由条件可知$\varphi'(t),\psi'(t)$在区间$[\alpha,\beta]$连续，所以\footnote{证明需要应用$P[\varphi(t),\psi(t)]\varphi'(t)$和$Q[\varphi(t),\psi(t)]\psi'(t)$的一致连续性，而闭区间上的连续函数总是一致连续的。}我们可以将上式中的$\kappa_i$均换为$\tau_i$，从而
+    \begin{align*}
+        \Ilnt{P(x,y)\dx}&=\Lim{\lambda}{0}{\SumIN{P[\varphi(\tau_i),\psi(\tau_i)]\varphi'(\tau_i)\delt{t_i}}}\\
+        \Ilnt{Q(x,y)\dy}&=\Lim{\lambda}{0}{\SumIN{Q[\varphi(\tau_i),\psi(\tau_i)]\psi'(\tau_i)\delt{t_i}}}
+    \end{align*}
+    上式右端的和式极限，就分别是关于$t$的一元函数$P[\varphi(t),\psi(t)]\varphi'(t)$和$Q[\varphi(t),\psi(t)]\psi'(t)$在区间$[\alpha,\beta]$上的定积分，根据定理的条件可知，由于两者均在$[\alpha,\beta]$上连续，所以两式右端的定积分是存在的，故两式左端的曲线积分也是存在的，并且满足
+    \begin{equation*}
+        \Ilnt{P(x,y)\dx}=\Int[\alpha][\beta]{P[\varphi(t),\psi(t)]\varphi'(t)\dt}\qquad\Ilnt{Q(x,y)\dx}=\Int[\alpha][\beta]{P[\varphi(t),\psi(t)]\psi'(t)\dt}
+    \end{equation*}
+    因此两者的和，即$\vb*{F}(x,y)$在$L$上的第二类曲线积分也总是存在的，并且满足
+    \begin{equation*}
+        \Ilnt{\vb*{F}(x,y)\cdot\dif\vb*{r}}=\Int[\alpha][\beta]{\Bigl(P[\varphi(t),\psi(t)]\varphi'(t)+Q[\varphi(t),\psi(t)]\psi'(t)\Bigr)\dt}
+    \end{equation*}
+\end{Proof}
+\Refx{定理}{第二类曲线积分的计算法}中，积分下限和积分上限没有大小关系的限制，而是取决于有向曲线的方向，积分下限对应$L$的起点，积分上限对应$L$的终点。
+
+例如有向曲线$L$定义在$t\in[a,b]$，并定其方向为参量$t$的单调增加的方向，那么$L$对应的定积分的上下限为$\Int[\alpha][\beta]$，而其反向曲线$L^{-}$对应的定积分的上下限为$\Int[\beta][\alpha]$。
+
+\Refx{定理}{第二类曲线积分的计算法}与先前的\Refx{定理}{第一类曲线积分的计算法}类似，其本质都是证明了积分式中的$\dx,\dy$和$\ds$尽管在定义上是积分不可拆分的一部分，但客观上，在换元为参量$t$的过程中，三者均可以视为微分并遵循微分的运算法则。
+
+第一类曲线积分直接代入了\Refx{定理}{弧微分的计算公式}
+\begin{equation*}
+    \ds=\sqrt{\varphi'^2(t)+\psi^2(t)}\dt
+\end{equation*}
+第二类曲线积分则是由$x=\varphi(t)$和$y=\psi(t)$得到
+\begin{equation*}
+    \dx=\dif{\varphi(t)}=\varphi'(t)\dt\qquad\dy=\dif{\psi(t)}=\psi'(t)
+\end{equation*}
+
+\subsection{两类曲线积分的关系}
+\begin{Theorem}[两类曲线积分的关系]
+    设光滑有向曲线弧$L$由以下参数方程确定
+    \begin{equation*}
+        \begin{cases}
+            x=\varphi(t)\\
+            y=\psi(t)
+        \end{cases}\quad t\in[\alpha,\beta]
+    \end{equation*}
+    设有向曲线弧$L$的方向为$t$增大的方向，即起点$A$对应$\alpha$，而终点$B$对应$\beta$。
+
+    设$\vb*{F}(x,y)$在$L$上连续，则
+    \begin{equation*}
+        \Ilnt{\vb*{F}(x,y)\dif{\vb*{r}}}
+        =\Ilnt{\vb*{F}(x,y)\cdot\vb*{\tau}\dif{s}}
+    \end{equation*}
+    其中$\vb*{\tau}$是有向曲线$L$在$t$处的单位切向量。
+\end{Theorem}
+\begin{Proof}
+    由于有向曲线弧$L$光滑，且函数$\vb*{F}(x,y)$在$L$上连续，故左右两式的积分均存在。
+
+    对于左式的第二类曲线积分，根据\Refx{定理}{第二类曲线积分的计算法}
+    \begin{equation*}
+        \Ilnt{\vb*{F}(x,y)\cdot\dif\vb*{r}}=\Int[\alpha][\beta]{\Bigl(P[\varphi(t),\psi(t)]\varphi'(t)+Q[\varphi(t),\psi(t)]\psi'(t)\Bigr)\dt}
+    \end{equation*}
+    我们知道，由参数方程描绘的平面曲线$L$可以视为关于$t$的向量值函数$\vb*{L}(t)$，根据\Refx{定义}{导向量}，其在$t$处的导向量$\varphi'(t)\vi+\psi'(t)\vj$是有向曲线$L$的一个切向量，因此
+    \begin{equation*}
+        \vb*{\tau}=\frac{\varphi'(t)}{\sqrt{\varphi'^2(t)+\psi'^2(t)}}\vi+\frac{\psi'(t)}{\sqrt{\varphi'^2(t)+\psi'^2(t)}}\vj
+    \end{equation*}
+    考虑到$\vb*{F}(x,y)=\vb*{F}[\varphi(t),\psi(t)]$
+    \begin{equation*}
+        \vb*{F}(x,y)\cdot\vb*{\tau}=P[\varphi(t),\psi(t)]\frac{\varphi'(t)}{\sqrt{\varphi'^2(t)+\psi'^2(t)}}+Q[\varphi(t),\psi(t)]\frac{\psi'(t)}{\sqrt{\varphi'^2(t)+\psi'^2(t)}}
+    \end{equation*}
+    从而右式的第一类曲线积分，根据\Refx{定理}{第一类曲线积分的计算法}
+    \begin{align*}
+        \Ilnt{\vb*{F}(x,y)\cdot\vb*{\tau}\ds}
+        &=\Int[\alpha][\beta]{\vb*{F}(x,y)\cdot\vb*{\tau}\sqrt{\varphi'^2(t)+\psi'^2(t)}\dt}\\[3mm]
+        \Ilnt{\vb*{F}(x,y)\cdot\vb*{\tau}\ds}&=\Int[\alpha][\beta]{\Bigl(P[\varphi(t),\psi(t)]\varphi'(t)+Q[\varphi(t),\psi(t)]\psi'(t)\Bigr)\dt}
+    \end{align*}
+    这就证明了左右式的积分是相等的。
+\end{Proof}
+\Refx{定理}{两类曲线积分的关系}指出，当$L$的方向被定为沿参量$t$增大的方向时，向量值函数在有向曲线$L$上的第二类曲线积分，等同于其切向分量沿曲线$L$的第一类曲线积分。
