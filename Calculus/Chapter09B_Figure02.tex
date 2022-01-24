@@ -1,0 +1,53 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\input{local/LocalPackage.tex}
+
+\begin{document}
+\begin{tikzpicture}[global scale=1]
+    \lPoint{O}{0,0}[below left]
+    \lShift{X}{O}{3.5,0}[above][x]
+    \lShift{Y}{O}{0,3.5}[right][y]
+    \lRatio{C}{X}{Y}{0.5}[center][D]
+    \draw[->] (O)--(X);
+    \draw[->] (O)--(Y);
+    \fill[rotate=30,black,fill opacity=0.1] (C) ellipse (1.25 and 0.65);
+
+    \lShift{L2}{O}{0,2.60}[left][y_2]
+    \lShift{L1}{O}{0,0.90}[left][y_1]
+
+    \lShift{La2}{L2}{3,0}
+    \draw[dashed,gray] (L2)--(La2);
+    \lShift{La1}{L1}{3,0}
+    \draw[dashed,gray] (L1)--(La1);
+
+    \lPoint{B}{2.37,2.60}
+    \lPoint{A}{1.11,0.90}
+
+    \lPoint{K2}{1.46,2.33}
+    \lPoint{K1}{2.04,1.17}
+    
+    \begin{scope}
+        \clip (L1)--(A)--(B)--(L2);
+        \draw[rotate=30,blue!50!white] (C) ellipse (1.25 and 0.65);
+        \draw[->,rotate=30,blue!50!white] (K2) arc (90:91:1.25 and 0.65);
+    \end{scope}
+    \begin{scope}
+        \clip (La1)--(A)--(B)--(La2);
+        \draw[rotate=30,red!50!white] (C) ellipse (1.25 and 0.65);
+        \draw[->,rotate=30,red!50!white] (K1) arc (-91:-90:1.25 and 0.65);
+    \end{scope}
+
+    % \lRatio{L0}{L1}{L2}{0.5}
+    % \lRatio{La0}{La1}{La2}{0.5}
+    % \lRatio{f1}{L0}{La0}{0.22}
+    \node[blue!50!white,below right] at (L2) {\scriptsize $Y_1:\psi_1(y)$};
+    % \lRatio{f2}{L0}{La0}{0.93}
+    \node[red!50!white,above] at (La1) {\scriptsize $Y_2:\psi_2(y)$};
+\end{tikzpicture}
+\end{document}

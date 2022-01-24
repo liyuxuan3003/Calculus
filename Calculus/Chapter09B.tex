@@ -1,0 +1,844 @@
+\section{格林公式}
+\begin{Definition}[单连通和复连通]
+    设$D$为平面开区域，若$D$内任一闭曲线所围的部分都属于$D$，那么将$D$称为平面\uwave{单连通区域}，否则将$D$称为平面\uwave{复连通区域}。
+\end{Definition}
+\Refx{定义}{单连通和复连通}可以简单理解为
+\begin{itemize}
+    \item 单连通区域，就是不含有洞的区域，例如圆形区域$\set{(x,y)}{x^2+y^2<4}$
+    \item 复连通区域，就是包含有洞的区域，例如圆环形区域$\set{(x,y)}{1<x^2+y^2<4}$。
+\end{itemize}
+应当指出，对于复连通区域，其洞也涵盖“点洞”，例如区域$D=\set{(x,y)}{0<x^2+y^2<4}$是一个复连通区域，其边界曲线$x^2+y^2=4$所围绕的区域中仅有点$(0,0)\notin D$。
+
+应当注意，作为单连通区域或复连通区域，其首先必然是一个开区域，开区域仅要求点集是连为一块的，单连通和复连通是在其基础上，以“无洞”和“有洞”为标准的进一步划分。
+
+\begin{Definition}[边界曲线的方向]
+    对于平面区域$D$的边界曲线$L=\pdif{D}$，我们规定其方向为，当沿着$L$绕行时，能使得区域$D$在边界曲线$L$左侧的方向。
+\end{Definition}
+
+\Refx{定义}{边界曲线的方向}可以概括为“内总是在左”。
+
+\Refx{定义}{边界曲线的方向}的规定下，通常的单连通区域的边界的方向总是逆时针的，而对于复连通区域而言，外边界$L$为逆时针，内边界$L_0$为顺时针，如下图所示。
+\begin{Figure}{边界曲线的方向}
+    \subfigure[单连通区域]
+    {
+        \label{图:单连通区域}
+        \begin{tikzpicture}[scale=0.65]
+            \lPoint{O}{0,0}
+            \lPoint{L}{2,0}[left]
+            \draw[fill=black,fill opacity=0.1] (O) circle (2);
+            \draw[->] (L) arc (0:1:2);
+            \lPoint{D}{0,0}[center]
+        \end{tikzpicture}
+    }\qquad\qquad
+    \subfigure[复连通区域]
+    {
+        \label{图:复连通区域}
+        \begin{tikzpicture}[scale=0.65]
+            \lPoint{O}{0,0}
+            \lPoint{L}{2,0}[left]
+            \draw[fill=black,fill opacity=0.1] (O) circle (2);
+            \fill[white] (O) circle (1);
+            \draw (O) circle (1);
+            \lPoint{L0}{1,0}[left][L_0]
+            \draw[->] (L) arc (0:1:2);
+            \draw[->] (L0) arc (0:-1:1);
+            \lPoint{D}{135:1.5}[center]
+        \end{tikzpicture}
+    }
+\end{Figure}
+\begin{Theorem}[格林公式]
+    设平面闭区域$D$的正向边界曲线$L=\pdif{D}$分段光滑。
+
+    若函数$f(x,y)$在$D$上具有一阶连续偏导数，则有
+    \begin{Equation}[关于x的格林公式]
+        \Ilot{f(x,y)\dx}=-\Idnt{\Fpif{f}{y}\dx\dy}
+    \end{Equation}
+    \begin{Equation}[关于y的格林公式]
+        \Ilot{f(x,y)\dy}=\Idnt{\Fpif{f}{x}\dx\dy}\hspace{12pt}
+    \end{Equation}
+    设向量值函数$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$，若$P(x,y)$和$Q(x,y)$在$D$上均具有一阶连续偏导数，将$P,Q$分别视为式\ref{式:关于x的格林公式}和式\ref{式:关于y的格林公式}中的函数$f(x,y)$，则有\uwave{格林公式}
+    \begin{Equation}[格林公式]
+        \Ilot{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilot{P(x,y)\dx+Q(x,y)\dy}=\Idnt{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    我们首先假定闭区域$D$同时为$X$型区域和$Y$型区域，即
+    \begin{align*}
+        &D=\set{(x,y)}{x\in[x_1,x_2],~\varphi_1(x)\leq y\leq\varphi_2(x)}\\
+        &D=\set{(x,y)}{y\in[y_1,y_2],~\psi_1(y)\leq x\leq\psi_2(y)}
+    \end{align*}
+    考虑$X$型区域，由于$\Fpif{f}{y}$连续，根据\Refx{定理}{富比尼定理}
+    \begin{Equation}[格林公式X1]
+        \Idnt{\Fpif{f}{y}\dx\dy}=\Int[x_1][x_2]{\dx\Int[\varphi_1(x)][\varphi_2(x)]{\Fpif{f(x,y)}{y}\dy}}
+    \end{Equation}
+    考虑$Y$型区域，由于$\Fpif{f}{x}$连续，根据\Refx{定理}{富比尼定理}
+    \begin{Equation}[格林公式Y1]
+        \Idnt{\Fpif{f}{x}\dx\dy}=\Int[y_1][y_2]{\dy\Int[\psi_1(y)][\psi_2(y)]{\Fpif{f(x,y)}{x}\dx}}
+    \end{Equation}
+    在式\ref{式:格林公式X1}中，对于外层积分每一取定的$x$，内层积分中的$f(x,y)$是关于$y\in[\varphi_1(x),\varphi_2(x)]$的一元函数，因此$f(x,y)$是$\Fpif{f(x,y)}{y}$关于$y$的原函数，根据\Refx{定理}{微积分学基本公式}
+    \begin{Equation}[格林公式X2]
+        \Idnt{\Fpif{f}{y}\dx\dy}=\Int[x_1][x_2]{\qty(f[x,\varphi_2(x)]-f[x,\varphi_1(x)])\dx}
+    \end{Equation}
+    另一角度，考察$f(x,y)$在$x$坐标方向上的曲线积分。
+    
+    根据\Refx{定理}{第二类曲线积分的计算法}（注意$X_1$的方向是$x_1\rightarrow x_2$）
+    \begin{align*}
+        \Ilot{f(x,y)\dx}&=
+        \Ilnt[X_1]{f[x,\varphi_1(x)]\dx}+
+        \Ilnt[X_2]{f[x,\varphi_2(x)]\dx}\\
+        &=
+        \Int[x_1][x_2]{f[x,\varphi_1(x)]\dx}+
+        \Int[x_2][x_1]{f[x,\varphi_2(x)]\dx}
+    \end{align*}
+    因而有
+    \begin{Equation}[格林公式X3]
+        \Ilot{f(x,y)\dx}=\Int[x_1][x_2]{\qty(f[x,\varphi_1(x)]-f[x,\varphi_2(x)])\dx}
+    \end{Equation}\vspace{-10pt}
+    \begin{Figure}{格林公式}
+        \subfigure[$X$型区域的情况]
+        {
+            \label{图:X型区域的情况}
+            \includegraphics{build/Chapter09B_Figure01.pdf}
+        }
+        \qquad\qquad
+        \subfigure[$Y$型区域的情况]
+        {
+            \label{图:Y型区域的情况}
+            \includegraphics{build/Chapter09B_Figure02.pdf}
+        }
+    \end{Figure}
+    在式\ref{式:格林公式Y1}中，对于外层积分每一取定的$y$，内层积分中的$f(x,y)$是关于$x\in[\psi_1(y),\psi_2(y)]$的一元函数，因此$f(x,y)$是$\Fpif{f(x,y)}{x}$关于$x$的原函数，根据\Refx{定理}{微积分学基本公式}
+    \begin{Equation}[格林公式Y2]
+        \Idnt{\Fpif{f}{x}\dx\dy}=\Int[y_1][y_2]{\qty(f[\psi_2(y),y]-f[\psi_1(y),y])\dy}
+    \end{Equation}
+    另一角度，考察$f(x,y)$在$x$坐标方向上的曲线积分。
+    
+    根据\Refx{定理}{第二类曲线积分的计算法}（注意$Y_1$的方向是$y_2\rightarrow y_1$）
+    \begin{align*}
+        \Ilot{f(x,y)\dy}&=
+        \Ilnt[Y_1]{f[\psi_1(y),y]\dy}+
+        \Ilnt[Y_2]{f[\psi_2(y),y]\dy}\\
+        &=
+        \Int[y_2][y_1]{f[\psi_1(y),y]\dy}+
+        \Int[y_1][y_2]{f[\psi_2(y),y]\dy}
+    \end{align*}
+    因而有
+    \begin{Equation}[格林公式Y3]
+        \Ilot{f(x,y)\dy}=\Int[y_1][y_2]{\qty(f[x,\varphi_2(x)]-f[x,\varphi_1(x)])\dx}
+    \end{Equation}
+    对比式\ref{式:格林公式X2},\ref{式:格林公式X3}即得\ref{式:关于x的格林公式}（顺序相反为负），对比式\ref{式:格林公式Y2},\ref{式:格林公式Y3}即得\ref{式:关于y的格林公式}（顺序相同为正）。
+
+    对于不符合以上要求的一般闭区域$D$，我们可以通过在$D$内部引入若干辅助线，将$D$划分为有限个符合以上要求的闭区域，对此我们不予证明，仅举例说明其合理性
+    \begin{Tikz}{一般区域下的格林公式}
+        \lPoint{D}{0,0}[below]
+        \lPoint{A}{1.5,0}[below]
+        \lPoint{B}{1.5,4}[above]
+        \lPoint{C}{0,4}[above]
+        \lRatio{Q}{B}{A}{0.333}[below right]
+        \lRatio{P}{B}{A}{0.667}[above right]
+        \lShift{b}{B}{2,0}[above]
+        \lShift{q}{Q}{2,0}[below]
+        \lShift{p}{P}{2,0}[above]
+        \lShift{a}{A}{2,0}[below]
+        \fill[black,fill opacity=0.05] (A) rectangle (C);
+        \fill[black,fill opacity=0.05] (B) rectangle (q);
+        \fill[black,fill opacity=0.05] (P) rectangle (a);
+        \draw (D)--(A)--(a)--(p)--(P)--(Q)--(q)--(b)--(B)--(C)--cycle;
+        \draw[dashed,gray] (B)--(Q) (P)--(A);
+
+        \foreach \c/\d/\b/\a/\col in{C/D/B/A/red,B/Q/b/q/blue,P/A/p/a/blue}
+        {
+            \lShift{\c'}{\c}{+0.15,-0.15}
+            \lShift{\d'}{\d}{+0.15,+0.15}
+            \lShift{\b'}{\b}{-0.15,-0.15}
+            \lShift{\a'}{\a}{-0.15,+0.15}
+    
+            \draw[->,\col!50!white] (\c')--(\d');
+            \draw[->,\col!50!white] (\d')--(\a');
+            \draw[->,\col!50!white] (\a')--(\b');
+            \draw[->,\col!50!white] (\b')--(\c');
+        }
+
+        \lRatio{D1}{C}{A}{0.5}[center][D_1]
+        \lRatio{D3}{B}{q}{0.5}[center][D_3]
+        \lRatio{D2}{P}{a}{0.5}[center][D_2]
+    \end{Tikz}
+    在\Refx{图}{一般区域下的格林公式}的例子中，我们将一般闭区域$D$划分为$D_1,D_2,D_3$，这均是
+    符合格林公式要求的闭区域，对于每一小闭区域，应用格林公式
+    \begin{equation*}
+        \begin{cases}
+            \mathlarger{\Idnt[D_1]{\Fpif{f}{y}\dx\dy}=-\Ilot[ABCD]{f(x,y)\dx}}\\[8mm]
+            \mathlarger{\Idnt[D_2]{\Fpif{f}{y}\dx\dy}=-\Ilot[AapP]{f(x,y)\dx}}\\[8mm]
+            \mathlarger{\Idnt[D_3]{\Fpif{f}{y}\dx\dy}=-\Ilot[QqbB]{f(x,y)\dx}}
+        \end{cases}
+        \qquad
+        \begin{cases}
+            \mathlarger{\Idnt[D_1]{\Fpif{f}{x}\dx\dy}=-\Ilot[ABCD]{f(x,y)\dy}}\\[8mm]
+            \mathlarger{\Idnt[D_2]{\Fpif{f}{x}\dx\dy}=-\Ilot[AapP]{f(x,y)\dy}}\\[8mm]
+            \mathlarger{\Idnt[D_3]{\Fpif{f}{x}\dx\dy}=-\Ilot[QqbB]{f(x,y)\dy}}
+        \end{cases}
+    \end{equation*}
+    在三者相加时，二重积分中$D_1,D_2,D_3$可以拼为区域$D$，曲线积分中$D_1$边界的$AP,QB$分别与$D_2$和$D_3$边界的$PA,BQ$互为反向弧段，也就是说，\textbf{沿着辅助线来回的弧段将会相互抵消}，因此$ABCD,AapP,QqbB$的相加就构成了区域$D$的完整外边界$L$，故
+    \begin{equation*}
+        \Ilot{f(x,y)\dx}=-\Idnt{\Fpif{f}{y}\dx\dy}\qquad\Ilot{f(x,y)\dy}=\Idnt{\Fpif{f}{x}\dx\dy}
+    \end{equation*}
+    这就验证了格林公式对于一般的闭区域也应是成立的。
+\end{Proof}
+\Refx{定理}{格林公式}在多元微积分学中具有与\Refx{定理}{牛顿莱布尼兹公式}相当的重要地位，因为其首次将偏导数，与曲线积分和二重积分联系在一起，其指出
+\begin{itemize}
+    \item 二元函数$f(x,y)$在边界曲线$L$上对坐标$x$的曲线积分，等同于对$y$的偏导数$f_y(x,y)$在闭区域$D$上的二重积分的负值（对$x$的曲线积分$\rightarrow$对$y$的偏导的二重积分的负值）。
+    \item 二元函数$f(x,y)$在边界曲线$L$上对坐标$y$的曲线积分，等同于对$x$的偏导数$f_x(x,y)$在闭区域$D$上的二重积分的正值（对$y$的曲线积分$\rightarrow$对$x$的偏导的二重积分的正值）。
+    \item 如果某函数$\Phi(x,y)$是$f(x,y)$关于某一坐标方向的偏导数，那么该函数$\Phi(x,y)$在闭区域$D$上的二重积分，可以由$f(x,y)$在另一坐标方向上的曲线积分算得。
+\end{itemize}
+\Refx{定理}{格林公式}与\Refx{定理}{牛顿莱布尼兹公式}在形式上也有相似之处。
+
+\Refx{定理}{牛顿莱布尼兹公式}描述了一元函数的导数在区间上的定积分，与函数在区间端点上的函数值之差的关系，是“区间与区间端点”间的关系，即
+\begin{equation*}
+    \Int[a][b]{f'(x)\dx}=f(b)-f(a)
+\end{equation*}
+\Refx{定理}{格林公式}描述了二元函数的偏导数在区域上的二重积分，与函数在区间边界上的第二类曲线积分的关系，是“区域与区域边界”间的关系，即
+\begin{equation*}
+    \Idnt{f_x(x,y)\dx\dy}=\Ilot{f(x,y)\dy}\qquad
+    \Idnt{f_y(x,y)\dx\dy}=-\Ilot{f(x,y)\dx}
+\end{equation*}
+\Refx{定理}{格林公式}较为复杂的原因在于，函数在区域边界上的值仍需要通过曲线积分来表达（不是简单的端点函数差），但其所描述的对象关系与牛顿莱布尼兹公式还是相似的。
+
+\Refx{定理}{格林公式}中的式\ref{式:关于x的格林公式}和式\ref{式:关于y的格林公式}是本质的原子结论，但是两者加和得到的\ref{式:格林公式}却有着更为深远意义，因为其左式$P(x,y)\dx+Q(x,y)\dy$可以认为是向量值函数$\vb*{F}(x,y)\cdot\dif{r}$的第二类曲线积分，这种形式在进一步的研究中是十分有用的，故特称其为格林公式。
+
+\Refx{定理}{格林公式}也可以适用于包含边界的复连通区域，例如\Refx{图}{复连通区域}
+\begin{Equation}[复连通区域的格林公式]
+    \Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}+\Ilnt[L_0]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Idnt{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}
+\end{Equation}
+即格林公式用于复连通区域时，内外边界的曲线积分均要考量，两者相加即可。
+
+\Refx{定理}{格林公式}中，我们关注到$x,y$的对称性被破坏，这是由于曲线定向造成的，因为我们规定了闭区域的边界方向为逆时针，这就使得
+\begin{itemize}
+    \item \Refx{图}{X型区域的情况}中，下曲线$X_1$方向为$x_1\rightarrow x_2$，上曲线$X_2$方向为$x_2\rightarrow x_1$。
+    \item \Refx{图}{Y型区域的情况}中，左曲线$Y_1$方向为$y_2\rightarrow y_1$，上曲线$X_2$方向为$y_1\rightarrow y_2$。
+\end{itemize}
+因此$x,y$对应的格林公式间存在一个负号的差异。
+
+\begin{Figure}{曲线定向破坏坐标对称性}
+    \subfigure[未定向的圆]
+    {
+        \begin{tikzpicture}
+            \draw (0,0) circle (1);
+            \draw[fill=white] (1,0) circle (0.02);
+            \draw[fill=white] (-1,0) circle (0.02);
+        \end{tikzpicture}
+    }
+    \qquad\qquad
+    \subfigure[经定向的圆]
+    {
+        \begin{tikzpicture}
+            \draw[->] (1,0) arc (0:180:1);
+            \draw[->] (-1,0) arc (180:360:1);
+            \draw[fill=white] (1,0) circle (0.02);
+            \draw[fill=white] (-1,0) circle (0.02);
+        \end{tikzpicture}
+    }
+\end{Figure}
+
+事实上，曲线定向势必导致了坐标对称性的破坏，如上图所示，尽管圆是对称的图形，但是在圆上规定了逆时针的绕行方向，那么圆就不再对称了（对称点处的方向相反）。
+
+格林公式可以通过曲线积分计算面积，我们知道，在格林公式右侧有$\Idnt{\qty(\frac{\pdif{Q}}{\pdif{x}}-\frac{\pdif{P}}{\pdif{y}})\dx\dy}$，而面积可以通过二重积分$\Idnt{\mathlarger{\dx\dy}}$表示，这就意味着，如果我们能找到一组二元函数$P,Q$使得$\frac{\pdif{Q}}{\pdif{x}}-\frac{\pdif{P}}{\pdif{y}}=1$，那么曲线积分$\Ilot{P\dx+Q\dy}$即的积分值即平面区域$D$的面积。
+
+\begin{Example}[使用格林公式计算面积]
+    使用格林公式计算椭圆区域$D$的面积$A$
+    \begin{equation*}
+        D=\set{(x,y)}{\frac{x^2}{a^2}+\frac{y^2}{b^2}\leq 1}
+    \end{equation*}
+\end{Example}
+\begin{Solution}
+    区域$D$的边界曲线$L$用参数方程可以表达为，且$L$的方向是$\theta$增大的方向
+    \begin{equation*}
+        \begin{cases}
+            x=a\cos\theta\\
+            y=b\sin\theta
+        \end{cases}\quad
+        \theta\in[0,2\pi]
+    \end{equation*}
+    现在我们要找到一组合适的$P(x,y),Q(x,y)$，满足$\Fpif{Q}{x}-\Fpif{P}{y}=1$。
+
+    若令$P(x,y)=0,~Q(x,y)=x$，那么有
+    \begin{equation*}
+        \Fpif{P}{y}=0\quad\Fpif{Q}{x}=1\quad\Fpif{Q}{x}-\Fpif{P}{y}=1
+    \end{equation*}
+    故$A=\mathlarger{\Ilot{P\dx+Q\dy}}$，此时有（$\cos^2\theta\dif{\theta}$的积分较为复杂）
+    \begin{equation*}
+        A=\Ilot{x\cdot\dy}=\Int[0][2\pi]{ab\cos^2\theta\dif{\theta}}=ab\eval{\qty(\frac{1}{2}\theta+\frac{1}{4}\sin{2\theta})}_0^{2\pi}=\pi ab
+    \end{equation*}
+    若令$P(x,y)=\dfrac{1}{2}y,~Q(x,y)=\dfrac{1}{2}x$，那么有
+    \begin{equation*}
+        \Fpif{P}{y}=-\frac{1}{2}\quad\Fpif{Q}{x}=\frac{1}{2}\quad\Fpif{Q}{x}-\Fpif{P}{y}=1
+    \end{equation*}
+    故$A=\mathlarger{\Ilot{P\dx+Q\dy}}$，此时有（$\dif{\theta}$的积分较为容易）
+    \begin{equation*}
+        A=\Ilot{x\cdot\dy-y\dx}=\frac{1}{2}\Int[0][2\pi]{(ab\cos^2\theta+ab\sin^2\theta)\dif{\theta}}=\frac{1}{2}\Int[0][2\pi]{ab\dif{\theta}}=\pi ab
+    \end{equation*}
+    由此可见，当用曲线积分计算面积时，函数$P,Q$的选取是计算难易的关键因素。
+\end{Solution}
+格林公式也可以通过二重积分计算曲线积分，\vphantom{$\Idnt{}$}我们知道，曲线积分$\Ilot{P\dx+Q\dy}$对应的二重积分是$\Idnt{\qty(\frac{\pdif{Q}}{\pdif{x}}-\frac{\pdif{P}}{\pdif{y}})\dx\dy}$，如果我们面临的曲线积分中的$P,Q$使得$\frac{\pdif{Q}}{\pdif{x}}-\frac{\pdif{P}}{\pdif{y}}$具有简单性，尤其是$\frac{\pdif{Q}}{\pdif{x}}-\frac{\pdif{P}}{\pdif{y}}=0$的情形，这时就可以将曲线积分转化为二重积分计算。
+
+\begin{Example}[使用格林公式计算曲线积分]
+    使用格林公式证明以下曲线积分
+    \begin{equation*}
+        \Ilot{\frac{x\dy-y\dx}{x^2+y^2}}=
+        \begin{cases}
+            0,&\text{\small 当$L$所围闭区域不包含原点}\\
+            2\pi,&\text{\small 当$L$所围闭区域包含原点}
+        \end{cases}
+    \end{equation*}
+    其中$L$是一条无重点，分段光滑，不经过原点的\textbf{任意}闭曲线，且方向为逆时针。
+\end{Example}
+\begin{Solution}
+    将$\dx,\dy$的项分离，得到
+    \begin{equation*}
+        \Ilot{\frac{x\dy-y\dx}{x^2+y^2}}=
+        \Ilot{\frac{-y}{x^2+y^2}\dx+\frac{x}{x^2+y^2}}=\Ilot{P(x,y)\dx+Q(x,y)\dy}
+    \end{equation*}
+    当$L$所围区域$D$中的点$(x,y)$均满足$x^2+y^2\neq 0$时，$P(x,y),Q(x,y)$的偏导数均存在，且
+    \begin{align*}
+        P(x,y)=\frac{-y}{x^2+y^2}\qquad&\Fpif{P}{y}=\frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}\\[3mm]
+        Q(x,y)=\frac{x}{x^2+y^2}\qquad&\Fpif{Q}{x}=\frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}
+    \end{align*}
+    关注到$\Fpif{Q}{x}-\Fpif{P}{y}=0$，因而
+    \begin{equation*}
+        \Ilot{\frac{x\dy-y\dx}{x^2+y^2}}=\Idnt{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}=0
+    \end{equation*}
+    当$L$所围区域$D$中的点$(x,y)$有满足$x^2+y^2=0$时，此时区域$D$包含原点$(0,0)$，而原点处$P(x,y),Q(x,y)$不可偏导，此时，我们可以选取适当的半径$r>0$，作位于$D$内，且圆心为原点的圆周$R:x^2+y^2=r^2$，记$L$与$R$构成的包含边界的复连通区域为$D_R$。
+    \begin{Tikz}{复连通区域的情况}
+        \draw[fill=black,fill opacity=0.1] (-0.85,-0.93) .. controls (1.5,-0.6) and (3.6,0.8) .. (3,2.7) .. controls (-1.8,3.5) and (-1,0.5) .. (-0.85,-0.93);
+
+        \draw[->] (-0.85,-0.93) .. controls (1.5,-0.6) and (3.6,0.8) .. (3,2.7);
+        
+        \draw[->] (3,2.7).. controls (-1.8,3.5) and (-1,0.5) .. (-0.85,-0.93);
+
+        \draw[fill=white] (0,0) circle (0.5);
+        \draw[->] (45:0.5) arc(50:45:0.5);
+
+        \lPoint{O}{0,0}
+        \lShift{X1}{O}{-1.7,0}
+        \lShift{X2}{O}{4,0}
+        \lShift{Y1}{O}{0,-1.7}
+        \lShift{Y2}{O}{0,4}
+        \draw[->] (X1)--(X2);
+        \draw[->] (Y1)--(Y2);
+
+        \node[above right] at (0.5,0){$R$};
+        \node[above right] at (2.3,0){$L$};
+        \node at (2,2){$D_R$};
+    \end{Tikz}
+    由于$(0,0)\notin D_R$，在区域$D_R$中仍然有$\Fpif{Q}{x}-\Fpif{P}{y}=0$，根据式\ref{式:复连通区域的格林公式}
+    \begin{equation*}
+        \Ilot{\frac{x\dy-y\dx}{x^2+y^2}}+\Ilot[R]{\frac{x\dy-y\dx}{x^2+y^2}}=\Idnt[D_R]{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}=0
+    \end{equation*}
+    考虑到$R$的参数方程，且$R$的方向为$\theta$减小的方向
+    \begin{equation*}
+        \begin{cases}
+            x=r\cos\theta\\
+            y=r\sin\theta
+        \end{cases}
+    \end{equation*}
+    这就有（注意内边界曲线$R$的方向为$2\pi\rightarrow 0$）
+    \begin{equation*}
+        \Ilnt{\frac{x\dy-y\dx}{x^2+y^2}}=-\Ilnt[R]{\frac{x\dy-y\dx}{x^2+y^2}}=-\Int[2\pi][0]{\frac{r^2\cos^2\theta+r^2\sin^2\theta}{r^2}\dif{\theta}}=-\Int[2\pi][0]{\dif{\theta}}=2\pi
+    \end{equation*}
+    这就得到了所要证明的等式。
+\end{Solution}
+
+\subsection{格林公式与平面曲线积分的路径无关}
+\Refx{例}{第二类曲线积分的实例}，关注到$\vb*{F}(x,y)$沿着两条始末点相同的不同的路径，曲线积分的结果却是相同的，这并不是巧合，本小节将系统的研究曲线积分的路径无关的条件。
+
+\begin{Definition}[路径无关]
+    设$G$是一个开区域，设函数$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$。
+
+    若对于$G$内任意指定的两点$A,B$，以及$G$内从$A$到$B$的任意两条曲线$L_1,L_2$，恒有
+    \begin{equation*}
+        \Ilnt[L_1]{\vb*{F}(x,y)\dif{\vb*{r}}}=\Ilnt[L_2]{\vb*{F}(x,y)\dif{\vb*{r}}}
+    \end{equation*}
+    那么我们就称曲线积分$\vb*{F}(x,y)$在$G$内的曲线积分\uwave{与路径无关}，否则称\uwave{与路径有关}。
+\end{Definition}
+
+\begin{Lemma}[路径无关与环路积分]
+    设$G$是一个开区域，设函数$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$。
+
+    函数$\vb*{F}(x,y)$在$G$上路径无关的充要条件是，对于在区域$G$内任意取定的闭曲线$C$，恒有
+    \begin{equation*}
+        \Ilot{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=0
+    \end{equation*}
+    即路径无关等价于函数$\vb*{F}(x,y)$沿$G$内任意的闭曲线的环路积分为零。
+\end{Lemma}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知$\vb*{F}(x,y)$曲线积分在$G$内路径无关。
+
+    那么，对于任意的闭曲线$C$，我们可以在$C$取两点$A,B$，这就使得闭曲线$C$被划分为$L_1,L_2$，其中，$L_1$为$A$至$B$的曲线，$L_2$为$B$至$A$的曲线，根据\Refx{定理}{第二类曲线积分的弧段可加性}和\Refx{定理}{第二类曲线积分与反向弧段}，可以得到
+    \begin{align*}
+        \Ilot[C]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
+        &=\Ilnt[L_1]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}+\Ilnt[L_2]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}\\[3mm]
+        &=\Ilnt[L_1]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}-\Ilnt[L_2^{-}]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
+    \end{align*}
+    由于曲线积分在$G$内路径无关，而$L_1,L_2^{-}$均为$A$至$B$的曲线，根据\Refx{定义}{路径无关}
+    \begin{equation*}
+        \Ilnt[L_1]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=
+        \Ilnt[L_2^{-}]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
+    \end{equation*}
+    因而有
+    \begin{equation*}
+        \Ilot{\vb*{F}(x,y)\dif{\vb*{r}}}=0
+    \end{equation*}
+    \textbf{充分性}\quad 已知在$G$内$\vb*{F}(x,y)$沿任意闭曲线$C$上的环路积分为零。
+
+    那么，对于任意取定的$A,B$以及$A,B$间任意取定的曲线$L_1,L_2$，显然$L_1,L_2^{-}$可以构成一个闭曲线$C$，根据\Refx{定理}{第二类曲线积分的弧段可加性}
+    \begin{equation*}
+        \Ilnt[L_1]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}+\Ilnt[L_2^{-}]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
+        =\Ilot[C]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=0
+    \end{equation*}
+    根据\Refx{定理}{第二类曲线积分与反向弧段}
+    \begin{equation*}
+        \Ilnt[L_1]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}-\Ilnt[L_2]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=0
+    \end{equation*}
+    因而有
+    \begin{equation*}
+        \Ilnt[L_1]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=
+        \Ilnt[L_2]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
+    \end{equation*}
+    根据\Refx{定义}{路径无关}，$\vb*{F}(x,y)$在区域$G$内是路径无关的。
+\end{Proof}
+\Refx{引理}{路径无关与环路积分}指出以下两种说法是等同的
+\begin{itemize}
+    \item 路径无关，即$\vb*{F}(x,y)$在任意两点间的任意路径上具有相同的曲线积分。
+    \item 路径无关，即$\vb*{F}(x,y)$沿任意闭合路径的环路积分为零。
+\end{itemize}
+\Refx{引理}{路径无关与环路积分}和\Refx{定义}{路径无关}是完全等价的，两者具有相同的条件，均普遍适用于开区域$G$，均对$P(x,y)$和$Q(x,y)$的连续性没有要求。然而从两者中任何一个出发，判断是否为路径无关，均是非常困难的，为此给出以下定理。
+
+\begin{Theorem}[路径无关的充要条件]
+    设$G$是一个单连通域，设函数$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$。
+
+    若分量函数$P(x,y)$和$Q(x,y)$在区域$G$内有一阶连续偏导数，那么，函数$\vb*{F}(x,y)$在$G$上路径无关的充要条件是，对于区域$G$内的任意点$(x,y)$，恒有
+    \begin{equation*}
+        \Fpif{P}{y}=\Fpif{Q}{x}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{充分性}\quad 已知对于$G$内的任意点$(x,y)$，均有$\Fpif{P}{y}=\Fpif{Q}{x}$
+
+    对于$G$内任意取定的闭曲线$C$，由于$G$是单连通的，因此闭曲线$C$所围成闭区域$D\subset G$。
+    
+    因此在$D$上恒有
+    \begin{equation*}
+        \Fpif{P}{y}-\Fpif{Q}{x}=0
+    \end{equation*}
+    由于$P(x,y)$和$Q(x,y)$的一阶偏导数连续，可以适用\Refx{定理}{格林公式}，即有
+    \begin{equation*}
+        \Ilot[C]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilot[C]{P\dx+Q\dy}=\Idnt{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}=0
+    \end{equation*}
+    根据\Refx{引理}{路径无关与环路积分}可知，$\vb*{F}(x,y)$在区域$G$上是路径无关的。
+
+    \textbf{必要性}\quad 已知$\vb*{F}(x,y)$在$G$内是路径无关的，欲证在$G$上恒有
+    \begin{equation*}
+        \Fpif{P}{y}-\Fpif{Q}{x}=0
+    \end{equation*}
+    使用反证法，假定结论是不成立的，那么至少存在一点$M_0\in G$，使得
+    \begin{equation*}
+        \eval{\qty(\Fpif{P}{y}-\Fpif{Q}{x})}_{M_0}=\eta\neq 0
+    \end{equation*}
+    不妨假定$\eta>0$，由于$G$是单连通的开区域，根据\Refx{定义}{开集}，在区域$G$中的每一点均为$G$的内点，因此$M_0$是内点，同时根据条件可知$\Fpif{P}{y}-\Fpif{Q}{x}$是连续函数。
+    
+    因此根据\Refx{定义}{内点}和根据\Refx{定理}{连续函数的保号性}，总存在一个以$M_0$为圆心的圆形闭区域$K\subset G$，且对于圆形闭区域$K$上的任意点$(x,y)$，均有
+    \begin{equation*}
+        \qty(\Fpif{P}{y}-\Fpif{Q}{x})\geq\frac{\eta}{2}
+    \end{equation*}
+    记$K$的正向边界曲线为$\gamma$，记$K$的面积为$\sigma$。
+    
+    根据\Refx{定理}{格林公式}和\Refx{定理}{二重积分的估值定理}
+    \begin{equation*}
+        \Ilot[\gamma]{P\dx+Q\dy}=\Idnt[K]{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}\geq\frac{\eta}{2}\sigma
+    \end{equation*}
+    由于$\eta>0$且$\sigma>0$，从而
+    \begin{equation*}
+        \Ilot[\gamma]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=
+        \Ilot[\gamma]{P\dx+Q\dy}>0
+    \end{equation*}
+    根据条件，$\vb*{F}(x,y)$在$G$内是路径无关，根据\Refx{引理}{路径无关与环路积分}，这意味着，$\vb*{F}(x,u)$沿$G$内任意的闭合曲线的环路积分均是零，然而上式指出，其沿着$\gamma$的曲线的环路积分非零，这就构成了矛盾，因此假设中的$M_0$是不存在的，必要性得证。
+\end{Proof}
+\Refx{定理}{路径无关的充要条件}给出了路径无关的一组充要关系
+\begin{center}
+    $\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$路径无关
+    \quad$\Leftrightarrow$\quad
+    $\Fpif{P}{y}=\Fpif{Q}{x}$
+\end{center}
+然而，这样的充要关系是有条件的，开区域$G$必须是单连通域，分量函数$P(x,y),Q(x,y)$必须具有一阶连续偏导数，只有当这两个前置条件满足时，等式$\mathlarger{\pdv{P}{y}=\pdv{Q}{x}}$才能作为路径无关的判据，否则其判断必须要回归\Refx{定义}{路径无关}或\Refx{引理}{路径无关与环路积分}。
+
+我们再次考察\Refx{例}{第二类曲线积分的实例}中的两个函数
+\begin{align*}
+    \vb*{F}(x,y)&=2xy\vi+x^2\vj\qquad \Fpif{(2xy)}{y}=2x\quad \Fpif{(x^2)}{x}=2x\\[3mm]
+    \vb*{G}(x,y)&=3xy\vi+x^2\vj\qquad
+    \Fpif{(3xy)}{y}=3x\quad \Fpif{(x^2)}{x}=2x
+\end{align*}
+
+\Refx{定理}{路径无关的充要条件}的观点来看，$\vb*{F}(x,y)$是路径无关的，$\vb*{G}(x,y)$则不是，因此例题中，沿两条始末点相同的路径，$\vb*{F}(x,y)$的曲线积分相同并不是偶然的。
+
+\Refx{定理}{路径无关的充要条件}中的“单连通区域”和“一阶偏导连续”的两个前置条件是缺一不可的，两者均可以使用\Refx{例}{使用格林公式计算曲线积分}中的情况作为反例
+\begin{itemize}
+    \item 当$L$所围区域$D$包含原点时，此时沿$L$的环路积分总为$2\pi$。
+    \item 如果考虑单连通区域$D$，此时$D$中仅有原点处分量函数$P(x,y)$和$Q(x,y)$不可偏导，从而两者不具有一阶连续偏导数，但这就使得即便在其他位置均有等式$\pdv{P}{y}=\pdv{Q}{x}$成立，函数$\vb*{F}(x,y)$也不是路径无关的，因此“一阶偏导连续”的条件是不可或缺的。
+    \item 如果考虑复连通区域$D_R$，此时$D_R$中不包含原点，因此恒有$\pdv{P}{y}=\pdv{Q}{x}$成立，且分量函数$P(x,y)$和$Q(x,y)$的一阶偏导数也均是连续的，但是关注到环路积分的结果为$2\pi$，函数$\vb*{F}(x,y)$并不是路径无关的，因此“单连通区域”的条件是不可或缺的。
+\end{itemize}
+\Refx{例}{使用格林公式计算曲线积分}中，之所以在$L$所围区域包含原点时路径无关不再成立，是因为原点破坏了$P,Q$一阶偏导数的连续性，一般的，我们将这样的点称为\uwave{奇点}。
+
+\subsection{格林公式与二元函数的全微分求积}
+我们知道，对于任意的二元函数$P(x,y)$和$Q(x,y)$，尽管我们都可以形式的写出
+\begin{equation*}
+    P(x,y)\dx+Q(x,y)\dy
+\end{equation*}
+但这未必是某个二元函数$u(x,y)$的全微分，现在我们将讨论，当$P(x,y)$和$Q(x,y)$满足何种条件时，表达式$P(x,y)\dx+Q(x,y)\dy$才是某个二元函数$u(x,y)$的全微分。
+
+\begin{Theorem}[构成全微分的充要条件]
+    设$G$是一个单连通域，设函数$P(x,y)$和$Q(x,y)$。
+
+    若函数$P(x,y)$和$Q(x,y)$在区域$G$内有一阶连续偏导数，那么表达式$P(x,y)\dx+Q(x,y)\dy$是某一函数$u(x,y)$的全微分的充要条件是，对于$G$内的任意点$(x,y)$，恒有
+    \begin{equation*}
+        \Fpif{P}{y}=\Fpif{Q}{x}
+    \end{equation*}
+    同时，如果$P(x,y)\dx+Q(x,y)\dy$构成$u(x,y)$的全微分，那么$u(x,y)$可以为
+    \begin{equation*}
+        u(x,y)=\Int[(x_0,y_0)][(x,y)]{P(x,y)\dx+Q(x,y)\dy}
+    \end{equation*}
+    上式右侧的积分记号表示，沿任意路径由$(x_0,y_0)$到$(x,y)$的第二类曲线积分。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知存在某一函数$u(x,y)$，使得
+    \begin{equation*}
+        \du=P(x,y)\dx+Q(x,y)\dy
+    \end{equation*}
+    由于$u(x,y)$可微，根据\Refx{定理}{可微的第二必要条件}
+    \begin{equation*}
+        \Fpif{u}{x}=P(x,y)\qquad \Fpif{u}{y}=Q(x,y)
+    \end{equation*}
+    即$P(x,y)$和$Q(x,y)$分别是函数$u(x,y)$对$x,y$的偏导数。
+
+    从而有
+    \begin{equation*}
+        \Fpif{u}{x\pdif{y}}*^2=\Fpif{y}\qty(\Fpif{u}{x})=\Fpif{P}{y}\qquad
+        \Fpif{u}{y\pdif{x}}*^2=\Fpif{x}\qty(\Fpif{u}{y})=\Fpif{Q}{x}
+    \end{equation*}
+    由于$P,Q$具有一阶连续偏导数，因此$\Fpif{P}{y}$和$\Fpif{Q}{x}$连续，故$\Fpif{u}{x\pdif{y}}*^2$和$\Fpif{u}{y\pdif{x}}*^2$也连续。
+
+    由于$u$的二阶混合偏导数连续，根据\Refx{定理}{克莱罗定理}
+    \begin{equation*}
+        \Fpif{u}{x\pdif{y}}*^2=\Fpif{u}{y\pdif{x}}*^2
+    \end{equation*}
+    这相当于
+    \begin{equation*}
+        \Fpif{P}{y}=\Fpif{Q}{x}
+    \end{equation*}
+
+    \textbf{充分性}\quad 已知在$G$中恒有下式成立
+    \begin{equation*}
+        \Fpif{P}{y}=\Fpif{Q}{x}
+    \end{equation*}
+    根据\Refx{定理}{路径无关的充要条件}，$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$在$G$内路径无关。
+    
+    因此，对于$G$内两点$M_0(x_0,y_0)$和$M(x,y)$，由于从$M_0$至$M$的曲线积分的结果与路径$L$无关，只与起点$M_0$和终点$M$的选取有关，因此可以将曲线积分简记为
+    \begin{equation*}
+        \Ilnt{P(x,y)\dx+Q(x,y)\dy}=\Int[(x_0,y_0)][(x,y)]{P(x,y)\dx+Q(x,y)\dy}
+    \end{equation*}
+    当我们将起点$M_0(x_0,y_0)$被固定时，该积分值仅取决于终点$M(x,y)$，从而，这就构成了一个关于$x,y$的二元函数关系，我们将该二元函数记作$u(x,y)$，即
+    \begin{Equation}[构成全微分的条件1]
+        u(x,y)=\Int[(x_0,y_0)][(x,y)]{P(x,y)\dx+Q(x,y)\dy}
+    \end{Equation}
+    下面我们将证明，该函数$u(x,y)$就是所求函数，即$u(x,y)$的全微分为$P(x,y)\dx+Q(x,y)\dy$。
+
+    而如果我们能证明下式
+    \begin{Equation}[构成全微分的条件2]
+        \Fpif{u}{x}=P(x,y)\qquad\Fpif{u}{y}=Q(x,y)
+    \end{Equation}
+    根据条件$P(x,y),Q(x,y)$是连续的，这就意味着$u$的一阶偏导数连续，根据\Refx{定理}{可微的充分条件}，此时$u(x,y)$可微且$\dif{u}=P(x,y)dx+Q(x,y)\dy$。
+
+    现在证明目标转向\ref{式:构成全微分的条件2}，即如果我们能证明该式，充分性即得证。
+
+    根据\Refx{定义}{偏导数}
+    \begin{equation*}
+        \Fpif{u}{x}=\Lim{\delt{x}}{0}{\frac{u(x+\delt{x},y)-u(x,y)}{\detx}}
+    \end{equation*}
+    根据式\ref{式:构成全微分的条件1}，上式中的$u(x+\detx)$
+    \begin{equation*}
+        u(x+\detx)=\Int[(x_0,y_0)][(x+\detx,y)]{P(x,y)\dx+Q(x,y)\dy}
+    \end{equation*}
+    对于$(x_0,y_0)$至$(x+\detx,y)$的路径，由于这里曲线积分与路径无关，我们研究其中满足以下要求的路径，首先由$(x_0,y_0)$以任意方式至$(x,y)$，再由$(x,y)$沿水平直线至$(x+\detx,y)$。
+
+    根据\Refx{定理}{第二类曲线积分的弧段可加性}
+    \begin{equation*}
+        u(x+\delt{x})=\Int[(x_0,y_0)][(x,y)]{P(x,y)\dx+Q(x,y)\dy}+\Int[(x,y)][(x+\detx,y)]{P(x,y)\dx+Q(x,y)\dy}
+    \end{equation*}
+    再次代入式\ref{式:构成全微分的条件1}
+    \begin{equation*}
+        u(x+\delt{x})=u(x,y)+\Int[(x,y)][(x+\detx,y)]{P(x,y)\dx+Q(x,y)\dy}
+    \end{equation*}
+    移项可以得到
+    \begin{equation*}
+        u(x+\delt{x})-u(x,y)=\Int[(x,y)][(x+\detx,y)]{P(x,y)\dx+Q(x,y)\dy}
+    \end{equation*}
+    先前我们强调过，我们研究的路径中，由点$(x,y)$至点$(x+\detx,y)$的路径应为水平直线，该直线可以表示为$y=y,x\in[x,x+\detx]$，根据\Refx{定理}{第二类曲线积分的计算法}\footnote{均转化为关于$x$的函数，$P(x,y)\dx=P(x,y)\dx$，$Q(x,y)\dy=Q(x,y)\Fdif{y}{x}\dx$，而此处$y$为常数，故$\Fdif{y}{x}=0$。}
+    \begin{equation*}
+        u(x+\delt{x},y)-u(x,y)=\Int[x][x+\detx]{P(x,y)\dx}
+    \end{equation*}
+    根据\Refx{定理}{积分中值定理}，得
+    \begin{equation*}
+        u(x+\detx,y)-u(x,y)=P(x+\theta\detx,y)\detx\quad\theta\in[0,1]
+    \end{equation*}
+    等式两侧同除$\detx$，得
+    \begin{equation*}
+        \frac{u(x+\detx,y)-u(x,y)}{\detx}=P(x+\theta\detx,y)\quad\theta\in[0,1]
+    \end{equation*}
+    等式两侧取$\detx\rightarrow 0$，考虑到$P(x,y)$是连续的，因而有
+    \begin{equation*}
+        \Lim{\detx}{0}{\frac{u(x+\detx,y)-u(x,y)}{\detx}}=\Lim{\detx}{0}{P(x+\theta\detx,y)}=P(x,y)
+    \end{equation*}
+    由此就证明了
+    \begin{equation*}
+        \Fpif{u}{x}=P(x,y)
+    \end{equation*}
+    类似可以证明
+    \begin{equation*}
+        \Fpif{u}{y}=Q(x,y)
+    \end{equation*}
+    从而充分性成立，定理得证。
+\end{Proof}
+\Refx{定理}{构成全微分的充要条件}给出了这样一组充要关系
+\begin{center}
+    $P(x,y)\dx+Q(x,y)\dy$是全微分\quad$\Leftrightarrow$\quad$\Fpif{P}{y}=\Fpif{Q}{x}$
+\end{center}
+但同样的，这组充要关系具有前置条件，即$G$为单连通域，且$P(x,y),Q(x,y)$的一阶偏导数连续，当该条件不能满足时，不能通过等式$\Fpif{P}{y}=\Fpif{Q}{x}$来判断是否构成全微分。
+
+\Refx{定理}{构成全微分的充要条件}不仅给出了判断$P(x,y)\dx+Q(x,y)\dy$是否为某个二元函数$u(x,y)$的全微分的方法，还给出了找到这样的$u(x,y)$的方法，即
+\begin{equation*}
+    u(x,y)=\Int[(x_0,y_0)][(x,y)]{P(x,y)\dx+Q(x,y)\dy}
+\end{equation*}
+由于$(x_0,y_0)$可以任取自$G$，因此$u(x,y)$并不是唯一的。
+
+\Refx{定理}{构成全微分的充要条件}和\Refx{定理}{路径无关的充要条件}的前置条件相同，同时$P(x,y)\dx+Q(x,y)\dy$构成全微分和$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$路径无关具有相同的充要条件，因此两者间也构成了一个充要关系，给出以下的推论。
+
+\begin{Corollary}[构成全微分和路径无关]
+    设$G$是一个单连通域，设函数$P(x,y)$和$Q(x,y)$。
+
+    若函数$P(x,y)$和$Q(x,y)$在区域$G$内有一阶连续偏导数，那么$P(x,y)\dx+Q(x,y)\dy$是某一函数$u(x,y)$的全微分的充要条件是，函数$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$在$G$上路径无关。
+\end{Corollary}
+
+\subsection{曲线积分基本定理}
+关于曲线积分，在\Refx{定理}{格林公式}中我们的主要研究对象是环路积分$\mathlarger{\Ilot{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}}$，但是，我们同样关心普通的曲线积分$\mathlarger{\Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}}$的计算是否有简便方法。
+
+事实上，如果$\vb*{F}(x,y)$是路径无关的，那么$\vb*{F}(x,y)$曲线积分是存在相较于\Refx{定理}{第二类曲线积分的计算法}更为简单的计算方法的，这将借助于势函数的概念。本小节将系统的讨论势函数和路径无关的关系，为此，我们首先补充一条关于势函数的重要定理。
+
+\begin{Theorem}[势函数的全体]
+    如果$\varphi(x,y)$是向量值函数$\vb*{F}(x,y)$的一个势函数，即
+    \begin{equation*}
+        \nabla\varphi(x,y)=\vb*{F}(x,y)
+    \end{equation*}
+    那么$\varphi(x,y)+C$构成了$\vb*{F}(x,y)$的势函数的全体，其中$C$为任意常数。
+\end{Theorem}
+\begin{Proof}
+    由于$\varphi(x,y)$是$\vb*{F}(x,y)$的势函数，根据梯度的运算法则
+    \begin{equation*}
+        \nabla\varphi(x,y)+C=\nabla\varphi(x,y)=\vb*{F}(x,y)
+    \end{equation*}
+    这是因为常数的梯度$\nabla C=\vb*{0}$，上式指出与势函数相差常数的函数，均为势函数。
+
+    设$\varphi_0(x,y)$也是$\vb*{F}(x,y)$的势函数，如果记$p(x,y)=\varphi(x,y)-\varphi_0(x,y)$
+    \begin{equation*}
+        \nabla p(x,y)=\nabla\bigl(\varphi(x,y)-\varphi_0(x,y)\bigr)=\nabla\varphi(x,y)-\nabla\varphi_0(x,y)=\vb*{0}
+    \end{equation*}
+    根据\Refx{定义}{梯度}，如果$\nabla p(x,y)=\vb*{0}$，则有
+    \begin{equation*}
+        \Fpif{p}{x}=0\qquad\Fpif{p}{y}=0
+    \end{equation*}
+    根据\Refx{推论}{二元函数的拉格朗日中值定理推论}
+    \begin{equation*}
+        p(x,y)=C
+    \end{equation*}
+    故$\varphi(x,y)-\varphi_0(x,y)=C$，这就证明了任意势函数间都仅相差$C$。
+\end{Proof}
+\Refx{定理}{势函数的全体}指出如果$\varphi(x,y)$是势函数，那么$\varphi(x,y)+C$是所有可能的势函数，该定理与一元函数中的\Refx{定理}{原函数的全体}中的$F(x,y)$和$F(x,y)+C$是类似的，两者的证明方式也是几乎相同的，要点均在于拉格朗日中值定理推论的使用。
+
+\begin{Theorem}[势函数存在定理]
+    设$G$是一个开区域，设$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$。
+
+    若函数$\vb*{F}(x,y)$在$G$上路径无关，且分量$P(x,y)$和$Q(x,y)$在$G$上连续，那么$\vb*{F}(x,y)$一定存在势函数，即有$\nabla\varphi(x,y)=\vb*{F}(x,y)$，且势函数$\varphi(x,y)$满足
+    \begin{equation*}
+        \varphi(x,y)=\Int[(x_0,y_0)][(x,y)]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}+C
+    \end{equation*}
+    其中$(x_0,y_0)$是开区域$G$中任意的一点。
+\end{Theorem}
+\begin{Proof}
+    构造以下函数，其中$(x_0,y_0)$是$G$中任意取定的一点。
+    \begin{equation*}
+        u(x,y)=\Int[(x_0,y_0)][(x,y)]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
+    \end{equation*}
+    现在我们证明，函数$u(x,y)$是$\vb*{F}(x,y)$的一个势函数。
+    % \begin{equation*}
+    %     \Fpif{u}{x}=P(x,y)\qquad\Fpif{u}{y}=Q(x,y)
+    % \end{equation*}
+
+    由于$\vb*{F}(x,y)$在$G$上路径无关，对于$(x_0,y_0)$至$(x,y)$的路径，我们考察以下两条特殊路径
+    \begin{enumerate}
+        \item 先使$x$变化而将$y$固定，沿直线由$(x_0,y_0)\rightarrow (x,y_0)$，再由$(x,y_0)\rightarrow (x,y)$。
+        \item 先使$y$变化而将$x$固定，沿直线由$(x_0,y_0)\rightarrow (x_0,y)$，再由$(x_0,y)\rightarrow (x,y)$。
+    \end{enumerate}
+    这就使得每一段路径上的曲线积分均可以转化为仅关于一个坐标的定积分。
+
+    1. 根据第一条路径有
+    \begin{align*}
+        u(x,y)
+        &=\Int[(x_0,y_0)][(x,y_0)]{P(x,y)\dx+Q(x,y)\dy}+\Int[(x,y_0)][(x,y)]{P(x,y)\dx+Q(x,y)\dy}\\[3mm]
+        &=\Int[x_0][x]{P(x,y_0)\dx}+\Int[y_0][y]{Q(x,y)\dy}
+    \end{align*}
+    关注到，第一项是仅关于$x$的函数，第二项是关于$x,y$的函数，这就意味着求$u$对$y$的偏导时，由于此时$x$被视为常数，第一项整体可以被当作常数，而第二项是关于$y$的积分。
+    
+    因而根据\Refx{定理}{微积分学基本定理}
+    \begin{equation*}
+        \Fpif{u}{y}=\Fpif{y}\Int[x_0][x]{P(x,y_0)\dx}+\Fpif{y}\Int[y][y_0]{Q(x,y)\dy}
+        =Q(x,y)
+    \end{equation*}
+    2. 根据第二条路径有
+    \begin{align*}
+        u(x,y)
+        &=\Int[(x_0,y_0)][(x_0,y)]{P(x,y)\dx+Q(x,y)\dy}+\Int[(x_0,y)][(x,y)]{P(x,y)\dx+Q(x,y)\dy}\\[3mm]
+        &=\Int[y_0][y]{Q(x_0,y)\dy}+\Int[x_0][x]{P(x,y)\dx}
+    \end{align*}
+    关注到，第一项是仅关于$y$的函数，第二项是关于$x,y$的函数，这就意味着求$u$对$x$的偏导时，由于此时$y$被视为常数，第一项整体可以被当作常数，而第二项是关于$x$的积分。
+    
+    因而根据\Refx{定理}{微积分学基本定理}
+    \begin{equation*}
+        \Fpif{u}{x}=\Fpif{x}\Int[y_0][y]{Q(x_0,y)\dy}+\Fpif{y}\Int[x][x_0]{P(x,y)\dx}
+        =P(x,y)
+    \end{equation*}
+    从而我们同时有
+    \begin{equation*}
+        \Fpif{u}{x}=P(x,y)\qquad\Fpif{u}{y}=Q(x,y)
+    \end{equation*}
+    根据条件$P(x,y)$和$Q(x,y)$连续，即$u$的一阶偏导数连续，从而根据\Refx{定义}{梯度}
+    \begin{equation*}
+        \nabla u(x,y)=\Fpif{u}{x}\vi+\Fpif{u}{y}\vj=P(x,y)\vi+Q(x,y)\vj=\vb*{F}(x,y)
+    \end{equation*}
+    这就证明了$u(x,y)$是$\vb*{F}(x,y)$的势函数，因此$\vb*{F}(x,y)$存在势函数。
+    
+    进而，根据\Refx{定理}{势函数的全体}可知$\varphi(x,y)=u(x,y)+C$即$\vb*{F}(x,y)$的全体势函数。
+\end{Proof}
+\Refx{定理}{势函数存在定理}指出，如果$\vb*{F}(x,y)$路径无关且分量函数连续，那么$\vb*{F}(x,y)$存在势函数$\varphi(x,y)$，定理同时给出了势函数$\varphi(x,y)$的具体表达式。
+
+\Refx{定理}{势函数存在定理}中关注到势函数$\varphi(x,y)$
+\begin{equation*}
+    \nabla\varphi(x,y)=\Fpif{\varphi}{x}\vi+\Fpif{\varphi}{y}\vj=P(x,y)\vi+Q(x,y)\vj
+\end{equation*}
+由于$\varphi(x,y)$的一阶偏导数$P,Q$连续，根据\Refx{定理}{可微的充分条件}
+\begin{equation*}
+    \dif{\varphi(x,y)}=\Fpif{\varphi}{x}\dx+\Fpif{\varphi}{y}\vj=P(x,y)\dx+Q(x,y)\vj
+\end{equation*}
+这就是说，如果$P\vi+Q\vj$存在势函数$\varphi(x,y)$，那么$P\dx+Q\dy$即为$\varphi(x,y)$的全微分。
+
+因此，如果已知$P\vi+Q\vj$存在势函数，那么推出$P\dx+Q\dy$为全微分，实际上只需要满足分量$P,Q$连续即可，分量$P,Q$并不需要具有一阶连续偏导数，反之亦然。因此\Refx{推论}{构成全微分和路径无关}的前置条件中$P,Q$一阶偏导数连续的要求实际是过高的。\footnote{以路径无关推出构成全微分，要求可以降低到$P,Q$连续，但如果是以$\pdv{P}{x}=\pdv{Q}{y}$推出构成全微分，仍需$P,Q$的一阶偏导连续。}
+
+\begin{Theorem}[曲线积分基本定理]
+    设$G$是一个开区域，设$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$。
+
+    若函数$\vb*{F}(x,y)$存在势函数，即有$\nabla\varphi(x,y)=\vb*{F}(x,y)$，那么$\vb*{F}(x,y)$在$G$上路径无关，且
+    \begin{equation*}
+        \Int[(A)][(B)]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\varphi(B)-\varphi(A)
+    \end{equation*}
+    其中$A,B$是$G$上任意两点，上式称为\uwave{曲线积分基本公式}。
+
+\end{Theorem}
+\begin{Proof}
+    设$L$为由$A$至$B$的任意一条有向曲线，其方程为
+    \begin{equation*}
+        \begin{cases}
+            x=x(t)\\
+            y=y(t)
+        \end{cases}\quad t\in[\alpha,\beta]
+    \end{equation*}
+    其中，点$A$对应$t=\alpha$，点$B$对应$t=\beta$。
+
+    根据条件$\vb*{F}(x,y)$存在势函数$\varphi(x,y)$，求其全微分
+    \begin{equation*}
+        \dif{\varphi(x,y)}=\Fpif{\varphi}{x}\dx+\Fpif{\varphi}{y}\dy=\nabla\varphi(x,y)\cdot\qty(\dx\vi+\dy\vj)=\nabla\varphi(x,y)\cdot\dif{\vb*{r}}=\vb*{F}\cdot\dif{\vb*{r}}
+    \end{equation*}
+    由于$\varphi(x,y)=\varphi[x(t),y(t)]$，将上式代入$\vb*{F}(x,y)$在$L$上的第二类曲线积分
+    \begin{equation*}
+        \Ilnt{\vb*{F}(x,y)\cdot\vb*{r}}=\Int[\alpha][\beta]{\dif{\varphi[x(t),y(t)]}}=\varphi[x(\beta),y(\beta)]-\varphi[x(\alpha),y(\alpha)]=\varphi(B)-\varphi(A)
+    \end{equation*}
+    这就证明了，对于$G$中任意两点$A,B$，$\vb*{F}(x,y)$沿由$A$至$B$的任意曲线，其曲线积分均为定值$\varphi(B)-\varphi(A)$，因而根据\Refx{定义}{路径无关}，$\vb*{F}(x,y)$在区域$G$上是路径无关的。
+\end{Proof}
+\Refx{定理}{曲线积分基本定理}指出，如果$\vb*{F}(x,y)$存在势函数，那么$\vb*{F}(x,y)$路径无关，如果将该结论与\Refx{定理}{势函数存在定理}结合，我们可以得出一组重要的充要关系
+\begin{center}
+    $\vb*{F}(x,y)$存在势函数
+    \quad$\Leftrightarrow$\quad
+    $\vb*{F}(x,y)$路径无关
+\end{center}
+\Refx{定义}{势函数}中，我们将存在势函数的向量场$\vb*{F}(x,y)$称为\uwave{势场}，如果我们将路径无关的向量场$\vb*{F}(x,y)$称为\uwave{保守场}，那么上述结论即：\textbf{势场是保守场}。
+
+这就说明了为何在物理中，做功与路径无关的力被称为保守力，而保守力可以定义势能。
+
+\Refx{定理}{曲线积分基本定理}指出，如果$\vb*{F}(x,y)$是路径无关的，那么$\vb*{F}(x,y)$在$A,B$间的曲线积分，等于$A,B$两点间的势函数差，因此物理中，电场力所作功是电势能的负增量。
+
+% \begin{itemize}
+%     \item 当$P,Q$不连续时，尽管可能都不存在$\Fpif{P}{y},~\Fpif{Q}{x}$，但$P\dx+Q\dy$仍然可能是全微分。
+%     \item 当$P,Q$偏导不连续时，即便有$\Fpif{P}{y}\neq\Fpif{Q}{x}$，但$P\dx+Q\dy$仍然可能是全微分。
+% \end{itemize}
+% 下面给出一个$P(x,y),Q(x,y)$不连续，但$P\dx+Q\dy$仍然是全微分的例子。我们知道对于二元函数，可微和偏导连续并不是充要的，可微未必偏导连续，因此我们所要寻找的就是这样一个$f(x,y)$，其可微$\dif{f}(x,y)=P\dx+Q\dy$，但其偏导数$P(x,y),Q(x,y)$不连续。
+
+% 先前我们讨论过，式\ref{式:可微偏导不连续的函数}就是一个符合上述要求，即“偏导不连续的可微函数”
+% \begin{equation*}
+%     f(x,y)=
+%     \begin{cases}
+%         xy\sin\dfrac{1}{\sqrt{x^2+y^2}}, &(x,y)\neq (0,0)\\
+%         0, &(x,y)=(0,0)
+%     \end{cases}
+% \end{equation*}
+% 函数$f(x,y)$的偏导数为
+% \begin{equation*}
+%     f_x(x,y)=
+%     \begin{cases}
+%         \mathlarger{y\sin\frac{1}{\sqrt{x^2+y^2}}-\frac{x^2y}{(x^2+y^2)^{\frac{3}{2}}}\cos\frac{1}{\sqrt{x^2+y^2}}},&(x,y)=(0,0)\\
+%         0,&(x,y)\neq(0,0)
+%     \end{cases}
+% \end{equation*}
+% \begin{equation*}
+%     f_y(x,y)=
+%     \begin{cases}
+%         \mathlarger{x\sin\frac{1}{\sqrt{x^2+y^2}}-\frac{xy^2}{(x^2+y^2)^{\frac{3}{2}}}\cos\frac{1}{\sqrt{x^2+y^2}}},&(x,y)=(0,0)\\
+%         0,&(x,y)\neq(0,0)
+%     \end{cases}
+% \end{equation*}
+% 函数$f(x,y)$及其偏导数的图像为
+% \begin{Figure}{偏导不连续的可微函数}
+%     \subfigure[$f(x,y)$的图像]
+%     {
+%         \includegraphics{build/Chapter09B_Figure03.pdf}
+%     }\\
+%     \subfigure[$f_x(x,y)$的图像]
+%     {
+%         \includegraphics{build/Chapter09B_Figure04.pdf}
+%     }
+%     \subfigure[$f_y(x,y)$的图像]
+%     {
+%         \includegraphics{build/Chapter09B_Figure05.pdf}
+%     }
+% \end{Figure}
+% 可以证明（从图像中也容易看出），函数$f(x,y)$可微，偏导数$f_x(x,y)$和$f_y(x,y)$不连续，此时如果我们令$P(x,y)=f_x,~Q(x,y)=f_y$，根据\Refx{定理}{可微的第二必要条件}，有
+% \begin{equation*}
+%     \dif{f(x,y)}=P\dx+Q\dy
+% \end{equation*}
+% 而此时$P(x,y), Q(x,y)$并不连续，但是表达式$P\dx+Q\dy$却是$f(x,y)$的全微分。
+
+% \Refx{定理}{路径无关的充要条件}中，尽管$P(x,y)$和$Q(x,y)$具有一阶连续偏导数也是前置条件，但其并没有上述问题，因为在\Refx{定义}{路径无关}中已经要求$P(x,y)$和$Q(x,y)$具有一阶连续偏导数，如果不能满足这一点，这将直接违背路径无关的定义。全微分中存在该问题是因为其定义未要求$\dif{f}(x,y)=A\dx+B\dy$中的$A,B$具有一阶连续偏导数。
+
+% \Refx{定理}{路径无关的充要条件}在$P(x,y),Q(x,y)$一阶偏导数存在时与\Refx{定理}{构成全微分的条件}
+
+%如果P,Q不可偏导？

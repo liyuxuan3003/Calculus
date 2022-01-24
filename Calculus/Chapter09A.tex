@@ -1,6 +1,4 @@
-\section{曲线积分}
-
-\subsection{第一类曲线积分}
+\section{第一类曲线积分}
 \begin{Definition}[第一类曲线积分]
     设$L$是平面内的一条光滑曲线弧，起点为$A$，终点为$B$。
     
@@ -138,7 +136,7 @@
 \end{equation*}
 这表明，第一类曲线积分的值在$f(x,y)=1$时退化为曲线的长度。
 
-\subsection{第二类曲线积分}
+\section{第二类曲线积分}
 \begin{Definition}[第二类曲线积分]
     设$L$是平面内的一条\textbf{有向}光滑曲线弧，起点为$A$，终点为$B$。
 
@@ -189,6 +187,17 @@
     \end{equation*}
     其中$\vb*{F}(x,y),P(x,y),Q(x,y)$均称为\uwave{被积函数}，而\textbf{有向}曲线弧$L$称为\uwave{积分弧段}。
 \end{Definition}
+\Refx{定义}{第二类曲线积分}应特别注意，尽管被积函数是向量函数，但是积分结果是标量，是各个分量函数在其坐标方向上的曲线积分的和（类似于向量的点积）。
+
+第二类曲线积分和第一类曲线积分间存在诸多差异，列举为下表
+\begin{Table}{两类曲线积分的对比}{lllll}
+    \hline
+    类型&积分弧段&划分结果&被积函数&乘积形式\\
+    \hline
+    第一类曲线积分&无向弧段&小弧段$\delt{s_1},\delt{s_2},\cdots,\delt{s_n}$&数量函数$f(x,y)$&数值的乘积$f(x,y)\delt{s_n}$\\
+    第二类曲线积分&有向弧段&小向量$\delt{\vb*{r}}_1,\delt{\vb*{r}}_2,\cdots,\delt{\vb*{r}}_n$&向量函数$\vb*{F}(x,y)$&向量的点积$\vb*{F}(x,y)\cdot\delt{\vb*{r}}_i$\\
+    \hline
+\end{Table}
 \Refx{定义}{第二类曲线积分}的一个重要实例就是\textbf{变力沿曲线所作的功}，由于有向曲线$L$被划分为由若干向量$\delt{\vb*{r}}_i=\delt{x_i}\vi+\delt{y_i}\vj$组成的有向折线，当划分足够精细时
 \begin{itemize}
     \item 力$\vb*{F}(x,y)$在有向弧段$\delt{s_i}$上可以视为定值（以常代变）。
@@ -204,22 +213,7 @@
 \begin{equation*}
     \text{功}=W=\Ilnt{\vb*{F}(x,y)\cdot\dif\vb*{r}}=\Ilnt{F_x(x,y)\dx}+\Ilnt{F_z(x,y)\dy}
 \end{equation*}
-\Refx{定义}{第二类曲线积分}应特别注意，尽管被积函数是向量函数，但是积分结果是标量，是各个分量函数在其坐标方向上的曲线积分的和（类似于向量的点积）。
 
-第二类曲线积分和第一类曲线积分间存在诸多差异，列举为下表
-\begin{Table}{两类曲线积分的对比}{lllll}
-    \hline
-    类型&积分弧段&划分结果&被积函数&乘积形式\\
-    \hline
-    第一类曲线积分&无向弧段&小弧段$\delt{s_1},\delt{s_2},\cdots,\delt{s_n}$&数量函数$f(x,y)$&数值的乘积$f(x,y)\delt{s_n}$\\
-    第二类曲线积分&有向弧段&小向量$\delt{\vb*{r}}_1,\delt{\vb*{r}}_2,\cdots,\delt{\vb*{r}}_n$&向量函数$\vb*{F}(x,y)$&向量的点积$\vb*{F}(x,y)\cdot\delt{\vb*{r}}_i$\\
-    \hline
-\end{Table}
-
-第二类曲线积分也可以推广到空间曲线$\Gamma$和三元函数$\vb*{F}(x,y,z)$
-\begin{equation*}
-    \Ilnt[\Gamma]{\vb*{F}(x,y,z)\dif\vb*{r}}=\Ilnt[\Gamma]{P(x,y,z)\dx+Q(x,y,z)\dy+R(x,y,z)\dz}
-\end{equation*}
 第二类曲线积分也具有积分的大部分通常性质。
 \begin{Theorem}[第二类曲线积分的线性可加性]
     设$\lambda_1,\lambda_2$是常数，则
@@ -308,7 +302,7 @@
 \end{Proof}
 \Refx{定理}{第二类曲线积分的计算法}中，积分下限和积分上限没有大小关系的限制，而是取决于有向曲线的方向，积分下限对应$L$的起点，积分上限对应$L$的终点。
 
-例如有向曲线$L$定义在$t\in[a,b]$，并定其方向为参量$t$的单调增加的方向，那么$L$对应的定积分的上下限为$\Int[\alpha][\beta]$，而其反向曲线$L^{-}$对应的定积分的上下限为$\Int[\beta][\alpha]$。
+例如，有向曲线$L$定义在$t\in[a,b]$，并定其方向为参量$t$的单调增加的方向，那么$L$对应的定积分的上下限为$\Int[\alpha][\beta]$，而其反向曲线$L^{-}$对应的定积分的上下限为$\Int[\beta][\alpha]$。
 
 \Refx{定理}{第二类曲线积分的计算法}与先前的\Refx{定理}{第一类曲线积分的计算法}类似，其本质都是证明了积分式中的$\dx,\dy$和$\ds$尽管在定义上是积分不可拆分的一部分，但客观上，在换元为参量$t$的过程中，三者均可以视为微分并遵循微分的运算法则。
 
@@ -320,6 +314,52 @@
 \begin{equation*}
     \dx=\dif{\varphi(t)}=\varphi'(t)\dt\qquad\dy=\dif{\psi(t)}=\psi'(t)
 \end{equation*}
+\begin{Example}[第二类曲线积分的实例]
+    设$L_1:y=x^2$和$L_2:x=y^2$为$(0,0)$到$(1,1)$的有向曲线。
+    
+    设向量值函数$\vb*{F}(x,y)$和$\vb*{G}(x,y)$
+    \begin{equation*}
+        \vb*{F}(x,y)=2xy\vi+x^2\vj\qquad
+        \vb*{G}(x,y)=3xy\vi+x^2\vj
+    \end{equation*}
+    求向量值函数$\vb*{F}(x,y)$和$\vb*{G}(x,y)$在$L_1,L_2$上的第二类曲线积分。
+\end{Example}
+\begin{Solution}
+    分别考虑$\vb*{F},\vb*{G}$的曲线积分。
+
+    求解$\vb*{F}(x,y)$在$L_1,L_2$上的第二类曲线积分
+    \begin{align*}
+        &\Ilnt[L_1]{\vb*{F}\cdot\dif{\vb*{r}}}
+        =\Ilnt[L_1]{2xy\dx+x^2\dy}
+        =\Int[0][1]{2x^3\dx+x^2\dif{x^2}}
+        =\Int[0][1]{(2x^3+2x^3)\dx}
+        =x^4\mid^1_0=1\\[2mm]
+        &\Ilnt[L_2]{\vb*{F}\cdot\dif{\vb*{r}}}
+        =\Ilnt[L_2]{2xy\dx+x^2\dy}
+        =\Int[0][1]{2y^3\dif{y^2}+y^4\dy}
+        =\Int[0][1]{(4y^4+y^4)\dy}
+        =y^5\mid^1_0=1
+    \end{align*}
+    求解$\vb*{G}(x,y)$在$L_1,L_2$上的第二类曲线积分
+    \begin{align*}
+        &\Ilnt[L_1]{\vb*{G}\cdot\dif{\vb*{r}}}
+        =\Ilnt[L_1]{3xy\dx+x^2\dy}
+        =\Int[0][1]{3x^3\dx+x^2\dif{x^2}}
+        =\Int[0][1]{(3x^3+2x^3)\dx}
+        =\eval{\frac{5}{4}x^4}_0^1=\frac{5}{4}\\[2mm]
+        &\Ilnt[L_2]{\vb*{G}\cdot\dif{\vb*{r}}}
+        =\Ilnt[L_2]{3xy\dx+x^2\dy}
+        =\Int[0][1]{3y^3\dif{y^2}+y^4\dif{y}}
+        =\Int[0][1]{(6y^4+y^4)\dy}
+        =\eval{\frac{7}{5}y^5}_0^1=\frac{7}{5}
+    \end{align*}
+\end{Solution}
+\Refx{例}{第二类曲线积分的实例}指出，对于两条起点和终点相同的有向曲线$L_1,L_2$
+\begin{itemize}
+    \item $\vb*{F}(x,y)$在$L_1,L_2$上的积分相同。
+    \item $\vb*{G}(x,y)$在$L_1,L_2$上的积分不同。
+\end{itemize}
+这就说明，被积函数相同，起点和终点相同时，沿不同路径所得到的第二类曲线积分的积分值，可能相同，可能不同，但这并不是巧合，我们将在下一节系统的讨论这种特性。
 
 \subsection{两类曲线积分的关系}
 \begin{Theorem}[两类曲线积分的关系]
@@ -334,7 +374,7 @@
 
     设$\vb*{F}(x,y)$在$L$上连续，则
     \begin{equation*}
-        \Ilnt{\vb*{F}(x,y)\dif{\vb*{r}}}
+        \Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
         =\Ilnt{\vb*{F}(x,y)\cdot\vb*{\tau}\dif{s}}
     \end{equation*}
     其中$\vb*{\tau}$是有向曲线$L$在$t$处的单位切向量。

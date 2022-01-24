@@ -166,8 +166,8 @@
     \vb*{F}(M)=P(M)\vi+Q(M)\vj+R(M)\vk
 \end{equation*}
 例如，温度场和能量场即为数量场，速度场和力场即为向量场。
-\begin{Definition}[势场与势函数]
-    如果向量函数$\vb*{F}(M)$是某个数量函数$f(M)$的梯度，则称$f(M)$是$\vb*{F}(M)$的一个\uwave{势函数}，并称向量场$\vb*{F}(M)$是数量场$f(M)$的\uwave{势场}。
+\begin{Definition}[势函数]
+    若向量函数$\vb*{F}(M)$是某个数量函数$f(M)$的梯度，即满足等式$\vb*{F}=\nabla f$，那么$f(M)$是$\vb*{F}(M)$的一个\uwave{势函数}，并称向量场$\vb*{F}(M)$是一个\uwave{势场}。
 \end{Definition}
 例如，在物理上的电场强度$\vb*{E}$和电势$\varphi$的计算公式为
 \begin{equation*}
@@ -208,7 +208,7 @@
     \begin{equation*}
         \qty(h\Fpif{x}+k\Fpif{y})^2f(x_0,y_0)
         =h^2\eval{\Fpif{f}{x}^2}_{(x_0,y_0)}
-        +2hk\eval{\Fpif{f}{xy}*^2}_{(x_0,y_0)}
+        +2hk\eval{\Fpif{f}{x\pdif{y}}*^2}_{(x_0,y_0)}
         +k^2\eval{\Fpif{f}{y}^2}_{(x_0,y_0)}\\
     \end{equation*}
     一般的，该记号表示
@@ -238,7 +238,7 @@
         =\qty(h\Fpif{x}+k\Fpif{y})^1f(x_0+ht,y_0+kt)\\[4mm]
         &\Phi''(t)
         =h^2\eval{\Fpif{f}{x}^2}_{(x_0+ht,y_0+kt)}
-        +2hk\eval{\Fpif{f}{xy}*^2}_{(x_0+ht,y_0+kt)}
+        +2hk\eval{\Fpif{f}{x\pdif{y}}*^2}_{(x_0+ht,y_0+kt)}
         +k^2\eval{\Fpif{f}{y}^2}_{(x_0+ht,y_0+kt)}\\
         &\Phi''(t)
         =\qty(h\Fpif{x}+k\Fpif{y})^2f(x_0+ht,y_0+kt)
@@ -279,7 +279,7 @@
     f(x_0+h)=f(x_0)+\frac{1}{1!}\qty(\Fdif{f}{x}h)+\frac{1}{2!}\qty(\Fdif{f}{x}^2h^2)+R_2
 \end{equation*}
 \begin{equation*}
-    f(x_0+h,y_0+k)=f(x_0,y_0)+\frac{1}{1!}\qty(\Fpif{f}{x}h+\Fpif{f}{x}k)+\frac{1}{2!}\qty(\Fpif{f}{x}^2h^2+\Fpif{f}{xy}*^22hk+\Fpif{f}{y}^2k^2)+R_2
+    f(x_0+h,y_0+k)=f(x_0,y_0)+\frac{1}{1!}\qty(\Fpif{f}{x}h+\Fpif{f}{x}k)+\frac{1}{2!}\qty(\Fpif{f}{x}^2h^2+\Fpif{f}{x\pdif{y}}*^22hk+\Fpif{f}{y}^2k^2)+R_2
 \end{equation*}
 观察到形式还是较为相似的，这就说明一元和二元泰勒公式还是具有内在联系的。
 

@@ -1,0 +1,15 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=7cm,compat=1.17}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[colormap/cool,view/az=30,xlabel=$x$,ylabel=$y$]
+        \addplot3 [mesh,samples=70,domain=-0.11:0.11,y domain=-0.11:0.11]{y*sin(deg(1/sqrt(x^2+y^2)))-((x^2*y)*cos(deg(1/sqrt(x^2+y^2))))/((x^2+y^2)^(3/2))};
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}
