@@ -1,0 +1,58 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalPackage.tex}
+\input{local/LocalCommand.tex}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+    \lPoint{O}{0,0,0}
+    \lPoint{X}{5,0,0}[above][x]
+    \lPoint{Z}{0,5,0}[right][z]
+    \lPoint{Y}{0,0,5}[left][y]
+    
+    \lShift{Px}{O}{2,0,0}
+    \lShift{Py}{O}{0,0,2}
+    \lShift{P}{O}{2,0,2}[below][\text{$(x,y)$}]
+    \draw (Px)--(P)--(Py);
+
+    \lShift{Q0}{O}{0,4,0}
+    \lShift{Qx}{Px}{0,3.2,0}[above right][\vb*{v}]
+    \lShift{Qy}{Py}{0,3.7,0}[left][\vb*{u}]
+    \lShift{Q}{P}{0,2.9,0}
+
+    \lShift{Qxr}{Px}{0,2.9,0}
+    \lShift{Qyr}{Py}{0,2.9,0}
+
+    \draw (Q)--(Qxr);
+    \draw (Q)--(Qyr);
+
+    \lRightAngle{Q}{Qxr}{Qx}
+    \lRightAngle{Q}{Qyr}{Qy}
+
+    \draw (Q0)--(Qx)--(Q)--(Qy)--cycle;
+    \draw (Qx)--(Px) (Qy)--(Py) (Q)--(P);
+
+    \draw[dashed] (O)--(Px);
+    \draw[dashed] (O)--(Py);
+    \draw[dashed] (O)--(Q0);
+    \draw[->] (Px)--(X);
+    \draw[->] (Py)--(Y);
+    \draw[->] (Q0)--(Z);
+
+    \draw[fill=white,very thin] (P) circle (0.025);
+    \lRatio{Asi}{Px}{Py}{0.5}[center][\dif{\sigma}]
+    \lRatio{As}{Qx}{Qy}{0.5}[center][\dif{S}]
+    \lRatio{b}{P}{Px}{0.5}[right][b]
+    \lRatio{a}{P}{Py}{0.65}[below][a]
+
+    \draw[-latex,thick] (Q)--(Qx);
+    \draw[-latex,thick] (Q)--(Qy);
+
+    \lAngle{Qx}{Q}{Qy}
+\end{tikzpicture}
+\end{document}

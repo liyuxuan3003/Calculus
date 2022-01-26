@@ -1,0 +1,286 @@
+\section{重积分的应用}
+在定积分中，我们用定积分的微元法求出了曲线弧长。
+
+在重积分中，我们同样可以使用微元法求出曲面面积。
+
+\subsection{空间曲面的面积}
+设曲面$S$由以下方程确定
+\begin{equation*}
+    z=f(x,y)\qquad (x,y)\in D
+\end{equation*}
+现研究定义在$D$上的曲面$S$的面积，关注到$D$事实上也是曲面$S$在$xy$平面上的投影。
+
+现将投影区域$D$，用若干平行于$x$轴和$y$轴的直线划分为$k$个矩形区域$\detsi_1,\detsi_2,\cdots,\detsi_k$，忽略边缘的不规则区域，显然这将对应$S$上的$k$个小曲面$\delt{S}_1,\delt{S}_2,\cdots,\delt{S}_k$。
+
+当这种划分足够精细时，每一处小曲面$\delt{S}$可以用其上任意一点处的切平面替代。
+
+现在我们就要寻找，投影区域$D$上位于$(x,y)$的面积微元$\dsi$和其在曲面$S$上对应的曲面微元$\dif{S}$的关系，设曲面$S$在点$(x,y)$处的单位法向量为$\vb*{n}=(\cos\alpha,\cos\beta,\cos\gamma)$。
+
+且根据\ref{空间曲面的切平面与法线}空间曲面的切平面与法线中式\ref{式:法向量的方向余弦}的结论，有
+\begin{equation*}
+    \cos\gamma=\frac{1}{\sqrt{1+f_x^2(x,y)+f_y^2(x,y)}}
+\end{equation*}
+如下图所示，设矩形$\dsi$的边长为$a,b$，设平行四边形$\dif{S}$由向量$\vb*{u},\vb*{v}$构成
+\begin{Figure}{重积分的微元法求曲面的面积}
+    \includegraphics{build/Chapter08C_Figure01.pdf}
+\end{Figure}
+如图所示，设向量$\vb*{u}$和$\vb*{v}$可以表示为
+\begin{equation*}
+    \vb*{u}=(a,0,u_z)\qquad\vb*{v}=(0,b,v_z)
+\end{equation*}
+上式中的$u_z,v_z$为未知量。
+
+向量$\vb*{u},\vb*{v}$均位于$\dif{S}$上，故应垂直于法向量$\vb*{n}=(\cos\alpha,\cos\beta,\cos\gamma)$
+\begin{align*}
+    \vb*{u}\cdot\vb*{n}=0\qquad &a\cos\alpha+u_z\cos\gamma=0\\
+    \vb*{v}\cdot\vb*{n}=0\qquad &b\cos\beta+v_z\cos\gamma=0
+\end{align*}
+这就可以分别解出
+\begin{equation*}
+    u_z=-\frac{a\cos\alpha}{\cos\gamma}\qquad v_z=-\frac{b\cos\beta}{\cos\gamma}
+\end{equation*}
+从而
+\begin{equation*}
+    \vb*{u}\times\vb*{v}=
+    \begin{vmatrix}
+        \vb*{i}&\vb*{j}&\vb*{k}\\
+        a&0&u_z\\
+        0&b&v_z\\
+    \end{vmatrix}=
+    ab\vk-av_z\vj-bu_z\vi=ab\vk-\frac{ab\cos\alpha}{\cos\gamma}\vj-\frac{ab\cos\beta}{\cos\gamma}\vi
+\end{equation*}
+我们知道，两个向量叉乘的模的几何意义是两者围成的平行四边形的面积，因而
+\begin{equation*}
+    \dif{S}=\abs{\vb*{u}\times\vb*{v}}=
+    \sqrt{a^2b^2+\frac{a^2b^2\cos^2\alpha}{\cos^2\gamma}+\frac{a^2b^2\cos^2\beta}{\cos^2\gamma}}=
+    \sqrt{\frac{a^2b^2(\cos^2\gamma+\cos^2\alpha+\cos^2\beta)}{\cos^2\gamma}}
+\end{equation*}
+考虑到$\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$，代入得
+\begin{equation*}
+    \dif{S}=\sqrt{\frac{a^2b^2}{\cos^2\gamma}}=\frac{ab}{|\cos\gamma|}=\frac{\dsi}{|\cos\gamma|}={\sqrt{1+f_x^2(x,y)+f_y^2(x,y)}}\dsi
+\end{equation*}
+这就得到了$\dif{S}$与$\dsi$的微元关系，从而
+\begin{equation*}
+    S=\Idnt{\dif{S}}=\Idnt{\sqrt{1+f_x^2(x,y)+f_y^2(x,y)}\dsi}
+\end{equation*}
+类似可以得到曲面由$x=f(y,z)$和$y=f(z,x)$确定时的曲面面积公式，总结为以下定理。
+\begin{Theorem}[由二元函数确定的曲面的面积公式]
+    ~
+
+    设定义在$D_{xy}$上的曲面$S$的方程为$z=f(x,y)$，其中$f(x,y)$存在一阶连续偏导，那么
+    \begin{Equation}
+        S=\Idnt[D_{xy}]{\sqrt{1+\qty(\Fpif{f}{x})^2+\qty(\Fpif{f}{y})^2}\dx\dy}
+    \end{Equation}
+    设定义在$D_{yz}$上的曲面$S$的方程为$x=f(y,z)$，其中$f(y,z)$存在一阶连续偏导，那么
+    \begin{Equation}
+        S=\Idnt[D_{yz}]{\sqrt{1+\qty(\Fpif{f}{y})^2+\qty(\Fpif{f}{z})^2}\dy\dz}
+    \end{Equation}
+    设定义在$D_{zx}$上的曲面$S$的方程为$y=f(z,x)$，其中$f(z,x)$存在一阶连续偏导，那么
+    \begin{Equation}
+        S=\Idnt[D_{zx}]{\sqrt{1+\qty(\Fpif{f}{z})^2+\qty(\Fpif{f}{x})^2}\dz\dx}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    由以上讨论容易得出。
+\end{Proof}
+
+\Refx{定理}{由二元函数确定的曲面的面积公式}仅适用于曲面由二元函数确定的情况，但是许多常见的曲面，例如球面和椭球面，只能通过参数方程描述，为此给出以下定理。
+\begin{Theorem}[由参数方程确定的曲面的面积公式]
+    设曲面$S$由参数方程确定
+    \begin{equation*}
+        \begin{cases}
+            x=x(u,v)\\
+            y=y(u,v)\\
+            z=z(u,v)
+        \end{cases}
+        \qquad(u,v)\in D
+    \end{equation*}
+    其中$D$是一个有界闭区域，且$x(u,v),y(u,v),z(u,v)$在$D$上具有连续的一阶偏导数。
+
+    如果以下三项雅可比式不同时为零
+    \begin{equation*}
+        \Fpif{(x,y)}{(u,v)}\quad
+        \Fpif{(y,z)}{(u,v)}\quad
+        \Fpif{(z,x)}{(u,v)}
+    \end{equation*}
+
+    那么曲面$S$的面积可以表达为
+    \begin{Equation}[参数方程确定的曲面面积公式1]
+        S=
+        \Idnt{\sqrt{
+            \qty(\Fpif{(x,y)}{(u,v)})^2+
+            \qty(\Fpif{(y,z)}{(u,v)})^2+
+            \qty(\Fpif{(z,x)}{(u,v)})^2
+            }\dif{u}\dif{v}}
+    \end{Equation}
+    上式也可以简记为
+    \begin{Equation}[参数方程确定的曲面面积公式2]
+        S=\Idnt{\sqrt{EG-F^2}\dif{u}\dif{v}}
+    \end{Equation}
+    上式中的$E,F,G$代表
+    \begin{align*}
+        E&=x_u^2+y_u^2+z_u^2\\
+        F&=x_ux_v+y_uy_v+z_uz_v\\
+        G&=x_v^2+y_v^2+z_v^2
+    \end{align*}
+\end{Theorem}
+\begin{Proof}
+    设曲面$S$同时由方程$F(x,y,z)$确定，那么有
+    \begin{Equation}[参数方程曲面面积1]
+        F[x(u,v),y(u,v),z(u,v)]=0
+    \end{Equation}
+    根据前面的经验，我们知道求曲面面积的要点在于求出曲面的法向量，随后求出法向量和某个坐标轴的夹角余弦，例如和$z$轴的夹角余弦$\cos\gamma$，从而利用$\dif{S}=\dfrac{\dsi}{\cos\gamma}$的微元关系。
+    
+    在这里，曲面的法向量可以形式化的写为$\vb*{n_F}=\qty(\Fpif{F}{x},\Fpif{F}{y},\Fpif{F}{z})$，但是我们的条件中并不包含方程$F$，因此我们需要通过以下推导，将其化为仅关于$x,y,z,u,v$的形式。
+
+    将式\ref{式:参数方程曲面面积1}分别对$u,v$求偏导，得到
+    \begin{equation*}
+        \begin{cases}
+            \Fpif{F}{x}x_u+\Fpif{F}{y}y_u+\Fpif{F}{z}z_u=0\\[6mm]
+            \Fpif{F}{x}x_v\hspace{2pt}+\Fpif{F}{y}y_v+\Fpif{F}{z}z_v=0
+        \end{cases}
+    \end{equation*}
+    这就是说$(u,v)$处，有$\vb*{a}=(x_u,y_u,z_u)$和$\vb*{b}=(v_x,v_y,v_z)$与法向量$\vb*{n_F}=\qty(\Fpif{F}{x},\Fpif{F}{y},\Fpif{F}{z})$垂直。
+    
+    因此$\vb*{a},\vb*{b}$均在$P[x(u,v),y(u,v),z(u,v)]$处的切平面上，故两者的叉积$\vb*{a}\times\vb*{b}$也构成法向量
+    \begin{align*}
+        \vb*{n}=\vb*{a}\times\vb*{b}=
+        \begin{vmatrix}
+            \vi&\vj&\vk\\
+            x_u&y_u&z_u\\
+            x_v&y_v&z_v\\
+        \end{vmatrix}&=
+        \begin{vmatrix}
+            y_u&y_v\\
+            z_u&z_v\\
+        \end{vmatrix}\vi+
+        \begin{vmatrix}
+            z_u&z_v\\
+            x_u&x_v\\
+        \end{vmatrix}\vj+
+        \begin{vmatrix}
+            x_u&x_v\\
+            y_u&y_v\\
+        \end{vmatrix}\vk\\
+    \end{align*}
+    根据\Refx{定义}{雅可比式}，上式可以简记为
+    \begin{equation*}
+        \vb*{n}=
+        \Fpif{(y,z)}{(u,v)}\vi+
+        \Fpif{(z,x)}{(u,v)}\vj+
+        \Fpif{(x,y)}{(u,v)}\vk
+    \end{equation*}
+    这就求得了一个仅关于$x,y,z,u,v$的曲面$S$的法向量$\vb*{n}$。
+
+    不妨假定$\Fpif{(x,y)}{(u,v)}\neq 0$，那么根据\Refx{定义}{向量的方向角}可知$\vb*{n}$与$z$轴的方向余弦
+    \begin{equation*}
+        |\cos\gamma|=\frac{\abs{\Fpif{(x,y)}{(u,v)}}}{\sqrt{\qty(\Fpif{(x,y)}{(u,v)})^2+\qty(\Fpif{(y,z)}{(u,v)})^2+\qty(\Fpif{(z,x)}{(u,v)})^2}}\neq 0
+    \end{equation*}
+    由于$|\cos\gamma|\neq 0$，这就可以运用先前推证的微元关系
+    \begin{equation*}
+        \dif{S}=\frac{\dsi}{|\cos\gamma|}
+        =\frac{\dx\dy}{\abs{\Fpif{(x,y)}{(u,v)}}}\sqrt{\qty(\Fpif{(x,y)}{(u,v)})^2+\qty(\Fpif{(y,z)}{(u,v)})^2+\qty(\Fpif{(z,x)}{(u,v)})^2}
+    \end{equation*}
+    根据\Refx{定理}{二重积分的换元法}的结论$\dx\dy=\abs{\Fpif{(x,y)}{(u,v)}}\dif{u}\dif{v}$，代入上式得
+    \begin{Equation}[参数方程曲面面积2]
+        \dif{S}=\dif{u}\dif{v}\sqrt{\qty(\Fpif{(x,y)}{(u,v)})^2+\qty(\Fpif{(y,z)}{(u,v)})^2+\qty(\Fpif{(z,x)}{(u,v)})^2}
+    \end{Equation}
+    将上式对区域$D_{uv}$积分即得式\ref{式:参数方程确定的曲面面积公式1}，关注到
+    \begin{align*}
+        &\sqrt{\qty(\Fpif{(x,y)}{(u,v)})^2+\qty(\Fpif{(y,z)}{(u,v)})^2+\qty(\Fpif{(z,x)}{(u,v)})^2}\\[3mm]
+        =&\sqrt{\qty(y_uz_v-y_vz_u)^2+\qty(z_ux_v-z_vx_u)^2+(x_uy_v-x_vy_u)^2}\\[3mm]
+        =&\sqrt{y_u^2z_v^2+y_v^2z_u^2+z_u^2x_v^2+z_v^2x_u^2+x_u^2y_v^2+x_v^2y_u^2+2(y_uy_vz_uz_v+z_uz_vx_ux_v+x_ux_vy_uy_v)}\\[3mm]
+        =&\sqrt{(x_u^2+y_u^2+z_u^2)\cdot(x_v^2+y_v^2+z_v^2)-(x_ux_v+y_uy_v+z_uz_v)^2}
+    \end{align*}
+    若记$E=(x_u^2+y_u^2+z_u^2),F=(x_ux_v+y_uy_v+z_uz_v),G=(x_v^2+y_v^2+z_v^2)$，代入\ref{式:参数方程曲面面积2}有
+    \begin{Equation}
+        \dif{S}=\dif{u}\dif{v}\sqrt{EG-F^2}
+    \end{Equation}
+    将上式对区域$D_{uv}$积分即得式\ref{式:参数方程确定的曲面面积公式2}，定理证毕。
+\end{Proof}
+
+我们通过以下的例题，对以上两种求曲面面积的方式进行实践。
+
+\begin{Example}[曲面面积的示例]
+    通过曲面面积公式，计算以下球面的面积
+    \begin{equation*}
+        x^2+y^2+z^2=a^2
+    \end{equation*}
+\end{Example}
+\begin{Solution}
+    分别通过二元函数和参数方程描述该球面，并求解曲面面积。
+
+    1.使用二元函数描述球面，运用\Refx{定理}{由二元函数确定的曲面的面积公式}。
+
+    取上半球面$z=\sqrt{a^2-x^2-y^2}$，其在$xy$平面上的投影区域为$D=\set{(x,y)}{x^2+y^2\leq a}$。
+
+    对$z$求偏导得
+    \begin{equation*}
+        \Fpif{z}{x}=\frac{-x}{\sqrt{a^2-x^2-y^2}}\qquad\Fpif{z}{y}=\frac{-y}{\sqrt{a^2-x^2-y^2}}
+    \end{equation*}
+    因而有
+    \begin{Equation}[曲面面积示例1]
+        \sqrt{1+\qty(\Fpif{z}{x})^2+\qty(\Fpif{z}{y})^2}=\frac{a}{\sqrt{a^2-x^2-y^2}}
+    \end{Equation}
+    关注到$x^2+y^2\rightarrow a^2$时，$z_x,z_y$趋于无穷，因而两者在$x^2+y^2=a^2$处偏导不存在，因此不能直接应用\Refx{定理}{由二元函数确定的曲面的面积公式}。
+
+    但是，由于式\ref{式:曲面面积示例1}在$D$上不可积的原因是函数在$D$的边界无界，仿照\Refx{定义}{瑕积分}，我们可以先求式\ref{式:曲面面积示例1}在$D_p=\set{(x,y)}{x^2+y^2\leq p^2}$上的二重积分，并将该积分值在$p\rightarrow a$的极限作为（定义为）其在$D$上的瑕二重积分，从而求出半球面的面积$S$。
+
+    因此有
+    \begin{align*}
+        S=
+        &=\Lim{p}{a}{\Idnt[D_p]{\frac{a}{\sqrt{a^2-x^2-y^2}}\dx\dy}}\\[4mm]
+        &=\Lim{p}{a}{\Idnt[D_p]{\frac{a}{\sqrt{a-\rho^2}}\rho\dif{\rho}\dif{\theta}}}\\[4mm]
+        &=\Lim{p}{a}{\Int[0][p]{\rho\dif{\rho}\Int[0][2\pi]{\frac{a}{\sqrt{a^2-\rho^2}}\dif\theta}}}\\[4mm]
+        &=\Lim{p}{a}{2\pi a\Int[0][p]{\frac{\rho}{\sqrt{a^2-p^2}}\dif{\rho}}}\\[4mm]
+        &=\Lim{p}{a}{-\pi a\Int[0][p]{\frac{1}{\sqrt{a^2-\rho^2}}\dif{(a^2-\rho^2)}}}\\[4mm]
+        &=\Lim{p}{a}{-2\pi a\sqrt{a^2-\rho^2}\mid_0^p}\\[4mm]
+        &=\Lim{p}{a}{-2\pi a(\sqrt{a^2-p^2}-a)}\\[4mm]
+        &=2\pi a^2
+    \end{align*}
+    这就求得了半球面的面积为$2\pi a^2$，因此整个球面的面积是$4\pi a^2$。
+
+    2.使用参数方程描述球面，运用\Refx{定理}{由参数方程确定的曲面的面积公式}。
+    
+    在参数方程描述下，球面$x^2+y^2+z62=a^2$将用$\theta,\varphi$表示
+    \begin{equation*}
+        \begin{cases}
+            x=a\sin\varphi\cos\theta\\
+            y=a\sin\varphi\sin\theta\\
+            z=a\cos\varphi
+        \end{cases}
+        (\varphi,\theta)\in D_{\varphi\theta}
+    \end{equation*}
+    上式中的$D_{\varphi\theta}=\set{(\varphi,\theta)}{\varphi\in[0,\pi],\theta\in[0,2\pi]}$。
+
+    分别求偏导得到
+    \begin{center}
+        \renewcommand\arraystretch{2}%
+        \begin{tabular}{p{100pt}p{100pt}l}
+            $\Fpif{x}{\varphi}=a\cos\varphi\cos\theta$&
+            $\Fpif{y}{\varphi}=a\cos\varphi\sin\theta$&
+            $\Fpif{z}{\varphi}=-a\sin\varphi$\\
+            $\Fpif{x}{\theta}=-a\sin\varphi\sin\theta$&
+            $\Fpif{y}{\theta}=a\sin\varphi\cos\theta$&
+            $\Fpif{z}{\theta}=0$
+        \end{tabular}
+    \end{center}
+    分别求出$E,F,G$
+    \begin{align*}
+        E&=\qty(\Fpif{x}{\varphi})^2+\qty(\Fpif{y}{\varphi})^2+\qty(\Fpif{z}{\varphi})^2\\
+        &=a^2\qty(\cos^2\varphi\cos^2\theta+\cos^2\varphi\sin^2\theta+\sin^2\varphi)=a^2\qty(\cos^2\varphi+\sin^2\varphi)=a^2\\[4mm]
+        F&=\Fpif{x}{\varphi}\Fpif{x}{\theta}+\Fpif{y}{\varphi}\Fpif{y}{\theta}+\Fpif{z}{\varphi}\Fpif{z}{\theta}\\
+        &=a^2\qty(-\sin\varphi\cos\varphi\sin\theta\cos\theta+\sin\varphi\cos\varphi\sin\theta\cos\theta)=0\\[4mm]
+        G&=\qty(\Fpif{x}{\theta})^2+\qty(\Fpif{y}{\theta})^2+\qty(\Fpif{z}{\theta})^2\\
+        &=a^2\qty(\sin^2\varphi\sin^2\theta+\sin^2\varphi\cos^2\theta)=a^2\sin^2\varphi
+    \end{align*}
+    因此有
+    \begin{equation*}
+        \sqrt{EG-F^2}=\sqrt{a^4\sin^2\varphi}=a^2\sin\varphi
+    \end{equation*}
+    根据\Refx{定理}{由参数方程确定的曲面的面积公式}
+    \begin{equation*}
+        S=\Idnt[D_{\varphi\theta}]{a^2\sin\varphi\dif{\varphi}\dif{\theta}}=a^2\Int[0][\pi]{\dif{\varphi}\Int[0][2\pi]{\sin\varphi\dif{\theta}}}=2\pi a^2\Int[0][\pi]{\sin\varphi\dif{\varphi}}=4\pi a^2
+    \end{equation*}
+    这就求得了球面的面积是$4\pi a^2$，由此可见，尽管参数方程确定的曲面的面积公式看似较为复杂，但对于像球面这样可以“自然的”用参数方程表达的曲面，相较于“强行的”将其拆分并用二元函数表达，直接使用参数方程的面积公式还是较为简单的。
+\end{Solution}
