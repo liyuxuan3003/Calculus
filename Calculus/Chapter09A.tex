@@ -20,7 +20,7 @@
     \begin{equation*}
         \Ilnt{f(x,y)\dif{s}}=\Lim{\lambda}{0}{\Sum{i=1}{n}{f(\xi_i,\eta_i)\delt{s_i}}}
     \end{equation*}
-    当曲线弧$L$是一条封闭曲线时，我们称之为\uwave{环路积分}，并改记为
+    当曲线弧$L$是一条封闭曲线时，我们称之为\uwave{环路曲线积分}，并改记为
     \begin{equation*}
         \Ilot{f(x,y)\dif{s}}=\Lim{\lambda}{0}{\Sum{i=1}{n}{f(\xi_i,\eta_i)\delt{s_i}}}
     \end{equation*}
@@ -61,6 +61,8 @@
         \qty|\Ilnt{f(x,y)\ds}|\leq\Ilnt{\qty|f(x,y)|\ds}
     \end{equation*}
 \end{Theorem}
+
+\subsection{第一类曲线积分的计算法}
 第一类曲线积分的定义未给出其计算方法，这将由以下定理给出。
 \begin{Theorem}[第一类曲线积分的计算法]
     设$f(x,y)$在曲线弧$L$上有定义且连续。
@@ -179,9 +181,9 @@
     \begin{equation*}
         \Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilnt{P(x,y)\dx+Q(x,y)\dy}=\Ilnt{P(x,y)\dx}+\Ilnt{Q(x,y)\dy}
     \end{equation*}
-    称为$\vb*{F}(x,y)$在\textbf{有向}曲线弧$L$上的\uwave{第二类曲线积分}或\uwave{对坐标的曲线积分}。
+    上式称为$\vb*{F}(x,y)$在\textbf{有向}曲线弧$L$上的\uwave{第二类曲线积分}或\uwave{对坐标的曲线积分}。
 
-    如果$L$是闭合曲线，称之为\uwave{环路积分}，并改记为
+    如果$L$是闭合曲线，称之为\uwave{环路曲线积分}，并改记为
     \begin{equation*}
         \Ilot{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilot{P(x,y)\dx+Q(x,y)\dy}=\Ilot{P(x,y)\dx}+\Ilot{Q(x,y)\dy}
     \end{equation*}
@@ -194,8 +196,8 @@
     \hline
     类型&积分弧段&划分结果&被积函数&乘积形式\\
     \hline
-    第一类曲线积分&无向弧段&小弧段$\delt{s_1},\delt{s_2},\cdots,\delt{s_n}$&数量函数$f(x,y)$&数值的乘积$f(x,y)\delt{s_n}$\\
-    第二类曲线积分&有向弧段&小向量$\delt{\vb*{r}}_1,\delt{\vb*{r}}_2,\cdots,\delt{\vb*{r}}_n$&向量函数$\vb*{F}(x,y)$&向量的点积$\vb*{F}(x,y)\cdot\delt{\vb*{r}}_i$\\
+    第一类&无向弧段&小弧段$\delt{s_1},\delt{s_2},\cdots,\delt{s_n}$&数量函数$f(x,y)$&数值的乘积$f(x,y)\delt{s_n}$\\
+    第二类&有向弧段&小向量$\delt{\vb*{r}}_1,\delt{\vb*{r}}_2,\cdots,\delt{\vb*{r}}_n$&向量函数$\vb*{F}(x,y)$&向量的点积$\vb*{F}(x,y)\cdot\delt{\vb*{r}}_i$\\
     \hline
 \end{Table}
 \Refx{定义}{第二类曲线积分}的一个重要实例就是\textbf{变力沿曲线所作的功}，由于有向曲线$L$被划分为由若干向量$\delt{\vb*{r}}_i=\delt{x_i}\vi+\delt{y_i}\vj$组成的有向折线，当划分足够精细时
@@ -241,8 +243,7 @@
 
 第一类曲线积分是对\textbf{无向弧段}，因此其不具有上述性质，因为$L$和$L^{-}$具有相同的曲线方程，仅方向相反，如果将其视为无向弧段，那么$L$和$L^{-}$是完全相同的弧段，积分结果也相同。
 
-换言之，无向弧段不包含曲线方向，因此其根本没有所谓的“弧段与反向弧段”的概念。
-
+\subsection{第二类曲线积分的计算法}
 第二类曲线积分的定义未给出其计算方法，这将由以下定理给出。
 \begin{Theorem}[第二类曲线积分的计算法]
     设$\vb*{F}(x,y)$在有向曲线弧$L$上有定义且连续，且向量值函数满足$\vb*{F}(x,y)=P(x,y)\vb*{i}+Q(x,y)\vb*{j}$，而有向曲线弧$L$的参数方程为
@@ -373,11 +374,11 @@
     设有向曲线弧$L$的方向为$t$增大的方向，即起点$A$对应$\alpha$，而终点$B$对应$\beta$。
 
     设$\vb*{F}(x,y)$在$L$上连续，则
-    \begin{equation*}
+    \begin{Equation}
         \Ilnt{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
         =\Ilnt{\vb*{F}(x,y)\cdot\vb*{\tau}\dif{s}}
-    \end{equation*}
-    其中$\vb*{\tau}$是有向曲线$L$在$t$处的单位切向量。
+    \end{Equation}
+    其中$\vb*{\tau}$是有向曲线$L$在$t$处的单位切向量，且与有向曲线$L$的指向一致。
 \end{Theorem}
 \begin{Proof}
     由于有向曲线弧$L$光滑，且函数$\vb*{F}(x,y)$在$L$上连续，故左右两式的积分均存在。
@@ -402,4 +403,4 @@
     \end{align*}
     这就证明了左右式的积分是相等的。
 \end{Proof}
-\Refx{定理}{两类曲线积分的关系}指出，当$L$的方向被定为沿参量$t$增大的方向时，向量值函数在有向曲线$L$上的第二类曲线积分，等同于其切向分量沿曲线$L$的第一类曲线积分。
+\Refx{定理}{两类曲线积分的关系}指出，向量值函数在有向曲线$L$上的第二类曲线积分，即等同于，向量值函数的切向分量在曲线$L$上的第一类曲线积分。

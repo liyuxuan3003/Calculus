@@ -22,7 +22,7 @@
     \subfigure[单连通区域]
     {
         \label{图:单连通区域}
-        \begin{tikzpicture}[scale=0.65]
+        \begin{tikzpicture}[scale=0.85]
             \lPoint{O}{0,0}
             \lPoint{L}{2,0}[left]
             \draw[fill=black,fill opacity=0.1] (O) circle (2);
@@ -33,7 +33,7 @@
     \subfigure[复连通区域]
     {
         \label{图:复连通区域}
-        \begin{tikzpicture}[scale=0.65]
+        \begin{tikzpicture}[scale=0.85]
             \lPoint{O}{0,0}
             \lPoint{L}{2,0}[left]
             \draw[fill=black,fill opacity=0.1] (O) circle (2);
@@ -50,15 +50,15 @@
     设平面闭区域$D$的正向边界曲线$L=\pdif{D}$分段光滑。
 
     若函数$f(x,y)$在$D$上具有一阶连续偏导数，则有
-    \begin{Equation}[关于x的格林公式]
-        \Ilot{f(x,y)\dx}=-\Idnt{\Fpif{f}{y}\dx\dy}
+    \begin{Equation}[关于xy的格林公式]
+        \Ilot{f(x,y)\dx}=-\Idnt{\Fpif{f}{y}\dx\dy}\qquad\Ilot{f(x,y)\dy}=\Idnt{\Fpif{f}{x}\dx\dy}\hspace{12pt}
     \end{Equation}
-    \begin{Equation}[关于y的格林公式]
-        \Ilot{f(x,y)\dy}=\Idnt{\Fpif{f}{x}\dx\dy}\hspace{12pt}
-    \end{Equation}
-    设向量值函数$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$，若$P(x,y)$和$Q(x,y)$在$D$上均具有一阶连续偏导数，将$P,Q$分别视为式\ref{式:关于x的格林公式}和式\ref{式:关于y的格林公式}中的函数$f(x,y)$，则有\uwave{格林公式}
+    % \begin{Equation}[关于y的格林公式]
+
+    % \end{Equation}
+    设向量值函数$\vb*{F}(x,y)=P(x,y)\vi+Q(x,y)\vj$，若$P(x,y)$和$Q(x,y)$在$D$上均具有一阶连续偏导数，将$P,Q$分别视为式\ref{式:关于xy的格林公式}中的函数$f(x,y)$，则有\uwave{格林公式}
     \begin{Equation}[格林公式]
-        \Ilot{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilot{P(x,y)\dx+Q(x,y)\dy}=\Idnt{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}
+        \Ilot{\vb*{F}\cdot\dif{\vb*{r}}}=\Ilot{P\dx+Q\dy}=\Idnt{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}
     \end{Equation}
 \end{Theorem}
 \begin{Proof}
@@ -67,13 +67,9 @@
         &D=\set{(x,y)}{x\in[x_1,x_2],~\varphi_1(x)\leq y\leq\varphi_2(x)}\\
         &D=\set{(x,y)}{y\in[y_1,y_2],~\psi_1(y)\leq x\leq\psi_2(y)}
     \end{align*}
-    考虑$X$型区域，由于$\Fpif{f}{y}$连续，根据\Refx{定理}{富比尼定理}
+    1. 考虑$X$型区域，由于$\Fpif{f}{y}$连续，根据\Refx{定理}{富比尼定理}
     \begin{Equation}[格林公式X1]
         \Idnt{\Fpif{f}{y}\dx\dy}=\Int[x_1][x_2]{\dx\Int[\varphi_1(x)][\varphi_2(x)]{\Fpif{f(x,y)}{y}\dy}}
-    \end{Equation}
-    考虑$Y$型区域，由于$\Fpif{f}{x}$连续，根据\Refx{定理}{富比尼定理}
-    \begin{Equation}[格林公式Y1]
-        \Idnt{\Fpif{f}{x}\dx\dy}=\Int[y_1][y_2]{\dy\Int[\psi_1(y)][\psi_2(y)]{\Fpif{f(x,y)}{x}\dx}}
     \end{Equation}
     在式\ref{式:格林公式X1}中，对于外层积分每一取定的$x$，内层积分中的$f(x,y)$是关于$y\in[\varphi_1(x),\varphi_2(x)]$的一元函数，因此$f(x,y)$是$\Fpif{f(x,y)}{y}$关于$y$的原函数，根据\Refx{定理}{微积分学基本公式}
     \begin{Equation}[格林公式X2]
@@ -93,7 +89,12 @@
     因而有
     \begin{Equation}[格林公式X3]
         \Ilot{f(x,y)\dx}=\Int[x_1][x_2]{\qty(f[x,\varphi_1(x)]-f[x,\varphi_2(x)])\dx}
-    \end{Equation}\vspace{-10pt}
+    \end{Equation}
+    对比式\ref{式:格林公式X2},\ref{式:格林公式X3}，关注到顺序相反
+    \begin{equation*}
+        \Ilot{f(x,y)\dx}=-\Idnt{\Fpif{f}{y}\dx\dy}
+    \end{equation*}
+    这就得到了\ref{式:关于xy的格林公式}的左式。
     \begin{Figure}{格林公式}
         \subfigure[$X$型区域的情况]
         {
@@ -107,6 +108,11 @@
             \includegraphics{build/Chapter09B_Figure02.pdf}
         }
     \end{Figure}
+
+    2. 考虑$Y$型区域，由于$\Fpif{f}{x}$连续，根据\Refx{定理}{富比尼定理}
+    \begin{Equation}[格林公式Y1]
+        \Idnt{\Fpif{f}{x}\dx\dy}=\Int[y_1][y_2]{\dy\Int[\psi_1(y)][\psi_2(y)]{\Fpif{f(x,y)}{x}\dx}}
+    \end{Equation}
     在式\ref{式:格林公式Y1}中，对于外层积分每一取定的$y$，内层积分中的$f(x,y)$是关于$x\in[\psi_1(y),\psi_2(y)]$的一元函数，因此$f(x,y)$是$\Fpif{f(x,y)}{x}$关于$x$的原函数，根据\Refx{定理}{微积分学基本公式}
     \begin{Equation}[格林公式Y2]
         \Idnt{\Fpif{f}{x}\dx\dy}=\Int[y_1][y_2]{\qty(f[\psi_2(y),y]-f[\psi_1(y),y])\dy}
@@ -126,9 +132,13 @@
     \begin{Equation}[格林公式Y3]
         \Ilot{f(x,y)\dy}=\Int[y_1][y_2]{\qty(f[x,\varphi_2(x)]-f[x,\varphi_1(x)])\dx}
     \end{Equation}
-    对比式\ref{式:格林公式X2},\ref{式:格林公式X3}即得\ref{式:关于x的格林公式}（顺序相反为负），对比式\ref{式:格林公式Y2},\ref{式:格林公式Y3}即得\ref{式:关于y的格林公式}（顺序相同为正）。
+    对比式\ref{式:格林公式Y2},\ref{式:格林公式Y3}，关注到顺序相同
+    \begin{equation*}
+        \Ilot{f(x,y)\dy}=\Idnt{\Fpif{f}{x}\dx\dy}
+    \end{equation*}
+    这就得到了\ref{式:关于xy的格林公式}的右式。
 
-    对于不符合以上要求的一般闭区域$D$，我们可以通过在$D$内部引入若干辅助线，将$D$划分为有限个符合以上要求的闭区域，对此我们不予证明，仅举例说明其合理性
+    3. 对于不符合以上要求的一般闭区域$D$，我们可以通过在$D$内部引入若干辅助线，将$D$划分为有限个符合以上要求的闭区域，对此我们不予证明，仅举例说明其合理性
     \begin{Tikz}{一般区域下的格林公式}
         \lPoint{D}{0,0}[below]
         \lPoint{A}{1.5,0}[below]
@@ -178,7 +188,9 @@
             \mathlarger{\Idnt[D_3]{\Fpif{f}{x}\dx\dy}=-\Ilot[QqbB]{f(x,y)\dy}}
         \end{cases}
     \end{equation*}
-    在三者相加时，二重积分中$D_1,D_2,D_3$可以拼为区域$D$，曲线积分中$D_1$边界的$AP,QB$分别与$D_2$和$D_3$边界的$PA,BQ$互为反向弧段，也就是说，\textbf{沿着辅助线来回的弧段将会相互抵消}，因此$ABCD,AapP,QqbB$的相加就构成了区域$D$的完整外边界$L$，故
+    在三者相加时，二重积分中$D_1,D_2,D_3$可以拼为区域$D$，曲线积分中$D_1$边界的$AP,QB$分别与$D_2$和$D_3$边界的$PA,BQ$互为反向弧段，即，\textbf{沿着辅助线来回的弧段将会相互抵消}。
+    
+    因此$ABCD,AapP,QqbB$的相加就构成了区域$D$的完整外边界$L$，故
     \begin{equation*}
         \Ilot{f(x,y)\dx}=-\Idnt{\Fpif{f}{y}\dx\dy}\qquad\Ilot{f(x,y)\dy}=\Idnt{\Fpif{f}{x}\dx\dy}
     \end{equation*}
@@ -203,7 +215,7 @@
 \end{equation*}
 \Refx{定理}{格林公式}较为复杂的原因在于，函数在区域边界上的值仍需要通过曲线积分来表达（不是简单的端点函数差），但其所描述的对象关系与牛顿莱布尼兹公式还是相似的。
 
-\Refx{定理}{格林公式}中的式\ref{式:关于x的格林公式}和式\ref{式:关于y的格林公式}是本质的原子结论，但是两者加和得到的\ref{式:格林公式}却有着更为深远意义，因为其左式$P(x,y)\dx+Q(x,y)\dy$可以认为是向量值函数$\vb*{F}(x,y)\cdot\dif{r}$的第二类曲线积分，这种形式在进一步的研究中是十分有用的，故特称其为格林公式。
+\Refx{定理}{格林公式}中的式\ref{式:关于xy的格林公式}是本质的原子结论，但是两者加和得到的\ref{式:格林公式}却有着更为深远意义，因为其左式$P(x,y)\dx+Q(x,y)\dy$可以认为是向量值函数$\vb*{F}(x,y)\cdot\dif{r}$的第二类曲线积分，这种形式在进一步的研究中是十分有用的，故特称其为格林公式。
 
 \Refx{定理}{格林公式}也可以适用于包含边界的复连通区域，例如\Refx{图}{复连通区域}
 \begin{Equation}[复连通区域的格林公式]
@@ -357,7 +369,7 @@
     \begin{equation*}
         \Ilnt[L_1]{\vb*{F}(x,y)\dif{\vb*{r}}}=\Ilnt[L_2]{\vb*{F}(x,y)\dif{\vb*{r}}}
     \end{equation*}
-    那么我们就称曲线积分$\vb*{F}(x,y)$在$G$内的曲线积分\uwave{与路径无关}，否则称\uwave{与路径有关}。
+    那么我们就称函数$\vb*{F}(x,y)$在$G$内的曲线积分与\uwave{路径无关}，否则称与\uwave{路径有关}。
 \end{Definition}
 
 \begin{Lemma}[路径无关与环路积分]
@@ -365,7 +377,7 @@
 
     函数$\vb*{F}(x,y)$在$G$上路径无关的充要条件是，对于在区域$G$内任意取定的闭曲线$C$，恒有
     \begin{equation*}
-        \Ilot{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=0
+        \Ilot[C]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=0
     \end{equation*}
     即路径无关等价于函数$\vb*{F}(x,y)$沿$G$内任意的闭曲线的环路积分为零。
 \end{Lemma}

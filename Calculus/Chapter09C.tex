@@ -1,1 +1,414 @@
 \section{第一类曲面积分}
+\begin{Definition}[第一类曲面积分]
+    设$\Sigma$是空间中的一个光滑曲面。
+
+    设三元函数$f(x,y,z)$在$\Sigma$上有界，将$\Sigma$任意分为$n$块小曲面
+    \begin{equation*}
+        \delt{S_1},\delt{S_2},\cdots\delt{S_n}
+    \end{equation*}
+    其中$\delt{S_i}$同时代表第$i$块小曲面的面积。
+
+    在第$i$个小曲面上任意取定一点$(\xi_i,\eta_i,\zeta_i)$，并作乘积$f(\xi_i,\eta_i,\zeta_i)$，并求和
+    \begin{equation*}
+        \SumIN{f(\xi_i,\eta_i,\zeta_i)\delt{S_i}}
+    \end{equation*}
+    设各小块曲面$\delt{S_i}$的直径的最大值为$\lambda$，\uwave{曲面的直径}指曲面上任意两点的最大距离。
+
+    当$\lambda\rightarrow 0$，若这和式的极限总是存在，且与曲面$\Sigma$的分法以及点$(\xi_i,\eta_i,\zeta_u)$的取法无关，那么称此极限为函数$f(x,y,z)$在曲面$\Sigma$上的\uwave{第一类曲面积分}或称为\uwave{对面积的曲线积分}，记作
+    \begin{equation*}
+        \Isnt{f(x,y,z)\dif{S}}=\Lim{\lambda}{0}{\SumIN{f(\xi_i,\eta_i,\zeta_i)}\delt{S_i}}
+    \end{equation*}
+    当曲面$S$是一个封闭曲面时，我们称之为\uwave{环路曲面积分}，并改记为
+    \begin{equation*}
+        \Isot{f(x,y,z)\dif{S}}=\Lim{\lambda}{0}{\SumIN{f(\xi_i,\eta_i,\zeta_i)}\delt{S_i}}
+    \end{equation*}
+    其中$f(x,y,z)$称为\uwave{被积函数}，而$S$称为\uwave{积分曲面}。
+\end{Definition}
+\Refx{定义}{第一类曲面积分}与先前的\Refx{定义}{第一类曲线积分}是完全类似的
+\begin{itemize}
+    \item 第一类曲线积分，表示“曲线形构件的质量”，其中$f(x,y)$代表线密度$\lambda$。
+    \item 第二类曲线积分，表示“曲面形构件的质量”，其中$f(x,y,z)$代表面密度$\sigma$。
+\end{itemize}
+\begin{Theorem}[第一类曲面积分的线性可加性]
+    设$\lambda_1,\lambda_2$是常数，则
+    \begin{equation*}
+        \Isnt{[\lambda_1f(x,y,z)+\lambda_2f(x,y,z)]\dif{S}}=
+        \lambda_1\Isnt{f(x,y,z)\dif{S}}+
+        \lambda_2\Isnt{f(x,y,z)\dif{S}}
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[第一类曲面积分的曲面可加性]
+    设$\Sigma$可以分为两端光滑弧段$\Sigma_1,\Sigma_2$，则
+    \begin{equation*}
+        \Isnt{f(x,y,z)\dif{S}}=\Isnt[\Sigma_1]{f(x,y,z)\dif{S}}+\Isnt[\Sigma_2]{f(x,y,z)\dif{S}}
+    \end{equation*}
+\end{Theorem}
+如果$\Sigma$是分片光滑的，规定在$\Sigma$上的曲面积分等于在各片曲面上的曲面积分之和。
+
+\subsection{第一类曲面积分的计算法}
+
+\begin{Theorem}[第一类曲面积分的计算法]
+    设$f(x,y,z)$在曲面$\Sigma$上有定义且连续
+    
+    若曲面$\Sigma$由二元函数$z=z(x,y)$确定，且$z(x,y)$在$D_{x,y}$上具有一阶连续偏导数，那么
+    \begin{Equation}[第一类曲面积分1]
+        \Isnt{f(x,y,z)\dif{S}}=\Idnt[D_{xy}]{f[x,y,z(x,y)]\sqrt{1+z_x^2(x,y)+z_y^2(x,y)}\dx\dy}
+    \end{Equation}
+    若曲面$\Sigma$由参数方程确定，即
+    \begin{equation*}
+        \begin{cases}
+            x=x(u,v)\\
+            y=y(u,v)\\
+            z=z(u,v)
+        \end{cases}\quad (u,v)\in D_{uv}
+    \end{equation*}
+    且$x,y,z$在$D_{uv}$上具有一阶连续偏导数，同时$\Fpif{(x,y)}{(u,v)},\Fpif{(y,z)}{(u,v)},\Fpif{(z,x)}{(u,v)}$不同时为零，那么
+    \begin{Equation}[第一类曲面积分2]
+        \Isnt{f(x,y,z)\dif{S}}=\Idnt[D_{uv}]{
+            f[x(u,v),y(u,v),z(u,v)]\sqrt{EG-F^2}\dif{u}\dif{v}}
+    \end{Equation}
+    其中$\sqrt{EG-F^2}$的意义见\Refx{定理}{由参数方程确定的曲面的面积公式}。
+\end{Theorem}
+
+\begin{Proof}
+    仅就式\ref{式:第一类曲面积分1}进行证明，根据\Refx{定义}{第一类曲面积分}，有
+    \begin{Equation}[第一类曲面积分式1]
+        \Idnt{f(x,y,z)\dif{S}}=\Lim{\lambda}{0}{\Sum{i=1}{n}{f(\xi_i,\eta_i,\zeta_i)\delt{S_i}}}
+    \end{Equation}
+    对于小曲面$\delt{S_i}$，将其在$xy$平面的投影记为$\delt{\sigma_i}$。
+
+    根据\Refx{定理}{由二元函数确定的曲面的面积公式}，小曲面$\delt{S_i}$的面积可以表达为
+    \begin{equation*}
+        \delt{S_i}=\Idnt[\detsi_i]{\sqrt{1+z_x(x,y)^2+z_y(x,y)^2}\dx\dy}
+    \end{equation*}
+    根据\Refx{定理}{二重积分的中值定理}，存在$(\kappa_{x,i},\kappa_{y,i})\in\detsi_i$，使得
+    \begin{Equation}[第一类曲面积分式2]
+        \delt{S_i}=\sqrt{1+z_x(\kappa_{x,i},\kappa_{y,i})^2+z_y(\kappa_{x,i},\kappa_{y,i})^2}\detsi_i
+    \end{Equation}
+    由于$(\xi_i,\eta_i,\zeta_i)$是任意取定自小曲面$\delt{S}$，故有$(\xi_i,\eta_i)\in\detsi_i$，且有$\zeta_i=z(\xi_i,\eta_i)$，因而
+    \begin{Equation}[第一类曲面积分式3]
+        f(\xi_i,\eta_i,\zeta_i)=f[\xi_i,\eta_i,z(\xi_i,\eta_i)]
+    \end{Equation}
+    将式\ref{式:第一类曲面积分式3}和\ref{式:第一类曲面积分式2}代入\ref{式:第一类曲面积分式1}得到
+    \begin{equation*}
+        \Idnt{f(x,y,z)\dif{S}}=\Lim{\lambda}{0}{\SumIN{f[\xi_i,\eta_i,z(\xi_i,\eta_i)]\sqrt{1+z_x(\kappa_{x,i},\kappa_{y,i})^2+z_y(\kappa_{x,i},\kappa_{y,i})^2}\detsi_i}}
+    \end{equation*}
+    根据条件可知，上式右端的函数在闭区域$\detsi_i$上是连续的，从而可以证明\footnote{证明需要用到二元函数的一致连续性，而在闭区域上的连续函数总是一致连续的。}
+    \begin{equation*}
+        \Idnt{f(x,y,z)\dif{S}}=\Lim{\lambda}{0}{\SumIN{f[\xi_i,\eta_i,z(\xi_i,\eta_i)]\sqrt{1+z_x(\xi_i,\eta_i)^2+z_y(\xi_i,\eta_i)^2}\detsi_i}}
+    \end{equation*}
+    根据\Refx{定义}{二重积分}，上式右端的和式极限可以表示为二重积分
+    \begin{equation*}
+        \Isnt{f(x,y,z)\dif{S}}=\Idnt[D_{xy}]{f[x,y,z(x,y)]\sqrt{1+z_x^2(x,y)+z_y^2(x,y)}\dx\dy}
+    \end{equation*}
+    故式\ref{式:第一类曲面积分1}成立，而式\ref{式:第一类曲面积分2}可以由\Refx{定理}{由参数方程确定的曲面的面积公式}类似证明。
+\end{Proof}
+
+\Refx{定理}{第二类曲线积分的计算法}指出，当$f(x,y,z)=1$时，有
+\begin{equation*}
+    \Isnt{\dif{S}}=\Idnt[D_{xy}]{\sqrt{1+z_x^2+z_y^2}\dx\dy}
+\end{equation*}
+这表明，第二类曲线积分的值在$f(x,y,z)=1$时退化为曲面的面积。
+
+\section{第二类曲面积分}
+在第二类曲线积分中我们规定了有向曲线的概念，类似的我们将规定有向曲面的概念。
+
+通常来说，曲面总是有两侧的，例如由$z=f(x,y)$确定的曲面通常可以分出上侧和下侧，而诸如“球面”和“环面”的闭合曲面通常有外侧和内侧之分。所谓有向曲面的方向，就是在确定曲面的侧，我们可以通过曲面上的法向量的指向来定出曲面的侧。
+\begin{itemize}
+    \item 对于一个球面，如果取定的法向量$\vb*{n}$朝外，那么就认为取定了球面的外侧。
+    \item 对于一个球面，如果取定的法向量$\vb*{n}$朝内，那么就认为取定了球面的内侧。
+\end{itemize}
+
+事实上，并非所有的曲面都是可以定侧的，因为不是所有曲面都具有两侧。
+\begin{Definition}[双侧曲面与单侧曲面]
+    设$\Sigma$为一个光滑曲面，在$\Sigma$上任意取定一点$M_0$，并在该点$M_0$处引一法线，该法线具有两种可能的方向，将法线规定为其中的一个方向。
+
+    在曲面$\Sigma$上选定一个经过$M_0$的封闭曲线$\Gamma$，且封闭曲线不跨越曲面的边缘。令点$M$以$M_0$为起始，沿着封闭曲线$\Gamma$绕行，使其连续的为其经过的各个位置的法线赋予方向。
+    \begin{itemize}
+        \item 如果存在某一个点$M_0$和曲线$\Gamma$，使得$M$绕行一周回到$M_0$时法线方向，与原先在$M_0$处选定的方向相反，那么，我们就称$\Sigma$是\uwave{单侧的}，为\uwave{单侧曲面}。
+        \item 如果对于任意的点$M_0$和曲线$\Gamma$，使得$M$绕行一周回到$M_0$时法线方向，与原先在$M_0$处选定的方向相同，那么，我们就称$\Sigma$是\uwave{双侧的}，为\uwave{双侧曲面}。
+    \end{itemize}
+\end{Definition}
+\Refx{定义}{双侧曲面与单侧曲面}中描述的单侧曲面是存在的，\uwave{莫比乌斯环}就是这类曲面的典型例子，我们总称莫比乌斯环只有一个面，这就是因为沿着莫比乌斯环走一圈，我们将站在原来相反的方向上，因此单侧曲面是\uwave{不可定向}的，因为方向的规定势必导致冲突。
+
+在微积分中，我们仅研究双侧曲面，而双侧曲面总是可以定向的。
+
+\begin{Definition}[有向曲面]
+    设$\Sigma$是一个光滑的双侧曲面，如果我们在$\Sigma$上任意取定一点$M_0$并规定$M_0$处的法线方向，通过法线方向的连续变化，在曲面$\Sigma$上的任意一点，都可以唯一确定其法线方向。我们将这样规定了法线方向的双侧曲面，称为\uwave{有向曲面}或\uwave{定侧曲面}。
+\end{Definition}
+
+习惯上，我们选定闭曲面的外侧作为其正方向，即闭曲面的法向量被定为由内向外的。
+
+\begin{Definition}[有向曲面的投影]
+    设$\Sigma$是一个光滑的有向曲面，在$\Sigma$上取一小块有向曲面$\delt{S}$。
+
+    设有向曲面$\delt{S}$上各点处的法向量的方向余弦$\cos\alpha,\cos\beta,\cos\gamma$均具有相同的符号，并且，如果将$\delt{S}$视为无向曲面，记此时其在$xy,yz,zx$平面上的投影为$(\detsi)_{xy},(\detsi)_{yz},(\detsi)_{zx}$。
+
+    那么，我们规定，有向曲面$\delt{S}$在$xy$平面上的投影为
+    \begin{equation*}
+        (\delt{S})_{xy}=
+        \begin{cases}
+            (\detsi)_{xy},&\cos\gamma>0\\
+            -(\detsi)_{xy},&\cos\gamma<0\\
+            0,&\cos\gamma=0
+        \end{cases}
+    \end{equation*}
+    这就定义了\uwave{有向曲面的投影}$(\delt{S})_{xy}$，类似的可以定义$(\delt{S})_{yz}$和$(\delt{S})_{zx}$。
+\end{Definition}
+\Refx{定义}{有向曲面的投影}指出，所谓有向曲面的投影，就是在投影区域面积的基础上，根据方向赋予面积一定的正负，这种正负的规律可以总结如下
+\begin{itemize}
+    \item 如果法向量与坐标轴方向相同，那么在坐标轴的垂直平面上的投影为正。
+    \item 如果法向量与坐标轴方向相反，那么在坐标轴的垂直平面上的投影为负。
+\end{itemize}
+应当注意，有向曲面确定了曲面的侧，本身并无正负，有向曲面的投影才具有正负。
+
+\begin{Definition}[第二类曲面积分]
+    设$\Sigma$是空间中的一各\textbf{有向}光滑曲面。
+
+    设三元的三维向量值函数$\vb*{F}(x,y,z)$满足
+    \begin{equation*}
+        \vb*{F}(x,y,z)=P(x,y)\vi+Q(x,y)\vj+R(x,y)\vk
+    \end{equation*}
+    且三元函数$P(x,y)$和$Q(x,y)$及$R(x,y)$在$\Sigma$上有界，将$\Sigma$任意分为$n$块\textbf{有向}小曲面
+    \begin{equation*}
+        \delt{S_1},\delt{S_2},\cdots,\delt{S_n}
+    \end{equation*}
+    设第$i$个\textbf{有向}小曲面$\delt{S_i}$在坐标平面上的投影分别为$(\delt{S_i})_{xy},~(\delt{S_i})_{yz},~(\delt{S_i})_{zx}$。
+
+    在第$i$个\textbf{有向}小曲面$\delt{S_i}$上任意取定一点$(\xi_i,\eta_i,\zeta_i)$。
+
+    作乘积$P(\xi_i,\eta_i,\zeta_i)(\delt{S_i})_{yz},~Q(\xi_i,\eta_i,\zeta_i)(\delt{S_i})_{zx},~R(\xi_i,\eta_i,\zeta_i)(\delt{S_i})_{xy}$，分别求和
+    \begin{equation*}
+        \SumIN{P(\xi_i,\eta_i,\zeta_i)(\delt{S_i})_{yz}}\qquad
+        \SumIN{Q(\xi_i,\eta_i,\zeta_i)(\delt{S_i})_{zx}}\qquad
+        \SumIN{R(\xi_i,\eta_i,\zeta_i)(\delt{S_i})_{xy}}
+    \end{equation*}
+    设各\textbf{有向}小曲面的直径的最大值为$\lambda$。
+    
+    当$\lambda\rightarrow 0$，若上述和式的极限总是存在，且与$\Sigma$的分法以及点$(\xi_i,\eta_i,\zeta_i)$的取法无关，那么
+    \begin{itemize}
+        \item 称$P(x,y,z)$\hspace{4.5pt}的和式极限，为函数$P(x,y,z)$\hspace{4.5pt}在\textbf{有向}曲面$\Sigma$上\uwave{对坐标$yz$的曲面积分}。
+        \begin{equation*}
+            \Isnt{P(x,y,z)\dy\dz}=\Lim{\lambda}{0}{\SumIN{P(\xi_i,\eta_i,\zeta_i)(\delt{S})_{yz}}}
+        \end{equation*}
+        \item 称$Q(x,y,z)$的和式极限，为函数$Q(x,y,z)$在\textbf{有向}曲面$\Sigma$上\uwave{对坐标$zx$的曲面积分}。
+        \begin{equation*}
+            \Isnt{Q(x,y,z)\dz\dx}=\Lim{\lambda}{0}{\SumIN{Q(\xi_i,\eta_i,\zeta_i)(\delt{S})_{zx}}}
+        \end{equation*}
+        \item 称$R(x,y,z)$\hspace{3.5pt}的和式极限，为函数$R(x,y,z)$\hspace{3.5pt}在\textbf{有向}曲面$\Sigma$上\uwave{对坐标$xy$的曲面积分}。
+        \begin{equation*}
+            \Isnt{R(x,y,z)\dx\dy}=\Lim{\lambda}{0}{\SumIN{R(\xi_i,\eta_i,\zeta_i)(\delt{S})_{xy}}}
+        \end{equation*}
+    \end{itemize}
+    三者的和可以用点积的形式表示，其中$\dif{\vb*{S}}=(\dy\dz,\dz\dx,\dx\dy)$，称为\uwave{有向曲面元}
+    \begin{equation*}
+        \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=\Isnt{P(x,y,z)\dy\dz+Q(x,y,z)\dz\dx+R(x,y,z)\dx\dy}
+    \end{equation*}
+    上式称为$\vb*{F}(x,y)$在\textbf{有向}曲面$\Sigma$上的\uwave{第二类曲面积分}或\uwave{对坐标的曲面积分}。
+
+    如果$\Sigma$是闭合曲面，称之为\uwave{环路曲面积分}，并改记为
+    \begin{equation*}
+        \Isot{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=\Isot{P(x,y,z)\dy\dz+Q(x,y,z)\dz\dx+R(x,y,z)\dx\dy}
+    \end{equation*}
+    其中$\vb*{F}(x,y,z),P(x,y,z),Q(x,y,z),R(x,y,z)$均称为\uwave{被积函数}，而\textbf{有向}曲面$\Sigma$称为\uwave{积分曲面}。
+\end{Definition}
+\Refx{定义}{第二类曲面积分}和\Refx{定义}{第二类曲线积分}是相似的
+
+第二类曲线积分，代表向量值函数在空间曲线上的累积，累积“顺着曲线”的部分
+\begin{equation*}
+    \Ilnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{r}}}=\Ilnt{P\dx+Q\dy+R\dz}
+\end{equation*}
+第二类曲面积分，代表向量值函数在空间曲面上的累积，累积“通过曲面”的部分
+\begin{equation*}
+    \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=\Isnt{P\dy\dz+Q\dz\dx+R\dx\dy}
+\end{equation*}
+第二类曲面积分具有两个常见的物理意义，其一是“流量”，其二是“电通量”和“磁通量”，我们以电通量$\Phi_E$为例，我们知道其意义是通过一个曲面$S$的电场强度矢量$\vb*{E}$的多少。
+
+如果$\vb*{E}$与平面区域$S$是垂直的，那么有以下公式
+\begin{equation*}
+    \Phi_E=ES
+\end{equation*}
+如果$\vb*{E}$与平面区域$S$并不垂直，那么只有垂直于区域的电场强度分量才被计入
+\begin{equation*}
+    \Phi_E=ES\cos\theta
+\end{equation*}
+其中$\theta$是$\vb*{E}$与区域$S$法向的夹角。
+
+如果我们用矢量$\vb*{S}$表达平面区域的面积，其方向代表平面区域$S$的法向，那么就有
+\begin{equation*}
+    \Phi_E=\vb*{E}\cdot\vb*{S}
+\end{equation*}
+如果区域$\vb*{S}$变为曲面，且电场强度$\vb*{E}$也不再是常量，那么我们可以将$S$拆分为许多小曲面，当这种划分足够精细时，$\delt{\vb*{S}}$可以视为平面，$\vb*{E}$可以视为常数，此时有$\delt{\Phi_E}=\vb*{E}\cdot\delt{\vb*{S}}$，从而，将这一系列小曲面的电通量累加，即为电通量在曲面上的第二类曲面积分
+\begin{equation*}
+    \Phi_E=\Isnt[S]{\vb*{E}\cdot\dif{\vb*{S}}}
+\end{equation*}
+\begin{Theorem}[第二类曲面积分的线性可加性]
+    设$\lambda_1,\lambda_2$是常数，则
+    \begin{equation*}
+        \Isnt{[\lambda_1\vb*{F}(x,y,z)+\lambda_2\vb*{F}(x,y,z)]\cdot\dif{\vb*{S}}}=
+        \lambda_1\Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}+
+        \lambda_2\Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}
+    \end{equation*}
+\end{Theorem}
+\begin{Theorem}[第二类曲面积分的曲面可加性]
+    设$\Sigma$可以分为两块光滑有向曲面$\Sigma_1,\Sigma_2$，则
+    \begin{equation*}
+        \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=\Isnt[\Sigma_1]{\vb*{F}(x,y,z)\ds}+\Isnt[\Sigma_2]{\vb*{F}(x,y,z)\ds}
+    \end{equation*}
+\end{Theorem}
+类似于反向弧段的概念，我们也可以定义有向曲面$\Sigma$的\uwave{反向曲面}$\Sigma^{-}$，其中$\Sigma^{-}$代表与$\Sigma$方程完全相同，但是定侧相反，或者说法向量方向相反的曲面，
+\begin{Theorem}[第二类曲面积分与反向曲面]
+    设$\Sigma$的反向曲面为$\Sigma^{-}$，则
+    \begin{equation*}
+        \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=
+        -\Isnt[\Sigma^{-}]{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}
+    \end{equation*}
+\end{Theorem}
+\Refx{定理}{第二类曲面积分与反向曲面}是十分合理的，因为有向曲面的法向量方向，实际上代表了“曲面以哪一方向通过为正”的信息，不妨以流量为例
+\begin{itemize}
+    \item 试想一根自左向右的水管，我们现在研究通过水管中的某一曲面$\Sigma$的流量。
+    \item 如果$\Sigma$的法向量指向右侧，这就是说向右流动的水流应记为正流量。
+    \item 如果$\Sigma$的法向量指向左侧，这就是说向左流动的水流应记为正流量。
+\end{itemize}
+因此有向曲面的反向，势必会导致第二类曲线积分的结果变为相反数。
+
+\subsection{第二类曲面积分的计算法}
+\begin{Theorem}[第二类曲面积分的计算法]
+    设$\vb*{F}(x,y,z)$在曲面$\Sigma$上有定义且连续。
+
+    若曲面$\Sigma$由二元函数$x=x(y,z)$确定，且$x(y,z)$在$D_{yz}$上具有一阶连续偏导数，那么
+    \begin{Equation}[第二类曲面积分1]
+        \Isnt{P(x,y,z)\dy\dz}=
+        \Idnt[D_{yz}]{P[x(y,z),y,z]\dy\dz}
+    \end{Equation}
+    上式中，有向曲面$\Sigma$的方向定为曲面的前侧，即法向量朝向$x$正半轴。
+
+    若曲面$\Sigma$由二元函数$y=y(z,x)$确定，且$y(z,x)$在$D_{zx}$上具有一阶连续偏导数，那么
+    \begin{Equation}[第二类曲面积分2]
+        \Isnt{Q(x,y,z)\dz\dx}=
+        \Idnt[D_{zx}]{Q[x,y(z,x),z]\dz\dx}
+    \end{Equation}
+    上式中，有向曲面$\Sigma$的方向定为曲面的右侧，即法向量朝向$y$正半轴。
+
+    若曲面$\Sigma$由二元函数$z=z(x,y)$确定，且$z(x,y)$在$D_{xy}$上具有一阶连续偏导数，那么
+    \begin{Equation}[第二类曲面积分3]
+        \Isnt{R(x,y,z)\dx\dy}=
+        \Idnt[D_{xy}]{R[x,y,z(x,y)]\dx\dy}
+    \end{Equation}
+    上式中，有向曲面$\Sigma$的方向定为曲面的上侧，即法向量朝向$z$正半轴。
+
+    若曲面$\Sigma$由参数方程确定，即
+    \begin{equation*}
+        \begin{cases}
+            x=x(u,v)\\
+            y=y(u,v)\\
+            z=z(u,v)
+        \end{cases}\quad (u,v)\in D_{uv}
+    \end{equation*}
+    其中有向曲面$\Sigma$的方向定为法向量$\qty(\Fpif{(y,z)}{(u,v)},\Fpif{(z,x)}{(u,v)},\Fpif{(x,y)}{(u,v)})$的方向。
+
+    若$x,y,z$在$D_{uv}$上具有一阶连续偏导数，同时$\Fpif{(x,y)}{(u,v)},\Fpif{(y,z)}{(u,v)},\Fpif{(z,x)}{(u,v)}$不同时为零，那么
+    \begin{Equation}[第二类曲面积分4]
+        \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=
+        \Idnt[D_{uv}]{\qty(P\Fpif{(y,z)}{(u,v)}+Q\Fpif{(z,x)}{(u,v)}+R\Fpif{(x,y)}{(u,v)})\dif{u}\dif{v}}
+    \end{Equation}
+    上式的各分量式为
+    \begin{align}
+        \Isnt{P(x,y,z)\dy\dz}&=\Idnt[D_{uv}]{P[x(u,v),y(u,v),z(u,v)]\Fpif{(y,z)}{(u,v)}\dif{u}\dif{v}}\\[2mm]
+        \Isnt{Q(x,y,z)\dz\dx}&=\Idnt[D_{uv}]{Q[x(u,v),y(u,v),z(u,v)]\Fpif{(z,x)}{(u,v)}\dif{u}\dif{v}}\\[2mm]
+        \Isnt{R(x,y,z)\dx\dy}&=\Idnt[D_{uv}]{R[x(u,v),y(u,v),z(u,v)]\Fpif{(x,y)}{(u,v)}\dif{u}\dif{v}}
+    \end{align}
+\end{Theorem}
+\begin{Proof}
+    仅就式\ref{式:第二类曲面积分3}进行证明，根据\Refx{定义}{第二类曲面积分}
+    \begin{equation*}
+        \Isnt{R(x,y,z)\dx\dy}=
+        \Lim{\lambda}{0}{\SumIN{R(\xi_i,\eta_i,\zeta_i)(\delt{S_i})_{xy}}}
+    \end{equation*}
+    由于$(\xi_i,\eta_i,\zeta_i)\in\Sigma$，故有$\zeta_i=z(\xi_i,\eta_i)$，因而
+    \begin{equation*}
+        \Isnt{R(x,y,z)\dx\dy}=
+        \Lim{\lambda}{0}{\SumIN{R(\xi_i,\eta_i,z(\xi_i,\eta_i))(\delt{S_i})_{xy}}}
+    \end{equation*}
+    由于我们约定曲面$\Sigma$的方向是朝向$z$正半轴的，因此有向投影$(\delt{S_i})_{xy}$的值总是正的，这就有$(\delt{S_i})_{xy}=(\detsi_i)_{xy}$，而$(\delt{\sigma_i})_{xy}$可以视为对曲面$\Sigma$在$xy$平面上的投影$D_{xy}$的划分，故
+    \begin{equation*}
+        \Isnt{R(x,y,z)\dx\dy}=
+        \Lim{\lambda}{0}{\SumIN{R(\xi_i,\eta_i,z(\xi_i,\eta_i))(\delt{\sigma_i})_{xy}}}
+    \end{equation*}
+    因为$(\delt{\sigma_i})_{xy}$是平面区域$D_{xy}$的划分，所以右式可以视为$R[x,y,z(x,y)]$在$D_{xy}$上的二重积分
+    \begin{equation*}
+        \Isnt{R(x,y,z)\dx\dy}=\Idnt[D_{xy}]{R[x,y,z(x,y)]\dx\dy}
+    \end{equation*}
+    故式\ref{式:第二类曲面积分3}成立，式\ref{式:第二类曲面积分1}和式\ref{式:第二类曲面积分2}可以完全类似的证明。
+
+    而式\ref{式:第二类曲面积分4}可以由\Refx{定理}{二重积分的换元法}证明，证明过程从略。
+\end{Proof}
+\Refx{定理}{第二类曲面积分的计算法}与先前的\Refx{定理}{第一类曲面积分的计算法}存在不同，如果曲面$\Sigma$由二元函数$z=f(x,y)$确定（例如$z=x^2+y^2$），那么对于两种曲面积分
+\begin{itemize}
+    \item 对于第一类曲面积分，其可以直接使用二元函数专用的公式\ref{式:第一类曲面积分1}计算。
+    \item 对于第二类曲面积分，其仍需转化为参数方程使用\ref{式:第二类曲面积分4}计算，否则只能根据\ref{式:第二类曲面积分3}计算出分量$R(x,y,z)$的曲面积分，因为$P(x,y,z)$和$Q(x,y,z)$的公式\ref{式:第二类曲面积分1}和\ref{式:第二类曲面积分2}分别需要形式为$x=f(y,z)$和$y=f(z,x)$的二元函数，而这种互化通常是无法进行的\footnote{除非$\Sigma$是平面区域（或其他的一些特殊曲面，如球面在第一卦限的不妨）。}。
+\end{itemize}
+
+\subsection{两类曲面积分的关系}
+\begin{Theorem}[两类曲面积分的关系]
+    设光滑有向曲面$\Sigma$由以下参数方程确定
+    \begin{equation*}
+        \begin{cases}
+            x=x(u,v)\\
+            y=y(u,v)\\
+            z=z(u,v)
+        \end{cases}\quad (u,v)\in D_{uv}
+    \end{equation*}
+    设有向曲面$\Sigma$的方向为法向量$\qty(\Fpif{(y,z)}{(u,v)},\Fpif{(z,x)}{(u,v)},\Fpif{(x,y)}{(u,v)})$的方向。
+
+    设$\vb*{F(x,y,z)}$在$\Sigma$上连续，则
+    \begin{Equation}
+        \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=
+        \Isnt{\vb*{F}(x,y,z)\cdot\vb*{n}\dif{S}}
+    \end{Equation}
+    其中$\vb*{n}$是有向曲面$\Sigma$在$(u,v)$处的单位法向量，且与有向曲面$\Sigma$的指向一致
+\end{Theorem}
+\begin{Proof}
+    由于有向曲面$\Sigma$光滑，且函数$\vb*{F}(x,y,z)$在$\Sigma$上连续，故左右两式的积分均存在。
+
+    对于左式的第二类曲面积分，根据\Refx{定理}{第二类曲面积分的计算法}
+    \begin{equation*}
+        \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=
+        \Idnt[D_{uv}]{\qty(P\Fpif{(y,z)}{(u,v)}+Q\Fpif{(z,x)}{(u,v)}+R\Fpif{(x,y)}{(u,v)})\dif{u}\dif{v}}
+    \end{equation*}
+    根据\Refx{定理}{由参数方程确定的曲面的面积公式}的证明，我们知道曲面的单位法向量为
+    \begin{equation*}
+        \vb*{n}=\frac{1}{\sqrt{EG-F^2}}\qty(\Fpif{(y,z)}{(u,v)}\vi+\Fpif{(z,x)}{(u,v)}\vj+\Fpif{(x,y)}{(u,v)}\vk)
+    \end{equation*}
+    因此有
+    \begin{equation*}
+        \vb*{F}(x,y,z)\cdot\vb*{n}=\frac{1}{\sqrt{EG-F^2}}\qty(P\Fpif{(y,z)}{(u,v)}+Q\Fpif{(z,x)}{(u,v)}+R\Fpif{(x,y)}{(u,v)})
+    \end{equation*}
+    从而右式的第一类曲面积分，根据\Refx{定理}{第一类曲面积分的计算法}
+    \begin{align*}
+        \Isnt{\vb*{F}(x,y,z)\cdot\vb*{n}\dif{S}}
+        &=\Idnt[D_{uv}]{\vb*{F}(x,y,z)\cdot\vb*{n}\sqrt{EG-F^2}\dif{u}\dif{v}}\\[3mm]
+        \Isnt{\vb*{F}(x,y,z)\cdot\vb*{n}\dif{S}}
+        &=\Idnt[D_{uv}]{\qty(P\Fpif{(y,z)}{(u,v)}+Q\Fpif{(z,x)}{(u,v)}+R\Fpif{(x,y)}{(u,v)})\dif{u}\dif{v}}
+    \end{align*}
+    这就证明了左右式的积分是相等的。
+\end{Proof}
+\Refx{定理}{两类曲面积分的关系}与先前的\Refx{定理}{两类曲线积分的关系}是相对应的。
+
+\Refx{定理}{两类曲面积分的关系}指出，向量值函数在有向曲面$\Sigma$上的第二类曲面积分，即等同于，向量值函数的法向分量在曲面$\Sigma$上的第一类曲面积分。
+
+若将单位法向量形式化的记为$\vb*{n}=(\cos\alpha,\cos\beta,\cos\gamma)$
+\begin{Equation}
+    \Isnt{P\dy\dz+Q\dz\dx+R\dx\dy}=
+    \Isnt{(P\cos\alpha+Q\cos\beta+R\cos\gamma)\dif{S}}
+\end{Equation}
+上式的各分量式为
+\begin{Equation}
+    \begin{cases}
+        \Isnt{f\dy\dz}=\Isnt{f\cos\alpha\dif{S}}\\[1mm]
+        \Isnt{f\dz\dx}=\Isnt{f\cos\beta\dif{S}}
+        \\[1mm]
+        \Isnt{f\dx\dy}=\Isnt{f\cos\gamma\dif{S}}
+    \end{cases}
+\end{Equation}
+上式就表明，函数对垂直于某一坐标轴的坐标平面的第二类曲面积分，等同于该函数与曲面法向量在该坐标轴上的方向余弦的乘积的第一类曲面积分。

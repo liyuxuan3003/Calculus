@@ -1,0 +1,309 @@
+\section{高斯公式与散度}
+高斯公式描述了空间闭区域上的三重积分，与其边界曲面上的曲面积分的关系。
+
+\subsection{高斯公式}
+高斯公式要研究空间区域的边界曲面，因此首先要为边界曲面定向。
+\begin{Definition}[边界曲面的方向]
+    对于空间区域$\Omega$的边界闭曲面$\Sigma=\pdif{\Omega}$，我们将闭曲面$\Sigma$的外侧作为其正方向，即闭曲面$\Sigma$的法向量总是由内向外的。
+\end{Definition}
+\Refx{定义}{边界曲面的方向}的规定与我们“定闭曲面的外侧为正方向”的习惯是相符的。
+
+\Refx{定义}{边界曲面的方向}与先前的\Refx{定义}{边界曲线的方向}的意义是相似的，这种通过区域确定边界方向的过程，称为边界的\uwave{诱导定向}。
+
+\begin{Theorem}[高斯公式]
+    设空间闭区域$\Omega$的正向边界曲面$\Sigma=\pdif{\Omega}$分片光滑。
+
+    若函数$f(x,y,z)$在$\Omega$上具有一阶连续偏导数，则有
+    \begin{Equation}[高斯公式分量式]
+        \begin{cases}
+            \mathlarger{\Isot{f\dy\dz}=\Itnt{\Fpif{f}{x}\dif{v}}}\\[8mm]
+            \mathlarger{\Isot{f\dz\dx}=\Itnt{\Fpif{f}{y}\dif{v}}}\\[8mm]
+            \mathlarger{\Isot{f\dx\dy}=\Itnt{\Fpif{f}{z}\dif{v}}}
+        \end{cases}
+    \end{Equation}
+    设向量值函数$\vb*{F}(x,y,z)=P(x,y,z)\vi+Q(x,y,z)\vj+R(x,y,z)\vk$，且$P,Q,R$在闭区域$\Omega$上均具有一阶连续偏导数，将$P,Q,R$分别视为上式的$f(x,y,z)$，则有\uwave{高斯公式}
+    \begin{Equation}[高斯公式]
+        \Isot{P\dy\dz+Q\dz\dx+R\dx\dy}=\Itnt{\qty(\Fpif{P}{x}+\Fpif{Q}{y}+\Fpif{R}{z})\dif{v}}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    我们首先假定闭区域$\Omega$同时为$XY,YZ,ZX$型区域，即
+    \begin{align*}
+        D=\set{(x,y,z)}{(x,y)\in D_{xy},~z_1(x,y)\leq z\leq z_2(x,y)}\\
+        D=\set{(x,y,z)}{(y,z)\in D_{yz},~x_1(y,z)\leq x\leq x_2(y,z)}\\
+        D=\set{(x,y,z)}{(z,x)\in D_{zx},~y_1(z,x)\leq y\leq y_2(z,x)}
+    \end{align*}
+    以式\ref{式:高斯公式分量式}中的第三个等式为例证明，考虑$XY$型区域。
+
+    根据\Refx{定理}{三重积分的投影法}，设$D_{xy}$是空间区域$\Omega$在$xy$平面上的投影区域
+    \begin{equation*}
+        \Itnt{\Fpif{f}{z}\dif{v}}=\Idnt[D_{xy}]{\dx\dy\Int[z_1(x,y)][z_2(x,y)]{\Fpif{f}{z}\dif{z}}}
+    \end{equation*}
+    根据\Refx{定理}{微积分学基本公式}
+    \begin{Equation}[高斯公式Z1]
+        \Itnt{\Fpif{f}{z}\dif{v}}=\Idnt[D_{xy}]{\qty(f[x,y,z_2(x,y)]-f[x,y,z_1(x,y)])\dx\dy}
+    \end{Equation}
+    设$z_1(x,y)$确定的曲面是$\Sigma_1$，设$z_2(x,y)$确定的曲面是$\Sigma_2$，显然有$\Sigma=\Sigma_1+\Sigma_2$，由于$\Sigma$的方向已经被定为外侧，因此，上曲面$\Sigma_1$取上侧，下曲面$\Sigma_2$取下侧。
+
+    根据\Refx{定理}{第二类曲面积分的曲面可加性}
+    \begin{equation*}
+        \Isot{f\dx\dy}=\Isnt[\Sigma_2]{f(x,y,z)\dx\dy}+\Isnt[\Sigma_1]{f(x,y,z)\dx\dy}
+    \end{equation*}
+    根据\Refx{定理}{第二类曲面积分的计算法}，注意$\Sigma_1$取下侧带来的负号
+    \begin{Equation}[高斯公式Z2]
+        \Isot{f\dx\dy}=\Idnt[D_{xy}]{\qty(f[x,y,z_2(x,y)]-f[x,y,z_1(x,y)])\dx\dy}
+    \end{Equation}
+    对比式\ref{式:高斯公式Z1}和式\ref{式:高斯公式Z2}，即得
+    \begin{equation*}
+        \Isot{f\dx\dy}=\Itnt{\Fpif{f}{z}\dif{v}}
+    \end{equation*}
+    这就证明了式\ref{式:高斯公式分量式}的第三个等式，第一第二个等式可以基于$YZ,ZX$区域类似证明。
+
+    如果空间闭区域并非同时为$XY,YZ,ZX$型区域，那类似于\Refx{定理}{格林公式}，可以引入几张辅助曲面将$\Omega$分为有限个符合这样要求的闭区域，且沿着辅助曲面相反两侧的曲面积分将相互抵消，因此高斯公式对于一般的闭区域$\Omega$也是成立的。
+\end{Proof}
+
+\subsection{散度与通量}
+\begin{Definition}[散度]
+    设向量值函数$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，定义\uwave{散度}
+    \begin{Equation}[散度]
+        \Div{\vb*{F}(x,y,z)}=\Fpif{P}{x}+\Fpif{Q}{y}+\Fpif{R}{z}=\nabla\cdot\vb*{F}
+    \end{Equation}
+\end{Definition}
+其中散度的记号$\Div$来源于散度的英文“divergence”。
+
+\Refx{定义}{散度}的运算对象是一个矢量函数，运算结果是标量函数。
+
+\Refx{定义}{散度}可以用更为简洁于表达高斯公式，改称为如下的散度定理。
+
+\begin{Theorem}[散度定理]
+    设空间闭区域$\Omega$的正向边界曲面$\Sigma=\pdif{\Omega}$分片光滑。
+
+    设$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，且$P,Q,R$在闭区域$\Omega$上均具有一阶连续偏导数，那么
+    \begin{Equation}[散度定理]
+        \Isot{\vb*{F}\cdot\dif{\vb*{S}}}=\Itnt{\nabla\cdot\vb*{F}\dif{v}}
+    \end{Equation}
+    我们将上式称为\uwave{散度定理}。
+\end{Theorem}
+
+\begin{Proof}
+    根据\Refx{定理}{高斯公式}
+    \begin{equation*}
+        \Isot{P\dy\dz+Q\dz\dx+R\dx\dy}=\Itnt{\qty(\Fpif{P}{x}+\Fpif{Q}{y}+\Fpif{R}{y})\dif{v}}
+    \end{equation*}
+    左式可用$\vb*{F}\cdot\dif{S}$简记，右式的被积函数可以用梯度表达为$\nabla\cdot\vb*{F}$，这就得到了散度定理。
+\end{Proof}
+
+\begin{Theorem}[格林第一恒等式]
+    设空间闭区域$\Omega$的正向边界曲面$\Sigma=\pdif{\Omega}$分片光滑。
+
+    设$u(x,y,z)$和$v(x,y,z)$在闭区域$\Omega$上具有一阶和二阶连续偏导数，则有\footnote{式\ref{式:格林第一恒等式}左侧的$\dif{v}$是体积元素，与$v(x,y,z)$完全无关。}
+    \begin{Equation}[格林第一恒等式]
+        \Itnt{(u\nabla^2v+\nabla u\cdot\nabla v)\dif{v}}=\Isot{u\nabla v\cdot\dif{\vb*{S}}}
+    \end{Equation}
+    我们将上式称为\uwave{格林第一恒等式}。
+\end{Theorem}
+\begin{Proof}
+    根据条件可知，函数$u$具有一阶连续偏导数，函数$v$具有二阶连续偏导数，故$\nabla v$的各分量也具有一阶连续偏导数，因而可以对右式运用\Refx{定理}{散度定理}
+    \begin{equation*}
+        \Isot{u\nabla v\cdot\dif{\vb*{S}}}=\Itnt{\nabla\cdot(u\nabla v)\dif{v}}
+    \end{equation*}
+    展开右式的哈密顿算子
+    \begin{align*}
+        \nabla\cdot(u\nabla v)
+        &=\qty(\Fpif{x}\vi+\Fpif{y}\vj+\Fpif{z}\vk)\cdot\qty(u\Fpif{v}{x}\vi+u\Fpif{v}{y}\vj+u\Fpif{v}{z}\vk)\\[4mm]
+        &=\Fpif{x}\qty(u\Fpif{v}{x})+\Fpif{y}\qty(u\Fpif{v}{y})+\Fpif{z}\qty(u\Fpif{v}{z})\\[4mm]
+        &=\Fpif{u}{x}\Fpif{v}{x}+u\Fpif{v}{x}^2
+        +\Fpif{u}{y}\Fpif{v}{y}+u\Fpif{v}{y}^2
+        +\Fpif{u}{z}\Fpif{v}{z}+u\Fpif{v}{z}^2\\[4mm]
+        &=\Fpif{u}{x}\Fpif{v}{x}+
+        \Fpif{u}{y}\Fpif{v}{y}+
+        \Fpif{u}{z}\Fpif{v}{z}+
+        u\qty(\Fpif{v}{x}^2+\Fpif{v}{y}^2+\Fpif{v}{z}^2)
+    \end{align*}
+    左半部分即
+    \begin{equation*}
+        \nabla u\cdot\nabla v=\Fpif{u}{x}\Fpif{v}{x}+
+        \Fpif{u}{y}\Fpif{v}{y}+
+        \Fpif{u}{z}\Fpif{v}{z}
+    \end{equation*}
+    右半部分即
+    \begin{equation*}
+        u\nabla^2v=u\qty(\Fpif{v}{x}^2+\Fpif{v}{y}^2+\Fpif{v}{z}^2)
+    \end{equation*}
+    从而
+    \begin{equation*}
+        \nabla\cdot(u\nabla v)=\nabla u\cdot\nabla v+u\nabla^2v
+    \end{equation*}
+    代入积分式即得
+    \begin{equation*}
+        \Isot{u\nabla v\cdot\dif{\vb*{S}}}=\Itnt{(u\nabla^2v+\nabla u\cdot\nabla v)\dif{v}}
+    \end{equation*}
+    这就证明了格林第一恒等式。
+\end{Proof}
+
+\begin{Theorem}[格林第二恒等式]
+    设空间闭区域$\Omega$的正向边界曲面$\Sigma=\pdif{\Omega}$分片光滑。
+
+    设$u(x,y,z)$和$v(x,y,z)$在闭区域$\Omega$上具有一阶和二阶连续偏导数，则有\footnote{式\ref{式:格林第二恒等式}左侧的$\dif{v}$是体积元素，与$v(x,y,z)$完全无关。}
+    \begin{Equation}[格林第二恒等式]
+        \Itnt{(u\nabla^2v-v\nabla^2 u)\dif{v}}=\Isot{\qty(u\nabla v-v\nabla u)\cdot\dif{\vb*{S}}}
+    \end{Equation}
+    我们将上式称为\uwave{格林第二恒等式}。
+\end{Theorem}
+\begin{Proof}
+    格林第二恒等式可以由格林第一恒等式加减消元得到。
+
+    在\Refx{定理}{格林第一恒等式}中正向代入$u,v$，得到
+    \begin{Equation}[格林第二正代]
+        \Itnt{(u\nabla^2v+\nabla u\cdot\nabla v)\dif{v}}=\Isot{u\nabla v\cdot\dif{\vb*{S}}}
+    \end{Equation}
+    在\Refx{定理}{格林第一恒等式}中反向代入$u,v$，得到
+    \begin{Equation}[格林第二正代]
+        \Itnt{(v\nabla^2u+\nabla v\cdot\nabla u)\dif{v}}=\Isot{v\nabla u\cdot\dif{\vb*{S}}}
+    \end{Equation}
+    将式\ref{式:格林第二正代}减去式\ref{式:格林第二正代}，左侧的$\nabla u\cdot\nabla v$被消去
+    \begin{equation*}
+        \Itnt{(u\nabla^2v-v\nabla^2 u)\dif{v}}=\Isot{\qty(u\nabla v-v\nabla u)\cdot\dif{\vb*{S}}}
+    \end{equation*}
+    这就证明了格林第二恒等式。
+\end{Proof}
+
+\subsubsection{散度的几何意义}
+\Refx{定义}{散度}并未给出散度的几何意义，为此，我们首先要给出通量的概念。
+
+\begin{Definition}[通量]
+    设向量值函数$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，将下式
+    \begin{equation*}
+        \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}
+    \end{equation*}
+    称为$\vb*{F}(x,y,z)$在空间闭曲面$\Sigma$上的\uwave{通量}。
+\end{Definition}
+\Refx{定义}{通量}是对闭曲面上的第二类曲面积分的称呼，我们已经知道第二类曲面积分具有若干物理意义，包括流量，包括电通量和磁通量等，如果我们抛开被积函数的具体物理意义，那么在数学上，这些物理量可以被统一的抽象为通量的概念。
+
+\Refx{定义}{通量}与\Refx{定义}{散度}是密切相关的，下面我们将揭示这种关系。
+
+根据\Refx{定理}{散度定理}
+\begin{equation*}
+    \Isot{\vb*{F}\cdot\dif{\vb*{S}}}=\Itnt{\nabla\cdot\vb*{F}\dif{v}}
+\end{equation*}
+为了便于讨论，我们赋予$\vb*{F}$一定的实际意义，我们认为$\vb*{F}$代表流体的速度。
+
+假定流体的密度为$1$，那么左式的曲面积分代表单位时间内经闭曲面$\Sigma$流出的液体，由于我们假定，流体不可压缩，流动是稳定的，因此单位时间内闭曲面所围的空间区域$\Omega$内必须产生相同质量的液体补充这种损失，这便是右式的三重积分的含义。
+
+那么，在$\Omega$内的流体是如何产生的，我们认为这是因为分布与$\Omega$内每一点处的源头不断产生流体的结果。设区域$\Omega$的体积是$V$，将上式两侧同除体积$V$得到
+\begin{equation*}
+    \frac{1}{V}\Isot{\vb*{F}\cdot\dif{\vb*{S}}}=\frac{1}{V}\Itnt{\nabla\cdot\vb*{F}\dif{v}}
+\end{equation*}
+此时右式代表\uwave{平均源头强度}，即单位体积的$\Omega$产生的流体质量。
+
+此时左式代表\uwave{平均通量密度}，即单位体积的$\Omega$对闭曲面$\Sigma$上流体通量的贡献。
+
+上式右侧运用三重积分的积分中值定理，存在$(\xi,\eta,\zeta)\in\Omega$，使得
+\begin{equation*}
+    \frac{1}{V}\Isot{\vb*{F}\cdot\dif{\vb*{S}}}=\nabla\cdot\vb*{F}\mid_{(\xi,\eta,\zeta)}
+\end{equation*}
+上式取极限$\Omega\rightarrow M(x,y,z)$，即让空间区域取缩于一点$M$，此时$(\xi,\eta,\zeta)\rightarrow(x,y,z)$，从而右式就有$\nabla\cdot\vb*{F}\mid_{(\xi,\eta,\zeta)}\ \rightarrow\nabla\cdot\vb*{F}\mid_{(x,y,z)}\ =\nabla\cdot\vb*{F}$，因此有下式成立
+\begin{Equation}[旋度的几何意义]
+    \nabla\cdot\vb*{F}=\Lim{\Omega}{M}{\frac{1}{V}\Isot{\vb*{F}\cdot\dif{\vb*{S}}}}
+\end{Equation}
+上式中，左侧为点$M$处的\uwave{源头强度}，右侧的极限为点$M$处的\uwave{通量密度}，因此我们称
+\begin{center}
+    散度，即通量的体密度。
+\end{center}
+根据散度的正负，我们有一些特殊的称呼
+\begin{enumerate}
+    \item 如果点$M$处的散度$\nabla\cdot\vb*{F}>0$，代表流体从该点发散，即此处有流体的\uwave{正源}或\uwave{源}。
+    \item 如果点$M$处的散度$\nabla\cdot\vb*{F}<0$，代表流体向该点汇聚，即此处有流体的\uwave{负源}或\uwave{汇}。
+    \item 如果点$M$处的散度$\nabla\cdot\vb*{F}=0$，表述流体在此处\uwave{无源}。
+\end{enumerate}
+\begin{Definition}[无源场]
+    设向量场$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，若对于向量场中任意一点，均有
+    \begin{equation*}
+        \nabla\cdot\vb*{F}=0
+    \end{equation*}
+    即向量场$\vb*{F}$的散度处处为零，那么就称向量场$\vb*{F}$是\uwave{无源场}。
+\end{Definition}
+
+\subsection{空间曲面积分与形状无关的条件}
+\Refx{定义}{路径无关}讨论了平面上曲线积分与路径无关的条件，在空间中，我们也可以提出类似的问题，曲面积分在什么条件下，仅与曲面的边界曲线有关，而与曲面的形状无关？
+
+\begin{Definition}[空间曲面积分的形状无关]
+    设$G$是一个空间开区域。
+    
+    设函数$\vb*{F}(x,y,z)=P(x,y,z)\vi+Q(x,y,z)\vj+R(x,y,z)\vk$。
+
+    若对于$G$内任意指定的曲线$\Gamma$，以及$G$内以$\Gamma$为边界的任意两个曲面$\Sigma_1,\Sigma_2$，恒有
+    \begin{equation*}
+        \Isnt[\Gamma_1]{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=
+        \Isnt[\Gamma_2]{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}
+    \end{equation*}
+    那么我们就称函数$\vb*{F}(x,y,z)$在$G$内的曲面积分与\uwave{形状无关}，否则称与\uwave{形状无关}。
+\end{Definition}
+
+\begin{Lemma}[空间曲面积分的形状无关与环路积分]
+    设$G$是一个空间开区域。
+
+    设函数$\vb*{F}(x,y,z)=P(x,y,z)\vi+Q(x,y,z)\vj+R(x,y,z)\vk$。
+
+    函数$\vb*{F}(x,y,z)$在$G$上形状无关的充要条件是，对于在区域$G$内任意取定的闭曲面$\Sigma$，恒有
+    \begin{equation*}
+        \Isot[\Sigma]{\vb*{F}(x,y)\cdot\dif{\vb*{S}}}=0
+    \end{equation*}
+    即形状无关等价于函数$\vb*{F}(x,y,z)$在$G$内任意的闭曲面上的通量为零。
+\end{Lemma}
+\begin{Proof}
+    可以仿照\Refx{引理}{路径无关与环路积分}类似的证明。
+\end{Proof}
+
+\Refx{定理}{路径无关的充要条件}的适用条件是单连通域，为了在此处也给出类似的定理，我们要首先在空间中定义类似于平面上\Refx{定义}{单连通和复连通}的概念。
+
+\begin{Definition}[空间二维单连通]
+    对于空间开区域$G$，如果$G$内任意的闭曲面$\Sigma$所围成的空间区域$\Omega$完全属于$G$，则称$G$为\uwave{空间二维单连通区域}或\uwave{面单连通区域}。
+\end{Definition}
+
+\begin{Definition}[空间一维单连通]
+    对于空间开区域$G$，如果$G$内任意的闭曲线$\Gamma$存在以其为边界的空间曲面$\Sigma$完全属于$G$，则称$G$为\uwave{空间一维单连通区域}或\uwave{线单连通区域}。
+\end{Definition}
+\begin{Figure}{球面与环面}
+    \subfigure[球面包围的区域]
+    {
+        \includegraphics[scale=0.45]{Octave/Chapter09D_Octave02.eps}
+    }
+    \qquad
+    \subfigure[球面包围的区域]
+    {
+        \includegraphics[scale=0.45]{Octave/Chapter09D_Octave01.eps}
+    }
+\end{Figure}
+\Refx{定义}{空间二维单连通}和\Refx{定义}{空间一维单连通}较为晦涩，举例如下
+\begin{Table}{空间单连通的示例}{ll}
+    \hline
+    区域$G$&性质与分析\\
+    \hline
+    球面包围的区域&既为空间二维单连通区域，又为空间一维单连通区域。\\
+    环面包围的区域&仅为空间二维单连通区域，其内的圆张成的圆面的中心部分不属于$G$。\\
+    同心球面间的区域&仅为空间一维单连通区域，其内的球面包围区域的中心部分不属于$G$。\\
+    \hline
+\end{Table}
+在空间中，我们主要研究的是空间二维单连通区域。
+
+\begin{Theorem}[空间曲面积分的形状无关的充要条件]
+    设$G$是一个空间二维单连通区域。
+
+    设函数$\vb*{F}(x,y,z)=P(x,y,z)\vi+Q(x,y,z)\vj+R(x,y,z)\vk$，且分量在$G$上具有一阶连续偏导数。
+
+    函数$\vb*{F}(x,y,z)$在$G$上形状无关的充要条件是，对于在区域$G$内的任意点
+    \begin{equation*}
+        \Fpif{P}{x}+\Fpif{Q}{y}+\Fpif{R}{z}=0
+    \end{equation*}
+    这相当于$\vb*{F}$是一个无源场，即
+    \begin{equation*}
+        \nabla\cdot\vb*{F}=0
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    可以仿照\Refx{定理}{路径无关的充要条件}类似的证明。
+\end{Proof}
+\Refx{定理}{空间曲面积分的形状无关的充要条件}指出，在满足空间二维单连通和一阶偏导连续的前提下，无旋场是形状无关的，无旋场中闭曲面的通量恒为零。
+
+% 旋流强度
