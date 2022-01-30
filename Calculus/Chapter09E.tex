@@ -1,0 +1,293 @@
+\section{斯托克斯公式与旋度}
+斯托克斯公式描述了空间曲面上的曲面积分，与其边界曲线上的曲线积分的关系。
+
+\subsection{斯托克斯公式}
+斯托克斯公式涉及到曲面的边界曲线，但我们无法为“曲面的边界曲线”给出一个十分严格的定义，我们知道，区域的边界被定义为区域界点的全体，但是如果将曲面视为一个空间区域，那么其边界就是曲面自身，因此该定义不适用于曲面边界。
+
+但是在直觉上，许多曲面是存在边界的，下图中用白色曲线标注了边界
+\begin{Figure}{曲面的边界}
+    \subfigure[圆柱面的边界]
+    {
+        \label{图:圆柱面的边界}
+        \includegraphics{build/Chapter09E_Figure01.pdf}
+    }
+    \subfigure[圆锥面的边界]
+    {
+        \label{图:圆锥面的边界}
+        \includegraphics{build/Chapter09E_Figure02.pdf}
+    }
+\end{Figure}
+\Refx{图}{曲面的边界}中，关注到，圆柱面有两条边界，圆锥面有一条边界，斯托克斯公式仅研究具有一条边界曲线的曲面，也就是说所研究的曲面，都是由空间闭曲线“张成”的\footnote{可以将空间闭曲线想象成一个吹泡泡器的框架，而其张成的曲面就是在其上吹出的泡泡膜。}。
+
+我们规定，曲面的\uwave{正向边界曲线}的方向应符合右手规则，这就是说，右手四指沿着边界曲线绕行时，右手的拇指应指向曲面法向量的方向，例如，如果我们指定\Refx{图}{圆锥面的边界}中圆锥面的法向量向上，那么该圆锥面的边界曲线就应是逆时针的。
+
+\begin{Theorem}[斯托克斯公式]
+    设分片光滑的空间曲面$\Sigma$的正向边界曲线$\Gamma$分段光滑。
+
+    若函数$f(x,y,z)$在$\Sigma$上具有一阶连续偏导数，则有
+    \begin{Equation}[斯托克斯公式的分量式]
+        \begin{cases}
+            \mathlarger{\Ilot[\Gamma]{f\dx}=\Isnt{\Fpif{f}{z}\dz\dx-\Fpif{f}{y}\dx\dy}}\\[8mm]
+            \mathlarger{\Ilot[\Gamma]{f\dy}=\Isnt{\Fpif{f}{x}\dx\dy-\Fpif{f}{z}\dy\dz}}\\[8mm]
+            \mathlarger{\Ilot[\Gamma]{f\dz}=\Isnt{\Fpif{f}{y}\dy\dz-\Fpif{f}{x}\dz\dx}}
+        \end{cases}
+    \end{Equation}
+    设向量值函数$\vb*{F}(x,y,z)=P(x,y,z)\vi+Q(x,y,z)\vj+R(x,y,z)\vk$，且$P,Q,R$在闭区域$\Sigma$上均具有一阶连续偏导数，将$P,Q,R$分别视为上式的$f(x,y,z)$，则有\uwave{斯托克斯公式}
+    \begin{Equation}[斯托克斯公式]
+        \Ilot[\Gamma]{P\dd x+Q\dd y+R\dd z}=
+        \Isnt{
+            \qty(\Fpif{R}{y}-\Fpif{Q}{z})\dd y\dd z+
+            \qty(\Fpif{P}{z}-\Fpif{R}{x})\dd z\dd x+
+            \qty(\Fpif{Q}{x}-\Fpif{P}{y})\dd x\dd y
+            }
+    \end{Equation}
+    上式右端的曲面积分可以用行列式简记为
+    \begin{Equation}[斯托克斯公式的行列式记法]
+        \Ilot[\Gamma]{P\dd x+Q\dd y+R\dd z}=
+        \Isnt{
+        \begin{vmatrix}
+            \dy\dz&\dz\dx&\dx\dy\\[2mm]
+            \Fpif{x}&\Fpif{y}&\Fpif{z}\\[4mm]
+            P&Q&R
+        \end{vmatrix}}
+    \end{Equation}
+    上式的三阶行列式子应按照第一行展开，这样就可以直接得到式\ref{式:斯托克斯公式}的形式。
+\end{Theorem}
+
+\begin{Proof}
+    我们首先假定有向曲面$\Sigma$由$z=\varphi(x,y)$确定，定其方向为上侧，将有向曲面$\Sigma$的正向边界曲线$\Gamma$在$xy$平面上的投影曲线记为$C$，将$C$所围的闭区域记为$D_{xy}$。
+
+    以式\ref{式:斯托克斯公式的分量式}中的第一个等式为例证明，我们希望将曲面积分
+    \begin{Equation}[斯托克斯式1]
+        \Isnt{\Fpif{f}{z}\dz\dx-\Fpif{f}{y}\dx\dy}
+    \end{Equation}
+    转化为闭区域$D_{xy}$上的二重积分，这就需要将上式第一项中对$\dz\dx$的积分进行转化。
+
+    根据式\ref{式:法向量的方向余弦}，由二元函数$z=\varphi(x,y)$确定的曲面的法向量的方向余弦为
+    \begin{equation*}
+        \cos\alpha=\frac{-\varphi_x}{\sqrt{1+\varphi_x^2+\varphi_y^2}}
+        \qquad
+        \cos\beta=\frac{-\varphi_y}{\sqrt{1+\varphi_x^2+\varphi_y^2}}
+        \qquad
+        \cos\gamma=\frac{1}{\sqrt{1+\varphi_x^2+\varphi_y^2}}
+    \end{equation*}
+    根据上式可得$\cos\beta=-\varphi_y\cos\gamma$，进而由\Refx{定理}{两类曲面积分的关系}的式\ref{式:两类曲面积分的关系分量式}
+    \begin{equation*}
+        \Isnt{\Fpif{f}{z}\dz\dx}\xlongequal[\text{顺用式2}]{\text{式\ref{式:两类曲面积分的关系分量式}}}\Isnt{\Fpif{f}{z}\cos\beta\dif{S}}=\Isnt{-\Fpif{f}{z}\varphi_y\cos\gamma\dif{S}}\xlongequal[\text{逆用式3}]{\text{式\ref{式:两类曲面积分的关系分量式}}}\Isnt{-\Fpif{f}{z}\varphi_y\dx\dy}
+    \end{equation*}
+    将上式代入式\ref{式:斯托克斯式1}，得到
+    \begin{equation*}
+        \Isnt{\Fpif{f}{z}\dz\dx-\Fpif{f}{y}\dx\dy}=
+        -\Isnt{\qty(\Fpif{f}{y}+\Fpif{f}{z}\varphi_y)\dx\dy}
+    \end{equation*}
+    为了运用\Refx{定理}{第二类曲面积分的计算法}，我们要将右式化为仅关于$x,y$的函数。
+
+    根据\Refx{定理}{多元复合函数的求导法则}，关注到
+    \begin{equation*}
+        \Fpif{y}f[x,y,\varphi(x,y)]=\Fpif{f(x,y,z)}{y}+\Fpif{f(x,y,z)}{z}\cdot\Fpif{\varphi}{y}=\Fpif{f}{y}+\Fpif{f}{z}\cdot\varphi_y
+    \end{equation*}
+    代入得到
+    \begin{equation*}
+        \Isnt{\Fpif{f}{z}\dz\dx-\Fpif{f}{y}\dx\dy}=
+        -\Isnt{\Fpif{y}f[x,y,\varphi(x,y)]\dx\dy}
+    \end{equation*}
+    从而得到
+    \begin{equation*}
+        \Isnt{\Fpif{f}{z}\dz\dx-\Fpif{f}{y}\dx\dy}=
+        -\Idnt[D_{xy}]{\Fpif{y}f[x,y,\varphi(x,y)]\dx\dy}
+    \end{equation*}
+    根据\Refx{定理}{格林公式}，右端$D_{xy}$上的二重积分，可以化为边界曲线$C$上的环路积分
+    \begin{equation*}
+        \Ilot[C]{f[x,y,\varphi(x,y)]\dx}=-\Idnt[D_{xy}]{\Fpif{y}f[x,y,\varphi(x,y)]\dx\dy}
+    \end{equation*}
+    因此
+    \begin{equation*}
+        \Isnt{\Fpif{f}{z}\dz\dx-\Fpif{f}{y}\dx\dy}=
+        \Ilot[C]{f[x,y,\varphi(x,y)]\dx}
+    \end{equation*}
+
+    上式右端$f[x,y,\varphi(x,y)]$对平面曲线$C$的积分，可以化为$f(x,y,z)$对空间曲线$\Gamma$的积分，即
+    \begin{equation*}
+        \Isnt{\Fpif{f}{z}\dz\dx-\Fpif{f}{y}\dx\dy}=
+        \Ilot[\Gamma]{f(x,y,z)\dx}
+    \end{equation*}
+    上式成立，是因为被积函数$f(x,y,z)=f[x,y,\varphi(x,y)]$，且前者的平面积分路径$C$是后者的空间积分路径$\Gamma$在$xy$平面上的投影，因此在划分中，两者划得的每一有向小弧段对应的向量，在$x$轴上的投影长度是相同的，因此和式的极限相同，即积分值相同。
+
+    因此式\ref{式:斯托克斯公式的分量式}中的第一个等式成立，对于有向空间曲面$\Sigma$不能由$z=\varphi(x,y)$确定的情况，可以引入若干条辅助曲线将空间曲面$\Sigma$分为有限个复合要求的曲面，且沿辅助曲线相反方向的曲线积分将相互抵消，因此该式对于一般的空间曲面$\Sigma$也是成立的。
+
+    对于式\ref{式:斯托克斯公式的分量式}中的第二和第三个等式，可以通过分别假定曲面$\Sigma$由$x=\varphi(y,z)$和$y=\varphi(z,x)$确定，从而类似的证明，再通过辅助曲线法论证其对于一般的曲面$\Sigma $也是成立的。
+
+    这就说明式\ref{式:斯托克斯公式的分量式}的各分量式可以对于一般的空间曲面$\Sigma$同时成立，斯托克斯公式得证。
+\end{Proof}
+
+\Refx{定理}{斯托克斯公式}中，如果令$R=0$，且令$\Sigma$是$xy$平面上的区域，那么
+\begin{equation*}
+    \Ilot[\Gamma]{P\dx+Q\dy}=\Idnt{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy+\Fpif{P}{z}\dz\dx-\Fpif{Q}{z}\dy\dz}
+\end{equation*}
+由于$\Sigma$是$xy$平面上的区域，其在$yz,zx$平面上的投影均为零，故
+\begin{equation*}
+    \Ilot[\Gamma]{P\dx+Q\dy}=\Idnt{\qty(\Fpif{Q}{x}-\Fpif{P}{y})\dx\dy}
+\end{equation*}
+这就得到了格林公式，由此可见格林公式是斯托克斯公式在平面上的特殊情况。
+
+\subsection{旋度与环量}
+\begin{Definition}[旋度]
+    设向量值函数$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，定义\uwave{旋度}
+    \begin{equation*}
+        \Rot{\vb*{F}(x,y,z)}=
+        \qty(\Fpif{R}{y}-\Fpif{Q}{z})\vi+
+        \qty(\Fpif{P}{z}-\Fpif{R}{x})\vj+
+        \qty(\Fpif{Q}{x}-\Fpif{P}{y})\vk=
+        \nabla\times\vb*{F}
+    \end{equation*}
+    旋度也可以用三阶行列式简记
+    \begin{equation*}
+        \Rot{\vb*{F}(x,y,z)}=
+        \begin{vmatrix}
+            \vi&\vj&\vk\\[2mm]
+            \Fpif{x}&\Fpif{y}&\Fpif{z}\\[4mm]
+            P&Q&R
+        \end{vmatrix}
+    \end{equation*}
+    其中旋度的记号$\Rot$来源于旋度的英文“rotation”。
+\end{Definition}
+\Refx{定义}{旋度}的运算对象是一个矢量函数，运算结果是矢量函数。
+
+\Refx{定义}{旋度}可以用更为简洁的表达斯托克斯公式，改称为如下的旋度定理。
+\begin{Theorem}[旋度定理]
+    设分片光滑的空间曲面$\Sigma$的正向边界曲线$\Gamma$分段光滑。
+    
+    设$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，且$P,Q,R$在闭区域$\Sigma$上均具有一阶连续偏导数，那么
+    \begin{Equation}[旋度定理]
+        \Ilot{\vb*{F}\cdot\dif{\vb*{r}}}=
+        \Isnt{\nabla\times\vb*{F}\cdot\dif{\vb*{S}}}
+    \end{Equation}
+    我们将上式称为\uwave{旋度定理}。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{斯托克斯公式}
+    \begin{equation*}
+        \Ilot[\Gamma]{P\dd x+Q\dd y+R\dd z}=
+        \Isnt{
+            \qty(\Fpif{R}{y}-\Fpif{Q}{z})\dd y\dd z+
+            \qty(\Fpif{P}{z}-\Fpif{R}{x})\dd z\dd x+
+            \qty(\Fpif{Q}{x}-\Fpif{P}{y})\dd x\dd y
+            }
+    \end{equation*}
+    左式可用$\vb*{F}\cdot\dif{\vb*{r}}$简记，右式的被积函数可以用旋度表达为$\nabla\times\vb*{F}$，这就得到了旋度定理。
+\end{Proof}
+
+\subsubsection{旋度的几何意义}
+\Refx{定义}{旋度}并未给出旋度的几何意义，为此，我们首先要给出环量的概念。
+\begin{Definition}[环量]
+    设向量值函数$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，将下式
+    \begin{equation*}
+        \Ilot[\Gamma]{\vb*{F}(x,y,z)\cdot\dif{\vb*{r}}}
+    \end{equation*}
+    称为$\vb*{F}(x,y,z)$在空间闭曲线$\Gamma$上的\uwave{环量}或\uwave{环流量}。
+\end{Definition}
+\Refx{定义}{环量}是对闭曲线上的第二类曲线积分的称呼，环量没有十分简明的物理意义，虽然有时我们将环量称为环流量，但事实上其和流体之间没有明确的对应关系。曲线积分具有做功的物理意义，故环量可以被认为是非保守力沿闭曲线所做的功，然而这对于旋度意义的解析并没有帮助，因此讨论中我们将不会对环量赋予任何实际的物理意义。
+
+\Refx{定义}{环量}与\Refx{定义}{旋度}是密切相关的，下面我们将揭示这种关系。
+
+根据\Refx{定理}{旋度定理}
+\begin{equation*}
+    \Ilot[\Gamma]{\vb*{F}\cdot\dif{\vb*{r}}}=
+    \Idnt[\Sigma]{\nabla\times\vb*{F}\cdot\dif{\vb*{S}}}
+\end{equation*}
+关注到，左式代表空间闭曲线$\Gamma$上的环流，那么这样的环流是如何产生的，我们认为这是因为闭曲线所围的空间曲面$\Sigma$具有一种使得附近的闭曲线发生环流的能力，称为旋流能力，从而，右式即代表空间曲面$\Sigma$对其边界曲线$\Gamma$的总旋流能力。
+
+设曲面$\Sigma$的面积是$S$，将上式两侧同除面积$S$得到
+\begin{equation*}
+    \frac{1}{S}\Ilot{\vb*{F}\cdot\dif{\vb*{r}}}=
+    \frac{1}{S}\Idnt[\Sigma]{\nabla\times\vb*{F}\cdot\dif{\vb*{S}}}
+\end{equation*}
+此时右式代表\uwave{平均旋流强度}，即单位面积的$\Sigma$产生环量的能力。
+
+此时左式代表\uwave{平均环量密度}，即单位面积的$\Sigma$对闭曲线$\Gamma$上的环量的贡献。
+
+上式右侧运用曲面积分的积分中值定理，存在$(\xi,\eta,\zeta)\in\Sigma$，使得
+\begin{equation*}
+    \frac{1}{S}\Ilot[\Gamma]{\vb*{F}\cdot\dif{\vb*{r}}}=\nabla\times F\mid_{(\xi,\eta,\zeta)}
+\end{equation*}
+上式取极限$\Gamma\rightarrow M(x,y,z)$，即让空间闭曲线取缩于一点$M$，此时$(\xi,\eta,\zeta)\rightarrow(x,y,z)$，从而右式就有$\nabla\times\vb*{F}\mid_{(\xi,\eta,\zeta)}\ \rightarrow\nabla\times\vb*{F}\mid_{(x,y,z)}\ =\nabla\times\vb*{F}$，因此有下式成立
+\begin{Equation}[旋度的几何意义]
+    \nabla\times\vb*{F}=\Lim{\Gamma}{M}{\frac{1}{S}\Ilot[\Gamma]{\vb*{F}\cdot\dif{\vb*{r}}}}
+\end{Equation}
+上式中，左侧为点$M$处的\uwave{旋流强度}，右侧的极限为点$M$处的\uwave{环量密度}，因此我们称
+\begin{center}
+    旋度，即环量的面密度。
+\end{center}
+旋度是一个向量，旋度在其右手螺旋方向上产生环流，如下图所示
+\begin{Figure}{旋度的示意图}
+    \subfigure[向量场$\vb*{F}$]
+    {
+        \includegraphics[scale=0.48]{Octave/Chapter09E_Octave01A.eps}
+    }\qquad
+    \subfigure[旋度场$\nabla\times\vb*{F}$]
+    {
+        \includegraphics[scale=0.48]{Octave/Chapter09E_Octave01B.eps}
+    }
+\end{Figure}
+\begin{Definition}[无旋场]
+    设向量场$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，若对于向量场中任意一点，均有
+    \begin{equation*}
+        \nabla\times\vb*{F}=\vb*{0}
+    \end{equation*}
+    即向量场$\vb*{F}$的旋度处处为零向量，那么就称向量场$\vb*{F}$是\uwave{无旋场}。
+\end{Definition}
+
+\subsection{空间曲线积分与路径无关的条件}
+\Refx{定义}{路径无关}讨论了平面曲线积分与路径无关的条件，现推广到空间曲线。
+
+\begin{Definition}[空间曲线积分的路径无关]
+    设$G$是一个空间开区域。
+    
+    设函数$\vb*{F}(x,y,z)=P(x,y,z)\vi+Q(x,y,z)\vj+R(x,y,z)\vk$。
+
+    若对于$G$内任意指定的两点$A,B$，以及$G$内从$A$到$B$的任意两条曲线$\Gamma_1,\Gamma_2$，恒有
+    \begin{equation*}
+        \Ilnt[\Gamma_1]{\vb*{F}(x,y,z)\cdot\dif{\vb*{r}}}=
+        \Ilnt[\Gamma_2]{\vb*{F}(x,y,z)\cdot\dif{\vb*{r}}}
+    \end{equation*}
+    那么我们就称函数$\vb*{F}(x,y,z)$在$G$内的空间曲线积分与\uwave{路径无关}，否则称与\uwave{路径无关}。
+\end{Definition}
+
+\begin{Lemma}[空间曲线积分的路径无关与环路积分]
+    设$G$是一个空间开区域。
+
+    设函数$\vb*{F}(x,y,z)=P(x,y,z)\vi+Q(x,y,z)\vj+R(x,y,z)\vk$。
+
+    函数$\vb*{F}(x,y,z)$在$G$上路径无关的充要条件是，对于在区域$G$内任意取定的闭曲线$\Gamma$，恒有
+    \begin{equation*}
+        \Ilot[\Gamma]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=0
+    \end{equation*}
+    即形状无关等价于函数$\vb*{F}(x,y,z)$在$G$内任意的闭曲线上的环量为零。
+\end{Lemma}
+\begin{Proof}
+    仿照\Refx{引理}{路径无关与环路积分}，可以类似的证明。
+\end{Proof}
+
+\begin{Theorem}[空间曲线积分的路径无关的充要条件]
+    设$G$是一个空间一维单连通区域。
+
+    设函数$\vb*{F}(x,y,z)=P(x,y,z)\vi+Q(x,y,z)\vj+R(x,y,z)\vk$。
+
+    函数$\vb*{F}(x,y,z)$在$G$上路径无关的充要条件是，对于在区域$G$内的任意点
+    \begin{equation*}
+        \Fpif{P}{y}=\Fpif{Q}{x}\qquad\Fpif{Q}{z}=\Fpif{R}{y}\qquad\Fpif{R}{x}=\Fpif{P}{z}
+    \end{equation*}
+    这相当于$\vb*{F}$是一个无旋场，即
+    \begin{equation*}
+        \nabla\times\vb*{F}=\vb*{0}
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    仿照\Refx{定理}{路径无关的充要条件}，运用\Refx{定理}{斯托克斯公式}类似证明。
+\end{Proof}
+关注到空间中路径无关和形状无关要求的单连通条件不同
+\begin{itemize}
+    \item \Refx{定理}{空间曲线积分的路径无关的充要条件}要求满足\textbf{一维单连通}，因为该定理的证明依赖于斯托克斯公式，斯托克斯公式是关于闭曲线张成的曲面的，而一维单连通可以保证，对于任意选定的闭曲线，其所张成的曲面至少有一个位于区域内部。
+    \item \Refx{定理}{空间曲面积分的形状无关的充要条件}要求满足\textbf{二维单连通}，因为该定理的证明依赖于高斯公式，高斯公式是关于闭曲面围成的空间区域的，而二维单连通可以保证，对于任意选定的闭曲面，其所围成的空间区域仍然在区域内部。
+\end{itemize}
+\Refx{定理}{空间曲线积分的路径无关的充要条件}指出，在满足空间一维单连通和一阶偏导连续的前提下，无旋场是路径无关的，无旋场中闭曲线的环量恒为零。

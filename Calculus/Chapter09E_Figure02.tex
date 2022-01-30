@@ -1,0 +1,16 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=7cm,compat=1.17}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[colormap/cool,zmax=1.5]
+        \addplot3 [surf,samples=40,y domain=0:2] ({0.5*y*cos(deg(x))},{0.5*y*sin(deg(x))},{y-1});
+        \addplot3 [mesh,color=black,samples=50]({cos(deg(x))},{sin(deg(x))},{1});
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}

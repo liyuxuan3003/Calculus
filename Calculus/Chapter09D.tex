@@ -90,7 +90,7 @@
     \begin{equation*}
         \Isot{P\dy\dz+Q\dz\dx+R\dx\dy}=\Itnt{\qty(\Fpif{P}{x}+\Fpif{Q}{y}+\Fpif{R}{y})\dif{v}}
     \end{equation*}
-    左式可用$\vb*{F}\cdot\dif{S}$简记，右式的被积函数可以用梯度表达为$\nabla\cdot\vb*{F}$，这就得到了散度定理。
+    左式可用$\vb*{F}\cdot\dif{S}$简记，右式的被积函数可以用散度表达为$\nabla\cdot\vb*{F}$，这就得到了散度定理。
 \end{Proof}
 
 \begin{Theorem}[格林第一恒等式]
@@ -174,7 +174,7 @@
 \begin{Definition}[通量]
     设向量值函数$\vb*{F}(x,y,z)=P\vi+Q\vj+R\vk$，将下式
     \begin{equation*}
-        \Isnt{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}
+        \Isot{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}
     \end{equation*}
     称为$\vb*{F}(x,y,z)$在空间闭曲面$\Sigma$上的\uwave{通量}。
 \end{Definition}
@@ -203,7 +203,7 @@
     \frac{1}{V}\Isot{\vb*{F}\cdot\dif{\vb*{S}}}=\nabla\cdot\vb*{F}\mid_{(\xi,\eta,\zeta)}
 \end{equation*}
 上式取极限$\Omega\rightarrow M(x,y,z)$，即让空间区域取缩于一点$M$，此时$(\xi,\eta,\zeta)\rightarrow(x,y,z)$，从而右式就有$\nabla\cdot\vb*{F}\mid_{(\xi,\eta,\zeta)}\ \rightarrow\nabla\cdot\vb*{F}\mid_{(x,y,z)}\ =\nabla\cdot\vb*{F}$，因此有下式成立
-\begin{Equation}[旋度的几何意义]
+\begin{Equation}[散度的几何意义]
     \nabla\cdot\vb*{F}=\Lim{\Omega}{M}{\frac{1}{V}\Isot{\vb*{F}\cdot\dif{\vb*{S}}}}
 \end{Equation}
 上式中，左侧为点$M$处的\uwave{源头强度}，右侧的极限为点$M$处的\uwave{通量密度}，因此我们称
@@ -234,10 +234,10 @@
 
     若对于$G$内任意指定的曲线$\Gamma$，以及$G$内以$\Gamma$为边界的任意两个曲面$\Sigma_1,\Sigma_2$，恒有
     \begin{equation*}
-        \Isnt[\Gamma_1]{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=
-        \Isnt[\Gamma_2]{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}
+        \Isnt[\Sigma_1]{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}=
+        \Isnt[\Sigma_2]{\vb*{F}(x,y,z)\cdot\dif{\vb*{S}}}
     \end{equation*}
-    那么我们就称函数$\vb*{F}(x,y,z)$在$G$内的曲面积分与\uwave{形状无关}，否则称与\uwave{形状无关}。
+    那么我们就称函数$\vb*{F}(x,y,z)$在$G$内的空间曲面积分与\uwave{形状无关}，否则称与\uwave{形状无关}。
 \end{Definition}
 
 \begin{Lemma}[空间曲面积分的形状无关与环路积分]
@@ -252,7 +252,7 @@
     即形状无关等价于函数$\vb*{F}(x,y,z)$在$G$内任意的闭曲面上的通量为零。
 \end{Lemma}
 \begin{Proof}
-    可以仿照\Refx{引理}{路径无关与环路积分}类似的证明。
+    仿照\Refx{引理}{路径无关与环路积分}，可以类似的证明。
 \end{Proof}
 
 \Refx{定理}{路径无关的充要条件}的适用条件是单连通域，为了在此处也给出类似的定理，我们要首先在空间中定义类似于平面上\Refx{定义}{单连通和复连通}的概念。
@@ -285,7 +285,7 @@
     同心球面间的区域&仅为空间一维单连通区域，其内的球面包围区域的中心部分不属于$G$。\\
     \hline
 \end{Table}
-在空间中，我们主要研究的是空间二维单连通区域。
+由此可见，空间二维单连通并不是比空间一维单连通更强的条件。
 
 \begin{Theorem}[空间曲面积分的形状无关的充要条件]
     设$G$是一个空间二维单连通区域。
@@ -302,7 +302,7 @@
     \end{equation*}
 \end{Theorem}
 \begin{Proof}
-    可以仿照\Refx{定理}{路径无关的充要条件}类似的证明。
+    仿照\Refx{定理}{路径无关的充要条件}，运用\Refx{定理}{高斯公式}类似证明。
 \end{Proof}
 \Refx{定理}{空间曲面积分的形状无关的充要条件}指出，在满足空间二维单连通和一阶偏导连续的前提下，无旋场是形状无关的，无旋场中闭曲面的通量恒为零。
 
