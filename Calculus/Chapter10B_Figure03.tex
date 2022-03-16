@@ -1,0 +1,50 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.2]
+    \clip (8.1,-0.85)rectangle(-2.75,4.5);
+    \foreach \i/\a/\b/\c in {0/收敛/收敛/绝对收敛,1/收敛/发散/条件收敛,2/发散/发散/~“弱发散”,3/发散/发散/~“强发散”,4/~/$\mathlarger{\SumIF{|an|}}$}
+    {
+        \lPoint{A\i}{\fpeval{\i*2},4}
+        \lPoint{B\i}{\fpeval{\i*2},2}
+        \lPoint{C\i}{\fpeval{\i*2},0}
+        \ifthenelse{\i<4}   
+        {  
+            \node[below right] at(A\i) {(\fpeval{\i+1})};
+        }{}
+        \lPoint{TA\i}{\fpeval{\i*2+1},4}[above][\text{\small \c}]
+        \lPoint{TA\i}{\fpeval{\i*2+1},3}[center][\text{\small \a}]
+        \lPoint{TB\i}{\fpeval{\i*2+1},1}[center][\text{\small \b}]
+        \draw[dashed] (A\i)--(C\i);
+    }
+    \fill[blue!50!white,fill opacity=0.1] (A0) rectangle (B2);
+    \fill[blue!50!white,fill opacity=0.1] (B0) rectangle (C1);
+    \fill[red!50!white,fill opacity=0.1] (A2) rectangle (B4);
+    \fill[red!50!white,fill opacity=0.1] (B1) rectangle (C4);
+    \fill[red!50!white,fill opacity=0.1] (A3) rectangle (C4);
+
+    \draw[thick] (-2.7,-0.75) rectangle (8,4);
+    \draw[dotted] (-2.7,2)--(8,2);
+    \draw[dotted] (-2.7,0)--(8,0);
+    \draw[dashed] (C0)--(0,-0.75);
+    \draw[dashed] (C3)--(6,-0.75);
+
+    \node[right] at(-2.45,2.95){\small $\mathlarger{\small \SumIF{\hphantom{|}a_n\hphantom{|}}}$的敛散性};
+    \node[right] at(-2.45,0.95){\small $\mathlarger{\SumIF{|a_n|}}$的敛散性};
+
+    \node at (3,-0.375) {\small $a_n\rightarrow 0\vphantom{\not\rightarrow}$};
+
+    \node at (7,-0.375){\small $a_n\not\rightarrow 0$};
+
+    \node at (-1.35,-0.375) {\small $a_n$的敛散性};
+\end{tikzpicture}
+\end{document}

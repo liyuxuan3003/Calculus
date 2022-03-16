@@ -280,7 +280,7 @@
     \begin{equation*}
         A=\Ilot{x\cdot\dy}=\Int[0][2\pi]{ab\cos^2\theta\dif{\theta}}=ab\eval{\qty(\frac{1}{2}\theta+\frac{1}{4}\sin{2\theta})}_0^{2\pi}=\pi ab
     \end{equation*}
-    若令$P(x,y)=\dfrac{1}{2}y,~Q(x,y)=\dfrac{1}{2}x$，那么有
+    若令$P(x,y)=-\dfrac{1}{2}y,~Q(x,y)=\dfrac{1}{2}x$，那么有
     \begin{equation*}
         \Fpif{P}{y}=-\frac{1}{2}\quad\Fpif{Q}{x}=\frac{1}{2}\quad\Fpif{Q}{x}-\Fpif{P}{y}=1
     \end{equation*}
@@ -367,7 +367,7 @@
 
     若对于$G$内任意指定的两点$A,B$，以及$G$内从$A$到$B$的任意两条曲线$L_1,L_2$，恒有
     \begin{equation*}
-        \Ilnt[L_1]{\vb*{F}(x,y)\dif{\vb*{r}}}=\Ilnt[L_2]{\vb*{F}(x,y)\dif{\vb*{r}}}
+        \Ilnt[L_1]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=\Ilnt[L_2]{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}
     \end{equation*}
     那么我们就称函数$\vb*{F}(x,y)$在$G$内的曲线积分与\uwave{路径无关}，否则称与\uwave{路径有关}。
 \end{Definition}
@@ -399,7 +399,7 @@
     \end{equation*}
     因而有
     \begin{equation*}
-        \Ilot{\vb*{F}(x,y)\dif{\vb*{r}}}=0
+        \Ilot{\vb*{F}(x,y)\cdot\dif{\vb*{r}}}=0
     \end{equation*}
     \textbf{充分性}\quad 已知在$G$内$\vb*{F}(x,y)$沿任意闭曲线$C$上的环路积分为零。
 

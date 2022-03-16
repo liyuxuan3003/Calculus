@@ -1,0 +1,46 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\usepackage{xfp}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.5]
+    \lPoint{O}{0,0}
+    \begin{scope}
+        \clip (0.0,-0.0) rectangle (6.5,-6.5);
+        \foreach \i in {1,2,3,4,5}
+        {
+            \draw[-latex,dotted,black!65!white] (\fpeval{\i},-0.5)--(\i,-\i)--(0.5,\fpeval{-\i});
+            \foreach \j in {1,...,5}
+            {
+                \node at (\j,-\i) {$a_{\i}b_{\j}$};
+            }
+            \draw[gray] (\fpeval{\i+0.5},0)--(\fpeval{\i+0.5},\fpeval{-\i-0.5})--(0,\fpeval{-\i-0.5});
+        }
+
+    \end{scope}
+    \draw (0,-6.5)--(0,0)--(6.5,0);
+    \draw[gray] (0.5,-5.5)--(0.5,-0.5)--(5.5,-0.5);
+    \foreach \i in {1,2,3,4,5}
+    {
+        \node at (0.25,-\fpeval{\i+0.35}) {\scriptsize $k=\i$};
+    }
+    \foreach \i in {1,2,3,4}
+    {
+        \node[red!50!white] at (7,-\i) {$x=\i$};
+        \draw[red!50!white,->] (6.5,-\i) -- (\fpeval{5.25},-\i);
+        \draw[red!50!white,->] (\i,-7) -- (\i,-5.25);
+        \node[below,red!50!white] at (\i,-7) {$y=\i$};
+    }
+    \node[red!50!white] at (2.5,-6) {$(x=k)$};
+    \node[red!50!white] at (6,-2.5) {$(y=k)$};
+    \draw[red!50!white,->] (6.2,-6.2)--(5.25,-5.25);
+    \node[red!50!white,below right] at (6.2,-6.2) {$(x,y=k)$};
+
+\end{tikzpicture}
+\end{document}

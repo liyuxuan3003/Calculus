@@ -1,0 +1,839 @@
+\section{常数项级数的审敛法}
+在上一节中，我们就常数项级数及其基本性质进行了讨论，并给出了\Refx{定理}{级数的柯西审敛原理}，但是这一审敛法是形式化的，在实际判断中很难直接使用。
+
+在上一节中，我们试着讨论了几何级数和调和级数的敛散性，对\Refx{定义}{几何级数}的敛散性研究中，我们是通过求出部分和的表达式来完成的，但事实上能写出部分和表达式的级数是很少的，敛散性的判断绝大部分都是要像\Refx{定义}{调和级数}那样通过证明完成。
+
+出于这两个原因，我们需要对级数的审敛法进行更为深入的探索。
+
+在本节中，我们首先讨论两类特殊的常数项级数的审敛法——正项级数和交错级数，再由此引出绝对收敛和条件收敛的概念和性质，从而总结出一般常数项级数的收敛法则。
+
+\subsection{正项级数及其审敛法}
+% 通常的常数项级数，它的各项可以是正数、负数、零。现在我们先讨论各项均为正数或零的级数。
+\begin{Definition}[正项级数]
+    若级数$\SumIF{a_n}$满足$$a_n\geq 0$$即级数的每一项均为正数或零，那么就称该级数为\uwave{正项级数}。
+\end{Definition}
+通常的常数项级数，它的各项可以是正数或负数或零，我们现在首先研究其中正项级数的情况，这种级数是十分重要的，因为许多一般级数的收敛性问题最终都可以归结到正项级数。
+
+根据\Refx{定义}{正项级数}，我们立即给出一个正项级数的重要性质。
+\begin{Lemma}[正项级数的单调增加性]
+    ~
+
+    正项级数$\SumIF{a_n}$的部分和数列$\qty{A_n}$是单调增加的。
+\end{Lemma}
+\begin{Proof}
+    引理的正确性是显然的。
+
+    根据\Refx{定义}{常数项级数}关于部分和的定义和\Refx{定义}{正项级数}
+    \begin{equation*}
+        A_{n+1}-A_{n}=A_n\geq 0
+    \end{equation*}
+    根据\Refx{定义}{单调数列}，部分和数列$\qty{A_n}$是单调增加数列。
+\end{Proof}
+\Refx{引理}{正项级数的单调增加性}表达了这样的内容，因为正项级数每一项都是正的，因此其部分和必然会越来越大，从而部分和单调增加。应注意这是正项级数独有的性质。
+
+\begin{Theorem}[正项级数收敛的充要条件]
+    ~
+
+    正项级数的$\SumIF{a_n}$收敛的充要条件是，其部分和数列$\qty{A_n}$有界。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{引理}{正项级数的单调增加性}，部分和数列$\qty{A_n}$单调增加。
+    
+    \textbf{充分性}\quad 根据条件数列$\qty{A_n}$有界，而\Refx{定理}{数列的单调有界定理}指出单调有界数列必然收敛，因此部分和数列$\qty{A_n}$收敛，即级数$\SumIF{a_n}$收敛，这就证明了充分性。
+
+    \textbf{必要性}\quad 根据条件数列$\qty{A_n}$收敛，由\Refx{定理}{收敛数列的有界性}可知$\qty{A_n}$有界。
+\end{Proof}
+\Refx{定理}{正项级数收敛的充要条件}的证明运用了“单调有界必收敛”和“收敛必有界”的数列性质，因此应注意该定理仅适用于正项级数，例如非正项级数$\SumIF{(-1)^{n-1}}$同样是有界的，但是其部分和并非单调增加，从而其部分和将在$0,1$间振荡发散。
+
+\Refx{定理}{正项级数收敛的充要条件}也指出，如果正项级数$\SumIF{a_n}$是发散的，那么其发散方式一定是发散至正无穷，即$\SumIF{a_n}=+\infty$，不可能出现$\SumIF{(-1)^{n-1}}$这样的发散方式。
+
+\Refx{定理}{正项级数收敛的充要条件}经过补充可以得到以下审敛法。
+
+\begin{Theorem}[比较审敛法]
+    设$\SumIF{a_n}$和$\SumIF{b_n}$都是正项级数，且
+    \begin{equation*}
+        \forall n\in\N\quad a_n\leq b_n  
+    \end{equation*}
+    \begin{enumerate}
+        \item 如果通项较大的$\SumIF{b_n}$收敛，那么通项较小的$\SumIF{a_n}$收敛。
+        \item 如果通项较小的$\SumIF{a_n}$发散，那么通项较大的$\SumIF{b_n}$发散。
+    \end{enumerate}
+\end{Theorem}
+\begin{Proof}
+    先证性质1，设级数$\SumIF{b_n}$收敛于$B$，则级数$\SumIF{a_n}$的部分和$A_n$
+    \begin{equation*}
+        A_n=a_1+a_2+\cdots+a_n\leq b_1+b_2+\cdots+b_n\leq B
+    \end{equation*}
+    故部分和$\qty{A_n}$有界，根据\Refx{定理}{正项级数收敛的充要条件}，级数$\SumIF{a_n}$收敛。
+
+    性质2是性质1的逆否命题，假若性质2不成立，那么$\SumIF{a_n}$发散时$\SumIF{b_n}$收敛，那么由性质1就又可以推出$\SumIF{a_n}$收敛，这就导致了矛盾，因此性质2成立，定理得证。
+\end{Proof}
+\Refx{定理}{比较审敛法}将先前\Refx{定理}{正项级数收敛的充要条件}条件中“部分和数列有界”的要求降低到了“通项小于另一收敛级数”，这给予了我们一种新的证明思路，判断一个级数的敛散性，可以通过与另外一个已知敛散性的级数\textbf{比较}来完成。
+
+\Refx{定理}{比较审敛法}有一个简单的推论。
+
+\begin{Corollary}[比较审敛法的推论]
+    设$\SumIF{a_n}$和$\SumIF{b_n}$都是正项级数，且$\exists N\in\N$，使得
+    \begin{equation*}
+        \forall n\geq N\quad a_n\leq kb_n
+    \end{equation*}
+    其中$k$是一个正实数$k>0$。
+    \begin{enumerate}
+        \item 如果级数$\SumIF{b_n}$收敛，那么级数$\SumIF{a_n}$收敛。
+        \item 如果级数$\SumIF{a_n}$发散，那么级数$\SumIF{b_n}$发散。
+    \end{enumerate}
+\end{Corollary}
+\begin{Proof}
+    根据\Refx{定理}{收敛级数的数乘性}和\Refx{定理}{收敛级数的有限改变}，将级数的每一项同乘非零常数或去除级数前的有限项均不会影响级数的收敛性。
+\end{Proof}
+
+\Refx{定义}{调和级数}可以推广为$p$级数，先给出其定义，再用比较审敛法研究其收敛性。
+\begin{Definition}[$p$级数]
+    定义\uwave{$p$级数}为
+    \begin{Equation}[p级数]
+        \SumIF{\frac{1}{n^{p}}}=1+\frac{1}{2^p}+\frac{1}{3^{p}}+\frac{1}{4^p}+\cdots+\frac{1}{n^{p}}+\cdots
+    \end{Equation}
+    其中$p$为常数且$p>0$。
+\end{Definition}
+\begin{Example}[$p$级数的敛散性]
+    讨论$p$级数的敛散性。
+\end{Example}
+\begin{Solution}
+    根据$p$的取值分类讨论。
+
+    若$p\leq 1$，由于$n^p\leq n$，则$\frac{1}{n^p}\geq \frac{1}{n}$，但是$\frac{1}{n}$构成的调和级数$\SumIF{\frac{1}{n}}$发散，根据\Refx{定理}{比较审敛法}，由$\frac{1}{n^p}$构成的$p$级数$\SumIF{\frac{1}{n^p}}=1+\frac{1}{2^p}+\frac{1}{3^{p}}+\frac{1}{4^p}+\cdots+\frac{1}{n^{p}}+\cdots$也应发散。
+
+    若$p>1$，由于当实数$x\in[n-1,n]$时，有$x^p\leq n^p$，即$\frac{1}{n^p}\leq\frac{1}{x^p}$。
+    
+    由于$\frac{1}{n^p}$是无关$x$的常数，其在$x\in[n-1,n]$上对$x$的积分为其自身，因此构造以下定积分
+    \begin{equation*}
+        \frac{1}{n^p}=\Int[n-1][n]{\frac{1}{n^p}\dx}
+    \end{equation*}
+    由于$\frac{1}{n^p}\leq\frac{1}{x^p}$在$x\in[n-1,n]$上成立，根据\Refx{推论}{定积分的保序性}
+    \begin{equation*}
+        \frac{1}{n^p}\leq\Int[n-1][n]{\frac{1}{x^p}\dx}
+    \end{equation*}
+    从而根据\Refx{定理}{积分区间的可加性}，部分和$A_n$可以表达为\footnote{此处将第一项$1$单独列出，这是因为如果不这么做，积分区间会变为$[0,n]$，而$\frac{1}{x^p}$在$x=0$时无定义，积分变为瑕积分。}
+    \begin{equation*}
+        A_n=1+\Sum{i=2}{\infty}{\frac{1}{i^p}}\leq 1+\Sum{i=2}{\infty}{\Int[i-1][i]{\frac{1}{x^p}\dx}}=1+\Int[1][n]{\frac{1}{x^p}\dx}
+    \end{equation*}
+    这就将级数问题转化为了定积分问题。
+
+    我们知道
+    \begin{equation*}
+        \Int[1][n]{x^{-p}\dx}=\qty(\frac{1}{1-p}x^{1-p})=\frac{1}{1-p}\qty(n^{1-p}-1)=\frac{1}{p-1}\qty(1-\frac{1}{n^{p-1}})
+    \end{equation*}
+    代入得到
+    \begin{equation*}
+        A_n\leq\frac{1}{p-1}\qty(1-\frac{1}{n^{p-1}})
+    \end{equation*}
+    关注到由于$p-1\geq 0$，使得$1-\frac{1}{n^{p-1}}\leq 1$，同时$\frac{1}{p-1}$又是常数，故
+    \begin{equation*}
+        A_n\leq\frac{1}{p-1}
+    \end{equation*}
+    因此部分和$\qty{A_n}$有界，根据\Refx{定理}{正项级数收敛的充要条件}，级数$\SumIF{\frac{1}{n^p}}$收敛。
+\end{Solution}
+
+\begin{Theorem}[比较审敛法的极限形式]
+    设$\SumIF{a_n}$和$\SumIF{b_n}$都是正项级数，则
+    \begin{enumerate}
+        \item 若有$\LimS{\dfrac{a_n}{b_n}}=\ell$，且$\ell\neq 0$，则
+        
+        那么此时级数$\SumIF{b_n}$和级数$\SumIF{a_n}$具有相同的敛散性。
+
+        \item 若有$\LimS{\dfrac{a_n}{b_n}}=\ell$，且$\ell= 0$，则
+        
+        那么如果级数$\SumIF{b_n}$收敛，则级数$\SumIF{a_n}$也收敛，但反之未必成立。
+
+        \item 若有$\LimS{\dfrac{a_n}{b_n}}=+\infty$，则\footnote{此处为$+\infty$的原因是$a_n,b_n$均为正项级数，比值不可能出现负数。}
+        
+        那么如果级数$\SumIF{b_n}$发散，则级数$\SumIF{a_n}$也发散，但反之未必成立。
+    \end{enumerate}
+    应当指出，以上结论的逆否命题也都是成立的。
+\end{Theorem}
+\begin{Proof}
+    首先证明结论1。
+    
+    根据\Refx{定义}{数列极限}，对于$\forall\varepsilon>0$，存在$N$，当$n>N$，有
+    \begin{equation*}
+        \ell-\varepsilon<\frac{a_n}{b_n}<\ell+\varepsilon
+    \end{equation*} 
+    在上式中取定$\varepsilon=\varepsilon_0$，其中$\varepsilon_0$应使得$\ell-\varepsilon_0>0$，从而
+    \begin{equation*}
+        \ell-\varepsilon_0<\frac{a_n}{b_n}<\ell+\varepsilon_0
+    \end{equation*}
+    在不等式两侧同乘$a_n$，即
+    \begin{Equation}[比较判别法的极限形式1]
+        b_n(\ell-\varepsilon_0)<a_n<b_n(\ell+\varepsilon_0)
+    \end{Equation}
+    在式\ref{式:比较判别法的极限形式1}中，左右的系数$\ell-\varepsilon_0$和$\ell+\varepsilon_0$均为正数。
+
+    若$\SumIF{b_n}$收敛，由于$a_n<b_n(\ell+\varepsilon_0)$，根据\Refx{推论}{比较审敛法的推论}$\SumIF{a_n}$也收敛。
+
+    若$\SumIF{a_n}$收敛，由于$b_n(\ell-\varepsilon_0)<a_n$，根据\Refx{推论}{比较审敛法的推论}$\SumIF{b_n}$也收敛。
+
+    这就证明了$\SumIF{a_n}$收敛和$\SumIF{b_n}$收敛是充要的，两者收敛是充要的，考虑其逆否真命题，两者发散也是充要的，因此这就说明了$\SumIF{a_n}$和$\SumIF{b_n}$就具有了相同的敛散性。
+
+    证明结论2，当$\ell=0$时也可以得到类似式\ref{式:比较判别法的极限形式1}的结论
+    \begin{Equation}[比较判别法的极限形式2]
+        -\varepsilon_0 a_n<b_n<\varepsilon_0
+    \end{Equation}
+    在\ref{式:比较判别法的极限形式2}中，左侧系数$-\varepsilon_0$不再能取正值，这是与先前最大的不同之处。
+
+    若$\SumIF{a_n}$收敛，由于$b_n<\varepsilon_0 a_n$，根据\Refx{推论}{比较审敛法的推论}$\SumIF{b_n}$也收敛。
+
+    若$\SumIF{b_n}$收敛，但是关注到$-\varepsilon_0 a_n<b_n$中的系数$k=-\varepsilon_0$为负值，这就不符合\Refx{推论}{比较审敛法的推论}关于系数$k>0$为正值的条件，从而不能推出$\SumIF{a_n}$收敛。
+
+    证明结论3，由于$\LimS{\dfrac{a_n}{b_n}}=+\infty$等价于$\LimS{\dfrac{b_n}{a_n}}=0$，这就划归至结论2，从而，通过结论2（$\SumIF{b_n}$收敛$\SumIF{a_n}$收敛）的逆否命题（$\SumIF{a_n}$发散$\SumIF{a_n}$发散）得结论3。
+\end{Proof}
+\Refx{定理}{比较审敛法的极限形式}的思想是这样的，我们知道收敛级数的通项总是收敛于零的，但是如果一个级数的通项收敛于零，级数可能收敛，级数可能发散，该定理就指出，我们可以通过判断级数的通项的收敛速度，即\textbf{通项作为无穷小的阶数}\footnote{这里需要将函数中无穷小的概念类似的推广到数列中。}，具体而言
+\begin{enumerate}
+    \item 若通项是已知收敛级数通项的同阶或高阶无穷小，那么该通项对应的级数也收敛。
+    \item 若通项是已知发散级数通项的同阶或低阶无穷小，那么该通项对应的级数也发散。
+\end{enumerate}
+当然我们知道，发散级数的通项未必是收敛于零的，所以，如果发散级数的通项自身都不是无穷小，那么与其“同阶”或“低阶”的通项对应的级数自然也是发散的。
+
+\Refx{定理}{比较审敛法的极限形式}相较于\Refx{定理}{比较审敛法}的进步之处在于，其定理条件由“通项的不等式问题”转换为“通项的极限问题”，这使得极限技巧可以被应用。
+
+\Refx{定理}{比较审敛法}及其衍生结论均需要选取一个已知敛散性的级数作为比较的基准，较为常用的基准级数是几何级数，调和级数，$p$级数，由此可以得到更为实用的审敛法。
+\begin{itemize}
+    \item 以几何级数为基准，可以得到“比值审敛法”和“根值审敛法”。
+    \item 以调和级数和$p$级数为基准，可以得到“极限审敛法”。
+\end{itemize}
+这三个审敛法的条件特征是仅关于级数自身，而不需要再人为选取进行比较的基准级数。
+
+\begin{Theorem}[比值审敛法]
+    设$\SumIF{a_n}$为正项级数，记
+    \begin{Equation}
+        \LimS{\frac{a_{n+1}}{a_n}}=\ell
+    \end{Equation}
+    \begin{enumerate}
+        \item 若$\ell<1$，则正项级数$\SumIF{a_n}$收敛。
+        \item 若$\ell>1$，则正项级数$\SumIF{a_n}$发散。
+        \item 若$\ell=1$，则正项级数$\SumIF{a_n}$的敛散性无法判断，定理失效。
+    \end{enumerate}
+    此外如果该极限发散于正无穷$\LimS{\frac{a_{n+1}}{a_n}}=+\infty$，其结果与2是相同的，即$\SumIF{a_n}$发散。
+
+    该审敛法称为\uwave{比值审敛法}\footnote{比值审敛法得名于其判别式$\ell$是一个比值的极限，注意区分“比较审敛法”和“比值审敛法”的名称。}，同时也可以称为\uwave{达朗贝尔判别法}。
+\end{Theorem}
+\begin{Proof}
+    根据极限定义，$\forall\varepsilon>0$，$\exists N\in\N$，使得对于$n>N$，有
+    \begin{Equation}[比值审敛法1]
+        \ell-\varepsilon<\frac{a_{n+1}}{a_n}<\ell+\varepsilon
+    \end{Equation}
+    1. 若$\ell<1$，关注式\ref{式:比值审敛法1}右侧不等号，此时我们总能取定$\varepsilon=\varepsilon_0$，使得$\ell+\varepsilon_0<1$。
+    
+    如果我们记$\ell+\varepsilon_0=r<1$，并取定$n=p>N$，那么
+    \begin{equation*}
+        \frac{a_{p+1}}{a_p}<r
+    \end{equation*}
+    其中$a_p$是一个常数，反复迭代上式$a_{p+1}=ra_{p}$即得
+    \begin{align*}
+        &a_{p+1}<ra_p\\[1mm]
+        &a_{p+2}<ra_{p+1}<r^2a_p\\[1mm]
+        &a_{p+3}<ra_{p+2}<r^2a_{p+1}<r^3a_p\\[1mm]
+        &\vdots\\[1mm]
+        &a_{p+n}<r^na_p
+    \end{align*}
+    这里$a_{p+n}$可以视为一个关于$n$的级数，而$r^na_p$是一个关于$n$的几何级数，由于$r<1$，根据\Refx{例}{几何级数的敛散性}可知$\SumIF{r^na_p}$收敛，而此处又有$a_{p+n}<r^na_p$。
+    
+    从而可以根据\Refx{定理}{比较审敛法}得到$\SumIF{a_{p+n}}$也收敛，考虑到$a_{p+n}$可以视为$a_n$去掉前$n$项，根据\Refx{定理}{收敛级数的有限改变}可知$\SumIF{a_n}$也收敛。
+
+    2. 若$\ell>1$，关注式\ref{式:比值审敛法1}左侧不等号，此时我们总能取定$\varepsilon=\varepsilon_0$，使得$\ell-\varepsilon_0>1$。
+    
+    如果我们记$\ell-\varepsilon_0=r>1$，并取定$n=p>N$，那么
+    \begin{equation*}
+        \frac{a_{p+1}}{a_p}>r
+    \end{equation*}
+    其中$a_p$是一个常数，反复迭代上式$a_{p+1}=ra_{p}$即得
+    \begin{align*}
+        &a_{p+1}>ra_p\\[1mm]
+        &a_{p+2}>ra_{p+1}>r^2a_p\\[1mm]
+        &a_{p+3}>ra_{p+2}>r^2a_{p+1}>r^3a_p\\[1mm]
+        &\vdots\\[1mm]
+        &a_{p+n}>r^na_p
+    \end{align*}
+    这里$a_{p+n}$可以视为一个关于$n$的级数，而$r^na_p$是一个关于$n$的几何级数，由于$r>1$，根据\Refx{例}{几何级数的敛散性}可知$\SumIF{r^na_p}$发散，而此处又有$a_{p+n}>r^na_p$。
+    
+    从而可以根据\Refx{定理}{比较审敛法}得到$\SumIF{a_{p+n}}$也发散，考虑到$a_{p+n}$可以视为$a_n$去掉前$p$项，根据\Refx{定理}{收敛级数的有限改变}可知$\SumIF{a_n}$也发散。
+
+    3.若$\ell=1$，$\ell+\varepsilon>1$使得1的证明路径不可用，$\ell-\varepsilon<1$使得2的证明路径不可用，因此这时我们既不能证明级数收敛也不能证明级数发散，从而定理失效。
+
+    4.若$\ell=+\infty$，那么根据\Refx{定义}{无穷大}\footnote{这里需要将函数中无穷大的概念类似的推广到数列中。}，$\forall X>0$，$\exists N\in\N$，使得对于$n>N$，有$$\dfrac{a_{n+1}}{a_n}>X$$这时只要将$X$取定为任意大于$1$的定值$X_0$，并将$X_0$视为$r$，就可以划归至2的情况。
+\end{Proof}
+\Refx{定理}{比值审敛法}是在\Refx{定理}{比较审敛法}的基础上选定几何级数为基准。
+
+\Refx{定理}{比值审敛法}中应注意是$a_{n+1}$在上而$a_n$在下，写反会导致相反的结果。
+
+\Refx{定理}{比值审敛法}中$\ell=1$的一个典型情况是$p$级数$\SumIF{\frac{1}{n^p}}$的例子
+\begin{equation*}
+    \ell=\LimS{\frac{a_{n+1}}}{a_{n}}=\LimS{\frac{n^p}{(n+1)^p}}=1
+\end{equation*}
+但取决于$p$的取值，级数有可能收敛也有可能发散，这就验证了$\ell=1$时定理失效。
+
+\begin{Theorem}[根值审敛法]
+    设$\SumIF{a_n}$为正项级数，记
+    \begin{Equation}[根值审敛法]
+        \LimS{\sqrt[n]{a_n}}=\ell
+    \end{Equation}
+    \begin{enumerate}
+        \item 若$\ell<1$，则正项级数$\SumIF{a_n}$收敛。
+        \item 若$\ell>1$，则正项级数$\SumIF{a_n}$发散。
+        \item 若$\ell=1$，则正项级数$\SumIF{a_n}$的敛散性无法判断，定理失效。
+    \end{enumerate}
+    此外如果该极限发散于正无穷$\LimS{\frac{a_{n+1}}{a_n}}=+\infty$，其结果与2是相同的，即$\SumIF{a_n}$发散。
+
+    该审敛法称为\uwave{根值审敛法}\footnote{根值审敛法得名于其判别式$\ell$是一个根式的极限，尽管其开根的次数随着$n$而不断变化，事实上是幂指函数。}，同时也可以称为\uwave{柯西判别法}。
+\end{Theorem}
+\begin{Proof}
+    根据极限定义，$\forall\varepsilon>0$，$\exists N\in\N$，使得对于$n>N$，有
+    \begin{Equation}[根值审敛法1]
+        \ell-\varepsilon<\sqrt[n]{a_n}<\ell+\varepsilon
+    \end{Equation}
+    1. 若$\ell<1$，关注式\ref{式:根值审敛法1}右侧不等号，此时总能取定$\varepsilon=\varepsilon_0$，使得$\ell+\varepsilon_0<1$。
+
+    如果我们记$\ell+\varepsilon_0=r<1$，那么就有$a_n<r^n$，其中$\SumIF{r^n}$是一个收敛的几何级数，从而根据\Refx{定理}{比较审敛法}，这就可以证明$\SumIF{a_n}$也收敛。
+
+    2. 若$\ell>1$，关注式\ref{式:根值审敛法1}左侧不等号，此时总能取定$\varepsilon=\varepsilon_0$，使得$\ell-\varepsilon_0>1$。
+
+    如果我们记$\ell-\varepsilon_0=r>1$，那么就有$a_n>r^n$，其中$\SumIF{r^n}$是一个发散的几何级数，从而根据\Refx{定理}{比较审敛法}，这就可以证明$\SumIF{a_n}$也发散。
+
+    3. 若$\ell=1$，那么1,2的证明路径都无法实施，因此定理失效。
+
+    4. 若$\ell=+\infty$，使用类似\Refx{定理}{比值审敛法}中的技巧即可划归至2，不再赘述。
+\end{Proof}
+\Refx{定理}{根值审敛法}是在\Refx{定理}{比较审敛法}的基础上选定几何级数为基准。
+
+\begin{Theorem}[极限审敛法]
+    设$\SumIF{a_n}$为正项级数，若存在$p>0$使得
+    \begin{Equation}[极限审敛法]
+        \LimS{n^pa_n}=\ell
+    \end{Equation}
+    \begin{enumerate}
+        \item 若$\ell>0$\hspace{4pt}，当$p>1$时$\SumIF{a_n}$收敛，当$p\leq 1$时$\SumIF{a_n}$发散。
+        \item 若$\ell=0$\hspace{4pt}，那么只有当$p>1$时可以判定$\SumIF{a_n}$收敛，其他情况无法判断。
+        \item 若$\ell=\infty$，那么只有当$p\leq 1$时可以判定$\SumIF{a_n}$发散，其他情况无法判断。
+    \end{enumerate}
+    该审敛法称为\uwave{极限审敛法}\footnote{极限审敛法得名于其证明是基于\Refx{定理}{比较审敛法的极限形式}。}。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{比较审敛法的极限形式}，取$p$级数$b_n=\dfrac{1}{n^p}$，这就得到式\ref{式:极限审敛法}。
+
+    若$p>1$，根据\Refx{例}{$p$级数的敛散性}，级数$\SumIF{b_n}$收敛。
+
+    若$p\leq 1$，根据\Refx{例}{$p$级数的敛散性}，级数$\SumIF{b_n}$发散。
+
+    结合\Refx{定理}{比较审敛法的极限形式}关于$\ell$的结论，就可以得出该定理。
+\end{Proof}
+\Refx{定理}{极限审敛法}是在\Refx{定理}{比较审敛法的极限形式}中以$p$级数为基准。
+
+\Refx{例}{$p$级数的敛散性}中，我们曾使用了构造定积分的技巧，现将该方法一般化。
+\begin{Theorem}[积分审敛法]
+    设$\SumIF{a_n}$为正项级数，且通项$a_n$是单调减少数列，如果存在单调减少函数$f(x)$使得$f(n)=a_n,~n=1,2,3,\cdots$，此时$\SumIF{a_n}$的敛散性
+    \begin{Equation}[积分审敛法]
+        \Int[1][+\infty]{f(x)\dx}
+    \end{Equation}
+    与上式的广义积分的敛散性相同。
+\end{Theorem}
+\begin{Proof}
+    由于$f(x)$为单调减少函数，且$f(n-1)=a_{n-1}$，而$f(n)=a_m$。
+
+    根据\Refx{推论}{定积分的保序性}
+    \begin{equation*}
+        a_{n-1}\leq\Int[n-1][n]{f(x)\dx}\leq a_{n}
+    \end{equation*}
+    将上式由$i=2$至$i=n$累加
+    \begin{equation*}
+        \Sum{i=2}{n}{a_{i-1}}\leq\Sum{i=2}{n}{\Int[i-1][i]{f(x)\dx}}\leq\Sum{i=2}{n}{a_i}
+    \end{equation*}
+    将部分和的下标进行整理
+    \begin{equation*}
+        \Sum{i=1}{n}{a_{i}}\leq\Sum{i=2}{n}{\Int[i-1][i]{f(x)\dx}}\leq\Sum{i=2}{n}{a_i}
+    \end{equation*}
+    根据\Refx{定理}{积分区间的可加性}
+    \begin{Equation}[积分审敛法1]
+        \SumIN{a_i}\leq\Int[1][n]{f(x)\dx}\leq\Sum{i=2}{n}{a_{i}}
+    \end{Equation}
+    根据\Refx{定义}{无穷积分}
+    \begin{equation*}
+        \Int[1][+\infty]{f(x)\dx}=\LimS{\Int[1][n]{f(x)\dx}}
+    \end{equation*}
+    根据\Refx{定理}{函数极限的局部有界性}，如果广义积分是收敛的，那么就存在实数$N$使得当$n>N$时变上限积分有界\footnote{这可以说明当我们将变上限积分视为一个关于$n$的数列时，该数列有界。}，如果广义积分是发散的，那么变上限积分就无界\footnote{这可以说明当我们将变上限积分视为一个关于$n$的数列时，该数列无界。}。
+
+    若广义积分收敛，则变上限积分有界，考察式\ref{式:积分审敛法1}左侧，由于小于等于一个有界量的部分和$\SumIN{a_i}$必有界，根据\Refx{定理}{正项级数收敛的充要条件}，级数$\SumIF{a_n}$收敛。
+
+    若广义积分发散，则变上限积分无界，考察式\ref{式:积分审敛法1}右侧，由于大于等于一个无界量的部分和$\Sum{i=2}{n}{a_i}$必无界，根据\Refx{定理}{正项级数收敛的充要条件}，级数$\Sum{n=2}{\infty}{a_n}$发散。
+
+    而级数$\Sum{n=2}{\infty}{a_n}$可以视为级数$\SumIF{a_n}$去掉第一项的结果，根据\Refx{定理}{收敛级数的有限改变}可知去掉有限项不会改变级数的敛散性，因而此时$\SumIF{a_n}$也是发散的。
+\end{Proof}
+
+\subsection{交错级数及其审敛法}
+所谓的交错级数是这样的级数，它的各项是交错的，从而可以写为以下的形式
+\begin{equation*}
+    a_1-a_2+a_3-a_4+\cdots\qquad\text{\small 或}\qquad
+    -a_1+a_2-a_3+a_4-\cdots
+\end{equation*}
+其中$a_1,a_2,a_3,a_4,\cdots$均是正数，下面给出严格定义。
+\begin{Definition}[交错级数]
+    若级数$\SumIF{b_n}$满足
+    \begin{equation*}
+        b_n=(-1)^{n-1}a_n\qquad b_n=(-1)^{n}a_n
+    \end{equation*}
+    其中$a_n$是正项级数的通项$a_n\geq 0$。
+    
+    即级数的每一项是正负交错\footnote{零也是被允许的。}的，那么就称该级数为\uwave{交错级数}。
+\end{Definition}
+下面我们来讨论交错级数的敛散性，但在此之前，先补充一个与收敛级数有关的概念。
+\begin{Definition}[收敛级数的余项]
+    设级数$\SumIF{a_n}$是一个收敛级数，级数和为$A$，部分和为$A_n$，那么关注到级数和$A$与部分和$A_n$的差值也是一个关于$n$的数列，称为\uwave{级数的余项}，即
+    \begin{Equation}[收敛级数的余项]
+        r_n=A-A_n=a_{n+1}+a_{n+2}+\cdots
+    \end{Equation}
+    级数余项的绝对值$|r_n|$代表，用前$n$项的部分和$A_n$代替级数和$A$产生的误差。
+\end{Definition}
+\begin{Theorem}[莱布尼兹定理]
+    设级数$\SumIF{(-1)^{n-1}a_n}$是一个交错级数。
+    
+    若$a_n$是一个单调递减的数列，即恒有$a_{n+1}\leq a_n$，且
+    \begin{Equation}[莱布尼兹定理0]
+        \LimS{a_n}=0
+    \end{Equation}
+    那么级数$\SumIF{(-1)^{n-1}a_n}$收敛，级数和$A_n\leq u_1$，级数的余项的绝对值$|r_n|\leq u_{n+1}$。
+\end{Theorem}
+\begin{Proof}
+    首先证明前$2n$项的部分和$A_{2n}$的极限存在，关注到
+    \begin{Equation}[莱布尼兹定理1]
+        A_{2n}=(a_1-a_2)+(a_3-a_4)+\cdots+(a_{2n-1}-a_{2n})\quad
+    \end{Equation}
+    同时上式也可以表示为
+    \begin{Equation}[莱布尼兹定理2]
+        A_{2n}=a_1-(a_2-a_3)-(a_4-a_5)-\cdots-(a_{2n-2}-a_{2n-1})-a_{2n}
+    \end{Equation}
+    由于$a_{n+1}\leq a_n$，因此上式中所有括号内的差$a_n-a_{n+1}\geq 0$非负，从而
+    \begin{itemize}
+        \item 式\ref{式:莱布尼兹定理1}是一系列正数$(a_1-a_2),(a_3-a_4),\cdots,(a_{2n-1}-a_{2n})$的和。
+        
+        \item 由此可知$A_{2n}$是单调增加的。
+
+        \item 式\ref{式:莱布尼兹定理2}相当于在第一项$a_1$的基础上减去了若干正数$(a_2-a_3),(a_4-a_5),\cdots,a_{2n}$。
+        
+        \item 由此可知$A_{2n}$具有上界$A_{2n}\leq a_1$。
+    \end{itemize}
+    根据\Refx{定理}{数列的单调有界定理}，单调增加有上界的数列必收敛，因此部分和$A_{2n}$必收敛，且满足$A_{2n}\leq a_1$。不妨设部分和$A_{2n}$收敛于$A$，即
+    \begin{Equation}[莱布尼兹定理3]
+        \LimS{A_{2n}}=A
+    \end{Equation}
+    再来考虑前$2n-1$项的部分和$A_{2n-1}$的情况，关注到我们有
+    \begin{equation*}
+        A_{2n-1}=A_{2n}-a_{2n}
+    \end{equation*}
+    根据条件中的式\ref{式:莱布尼兹定理0}（$\LimS{a_n}=0$）和式\ref{式:莱布尼兹定理3}
+    \begin{Equation}[莱布尼兹定理4]
+        \LimS{A_{2n-1}}=\LimS{(A_{2n}-a_{2n})}=A
+    \end{Equation}
+    根据式\ref{式:莱布尼兹定理3}和式\ref{式:莱布尼兹定理4}可知，部分和$A_n$的偶子数列$A_{2n}$和奇子数列$A_{2n-1}$均收敛于$A$，根据\Refx{定理}{收敛数列和奇偶子数列}，部分和$A_n$也收敛且也收敛于$A$。
+
+    根据\Refx{定义}{常数项级数}，这就证明了交错级数$\SumIF{(-1)^{n-1}a_n}$收敛。
+
+    由于已经证明了$A_{2n}\leq a_1$，因此$A_{2n-1}=A_{2n}-a_{2n}\leq a_1$，所以部分和$A_n\leq a_1$，从而根据\Refx{推论}{收敛数列的保序性的推论}，即有级数和$A\leq a_1$成立。
+
+    由于余项$r_n$的可以表示为（正负$\pm$取决于$n$的奇偶）
+    \begin{equation*}
+        r_n=\pm(a_{n+1}-a_{n+2}+\cdots)
+    \end{equation*}
+    因此余项$r_n$的绝对值可以表示为
+    \begin{equation*}
+        |r_n|=a_{n+1}-a_{n+2}+\cdots
+    \end{equation*}
+    关注到$|r_n|$也可以视为一个起始于$a_{n+1}$的交错级数的级数和，根据莱布尼兹定理中的上述已经证明的结论可知，该级数和$|r_{n+1}|$应小于等于其第一项，即$|r_{n}|\leq a_{n+1}$。
+\end{Proof}
+\Refx{定理}{莱布尼兹定理}给出了判定交错级数敛散性的一个重要方法，定理在表述时以通项形如$(-1)^{n-1}a_n$的交错级数为背景，但是对于形如$(-1)^{n}a_n$的情况，通过添加负号就可以化归到前一情形，而\Refx{定理}{收敛级数的数乘性}指出添加负号不改变敛散性。
+
+\Refx{定理}{级数收敛的必要条件}中我们知道，级数的通项趋于零是级数收敛的必要条件，而这里的\Refx{定理}{莱布尼兹定理}指出，对于正项部分单调递减的交错级数而言，此时通项收敛于零的“必要条件”就已经足以推出交错级数收敛，这里再强调两点
+\begin{enumerate}
+    \item 对于正项级数，即便其单调递减且一般项趋于零，也未必收敛，这一判定条件仅适用于交错级数“正负交错”的特殊背景，先前的\Refx{定义}{调和级数}就是最好的反例。
+    \item 对于交错级数，其正项部分单调递减且通项趋于零，是级数收敛的充分条件，而不是充要条件，也就是说收敛的交错级数，其正项部分未必是单调递减的。
+\end{enumerate}
+下面我们通过例子来对\Refx{定理}{莱布尼兹定理}进行实践。
+\begin{Example}[交错$p$级数的敛散性]
+    讨论以下级数的敛散性
+    \begin{Equation}[交错$p$级数]
+        \SumIN{(-1)^{n-1}\frac{1}{n^p}}=1-\frac{1}{2^p}+\frac{1}{3^p}-\frac{1}{4^p}+\cdots+(-1)^{n-1}\frac{1}{n^p}+\cdots
+    \end{Equation}
+    其中$p>0$，该级数也称为\uwave{交错$p$级数}，可以视为是$p$级数的推广形式。
+\end{Example}
+\begin{Solution}
+    记交错$p$级数的正项部分为$a_n=\dfrac{1}{n^p}$，显然我们有$\dfrac{1}{n^{p}}>\dfrac{1}{(n+1)^{p}}$，且
+    \begin{Equation}
+        \LimS{\frac{1}{n^p}}=0
+    \end{Equation}
+    根据\Refx{定理}{莱布尼兹定理}，交错$p$级数对于任意的$p>0$均收敛。
+\end{Solution}
+
+\Refx{例}{交错$p$级数的敛散性}和先前的\Refx{例}{$p$级数的敛散性}指出，尽管$p$级数只有在满足$p>1$时收敛，但是交错$p$级数对于任意的$p>0$都是收敛的。
+
+如果将$p=1$时的交错$p$级数称为\uwave{交错调和级数}，那么就可以称
+\begin{center}
+    虽然调和级数是发散的，但是交错调和级数是收敛的。
+\end{center}
+\Refx{例}{交错$p$级数的敛散性}中，余项的绝对值$|r_n|\leq\dfrac{1}{n+1}$。
+
+\subsection{任意级数及其审敛法}
+现在我们来讨论\uwave{任意级数}，即各项可以为任意实数的一般的常数项级数。
+
+在开始研究任意级数的敛散性前，我们需要首先引入两个重要的概念。
+\begin{Definition}[绝对收敛]
+    设级数$\SumIF{a_n}$是任意级数。
+
+    若其各项的绝对值构成的正项级数$\SumIF{|a_n|}$收敛，那么称级数$\SumIF{a_n}$\uwave{绝对收敛}。
+\end{Definition}
+\begin{Definition}[条件收敛]
+    设级数$\SumIF{a_n}$是\textbf{收敛的}任意级数。
+
+    若其各项的绝对值构成的正项级数$\SumIF{|a_n|}$收敛，那么称级数$\SumIF{a_n}$\uwave{条件收敛}。
+\end{Definition}
+根据\Refx{定义}{条件收敛}，若$\SumIF{a_n}$条件收敛，那么$\SumIF{|a_n|}$发散，但$\SumIF{a_n}$收敛。
+
+根据\Refx{定义}{绝对收敛}，若$\SumIF{a_n}$绝对收敛，那么$\SumIF{|a_n|}$收敛，但$\SumIF{a_n}$的敛散性定义并没有明确，仅从定义上看，$\SumIF{a_n}$可能收敛，$\SumIF{a_n}$可能发散。
+
+我们通过两个实例来理解条件收敛和绝对收敛
+\begin{itemize}
+    \item $\mathlarger{\SumIF{(-1)^{n-1}\dfrac{1}{n}}}$\hspace{6pt}收敛，$\mathlarger{\SumIF{\dfrac{1}{n}}}$\hspace{6pt}发散，因此我们称$\mathlarger{\SumIF{(-1)^{n-1}\dfrac{1}{n}}}$\hspace{6pt}条件收敛。
+    \item $\mathlarger{\SumIF{(-1)^{n-1}\dfrac{1}{n^2}}}$收敛，$\mathlarger{\SumIF{\dfrac{1}{n^2}}}$收敛，因此我们称$\mathlarger{\SumIF{(-1)^{n-1}\dfrac{1}{n^2}}}$绝对收敛。
+\end{itemize}
+在上面的第二个例子中$a_n=(-1)^{n-1}\frac{1}{n^2}$，关注到当$\SumIF{|a_n|}$收敛时$\SumIF{a_n}$也收敛，这事实上并不是一个巧合，下面的定理就要证明，\textbf{绝对收敛的级数必收敛}。
+
+\begin{Theorem}[绝对收敛与收敛]
+    如果级数$\SumIF{a_n}$绝对收敛，那么$\SumIF{a_n}$必定收敛。
+\end{Theorem}
+\begin{Proof}
+    我们构造通项$u_n$
+    \begin{Equation}[绝对收敛与收敛1]
+        u_n=\frac{1}{2}\qty(a_n+|a_n|)
+    \end{Equation}
+    关注到，当$a_n>0$时有$u_n=a_n$，当$a_n\leq 0$时有$u_n=0$，这就说明
+    \begin{enumerate}
+        \item $u_n\geq 0$，即级数$\SumIF{u_n}$为正项级数，可以适用\Refx{定理}{比较审敛法}。
+        \item $u_n\leq|a_n|$，而条件指出$\SumIF{a_n}$绝对收敛，根据\Refx{定义}{绝对收敛}可知这等价于级数$\SumIF{|a_n|}$收敛，从而运用\Refx{定理}{比较审敛法}得出级数$\SumIF{u_n}$收敛。
+    \end{enumerate}
+    根据\Refx{定理}{收敛级数的数乘性}，$\SumIF{u_n}$收敛，$\SumIF{2u_n}$也收敛。
+
+    对式\ref{式:绝对收敛与收敛1}变形可得
+    \begin{Equation}[绝对收敛与收敛2]
+        a_n=2u_n-|a_n|
+    \end{Equation}
+    这相当于
+    \begin{Equation}[绝对收敛与收敛3]
+        \SumIF{a_n}=\SumIF{2u_n}-\SumIF{|a_n|}
+    \end{Equation}
+
+    由于$\SumIF{2u_n}$和$\SumIF{|a_n|}$收敛，根据\Refx{定理}{收敛级数的可加性}，$\SumIF{a_n}$收敛。
+\end{Proof}
+\Refx{定理}{绝对收敛与收敛}指出，绝对收敛是收敛的特殊情况，绝对收敛不可能建立在发散的基础上，$\SumIF{a_n}$收敛可以依据$\SumIF{|a_n|}$是否收敛分为“绝对收敛”和“条件收敛”。
+
+\Refx{定理}{绝对收敛与收敛}中构造的式\ref{式:绝对收敛与收敛1}相当于
+\begin{equation*}
+    u_n=\begin{cases}
+        a_n,&a_n>0\\
+        0,&a_n\leq 0
+    \end{cases}
+\end{equation*}
+即将原先通项中正值的部分保留，而将所有的负值替换为零，这类似于物理上的半波整流。
+
+\Refx{定理}{绝对收敛与收敛}可以解决相当一部分任意级数的收敛性判定问题，如果我们能通过正项级数的敛散性判定方法证明$\SumIF{|a_n|}$收敛，那么，这就说明$\SumIF{a_n}$绝对收敛，即任意级数$\SumIF{|a_n|}$收敛，下面我们通过一个例子来具体实践这个思路。
+\begin{Example}[关于绝对收敛的示例之一]
+    讨论以下级数的敛散性
+    \begin{Equation}[一个绝对收敛的任意级数]
+        \SumIF{\frac{\sin n}{n^2}}
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    为了研究$\mathlarger{\SumIF{\frac{\sin n}{n^2}}}$的敛散性，我们就要考虑$\mathlarger{\SumIF{\abs{\frac{\sin n}{n^2}}}}$的敛散性。
+
+    由于$\sin n\leq 1$，因此就有
+    \begin{equation*}
+        \abs{\frac{\sin n}{n^2}}\leq\abs{\frac{1}{n^2}}=\frac{1}{n^2}
+    \end{equation*}
+    而我们知道$\mathlarger{\SumIF{\frac{1}{n^2}}}$是收敛的，根据\Refx{定理}{比较审敛法}，级数$\mathlarger{\SumIF{\abs{\frac{\sin n}{n^2}}}}$也是收敛的。
+
+    这就可以说明式\ref{式:一个绝对收敛的任意级数}所示的\textbf{级数$\mathlarger{\SumIF{\frac{\sin n}{n^2}}}$绝对收敛}。
+\end{Solution}
+那么该例子的成功是否意味着\Refx{定理}{绝对收敛与收敛}是否可以解决一切任意级数的收敛性证明？答案是显然否定的，因为任意级数也可以条件收敛，参考以下相仿的例子。
+
+\begin{Example}[关于绝对收敛的示例之二]
+    讨论以下级数的敛散性
+    \begin{Equation}[一个条件收敛的任意级数]
+        \SumIF{\frac{\sin n}{n}}
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    为了研究$\mathlarger{\SumIF{\frac{\sin n}{n}}}$的敛散性，我们就要考虑$\mathlarger{\SumIF{\abs{\frac{\sin n}{n}}}}$的敛散性。
+
+    由于$\sin n\leq 1$，因此就有
+    \begin{equation*}
+        \abs{\frac{\sin n}{n}}\leq\abs{\frac{1}{n}}=\frac{1}{n}
+    \end{equation*}
+    然而我们知道$\mathlarger{\SumIF{\frac{1}{n^2}}}$是发散的，这就使得\Refx{定理}{比较审敛法}无法被使用。
+    
+    当然这有可能是因为我们放缩过度造成的，但事实上无论如何构造放缩都无法得到收敛的结构，因为其实该级数并不绝对收敛，因此在这个例子中\Refx{定理}{绝对收敛与收敛}的方法是走不通的，该任意级数的敛散性判断超出了高等数学的范畴。
+
+    作为结论指出式\ref{式:一个条件收敛的任意级数}所示的\textbf{级数$\mathlarger{\SumIF{\frac{\sin n}{n}}}$条件收敛}。
+\end{Solution}
+
+\subsection{绝对收敛级数的性质}
+绝对收敛级数具有许多条件收敛级数不具有的优良性质，下面将给出两个这样的性质。不过在此之前，我们首先要给出两条重要的引理，他们将建立正项收敛级数与绝对收敛的关联。
+\begin{Lemma}[正项收敛级数与绝对收敛]
+    正项收敛级数必然绝对收敛。
+\end{Lemma}
+\begin{Proof}
+    引理的结论是十分显然的，设$\SumIF{a_n}$是一个正项收敛级数，因为正项级数的通项满足$a_n\geq 0$，因此$a_n=|a_n|$，从而$\SumIF{a_n}$和$\SumIF{|a_n|}$是相同的级数，故$\SumIF{a_n}$绝对收敛。
+\end{Proof}
+\Refx{引理}{正项收敛级数与绝对收敛}指出，绝对收敛级数具有的性质，正项收敛级数也都具有，正项级数的收敛就相当于绝对收敛（其没有条件收敛的可能）。
+\begin{Lemma}[正项级数的差与绝对收敛级数]
+    绝对收敛级数是两个正项收敛级数的差。
+
+    即$\SumIF{a_n}$是一个绝对收敛级数，那么必然存在正项收敛级数$\SumIF{p_n}$和$\SumIF{q_n}$，使得
+    \begin{equation*}
+        \SumIF{a_n}=\SumIF{p_n}-\SumIF{q_n}
+    \end{equation*}
+\end{Lemma}
+\begin{Proof}
+    在\Refx{定理}{绝对收敛与收敛}中，我们在$\SumIF{a_n}$绝对收敛时构造了式\ref{式:绝对收敛与收敛1}
+    \begin{equation*}
+        u_n=\frac{1}{2}(a_n+|a_n|)
+    \end{equation*}
+    并论证了$u_n\geq 0$和$\SumIF{u_n}$的收敛性，得到式\ref{式:绝对收敛与收敛3}的结论
+    \begin{equation*}
+        \SumIF{a_n}=\SumIF{2u_n}-\SumIF{|a_n|}
+    \end{equation*}
+    在这里，如果我们令$p_n=2u_n$而$q_n=|a_n|$，那么
+    \begin{equation*}
+        \SumIF{a_n}=\SumIF{p_n}-\SumIF{q_n}
+    \end{equation*}
+    且$\SumIF{p_n}$和$\SumIF{q_n}$均为收敛的正项级数，这就证明了其存在性。
+\end{Proof}
+\Refx{引理}{正项级数的差与绝对收敛级数}与先前的\Refx{定理}{绝对收敛与收敛}的证明是几乎类似的，但该引理的意义在于明确了“绝对收敛级数一定可以表达为两个正项收敛级数的差”，这使得后续定理在证明时不必再关心如何构造正项收敛级数的细节。
+
+\begin{Theorem}[绝对收敛级数的加法交换律]
+    设级数$\SumIF{a_n}$为绝对收敛级数，那么其在任意交换项的位置后构成的新的级数$\SumIF{a_n^{*}}$也收敛，且与$\SumIF{a_n}$的级数和相同。
+\end{Theorem}
+\begin{Proof}
+    我们分两步证明该定理。
+
+    1. 首先证明定理对于正项收敛级数是正确的。
+
+    设$\SumIF{u_n}$是一个正项收敛级数，收敛于$U$，设其交换任意项后构成的新级数为$\SumIF{u_n^{*}}$。
+
+    对于任意取定的$n$，我们总能找到一个足够大的$m$，使得$u_1^{*},u_2^{*},\cdots,u_n^{*}$中的各项都出现在原先的$u_1,u_2,\cdots,u_m$中，此时前者的和必然是后者的和的一部分，即
+    \begin{equation*}
+        \SumIN{u_i^{*}}\leq\Sum{i=1}{m}{u_i}\leq U
+    \end{equation*}
+    这就证明了新级数$\SumIF{u_i^{*}}$的部分和有界，根据\Refx{定理}{正项级数收敛的充要条件}可知新级数$\SumIF{u_i^{*}}$收敛，若记其收敛于$U^{*}$，根据\Refx{推论}{收敛数列的保序性的推论}
+    \begin{Equation}[绝对收敛级数的加法交换律1]
+        U^{*}\leq U
+    \end{Equation}
+    这里我们关注到$\SumIF{u_n^{*}}$也变为了正项收敛级数，那么此时我们就可以将正项级数$\SumIF{u_n}$反过来视作正项收敛级数$\SumIF{u_n^{*}}$交换任意项构成的新级数，从而重复以上过程，得到
+    \begin{Equation}[绝对收敛级数的加法交换律2]
+        U\leq U^{*}
+    \end{Equation}
+    根据式\ref{式:绝对收敛级数的加法交换律1}和式\ref{式:绝对收敛级数的加法交换律2}可知，$U=U^{*}$，这就证明了$\SumIN{u_n^{*}}$与$\SumIN{u_n}$具有相同的级数和。
+
+    2. 再证明定理对于绝对收敛级数也是正确的。
+
+    设$\SumIF{a_n}$是一个绝对收敛级数，那么根据\Refx{引理}{正项级数的差与绝对收敛级数}，存在正项收敛级数$\SumIF{p_n}$和$\SumIF{q_n}$使得两者的差满足下式
+    \begin{equation*}
+        \SumIF{a_n}=\SumIF{p_n}-\SumIF{q_n}
+    \end{equation*}
+    设$\SumIF{a_n^{*}}$是$\SumIF{a_n}$任意交换顺序后的新级数。
+    
+    相应的上式中的正项级数$\SumIF{p_n},\SumIF{q_n}$变为$\SumIF{p_n^{*}}$和$\SumIF{q_n^{*}}$，且仍有
+    \begin{equation*}
+        \SumIF{a_n^{*}}=\SumIF{p_n^{*}}-\SumIF{q_n^{*}}
+    \end{equation*}
+    根据第一部分的结论，对于正项级数，交换顺序不会影响级数和，故
+    \begin{equation*}
+        \SumIF{p_n^{*}}=\SumIF{p_n}\qquad\SumIF{q_n^{*}}=\SumIF{q_n}
+    \end{equation*}
+    因此就有
+    \begin{equation*}
+        \SumIF{a_n^{*}}=\qty(\SumIF{p_n^{*}}-\SumIF{q_n^{*}})=\qty(\SumIF{p_n}-\SumIF{q_n})=\SumIF{a_n}
+    \end{equation*}
+    这就证明了$\SumIN{a_n^{*}}$收敛，且具有与$\SumIN{u_n}$相同的级数和。
+\end{Proof}
+\Refx{定理}{绝对收敛级数的加法交换律}指出，\textbf{绝对收敛级数满足加法交换律}。这就可以体现绝对收敛级数具有比收敛级数更好的性质——收敛级数的“无限项相加”只满足加法结合律，绝对收敛级数的“无限项相加”同时满足加法结合律和加法交换律。
+
+例如$\SumIF{(-1)^{n-1}\frac{1}{n}}$是一个条件收敛级数，尝试交换项的顺序（错误）\footnote{交换后两个括号内的级数可以分别视为$\SumIF{\frac{1}{2n-1}}$和$\SumIF{\frac{1}{2n}}$，而调和级数$\frac{1}{n}$是已知的发散级数，从而运用\Refx{定理}{比较审敛法的极限形式}，关注到$\Lim{n}{\infty}{\frac{n}{2n-1}}=\Lim{n}{\infty}{\frac{1}{2n}}=\frac{1}{2}$，因此这两个级数与调和级数一样均发散。}
+\begin{equation*}
+    \SumIF{(-1)^{n-1}\frac{1}{n}}=\underbrace{1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\cdots}_{\text{收敛}}=\underbrace{\qty(1+\frac{1}{3}+\frac{1}{5}\cdots)}_{\text{发散}}-\underbrace{\qty(\frac{1}{2}+\frac{1}{4}+\frac{1}{6}\cdots)}_{\text{发散}}
+\end{equation*}
+例如$\SumIF{(-1)^{n-1}\frac{1}{n^2}}$是一个绝对收敛级数，尝试交换项的顺序（正确）\footnote{交换后的两个括号内的级数可以视为由$p=2$的$p$级数的奇偶子数列构成，因此也收敛。}
+\begin{equation*}
+    \SumIF{(-1)^{n-1}\frac{1}{n^2}}=\underbrace{1-\frac{1}{2^2}+\frac{1}{3^2}-\frac{1}{4^2}\cdots}_{\text{收敛}}=\underbrace{\qty(1+\frac{1}{3^2}+\frac{1}{5^2}\cdots)}_{\text{收敛}}-\underbrace{\qty(\frac{1}{2^2}+\frac{1}{4^2}+\frac{1}{6^2}\cdots)}_{\text{收敛}}
+\end{equation*}
+
+\Refx{定理}{绝对收敛级数的加法交换律}中，应注意绝对收敛级数$\SumIF{u_n}$经过交换顺序后得到的新级数$\SumIF{u_n^{*}}$虽然收敛且具有相同级数和，\textbf{但未必绝对收敛}。
+
+在给出绝对收敛级数的另外一个性质前，我们先来讨论级数的乘法运算。
+
+我们知道，有限项之和的相乘看起来是这样的
+\begin{equation*}
+    (a_1+a_2)(b_1+b_2)=a_1b_1+a_1b_2+a_2b_2+a_2b_2
+\end{equation*}
+这实际上可以构成一张$2\times 2$的由$a_{ij}$构成的数表，那么更为一般的，$n$项之和相乘将构成一张$n\times n$的数表，对于级数，$n\rightarrow\infty$，这就会得到一张行列数无限大的数表。
+
+对于收敛级数$\SumIF{a_n}$和$\SumIF{b_n}$相乘，这张数表看起来应是这样的
+\begin{equation*}
+    \begin{matrix}
+        a_1b_1&a_1b_2&a_1b_3&\cdots&a_1b_i&\cdots\\
+        a_2b_1&a_2b_2&a_2b_3&\cdots&a_2b_i&\cdots\\
+        a_3b_1&a_3b_2&a_3b_3&\cdots&a_3b_i&\cdots\\
+        \vdots&\vdots&\vdots&\ddots&\vdots\\
+        a_jb_1&a_jb_2&a_jb_3&\cdots&a_jb_i&\cdots\\
+        \vdots&\vdots&\vdots&&\vdots&
+    \end{matrix}
+\end{equation*}
+那么现在的一个问题就是，两个级数的乘积顺理成章的应为以上这张无限大数表中每个数的和，但是“无限大数表中每个数的和”到底是什么含义？这就是我们要解决的问题。
+
+这相当于是一个“二维无限大数表”的逐项和，但是我们只会处理“一维无限长数列”的逐项和，因此我们需要找到一种方法，使得我们可以将“数表”序列化为“数列”，且对于数表中的任何一个数，都可以在该数列中找到。很显然，如果我们试图逐行或逐列的将数表中的数编入数列，那么$a_2b_2$将永远不会出现，考虑到第一行或第一列都有无限多的数。
+
+问题的要点是选取恰当的序列化方法，以下列出的两种都是可行的方法
+\begin{Figure}{级数的两种乘积定义方法}
+    \subfigure[对角线法乘积]
+    {
+        \label{图:对角线法乘积}
+        \includegraphics[scale=0.45]{build/Chapter10B_Figure01.pdf}
+    }\qquad\quad
+    \subfigure[正方形法乘积]
+    {
+        \label{图:正方形法乘积}
+        \includegraphics[scale=0.45]{build/Chapter10B_Figure02.pdf}
+    }\vspace{-10pt}
+\end{Figure}
+\begin{Definition}[对角线法乘积]
+    如\Refx{图}{对角线法乘积}所示，依照$k=1,2,\cdots$逐层相加，这样构成的关于$k$的级数称为收敛级数$\SumIF{a_n}$和$\SumIF{b_n}$的\uwave{对角线法乘积}，记作
+    \begin{Equation}[对角线线法乘积]
+        C=\Lim{n}{\infty}{C_n}=\Lim{n}{\infty}{\Sum{k=1}{n}{\qty(\Sum{x=1}{k}{a_{x}b_{k-x+1}})}}
+    \end{Equation}
+\end{Definition}
+\begin{Definition}[正方形法乘积]
+    如\Refx{图}{正方形法乘积}所示，依照$k=1,2,\cdots$逐层相加，这样构成的关于$k$的级数称为收敛级数$\SumIF{a_n}$和$\SumIF{b_n}$的\uwave{正方形法乘积}，记作
+    \begin{Equation}[正方形法乘积]
+        S=\Lim{n}{\infty}{S_n}=\Lim{n}{\infty}{\Sum{k=1}{n}{\qty(a_{k}b_k+\Sum{x=1}{k-1}{a_{x}b_k+\Sum{y=1}{k-1}{a_kb_y}})}}
+    \end{Equation}
+    同时很容易看出
+    \begin{Equation}[正方形法乘积2]
+        S_n=\Sum{k=1}{n}{a_k}\Sum{k=1}{n}{b_k}
+    \end{Equation}
+\end{Definition}
+这两种乘积都是可行的，我们选取\Refx{定义}{对角线法乘积}作为级数乘积的定义。
+
+\begin{Definition}[柯西乘积]
+    对于收敛级数$\SumIF{a_n}$和$\SumIF{b_n}$，定义以下级数
+    \begin{Equation}[柯西乘积]
+        \Sum{k=1}{\infty}{\qty(\Sum{x=1}{k}{a_{x}b_{k-x+1}})}
+    \end{Equation}
+    称为$\SumIF{a_n}$和$\SumIF{b_n}$的\uwave{柯西乘积}。
+\end{Definition}
+引入\Refx{定义}{柯西乘积}后，现在一个重要的问题就是$\SumIF{a_n}\SumIF{b_n}$是否等于两者的柯西乘积$\Sum{k=1}{\infty}{\qty(\Sum{x=1}{k}{a_{x}b_{k-x+1}})}$，这个问题是需要仔细思考的，因为尽管我们将柯西乘积定义为两个级数依照乘法分配律展开后的各项和，但我们尚未证明$\SumIF{a_n}\SumIF{b_n}$的相乘符合乘法分配律，或者说“级数和的乘积”和“级数的柯西乘积”是两个完全独立没有关系的级数，两者可能相等，两者可能不等，甚至柯西乘积本身就是发散的。
+
+但下面的定理就将指出，在绝对收敛的背景下，两者是相等的。
+
+\begin{Theorem}[绝对收敛级数的乘法分配律]
+    设级数$\SumIF{a_n}$和$\SumIF{b_n}$为绝对收敛级数。
+
+    那么两者的柯西乘积也绝对收敛，且满足
+    \begin{Equation}[绝对收敛级数的乘法分配律]
+        \SumIF{a_n}\SumIF{b_n}=        \Sum{k=1}{\infty}{\qty(\Sum{x=1}{k}{a_{x}b_{k-x+1}})}
+    \end{Equation}
+    即两个绝对收敛级数的柯西乘积也绝对收敛，且柯西乘积与级数和的乘积相同。
+\end{Theorem}
+\begin{Proof}
+    我们分两步证明该定理。
+    
+    1. 首先证明两者的“正方形法乘积”和“对角线法乘积”均绝对收敛。
+
+    对于$\SumIF{a_n}$和$\SumIF{b_n}$，记对角线法乘积的部分和为$C_n$，记正方形法乘积的部分和为$S_n$，两者逐组（以$k$为单位）添加绝对值构成的部分和为$C_n',S_n'$，\textbf{如果要论证$C_n,S_n$绝对收敛就要论证$C_n',S_n'$收敛}，两者逐项（以$a_{ij}$为单位）添加绝对值构成的部分和为$C_n'',S_n''$。
+    \begin{equation*}
+        \begin{cases}
+            \mathlarger{C_n=\Sum{k=1}{n}{\qty(\Sum{x=1}{k}{a_{x}b_{k-x+1}})}}\\[4mm]
+            \mathlarger{C_n'=\Sum{k=1}{n}{\qty(\abs{\Sum{x=1}{k}{a_{x}b_{k-x+1}}})}}\\[4mm]
+            \mathlarger{C_n''=\Sum{k=1}{n}{\qty(\Sum{x=1}{k}{\abs{a_{x}b_{k-x+1}}})}}\\
+        \end{cases}\qquad
+        \begin{cases}
+            \mathlarger{S_n=\Sum{k=1}{n}{\qty(a_{k}b_k+\Sum{x=1}{k-1}{a_{x}b_k+\Sum{y=1}{k-1}{a_kb_y}})}}\\[4mm]
+            \mathlarger{S_n'=\Sum{k=1}{n}{\qty(\abs{a_{k}b_k+\Sum{x=1}{k-1}{a_{x}b_k+\Sum{y=1}{k-1}{a_kb_y}}})}}\\[4mm]
+            \mathlarger{S_n''=\Sum{k=1}{n}{\qty(\abs{a_{k}b_k}+\Sum{x=1}{k-1}{\abs{a_{x}b_k}+\Sum{y=1}{k-1}{\abs{a_kb_y}}})}}\\
+        \end{cases}
+    \end{equation*}
+    由于$\SumIF{a_n}$和$\SumIF{b_n}$绝对收敛，根据\Refx{定义}{绝对收敛}和\Refx{定理}{正项级数收敛的充要条件}可知，$\SumIF{|a_n|}$和$\SumIF{|b_n|}$有界，我们不妨记
+    \begin{equation*}
+        \SumIN{|a_i|}\leq\alpha\qquad\SumIN{|b_i|}\leq\beta
+    \end{equation*}
+    对于正方形法乘积，根据\Refx{定义}{正方形法乘积}中的式\ref{式:正方形法乘积2}，有
+    \begin{Equation}[级数乘法1]
+        S_n'\leq S_n''=\SumIN{|a_i|}\SumIN{|b_i|}\leq\alpha\beta
+    \end{Equation}
+    对于对角线法乘积，通过\Refx{图}{对角线法乘积}和\Refx{图}{正方形法乘积}不难看出，当$n$相同时$C_n''$只有$S_n''$的$n\times n$数表的左上三角部分，取绝对值后各项又均为正，故
+    \begin{Equation}[级数乘法2]
+        C_n'\leq C_n''\leq S_n''=\SumIN{|a_i|}\SumIN{|b_i|}\leq\alpha\beta
+    \end{Equation}
+    式\ref{式:级数乘法1}和式\ref{式:级数乘法2}中反复运用了，整体和的绝对值总是小于等于各项绝对值的和。
+
+    式\ref{式:级数乘法1}和式\ref{式:级数乘法2}证明了$S_n',C_n'$有界，而两者对应的又均是正项级数，根据\Refx{定理}{正项级数收敛的充要条件}，两者$S_n',C_n'$均收敛，因此$S_n,C_n$均绝对收敛\footnote{为了表述方便，该证明中有时会有“某级数的部分和绝对收敛”表示“某级数收敛”。}。
+
+    其中$C_n$即为柯西乘积的部分和数列，\textbf{这就证明了柯西乘积绝对收敛}。
+
+    2. 随后证明两者的“正方形法乘积”和“对角线法乘积”均等于级数和的乘积。
+
+    设部分和$S_n,C_n$对应的级数和分别为$S,C$。
+
+    根据\Refx{定义}{正方形法乘积}中的式\ref{式:正方形法乘积2}
+    \begin{equation*}
+        S_n=\SumIN{a_i}\SumIN{b_i}
+    \end{equation*}
+    因此当$n\rightarrow\infty$时有
+    \begin{equation*}
+        S=\Lim{n}{\infty}{S_n}=\SumIF{a_n}\SumIF{b_n}
+    \end{equation*}
+    而$C_n$可以视为$S_n$“去除括号，重新排列，添加括号”的结果，而先前我们已经证明了$S_n$是绝对收敛的，根据\Refx{定理}{绝对收敛级数的加法交换律}和\Refx{定理}{收敛级数的结合律}，$C_n,S_n$对应的级数和$C,S$应是相同的，因此这就有下式成立
+    \begin{equation*}
+        C=S=\SumIF{a_n}\SumIF{b_n}
+    \end{equation*}
+    其中$C$即为柯西乘积，\textbf{这就证明了柯西乘积等于两个级数和的乘积}。
+\end{Proof}
+\Refx{定理}{绝对收敛级数的乘法分配律}指出，\textbf{绝对收敛级数相乘满足乘法分配律}。
+
+\Refx{定理}{绝对收敛级数的乘法分配律}中的证明要点在于，首先要独立论证对角线法乘积是绝对收敛的，随后再论证对角线法乘积与正方形法乘积的是相等的，如果略去了第一点，通过第二点得出的结论中，只能说明对角线法乘积是收敛的，因为\Refx{定理}{绝对收敛级数的加法交换律}再应用时只能保证交换后的级数收敛，但不能保证其绝对收敛。
+
+\subsection{常数项级数的分类}
+\Refx{定理}{绝对收敛与收敛}指出，如果$\SumIF{|a_n|}$收敛，那么$\SumIF{a_n}$收敛，但是其否命题未必成立，如果$\SumIF{|a_n|}$发散，那么$\SumIF{a_n}$未必是发散的，此时尽管其并不绝对收敛，但仍然有可能条件收敛，这一点是在尝试判定任意级数发散时需要注意的。
+
+但是，如果是通过\Refx{定理}{比值审敛法}或\Refx{定理}{根值审敛法}判定$\SumIF{|a_n|}$发散。
+
+即
+\begin{Equation}
+    \Lim{n}{\infty}{\abs{\frac{a_{n+1}}{a_n}}}=\ell>1
+\end{Equation}
+
+或
+\begin{Equation}
+    \Lim{n}{\infty}{\sqrt[n]{|a_n|}}=\ell>1
+\end{Equation}
+那么，这时是可以直接推定任意级数$\SumIF{a_n}$发散的。
+
+这是因为在两者的证明中，推定其发散的原因分别是$a_{n+p}>r^n a_p$和$a_{n}>r^n$，其中$p$为常数而$r>1$，即通项$|a_n|$总是大于$r>1$的几何级数的通项，而我们知道$r>1$的几何级数的通项是趋于无穷的，这就意味着$|a_n|$不趋于零，这可以推出$a_n$不趋于零，违背了级数收敛的必要条件，根据\Refx{定理}{级数收敛的必要条件}可知任意级数$\SumIF{a_n}$发散。
+
+由此可见，对于任意级数而言，在“绝对收敛”和“条件收敛”之下的“发散”中，还可以依据通项是否收敛细分为两类，下图形象的展现了任意级数的敛散性分类。
+\begin{Figure}{级数的敛散性分类}
+    \includegraphics[scale=0.95]{build/Chapter10B_Figure03.pdf}
+\end{Figure}
+下表列出了一些我们熟知的级数的分类
+\begin{Table}{级数的敛散性分类}{cp{40pt}p{50pt}p{50pt}p{50pt}p{50pt}}
+    \hline
+    编号&类型&示例1&示例2&示例3&示例4\\ \hline
+    \tspc(1)&绝对收敛&$(-1)^{n-1}\dfrac{1}{n^2}$&$\dfrac{\sin n}{n^2}$&$\dfrac{1}{n^2}$&$\qty(-\dfrac{1}{2})^n$\\
+    \tspc(2)&条件收敛&$(-1)^{n-1}\dfrac{1}{n}$&$\dfrac{\sin n}{n}$&\\
+    \tspc(3)&弱发散&&&$\dfrac{1}{n}$\\
+    \tspc(4)&强发散&$(-1)^{n-1}$&~~$n$&&~~$2^n$\\ \hline
+\end{Table}
+应指出，对于正项级数而言，其不具有第$(2)$类情况，即条件收敛。

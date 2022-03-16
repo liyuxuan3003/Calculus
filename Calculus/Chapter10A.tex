@@ -1,0 +1,240 @@
+\section{常数项级数的概念和性质}
+
+\subsection{常数项级数的定义}
+\begin{Definition}[常数项级数]
+    对于数列$\qty{a_n}=a_1,a_2,a_3,\cdots$，记其前$n$项和为$S_n$，即
+    \begin{equation*}
+        S_n=\SumIN{a_i}=a_1+a_2+\cdots+a_n
+    \end{equation*}
+    称$S_n$为\uwave{部分和}，称$S_n$在$n\rightarrow\infty$时的极限为\uwave{常数项级数}，记作\footnote{尽管$\LimS{\SumIN{a_i}}$记为$\Sum{i=1}{\infty}{a_i}$更为合理，但是由于我们通常以$n$为下标，因此仍用$\SumIF{a_n}$表示，应习惯这种表述。}
+    \begin{equation*}
+        \SumIF{a_n}\xlongequal{\text{下标置换}}\Sum{i=1}{\infty}{a_i}=\Lim{n}{\infty}{\SumIN{a_i}}=\Lim{n}{\infty}{S_i}
+    \end{equation*}
+    如果$\Lim{n}{\infty}{\SumIN{a_i}}$收敛于$A$，则称级数$\SumIF{a_n}$\uwave{收敛}，极限值$A$称为$\SumIF{a_n}$的\uwave{级数和}。
+
+    如果$\Lim{n}{\infty}{\SumIN{a_i}}$的极限不存在，则称级数$\SumIF{a_n}$\uwave{发散}。
+
+    级数也可以通过\uwave{形式和}的方式表达，两者的含义是一致的
+    \begin{equation*}
+        \SumIF{a_n}=a_1+a_2+\cdots+a_n+\cdots
+    \end{equation*}
+    数列$\qty{a_n}$中的项$a_n$称为级数$\SumIF{a_n}$的\uwave{通项}或\uwave{一般项}。
+\end{Definition}
+例如对于常数项级数$\SumIF{(-1)^{n+1}}$，我们容易关注到$\Lim{k}{\infty}{S_{2k-1}}=1$和$\Lim{k}{\infty}{S_{2k}}=0$，即数列$S_n$的奇子数列和偶子数列的极限不同，根据\Refx{定理}{收敛数列和子数列的关系}，可知$\Lim{n}{\infty}{S_n}$发散，根据\Refx{定义}{常数项级数}，可知级数$\SumIF{(-1)^{n+1}}$发散。
+
+\subsection{收敛级数的基本性质}
+\begin{Theorem}[收敛级数的数乘性]
+    若级数$\SumIF{a_n}$收敛
+    
+    那么级数$\SumIF{ka_n}$也收敛，且
+    \begin{Equation}
+        \SumIF{ka_n}=k\SumIF{a_n}
+    \end{Equation}
+    即收敛级数的每一项乘以一个常数，其仍然是收敛的。
+\end{Theorem}
+\begin{Proof}
+    设级数$\SumIF{a_n}$与级数$\SumIF{ka_n}$的部分和分别为$A_n$和$S_n$，关注到
+    \begin{equation*}
+        S_n=\SumIN{ka_i}=k\SumIN{a_i}=kA_n
+    \end{equation*}
+    从而对上式$S_n=kA_n$两侧取$n\rightarrow\infty$的极限
+    \begin{equation*}
+        \Lim{n}{\infty}{S_n}=k\Lim{n}{\infty}{A_n}=k\SumIF{a_n}
+    \end{equation*}
+    根据\Refx{定义}{常数项级数}，这就证明了$\SumIF{ka_n}$收敛。
+\end{Proof}
+\Refx{定理}{收敛级数的数乘性}中应当注意，收敛级数与常数相乘必然是收敛，发散级数与常数相乘则未必仍发散，因为当取$k=0$时相乘后各项均为零，从而使得级数收敛于$0$，因此可以得到以下的结论，\textbf{级数的每一项同乘一个不为零的常数，它的敛散性不会改变}。
+
+\begin{Theorem}[收敛级数的可加性]
+    若级数$\SumIF{a_n}$和$\SumIF{b_n}$收敛
+    
+    那么级数$\SumIF{a_n+b_n}$也收敛，且
+    \begin{Equation}
+        \SumIF{a_n+b_n}=\SumIF{a_n}+\SumIF{b_n}
+    \end{Equation}
+    即将两个收敛级数逐项相加，其结果仍然是收敛级数。
+\end{Theorem}
+\begin{Proof}
+    设级数$\SumIF{a_n}$和$\SumIF{b_n}$以及$\SumIF{a_n+b_n}$的部分和分别为$A_n,B_n,S_n$，关注到
+    \begin{equation*}
+        S_n=\SumIN{a_i+b_i}=\SumIN{a_i}+\SumIN{b_i}=A_n+B_n
+    \end{equation*}
+    从而对上式$S_n=A_n+B_n$两侧取$n\rightarrow\infty$的极限
+    \begin{equation*}
+        \LimS{S_n}=\LimS{A_n}+\LimS{B_n}=\SumIF{a_n}+\SumIF{b_n}
+    \end{equation*}
+    根据\Refx{定义}{常数项级数}，这就证明了$\SumIF{a_n+b_n}$收敛。
+\end{Proof}
+\Refx{定理}{收敛级数的可加性}中，两个收敛级数的和仍然收敛，然而，两个发散级数的和未必仍发散，例如设$a_i=1,b_i=-1$，显然$\SumIF{a_n},\SumIF{b_n}$发散，但$\SumIF{a_n+b_n}$收敛于$0$。
+
+不过，收敛级数和发散级数的和一定发散，这可以通过反证法证明\footnote{假设收敛级数$\SumIF{a_n}$和发散级数$\SumIF{b_n}$的和$\SumIF{c_n}$收敛，两个收敛级数的差$\SumIF{c_n}-\SumIF{a_n}=\SumIF{b_n}$即为发散级数，根据\Refx{定理}{收敛级数的数乘性}，当$\SumIF{a_n}$收敛时$\SumIF{-a_n}$也收敛，因而两个收敛级数的和$\SumIF{c_n}+\SumIF{-a_n}=\SumIF{b_n}$即为发散级数，从而与\Refx{定理}{收敛级数的可加性}矛盾，假设不成立，因此收敛级数与发散级数的和必然发散。}。
+
+\begin{Theorem}[收敛级数的有限改变]
+    若级数$\SumIF{a_n}$收敛，那么如果在级数的任意位置，增加有限项，减少有限项，修改有限项的数值，所得到的新的级数仍然是收敛的。
+\end{Theorem}
+\begin{Proof}
+    我们只需要证明，在级数的起始处添加或移除有限项，级数仍然收敛即可，因为我们很容易想象，在任意位置增加减少修改有限项均可以视为这两个步骤的组合。
+
+    对于在级数起始处移除有限项的情况，设移除$\SumIF{a_n}$前$k$项所得级数为$\SumIF{b_n}$
+    \begin{equation*}
+        \SumIF{b_n}=\SumIF{a_{k+n}}
+    \end{equation*}
+    记级数$\SumIF{a_n}$和$\SumIF{b_n}$的部分和分别为$A_n$和$B_n$
+    \begin{equation*}
+        B_n=\SumIN{b_i}=\SumIN{a_{k+i}}=\SumIN{a_i}-\Sum{i=1}{k}{a_i}=A_n-A_k
+    \end{equation*}
+    其中$A_k$是与$n$无关的常数，对上式两侧取$n\rightarrow\infty$的极限，考虑到$\SumIF{a_n}$收敛
+    \begin{equation*}
+        \LimS{B_n}=\LimS{(A_n-A_k)}=A-A_k
+    \end{equation*}
+    根据\Refx{定义}{常数项级数}，这就证明了$\SumIF{b_n}$收敛。
+
+    对于在级数起始处添加有限项的情况，也可以完全类似的证明。
+\end{Proof}
+\Refx{定理}{收敛级数的有限改变}证明的最后一步中，关注到$B_n$和$A_n$具有相同的敛散性，因而，若$\SumIF{a_n}$收敛则$\SumIF{b_n}$收敛，若$\SumIF{a_n}$发散则$\SumIF{b_n}$发散，因此定理对收敛和发散的情况都是成立的，\textbf{级数中的任意位置增加、减少、修改有限项，它的敛散性不会改变}。
+
+\begin{Theorem}[收敛级数的结合律]
+    若级数$\SumIF{a_n}$收敛，设数列$\qty{x_k}$是整数列$0,1,2,3,\cdots$满足$x_1=0$的任意子数列，数列$\qty{x_k}$代表对级数$\qty{a_i}$的左开右闭的划分节点，即
+    \begin{itemize}
+        \item 下标在$i\in\qty{x_1+1,x_1+2,x_1+3,\cdots,x_2}$的$a_i$的项被分在第$k=1$组。
+        \item 下标在$i\in\qty{x_2+1,x_2+2,x_2+3,\cdots,x_3}$的$a_i$的项被分在第$k=2$组。
+        \item 一般的说，下标在$i\in\qty{x_k+1,x_k+2,x_k+3,\cdots,x_{k+1}}$的$a_i$的项被分在第$k$组\footnote{请注意区分$x_{k}+1$和$x_{k+1}$的区别，尤其是当两者本身作为下标出现时。}。
+    \end{itemize}
+    将$\qty{a_i}$每一组内的项加和，这就构成了一个关于$k$的级数，记作$\qty{\sigma_k}$
+    \begin{equation*}
+        \sigma_k=\Sum{i=x_k+1}{x_{k+1}}{a_i}=(a_{x_k+1}+a_{x_k+2}+a_{x_k+3}+\cdots+a_{x_{k+1}})
+    \end{equation*}
+    则级数$\Sum{k}{\infty}{\sigma_k}$也收敛，且
+    \begin{Equation}
+        \Sum{k=1}{\infty}{\sigma_k}=\Sum{k=1}{\infty}{\qty(\Sum{i=x_k+1}{x_{k+1}}{a_i})}=\SumIF{a_n}
+    \end{Equation}
+    由于该过程相当于在形式和$a_1+a_2+a_3+\cdots+a_i+\cdots$上添加了一系列的括号，即改变了加法的计算先后顺序，但没有改变级数和的结果，因此我们称\textbf{收敛级数满足结合律}。
+\end{Theorem}
+\begin{Proof}
+    设级数$\qty{\sigma_k}$的部分和为$S_k$，从而
+    \begin{equation*}
+        S_k=\sigma_1+\sigma_2+\cdots+\sigma_k=\Sum{i=x_{1}+1}{x_{2}}{a_i}+\Sum{i=x_{2}+1}{x_{3}}{a_i}+\cdots+\Sum{i=x_{k}+1}{x_{k}}{a_i}
+    \end{equation*}
+    关注到上式右侧就等于$a_i$自$i=1$至$i=x_k$的累加，因而
+    \begin{equation*}
+        S_k=\Sum{i=1}{x_k}{a_i}=A_{x_k}
+    \end{equation*}
+    其中$A_{i}$表示$\qty{a_i}$的部分和，由于级数$\SumIF{a_n}$收敛，因此数列$\qty{A_i}$也收敛。
+    
+    根据\Refx{定理}{收敛数列和子数列的关系}，收敛数列$\qty{A_i}$的子数列$\qty{A_{x_k}}=\qty{S_k}$也收敛，且两者的极限相同，因此级数$\Sum{k=1}{\infty}{\sigma_k}$收敛且$\Sum{k=1}{\infty}{\sigma_k}=\SumIF{a_n}$，定理得证。
+\end{Proof}
+\Refx{定理}{收敛级数的结合律}的本质还是利用了收敛数列和其子数列间的关系，只不过此处的“数列”本身就是另外一个“数列的部分和”（级数和即数列部分和的极限）。
+
+\Refx{定理}{收敛级数的结合律}指出，收敛级数任意添加括号后的级数仍然收敛，但是反之未必成立，例如对于$a_i=(-1)^{n+1}$，如果我们以如下的方式添加括号
+\begin{equation*}
+    (1-1)+(1-1)+\cdots+(1-1)+\cdots=0
+\end{equation*}
+那么其是收敛于$0$的，但是先前我们已经讨论过该级数本身$\SumIF{(-1)^{n+1}}$是发散的。
+
+\Refx{定理}{收敛级数的结合律}是非常值得我们警醒的，我们经常的使用级数的形式和记法$a_1+a_2+\cdots+a_n$，我们也常称级数是无限项相加，但我们不能遗忘这种无限项相加的本质是极限\footnote{你说的无限项相加到底是什么意思？从有限到无限，有着不可逾越的鸿沟，尽管能用极限跨越，但已不再相同。}，因此无限项相加未必遵循我们所习以为常的通常加法的运算律。
+
+例如对于有限项加法，结合律是显然成立的
+\begin{equation*}
+    a_1+a_2+a_3+a_4=(a_1+a_2)+(a_3+a_4)
+\end{equation*}
+但是对于无限项加法，结合律仅在级数收敛的情况下才是成立的。
+
+\subsection{收敛级数的判别法}
+在上一小节中，我们首先介绍了收敛级数具有的性质，那么如何判断一个级数是否是收敛的？这就是本小节要解决的问题，作为示例，首先给出两个重要的级数。
+\begin{Definition}[几何级数]
+    定义\uwave{几何级数}或\uwave{等比级数}为
+    \begin{Equation}[几何级数]
+        \SumIF{aq^{n-1}}=a+aq+aq^2+aq^3+\cdots aq^n+\cdots
+    \end{Equation}
+    其中的任意一项都是前后两项的几何平均数，且$a\neq 0$，而$q$称为级数的\uwave{公比}。
+\end{Definition}
+\begin{Example}[几何级数的敛散性]
+    讨论几何级数的敛散性。
+\end{Example}
+\begin{Solution}
+    根据公比$q$的取值分类讨论。
+
+    如果$q\neq 1$，根据等比公式的前$n$项和的公式，级数$\SumIF{aq^{n-1}}$的部分和$A_n$为
+    \begin{Equation}[几何级数的部分和]
+        A_n=\frac{a(1-q^n)}{1-q}
+    \end{Equation}
+    如果$\abs{q}<1$，由于$\LimS{q^n}=0$，此时级数收敛，且极限值
+    \begin{Equation}[几何级数的级数和]
+        A=\frac{a}{1-q}
+    \end{Equation}
+    如果$\abs{q}>1$，由于$\LimS{q^n}=\infty$，此时级数发散。
+
+    如果$\abs{q}=1$，若$q=1$，则$A_n=na$发散，若$q=-1$，此时变为交错的$a-a+a-a+\cdots$，显然当$n\rightarrow\infty$时$A_n$在$n$为奇数和偶数时分别为$a$和$0$，故$A_n$也发散。
+\end{Solution}
+\begin{Definition}[调和级数]
+    定义\uwave{调和级数}或\uwave{等谐级数}为
+    \begin{Equation}[调和级数]
+        \SumIF{\frac{1}{n}}=1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\cdots+\frac{1}{n}+\cdots
+    \end{Equation}
+    其中的任意一项都是前后两项的调和平均数\footnote{调和平均数即两数的倒数和的一半，再取倒数，例如$\frac{1}{2}$和$\frac{1}{4}$的倒数和的一半为$3$，故其调和平均数就是$\frac{1}{3}$。}
+\end{Definition}
+\Refx{定义}{调和级数}的式\ref{式:调和级数}只是调和级数中的一个典型例子，其一般形式为$\SumIF{\frac{1}{an+b}}$，也称为\uwave{广义调和级数}，这里列出的是其中一个$a=1,~b=0$的特例。
+\begin{Example}[调和级数的敛散性]
+    讨论调和级数的敛散性。
+\end{Example}
+\begin{Solution}
+    使用反证法，我们假定级数$\SumIF{\frac{1}{n}}$收敛，且收敛于$S$，设其部分和为$S_n$，且$\Lim{n}{\infty}{S_n}=S$，那么显然$\Lim{n}{\infty}{S_{2n}}=S$，因此$S_n$和$S_{2n}$差的极限为零，即
+    \begin{equation*}
+        \LimS{S_{2n}-S_{n}}=\LimS{S-S}=0
+    \end{equation*}
+    但是另外一方面，通过不等式放缩
+    \begin{equation*}
+        S_{2n}-S_n=\overbrace{\frac{1}{n+1}+\frac{1}{n+2}+\cdots+\frac{1}{2n}}^{\text{共$n$项}}>\overbrace{\frac{1}{2n}+\frac{1}{2n}+\cdots+\frac{1}{2n}}^{\text{共$n$项}}=\frac{1}{2}
+    \end{equation*}
+    从而根据\Refx{推论}{收敛数列的保序性的推论}
+    \begin{equation*}
+        \LimS{S_{2n}-S_{n}}\geq \frac{1}{2}
+    \end{equation*}
+    这就导致了矛盾，因此调和级数$\SumIF{\frac{1}{n}}$是发散的。
+\end{Solution}
+在先前的\Refx{例}{几何级数的敛散性}中，我们关注到当几何级数收敛时，其公比$|q|<1$，其一般项$aq^n\rightarrow 0$，这并不是一个巧合，可以总结为以下定理。
+\begin{Theorem}[级数收敛的必要条件]
+    若级数$\SumIF{a_n}$收敛，那么它的通项$a_n$趋于零，即
+    \begin{equation*}
+        \LimS{a_n}=0
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    设级数$\SumIF{a_n}$的部分和为$S_n$，且设$S_n$收敛于$S$。
+
+    由于$a_n=S_{n}-S_{n-1}$，因此
+    \begin{equation*}
+        \LimS{a_n}=\LimS{S_n-S_{n-1}}=\LimS{S-S}=0
+    \end{equation*}
+    这就证明了$a_n$收敛且收敛于零。
+\end{Proof}
+\Refx{定理}{级数收敛的必要条件}指出，级数收敛则一般项必收敛，但是反之是不成立的，若一般项收敛，级数未必收敛，这一点可能非常反直觉，例如在先前的\Refx{例}{调和级数的敛散性}中，尽管调和级数的一般项$1,\frac{1}{2},\frac{1}{3},\cdots,\frac{1}{n}$越来越小，但是调和级数确实发散的\footnote{调和级数的发散速度是非常缓慢的，若要使得其部分和超过100，则需要约$10^{40}$项的累加。}。
+
+\Refx{定理}{级数收敛的必要条件}的逆否命题推论为，若一般项发散，则级数必发散。
+
+\Refx{定理}{级数收敛的必要条件}是必要条件，下面我们给出一个充要条件。
+
+\begin{Theorem}[级数的柯西审敛原理]
+    级数$\SumIF{a_n}$收敛的充分必要条件是，对于任意给定的正数$\varepsilon$，总存在正整数$N$，使得当$n>N$时，对于任意的正整数$p$，都有
+    \begin{equation*}
+        \abs{\Sum{i=n+1}{n+p}{a_i}}=\abs{a_{n+1}+a_{n+2}+\cdots+a_{n+p}}<\varepsilon
+    \end{equation*}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{常数项级数}，级数$\SumIF{a_n}$等价于部分和$S_n$的极限$\LimS{S_n}$存在，而根据\Refx{定理}{数列的柯西收敛准则}，极限$\LimS{S_n}$存在以下充分必要条件。
+
+    对于任意正数$\varepsilon$，存在自然数$N$，使得对于任意$n,m\geq N$，都有
+    \begin{equation*}
+        |S_m-S_n|<\varepsilon
+    \end{equation*}
+    若假定$m>n$，且记$m=n+p$，其中$p$是任意的正整数，那么
+    \begin{equation*}
+        |S_{n+p}-S_{n}|<\varepsilon
+    \end{equation*}
+    若将上式展开，即为
+    \begin{equation*}
+        \abs{a_{n+1}+a_{n+2}+\cdots+a_{n+p}}<\varepsilon
+    \end{equation*}
+    这就证明了级数的柯西审敛原理。
+\end{Proof}
+\Refx{定理}{级数的柯西审敛原理}指出，如果级数的一般项，自任意一项起的任意多项和均能任意小，那么级数就收敛。该定理是\Refx{定理}{数列的柯西收敛准则}在级数中的应用。
