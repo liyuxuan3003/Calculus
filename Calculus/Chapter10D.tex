@@ -1,0 +1,299 @@
+\section{函数展开为幂级数}
+在上一节中我们讨论了“如何求出幂级数的和函数”，但是在现实中，我们常常会遇到相反的问题，即“如何将某一函数以幂级数表示”或者说“如何将函数展开为幂级数”。
+
+在本小节，我们就将研究将函数展开为幂级数的问题。
+
+根据\Refx{定理}{带有拉格朗日余项的泰勒公式}，当$f(x)$在$x_0$的某个邻域内$n+1$阶可导时
+\begin{equation*}
+    f(x)=\Sum{k=0}{n}{\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k}+R_n(x)
+\end{equation*}
+% 其中余项$R_n(x)$的表达式为
+% \begin{equation*}
+%     R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\qquad \xi\in(x_0,x)
+% \end{equation*}
+那么我们当$f(x)$在$x_0$的某个邻域内任意阶可导时，我们就可以仿照的构造以下的级数。
+\begin{Definition}[泰勒级数]
+    设函数$f(x)$在$x_0$的某个邻域$U(x_0)$内任意阶可导。
+    
+    定义函数$f(x_0)$在$x_0$处的\uwave{泰勒级数}
+    \begin{Equation}[泰勒级数]
+        \Sum{k=0}{n}{\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k}
+    \end{Equation}
+    特别的，当泰勒级数在$U(x_0)$内收敛且和函数为$f(x)$时，我们称之为\uwave{泰勒展开式}。
+\end{Definition}
+\Refx{定义}{泰勒级数}指出，对于任意在$U(x_0)$内任意阶可导的函数$f(x)$，其都可以形式化的定义并写出式\ref{式:泰勒级数}的泰勒级数，但这一泰勒级数未必能称为泰勒展开式。
+
+因为泰勒级数的形式虽然是从泰勒公式而来，但是两者并没有直接的联系。
+\begin{itemize}
+    \item 泰勒公式通过补充余项$R_n(x)$，使得幂函数的和总是$f(x)$。
+    \item 泰勒级数虽然有无限项，但是如果余项$R_n(x)$不随着项数增加趋于零，即阶数的增大不能使得幂函数的和变得足够精确，那么这无限项相加便不等于$f(x)$，甚至是发散的。
+\end{itemize}
+因此只有当泰勒级数在邻域$U(x_0)$内总是能收敛到$f(x)$时，这一泰勒级数才能被我们称为函数$f(x)$在邻域$U(x_0)$上的泰勒展开式，下面我们就来讨论泰勒级数是泰勒展开式的条件，通过以上的讨论不难看出，这一问题的关键在于$R_n(x)$是否收敛至零，给出以下定理。
+\begin{Theorem}[泰勒展开的充要条件]
+    设函数$f(x)$在$x_0$的某个邻域$U(x_0)$内任意阶可导
+
+    那么函数$f(x)$在$U(x_0)$可以展开为泰勒级数\footnote{即函数$f(x_0)$在$U(x_0)$上的泰勒级数是泰勒展开式——“函数可以展开为泰勒级数”等价于“泰勒级数是泰勒展开式”。}的充要条件是
+    \begin{Equation}[泰勒展开的充要条件]
+        \LimS{R_n(x)}=\LimS{\frac{f^{k}(x_0)}{k!}(x-x_0)^k}=0
+    \end{Equation}
+    即泰勒公式的余项在$n\rightarrow\infty$时趋于零。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知$\LimS{R_n(x)}=0$，根据\Refx{定理}{带有拉格朗日余项的泰勒公式}
+    \begin{equation*}
+        f(x)=\Sum{k=0}{n}{\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k}+R_n(x)
+    \end{equation*}
+    在等式两侧取极限$n\rightarrow\infty$，考虑到$f(x)$是无关$n$的常数，从而$\LimS{f(x)}=f(x)$，故
+    \begin{equation*}
+        f(x)=\LimS{f(x)}=\LimS{\Sum{k=0}{n}{\frac{f^{(k)}(x_0)}{k!}}(x-x_0)^k}+\LimS{R_n(x)}
+    \end{equation*}
+    由条件$\LimS{R_n(x)}=0$和\Refx{定义}{函数项级数}可得
+    \begin{equation*}
+        f(x)=\Sum{n=0}{\infty}{\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k}
+    \end{equation*}
+    这就证明了泰勒级数收敛且收敛于$f(x)$，必要性得证。
+
+    \textbf{充分性}\quad 已知泰勒级数收敛于$f(x)$，定义级数的部分和$p_n(x)$以及余项为$r_n(x)$
+    \begin{equation*}
+        f(x)=\Sum{n=0}{\infty}{\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n}=\Sum{k=0}{n}{\frac{f^{(n)}(x_0)}{k!}(x-x_0)^k}+r_n(x)=p_n(x)+r_n(x)
+    \end{equation*}
+    即\textbf{泰勒级数的余项}$r_n(x)$根据\Refx{定义}{函数项级数}可以表示为
+    \begin{Equation}[泰勒级数的余项]
+        r_n(x)=\frac{f^{n+1}(x_0)}{(n+1)!}(x-x_0)^{(n+1)}+\frac{f^{n+2}(x_0)}{(n+2)!}(x-x_0)^{(n+2)}+\cdots=f(x)-p_n(x)
+    \end{Equation}
+    而\textbf{泰勒公式的余项}$R_n(x)$根据\Refx{定理}{带有拉格朗日余项的泰勒公式}可以表示为
+    \begin{Equation}[泰勒公式的余项]
+        R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}=f(x)-p_n(x)\qquad \xi\in(x_0,x)
+    \end{Equation}
+    由式\ref{式:泰勒级数的余项}和式\ref{式:泰勒公式的余项}可知这两种定义不同的余项实际是相等的，即$r_n(x)=R_n(x)$，而级数收敛的充要条件是其余项$r_n(x)$趋于零，这就有$\LimS{R_n(x)}=0$，充分性得证。
+\end{Proof}
+
+由此我们可以总结出将函数展开为泰勒级数的一般方法，称为\uwave{直接展开法}
+\begin{enumerate}
+    \item 写出函数的各阶导数和导数在$x=x_0$处的值。
+    \item 写出函数在$x=x_0$处的泰勒级数，计算其收敛半径$R$。
+    \item 验证在收敛区间$(-R+x_0,R+x_0)$内$\LimS{R_n(x)}$是否为零。
+\end{enumerate}
+在实践中较为常用的是$x=0$处的泰勒级数，这种特殊的泰勒级数也称为\uwave{麦克劳林级数}。
+
+\begin{Example}[指数函数的麦克劳林展开]
+    将函数$f(x)=e^x$展开为麦克劳林级数。
+\end{Example}
+\begin{Solution}
+    首先求出$f(x)=e^x$的各阶导数和在$x=0$的值
+    \begin{equation*}
+        f^{(n)}(x)=e^x\qquad f^{(n)}(0)=1
+    \end{equation*}
+    写出麦克劳林级数
+    \begin{equation*}
+        \SumIF[0]{\frac{x^n}{n!}}=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}+\cdots
+    \end{equation*}
+    根据\Refx{定理}{收敛半径的极限求法}
+    \begin{equation*}
+        R=\LimS{\abs{\frac{a_n}{a_{n+1}}}}=\LimS{\abs{\frac{(n+1)!}{n!}}}=+\infty
+    \end{equation*}
+    因此该麦克劳林级数的收敛区间为$(-\infty,+\infty)$。
+
+    对于$|R_n(x)|$，$\xi$在$0$与$x$之间，当$x>0$时$\xi\in(0,x)$，当$x<0$时$\xi\in(x,0)$
+    \begin{equation*}
+        |R_n(x)|=\frac{e^\xi}{(n+1)!}|x|^{n+1}
+    \end{equation*}
+    因此总有$\xi<|x|$成立，故$e^\xi<e^{|x|}$，从而
+    \begin{equation*}
+        |R_n(x)|<\frac{e^{|x|}}{(n+1)!}|x^{n+1}|=\frac{|x|^{n+1}}{(n+1)!}e^{|x|}
+    \end{equation*}
+    由于$e^{|x|}$是定值，而$\frac{|x|^{n+1}}{(n+1)!}$在$n\rightarrow\infty$对于任意取定的$x\in(-\infty,+\infty)$均趋于零，从而$\LimS{|R_n(x)|}=0$，因此该麦克劳林级数在其收敛区间$(-\infty,+\infty)$均收敛至$e^x$，故
+    \begin{Equation}[指数函数的麦克劳林展开]
+        e^x=\SumIF[0]{\frac{x^n}{n!}}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\quad x\in(-\infty,+\infty)
+    \end{Equation}
+    这就将$f(x)=e^x$展开为了麦克劳林级数。
+\end{Solution}
+
+\begin{Example}[正弦函数的麦克劳林展开]
+    将函数$f(x)=\sin x$展开为麦克劳林级数。
+\end{Example}
+\begin{Solution}
+    首先求出$f(x)=e^x$的各阶导数和在$x=0$的值
+    \begin{equation*}
+        f^{(n)}(x)=\sin(x+\frac{n\pi}{2})\qquad f^{(n)}(0)=\begin{cases}
+            0,&n=2k\\
+            (-1)^k,&n=2k+1
+        \end{cases}
+    \end{equation*}
+    即$f^{(n)}(0)$顺序循环的取$0,1,0,-1,\cdots,0,1,0,-1,\cdots$。
+
+    从而麦克劳林级数
+    \begin{equation*}
+        \SumIF[0]{\frac{(-1)^nx^{2n+1}}{(2n+1)!}}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots+\frac{(-1)^nx^{2n+1}}{(2n+1)!}+\cdots
+    \end{equation*}
+    关注到该幂级数是缺项的，因此无法使用\Refx{定理}{收敛半径的极限求法}。
+
+    根据\Refx{定理}{比值审敛法}，对于任意的$x\in(-\infty,+\infty)$
+    \begin{equation*}
+        \LimS{\frac{|a_{n+1}x^{2n+3}|}{|a_nx^{2n+1}|}}=\LimS{\frac{(2n+3)!|x^{2n+3}|}{(2n+1)!|x^{2n+1}|}}=\LimS{\frac{1}{(2n+1)(2n+3)}|x^2|}=0
+    \end{equation*}
+    因此该麦克劳林级数的收敛区间为$(-\infty,+\infty)$。
+
+    对于$|R_n(x)|$，由于$\sin$的函数值总在$[-1,1]$内
+    \begin{equation*}
+        |R_n(x)|=\frac{\abs{\sin(\xi+\frac{(n+1)\pi}{2})}}{(n+1)!}|x|^{n+1}\leq\frac{|x|^{n+1}}{(n+1)!}
+    \end{equation*}
+    在上式中，由于$\frac{|x|^{n+1}}{(n+1)!}$在$n\rightarrow\infty$对于任意取定的$x\in(-\infty,+\infty)$均趋于零，从而恒有$\LimS{|R_n(x)|}=0$，因此该麦克劳林级数在收敛区间$(-\infty,+\infty)$均收敛至$\sin x$，故
+    \begin{Equation}[正弦函数的麦克劳林展开]
+        \sin x=        \SumIF[0]{\frac{(-1)^nx^{2n+1}}{(2n+1)!}}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots\quad x\in(-\infty,+\infty)
+    \end{Equation}
+    这就将$f(x)=\sin x$展开为了麦克劳林级数。
+\end{Solution}
+
+\begin{Figure}{麦克劳林级数的示意图}
+    \subfigure[指数函数的麦克劳林级数]
+    {
+        \includegraphics[scale=0.75]{build/Chapter10D_Figure01.pdf}
+    }
+    \subfigure[正弦函数的麦克劳林级数]
+    {
+        \includegraphics[scale=0.75]{build/Chapter10D_Figure02.pdf}
+    }
+\end{Figure}
+\Refx{图}{麦克劳林级数的示意图}形象展现了$y=e^x$和$y=\sin x$的麦克劳林级数的部分和随着阶数的增加逐渐趋近原函数的过程（在该图中，部分和的阶数越高，曲线颜色越深）。
+
+\Refx{例}{等比幂级数}的结论也可以视为一个麦克劳林级数
+\begin{Equation}[正项等比幂级数]
+    \frac{1}{1-x}=\SumIF[0]{x^n}=1+x+x^2+x^3+\cdots\quad x\in(-1,1)
+\end{Equation}
+式\ref{式:指数函数的麦克劳林展开},式\ref{式:正弦函数的麦克劳林展开},式\ref{式:正项等比幂级数}是目前已知的三个麦克劳林展开式，其中前两者均是通过逐项求导并判断余项是否趋于零的得到的，但是这种直接展开的方法计算量很大，即便对于初等函数也是非常困难的。下面将介绍\uwave{间接展开法}，即通过变量代换和幂级数的运算，尤其是其中的\Refx{定理}{幂级数的求导}和\Refx{定理}{幂级数的积分}，将待求函数用已知麦克劳林级数的函数表示，从而得到其级数展开，这样计算较为简单，也可以避开余项的研究。
+
+在应用\Refx{定理}{幂级数的求导}和\Refx{定理}{幂级数的积分}做逐项求导和逐项积分时，虽然收敛半径$R$并不会改变，但是收敛域可能会发生改变，具体而言，有时原先的级数在$\pm R$上发散，而求导或积分后的级数在$\pm R$处却收敛，那这时就应延拓其收敛域。
+
+式\ref{式:正项等比幂级数}中将$x$以$-x$代入，即得
+\begin{Equation}[交错等比幂级数]
+    \frac{1}{1+x}=\SumIF[0]{(-1)^nx^n}=1-x+x^2-x^3+\cdots\quad x\in(-1,1)
+\end{Equation}
+式\ref{式:正项等比幂级数}和式\ref{式:交错等比幂级数}表明，正项等比幂级数和交错等比幂级数，事实上分别是$\frac{1}{1-x}$和$\frac{1}{1+x}$的麦克劳林级数，这两个结论在之后的幂级数展开中将经常被使用，是非常重要的两个结论。
+
+式\ref{式:正弦函数的麦克劳林展开}中，由于$\cos(x)=(\sin x)'$，根据\Refx{定理}{幂级数的求导}逐项求导得
+\begin{Equation}[余弦函数的麦克劳林展开]
+    \cos x=\SumIF[0]{\frac{(-1)^nx^{2n}}{(2n)!}}=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots\quad x\in(-\infty,+\infty)
+\end{Equation}
+对于$\ln(1+x)$，我们联系式\ref{式:交错等比幂级数}
+\begin{equation*}
+    \ln(1+x)=\Int[0][x]{\frac{1}{1+x}\dx}\qquad \Int[0][x]{(-1)^nx^n\dx}=\frac{(-1)^nx^{n+1}}{n+1}
+\end{equation*}
+根据\Refx{定理}{幂级数的积分}逐项积分得
+\begin{Equation}[对数函数的麦克劳林展开]
+    \ln(1+x)=\SumIF[0]{\frac{(-1)^nx^{n+1}}{n+1}}=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots\quad x\in(-1,1]
+\end{Equation}
+上式中，当$x=+1$时为收敛的交错调和级数，当$x=-1$时为发散的正项调和级数。
+
+对于$\arctan(x)$，我们联系式\ref{式:交错等比幂级数}
+\begin{equation*}
+    \arctan(x)=\Int[0][x]{\frac{1}{1+x^2}\dx}\qquad \Int[0][x]{(-1)^nx^{2n}\dx}=\frac{(-1)^nx^{2n+1}}{2n+1}
+\end{equation*}
+根据\Refx{定理}{幂级数的积分}逐项积分得
+\begin{Equation}[对数函数的麦克劳林展开]
+    \arctan(x)=\SumIF[0]{\frac{(-1)^nx^{2n+1}}{2n+1}}=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots\quad x\in[-1,1]
+\end{Equation}
+上式中，当$x=\pm 1$时分别为$p=2$的交错$p$级数和正项$p$级数，两者均收敛。
+
+最后，我们再来用直接展开法证明一个重要的麦克劳林级数。
+\begin{Example}[二项展开式]
+    将函数$f(x)=(1+x)^\alpha$展开为麦克劳林级数，其中$\alpha$为实数。
+\end{Example}
+\begin{Solution}
+    首先求出$f(x)=(1+x)^{\alpha}$的各阶导数和在$x=0$的值
+    \begin{align*}
+        &f^{(n)}(x)=\alpha(\alpha-1)\cdots(\alpha-n+1)(1+x)^{\alpha-n}\qquad f^{(n)}(0)=\alpha(\alpha-1)\cdots(\alpha-n+1)
+    \end{align*}
+    写出麦克劳林级数
+    \begin{equation*}
+        1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+\cdots
+    \end{equation*}
+    根据\Refx{定理}{收敛半径的极限求法}
+    \begin{align*}
+        \LimS{\abs{\frac{a_{n}}{a_{n+1}}}}
+        &=\LimS{\abs{\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}\frac{(n+1)!}{\alpha(\alpha-1)\cdots(\alpha-n)}}}\\
+        &=\LimS{\abs{\frac{n+1}{\alpha-n}}}\\
+        &=\LimS{\abs{\frac{n+1}{n-\alpha}}}\\
+        &=1
+    \end{align*}
+    因此该麦克劳林级数的收敛区间为$(-1,1)$，但该区间内级数总是收敛于$(1+x)^{\alpha}$吗？这个问题是很难的，因为这里的$|R_n(x)|$的表达式非常复杂，并不容易求出极限
+    \begin{equation*}
+        |R_n(x)|=\frac{\alpha(\alpha-1)\cdots(\alpha-n)(1+\xi)^{\alpha-n-1}}{(n+1)!}x^{n+1}
+    \end{equation*}
+    这个问题的答案是肯定的，但并不是通过$|R_n(x)|\rightarrow 0$证明，较为繁琐，这里予以省略。
+
+    因此有麦克劳林展开式
+    \begin{Equation}
+        (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+\cdots\quad x\in(-1,1)
+    \end{Equation}
+    上式在区间的端点$x=\pm 1$处是否成立需要视$\alpha$的取值而定。
+    
+    上式也称为\uwave{二项展开式}，当$\alpha$取正整数时就变为有限项，退化为代数中的\uwave{二项式定理}。
+\end{Solution}
+
+\subsection{常用的麦克劳林级数}
+在本节的最后，我们将以上证明的一系列麦克劳林级数整理在下表中。
+{
+    \NewDocumentCommand{\tabl}{mmm}
+    {
+        \tspc$\mathlarger{#1}$&
+        $\mathlarger{#2}$&
+        $#3$\\
+    }
+    \begin{TableLong}{常用的麦克劳林级数}
+    {>{\small}l>{\small}l>{\small}l}
+    {
+        函数&麦克劳林级数&范围
+    }
+        \tabl{e^x}
+        {
+            \SumIF[0]{\frac{x^n}{n!}}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots
+        }{x\in(-\infty,+\infty)}
+        \tabl{\sin x}
+        {
+            \SumIF[0]{\frac{(-1)^nx^{2n+1}}{(2n+1)!}}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots
+        }{x\in(-\infty,+\infty)}
+        \tabl{\cos x}
+        {
+            \SumIF[0]{\frac{(-1)^nx^{2n}}{(2n)!}}=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots
+        }{x\in(-\infty,+\infty)}
+        \tabl{\frac{1}{1-x}}
+        {
+            \SumIF[0]{x^n}=1+x+x^2+x^3+\cdots
+        }{x\in(-1,1)}
+        \tabl{\frac{1}{1+x}}
+        {
+            \SumIF[0]{(-1)^nx^n}=1-x+x^2-x^3+\cdots
+        }{x\in(-1,1)}
+        \tabl{\ln{(1+x)}}
+        {
+            \SumIF[0]{\frac{(-1)^nx^{n+1}}{n+1}}=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots
+        }{x\in(-1,1]}
+        \tabl{\arctan{x}}
+        {
+            \SumIF[0]{\frac{(-1)^nx^{2n+1}}{2n+1}}=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots
+        }{x\in[-1,1]}
+        \tabl{(1+x)^{\alpha}}
+        {
+            1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+\cdots
+        }{x\in(-1,1)}
+        \tabl{\sqrt{1+x}}
+        {
+            1+\frac{1}{2}x-\frac{1}{2\cdot 4}x^2+\frac{1\cdot 3}{2\cdot 4\cdot 6}x^3-\frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6\cdot 8}x^4+\cdots
+        }{x\in[-1,1]}
+        \tabl{\sqrt{1-x}}
+        {
+            1-\frac{1}{2}x-\frac{1}{2\cdot 4}x^2-\frac{1\cdot 3}{2\cdot 4\cdot 6}x^3-\frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6\cdot 8}x^4+\cdots
+        }{x\in[-1,1]}
+        \tabl{\frac{1}{\sqrt{1+x}}}
+        {
+            1-\frac{1}{2}x+\frac{1\cdot 3}{2\cdot 4}x^2-\frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6}x^3+\frac{1\cdot 3\cdot 5\cdot 7}{2\cdot 4\cdot 6\cdot 8}x^4+\cdots
+        }{x\in(-1,1]}
+        \tabl{\frac{1}{\sqrt{1-x}}}
+        {
+            1+\frac{1}{2}x+\frac{1\cdot 3}{2\cdot 4}x^2+\frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6}x^3+\frac{1\cdot 3\cdot 5\cdot 7}{2\cdot 4\cdot 6\cdot 8}x^4+\cdots
+        }{x\in(-1,1]}
+    \end{TableLong}
+}

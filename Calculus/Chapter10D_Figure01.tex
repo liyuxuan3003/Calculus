@@ -1,0 +1,47 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+    \lPoint{O}{0,0}[below left][O]
+    \lPoint{X1}{-7,0}
+    \lPoint{X2}{7,0}[above][x]
+    \lPoint{Y1}{0,-0.5}
+    \lPoint{Y2}{0,5}[right][y]
+    \draw[thin,gray,->](X1)--(X2);
+    \draw[thin,gray,->](Y1)--(Y2);
+
+    \begin{scope}
+        \clip (-6.5,-0.45) rectangle (6.5,4.75);
+
+        \draw[domain=-6.5:2.5,samples=200,thick,blue!50!white] plot (\x,2.718^\x);
+
+        \draw[domain=-6.5:6.5,samples=200,thin,blue!10!white] plot (\x,1+\x);
+
+        \draw[domain=-6.5:6.5,samples=200,thin,blue!20!white] plot (\x,{1+\x+(1/2)*\x*\x});
+
+        \draw[domain=-6.5:6.5,samples=200,thin,blue!30!white] plot (\x,{1+\x+0.5*\x*\x+(1/6)*\x*\x*\x});
+    \end{scope}
+
+    \draw[blue!50!white,thick] (3,3)--(4,3);
+    \node[blue!50!white,right] at (4,3) {\small $y=e^x$};
+
+    \draw[blue!30!white,thin] (3,2.5)--(4,2.5);
+    \node[blue!30!white,right] at (4,2.5) {\small $y=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}$};
+
+    \draw[blue!20!white,thin] (3,2)--(4,2);
+    \node[blue!20!white,right] at (4,2) {\small $y=1+x+\frac{x^2}{2!}$};
+
+    \draw[blue!10!white,thin] (3,1.5)--(4,1.5);
+    \node[blue!10!white,right] at (4,1.5) {\small $y=1+x$};
+
+\end{tikzpicture}
+\end{document}

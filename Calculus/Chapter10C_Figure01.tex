@@ -1,0 +1,35 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.2]
+    \lPoint{O}{0,0}[below][0]
+    \lPoint{X1}{-4,0}
+    \lPoint{X2}{4,0}[above][x]
+    \lRatio{A1}{X1}{O}{0.5}[below][-R\hphantom{-}]
+    \lRatio{A2}{X2}{O}{0.5}[below][R]
+    \draw[blue!50!white](A1)--(A2);
+    \draw[red!50!white](A1)--(X1);
+    \draw[red!50!white,->](A2)--(X2);
+    \fill[blue!50!white] (O) circle (0.04);
+    \draw[fill=white] (A1) circle (0.035);
+    \draw[fill=white] (A2) circle (0.035);
+    \node[above,red!50!white] at (-3,0) {\tiny 发散};
+    \node[above,red!50!white] at (3,0) {\tiny 发散};
+    \node[above,blue!50!white] at (-1,0) {\tiny 收敛};
+    \node[above,blue!50!white] at (1,0) {\tiny 收敛};
+
+    \draw[thin,->] (-2,0.5)--(-2,0.2);
+    \draw[thin,->] (+2,0.5)--(+2,0.2);
+    \node[above] at (-2,0.5) {\tiny 敛散性不确定};
+    \node[above] at (+2,0.5) {\tiny 敛散性不确定};
+\end{tikzpicture}
+\end{document}

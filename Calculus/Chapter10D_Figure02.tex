@@ -1,0 +1,43 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+    \lPoint{O}{0,0}[below right][O]
+    \lPoint{X1}{-7,0}
+    \lPoint{X2}{7,0}[above][x]
+    \lPoint{Y1}{0,-2}
+    \lPoint{Y2}{0,2}[right][y]
+    \draw[thin,gray,->](X1)--(X2);
+    \draw[thin,gray,->](Y1)--(Y2);
+
+    \begin{scope}
+        \clip (-6.5,-1.85) rectangle (6.5,1.85);
+
+        \draw[domain=-6.282:6.292,samples=200,thick,red!50!white] plot (\x,{sin(\x r)});
+
+        \draw[domain=-6.5:6.5,samples=200,thin,red!10!white] plot (\x,\x);
+
+        \draw[domain=-6.5:6.5,samples=200,thin,red!20!white] plot (\x,{\x-\x*\x*\x*1/6});
+
+        \draw[domain=-6.5:6.5,samples=200,thin,red!30!white] plot (\x,{\x-\x*\x*\x*1/6+\x*\x*\x*\x*\x*1/120});
+    \end{scope}
+
+    \node[red!50!white,right] at (4.75,-1.2) {\small $y=\sin x$};
+
+    \node[red!30!white,right] at (4,2) {\small $y=x-\frac{x^3}{3!}+\frac{x^5}{5!}$};
+
+    \node[red!20!white,right] at (3.1,-1.75) {\small $y=x-\frac{x^3}{3!}$};
+
+    \node[red!10!white,right] at (2,2) {\small $y=x\vphantom{\frac{x^3}{3!}}$};
+
+\end{tikzpicture}
+\end{document}

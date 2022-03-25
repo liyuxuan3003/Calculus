@@ -1,0 +1,411 @@
+\section{函数项级数与幂级数}
+级数的本质是序列部分和的极限，在前两节中我们研究了序列元素为数时的常数项级数，在本节中我们的讨论对象将由数列转变为函数列，即函数项级数。本节将给出函数项级数的定义和概念，并详细探讨函数项级数中最为常见的一类级数——幂级数的基本性质和运算。
+
+\subsection{函数项级数的概念}
+\begin{Definition}[函数项级数]
+    对于定义在区间$I$上的函数列$\qty{u_{n}(x)}=u_1(x),u_2(x),u_3(x),\cdots$。
+    
+    记其前$n$项的和为$S_n(x)$，即
+    \begin{equation*}
+        S_n(x)=\SumIN{u_i(x)}=u_1(x)+u_2(x)+\cdots+u_n(x)
+    \end{equation*}
+    称$S_n(x)$为\uwave{部分和}，称$S_n(x)$在$n\rightarrow\infty$时的极限为\uwave{函数项级数}，记作
+    \begin{equation*}
+        \Sum{n=1}{\infty}{a_n(x)}\xlongequal{\text{下标置换}}\Sum{i=1}{\infty}{a_i(x)}=\LimS{\SumIN{a_i(x)}}=\LimS{S_i(x)}
+    \end{equation*}
+    对于每一个确定的$x_0\in I$，函数项级数$\SumIF[0]{a_n(x)}$成为常数项级数$\SumIF[0]{a_n(x_0)}$。
+
+    对于每一$x_0$，常数项级数$\SumIF[0]{a_n(x_0)}$可能收敛也可能发散
+    \begin{itemize}
+        \item 如果$\SumIF[0]{a_n(x_0)}$收敛，就称$x_0$是函数项级数的\uwave{收敛点}，收敛点的全体称为\uwave{收敛域}。
+        \item 如果$\SumIF[0]{a_n(x_0)}$发散，就称$x_0$是函数项级数的\uwave{发散点}，发散点的全体称为\uwave{发散域}。
+    \end{itemize}
+    对于收敛域内任意的$x$，函数项级数成为一个收敛的常数项级数，因此有一确定的级数和$S$与之对应，从而在收敛域上，函数项级数的和是关于$x$的函数$S(x)$，通常称$S(x)$为函数项级数的\uwave{和函数}，而这和函数的定义域就是函数项级数的收敛域，记作
+    \begin{Equation}
+        S(x)=\SumIF[0]{u_n(x)}=u_1(x)+u_2(x)+\cdots+u_n(x)+\cdots
+    \end{Equation}
+\end{Definition}
+\Refx{定义}{函数项级数}指出，和函数$S(x)$是部分和函数$S_n(x)$当$n\rightarrow\infty$的极限
+\begin{Equation}
+    \LimS{S_n(x)}=S(x)
+\end{Equation}
+\Refx{定义}{函数项级数}中我们也可以效仿\Refx{定义}{收敛级数的余项}，定义和函数与部分和函数的差$S(x)-S_n(x)$为函数项级数的\uwave{余项}，记作$r_n(x)=S(x)-S_n(x)$。
+
+显然余项$r_n(x)$的定义域也为收敛域，且由上式有
+\begin{Equation}
+    \LimS{r_n(x)}=0
+\end{Equation}
+
+\subsection{幂级数的定义}
+函数项级数中的通项$u_n(x)$一般来说可以是任意形式的函数，但是现在我们来考虑这样一种特殊的函数项级数，其通项$u_n(x)$均为幂函数的常数倍，且$u_n(x)$的幂次为$n$。
+\begin{Definition}[幂级数]
+    定义\uwave{幂级数}
+    \begin{Equation}[幂级数]
+        \SumIF[0]{a_nx^n}=a_0+a_1x+a_2x^2+\cdots+a_nx^n+\cdots
+    \end{Equation}
+    其中$a_0,a_1,a_2,\cdots,a_n,\cdots$称为\uwave{幂级数的系数}。
+\end{Definition}
+\Refx{定义}{幂级数}更一般的形式为$a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots+a_n(x-x_n)^n+\cdots$，但只要做代换$t=x-x_0$就可以将其转化为式\ref{式:幂级数}的形式，因此通常取式\ref{式:幂级数}来讨论。
+
+\Refx{定义}{幂级数}中，关于$x$的幂函数部分$1,x,x^2,x^3$都是固定的，两个幂级数间可以存在的差异仅在于各级幂函数前的系数列$a_0,a_1,a_2,\cdots,a_n,\cdots$的不同，由此可见
+\begin{center}
+    幂级数的性质完全由幂级数的系数列$a_0,a_1,a_2,\cdots,a_n,\cdots$的性质确定。
+\end{center}
+关于幂级数，我们提出以下两个问题
+\begin{enumerate}
+    \item 给定一个幂级数，它的收敛域是什么？
+    \item 给定一个幂级数，它的和函数如何求出？
+\end{enumerate}
+作为示例，我们先给出一个较为简单的幂级数
+\begin{Example}[等比幂级数]
+    研究以下的幂级数的收敛域，并证明其和函数
+    \begin{Equation}[等比幂级数]
+        \SumIF[0]{x^n}=1+x+x^2+\cdots+x^n+\cdots=\frac{1}{1-x}\quad x\in(-1,1)
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    关注到式\ref{式:等比幂级数}对于每一取定的$x_0$，均可以视为一个等比级数，且公比$q=x$。
+
+    根据\Refx{例}{几何级数的敛散性}可知
+    \begin{itemize}
+        \item 当$|x|\geq 1$时，级数发散，因此该函数项级数的发散域为$(-\infty,-1]\cup[1,+\infty)$。
+        \item 当$|x|< 1$时，级数收敛，因此该函数项级数的收敛域为$(-1,1)$。
+    \end{itemize}
+    且由式\ref{式:几何级数的级数和}可知，当$|x|<1$级数收敛时有
+    \begin{equation*}
+        \SumIF[0]{x^n}=\frac{a_0}{1-x}=\frac{1}{1-x}
+    \end{equation*}
+    这就证明了式\ref{式:等比幂级数}的结论，例题得证。
+\end{Solution}
+
+在接下来的两个小节中，我们将对一般的幂级数，分别就这两个问题展开细致的研究。
+
+\subsection{幂级数的收敛域}
+幂级数的收敛域的求解是很难的问题，因为对于一般的幂级数而言，其对应的未必是像等比级数这样的我们已知敛散性的常数项级数。但幸运的是，幂级数的收敛域存在规律。
+
+\Refx{例}{等比幂级数}中，关注到其收敛域是端点对称的区间$(-1,1)$，这实际并非巧合。
+\begin{Theorem}[阿贝尔定理]
+    设幂级数$\SumIF[0]{a_nx^n}$
+    \begin{equation*}
+        \SumIF[0]{a_nx^n}=a_0+a_1x+a_2x^2+\cdots+a_nx^n+\cdots
+    \end{equation*}
+    若已知$x=x_0$时级数收敛，那么适合不等式$|x|<|x_0|$的一切$x$都使该幂函数绝对收敛。
+
+    若已知$x=x_0$时级数发散，那么适合不等式$|x|>|x_0|$的一切$x$都使该幂函数发散。
+\end{Theorem}
+\begin{Proof}
+    先考虑$x=x_0$是幂级数的收敛点的情况，这相当于以下的常数项级数收敛
+    \begin{equation*}
+        \SumIF[0]{a_nx_0^n}=a_0+a_1x_0+a_2x_0^2+\cdots+a_nx_0^n+\cdots
+    \end{equation*}
+    根据\Refx{定理}{级数收敛的必要条件}，这时通项应趋向于零，即
+    \begin{equation*}
+        \LimS{a_nx_0^n}=0
+    \end{equation*}
+    根据\Refx{定理}{收敛数列的有界性}，这就存在一个$M$，使得
+    \begin{equation*}
+        |a_nx_0^n|\leq M
+    \end{equation*}
+    其中$|a_nx_0^n|$是$x=x_0$时的常数项级数的通项，而幂级数的通项$|a_nx^n|$
+    \begin{equation*}
+        |a_nx^n|=|a_nx_0^n|\abs{\frac{x}{x_0}}^n\leq M\abs{\frac{x}{x_0}}^n
+    \end{equation*}
+    上式$|a_nx_0^n|$和$M\abs{\frac{x}{x_0}}^n$分别可以视为常数项级数${\SumIF[0]{|a_nx_0^n|}}$和${\SumIF[0]{M\abs{\frac{x}{x_0}}^n}}$的通项\footnote{这里$x$可以视为一个取定的常数。}，后者是公比$q=\abs{\frac{x}{x_0}}$的等比级数，当$|x|<|x_0|$时就有公比$q<1$，即以下等比级收敛
+    \begin{equation*}
+        \SumIF[0]{M\abs{\frac{x}{x_0}}^n}
+    \end{equation*}
+
+    从而根据\Refx{定理}{比较审敛法}，级数${\SumIF[0]{|a_nx_0^n|}}$也收敛，即${\SumIF[0]{a_nx_0^n}}$绝对收敛。
+
+    因此当$x_0$是收敛点时，幂级数在$|x|<|x_0|$处均绝对收敛。
+
+    对于$x=x_0$是幂级数的发散点的情况，可以用反证法论证，假设幂级数在$x=x_0$处发散时有一点$x=x_1$满足$|x_1|>|x_0|$能使级数收敛，那么根据该定理已经证明的部分，既然幂级数在$x_1$处收敛，那么对于满足$|x_0|<|x_1|$的$x_0$处幂级数也应收敛，这就与假设矛盾。
+    
+    因此当$x_0$是发散点时，幂级数在$|x|>|x_0|$处均发散。
+\end{Proof}
+\Refx{定理}{阿贝尔定理}可以通过幂级数在某点的敛散性推断出幂级数在某个区间上的敛散性，由此就可以推想出幂级数的收敛域和发散域的图景，给出以下重要推论。
+\begin{Corollary}[阿贝尔定理的推论]
+    设幂级数$\SumIF[0]{a_nx^n}$不是仅在$x=0$一点处绝对收敛，也不是对于一切$x\in\R$都绝对收敛，那么必定有一个确定的正数$R$存在，使得
+    \begin{itemize}
+        \item 当$|x|<R$时，幂级数$\SumIF[0]{a_nx^n}$绝对收敛。
+        \item 当$|x|>R$时，幂级数$\SumIF[0]{a_nx^n}$发散。
+        \item 当$|x|=R$时，幂级数$\SumIF[0]{a_nx^n}$的敛散性无法确定，可能收敛，可能发散。
+    \end{itemize}
+    其中正数$R$称为\uwave{幂级数的收敛半径}，而开区间$(-R,R)$则称为\uwave{幂级数的收敛区间}，特别的，当幂级数仅在$x=0$绝对收敛时记$R=0$，当幂级数对$x\in\R$绝对收敛时记$R=+\infty$。
+\end{Corollary}
+\begin{Proof}
+    严格的证明涉及实数理论，此处从略。
+\end{Proof}
+
+\Refx{推论}{阿贝尔定理的推论}指出幂级数的收敛域和发散域的分布并不是任意的，而是服从以下的规律，即在$|x|<R$时均收敛，而在$|x|>R$时均发散，唯一的变数是$|x|=R$时级数可能收敛也可能发散，敛散性不能判断。因此，若不考虑该端点上的特殊情况，我们可以称\textbf{幂级数的收敛域和发散域是对称分布的}，这一分布规律由以下图像形象表示。
+\begin{Figure}{幂级数的收敛域和发散域分布}
+    \subfigure[一般情况]
+    {
+        \includegraphics[scale=0.80]{build/Chapter10C_Figure01.pdf}
+    }\\[3mm]
+    \subfigure[收敛半径无穷大]
+    {
+        \includegraphics[scale=0.80]{build/Chapter10C_Figure02.pdf}
+    }\quad
+    \subfigure[收敛半径为零]
+    {
+        \includegraphics[scale=0.80]{build/Chapter10C_Figure03.pdf}
+    }
+\end{Figure}
+\Refx{推论}{阿贝尔定理的推论}中，通过$R=0$和$R=+\infty$整合了两类特殊情况，我们在稍后的例子会看到这两种情况都是可能存在的。同时，推论称幂级数在$|x|=R$处敛散性无法判断，可能发散，可能收敛，但这里的收敛未必是绝对收敛，也有可能是条件收敛的。
+
+\Refx{推论}{阿贝尔定理的推论}引入了收敛区间的概念，这需要与先前\Refx{定义}{函数项级数}中的收敛域的概念做区分，收敛区间是被定义为开区间$(-R,R)$，收敛域则需要包含所有收敛点，因此其需要依据$x=\pm R$处的敛散性在$(-R,R)$的基础上添加收敛的端点。\footnote{收敛区间总是开区间$(-R,R)$，收敛域可能为$(-R,R),(-R,R],[-R,R),[-R,R]$中的一个，取决于端点$x=\pm R$的敛散性。}
+
+现在我们已经对幂级数的收敛域分布有所了解，那么如何求出幂级数的收敛域？
+
+\begin{Theorem}[收敛半径的极限求法]
+    设幂级数$\SumIF[0]{a_nx^n}$。
+    
+    若极限$\LimS{\abs{\frac{a_{n}}{a_{n+1}}}}$存在或为$+\infty$，那么该幂级数的收敛半径$R$即为
+    \begin{Equation}[收敛半径的极限求法]
+        \LimS{\abs{\frac{a_{n}}{a_{n+1}}}}=R
+    \end{Equation}
+    其中$a_n,a_{n+1}$是幂级数$\SumIF[0]{a_nx^n}$中任意相邻两项的系数。
+\end{Theorem}
+\begin{Proof}
+    我们知道，幂级数在$x=0$处总是绝对收敛的，因为此时对应的常数项级数中，除了第一项为$a_1$外各项都为$0$。因此下面我们讨论幂级数在$x\neq 0$时的情况。
+
+    研究幂级数$\SumIF[0]{a_nx^n}$各项加绝对值后的级数$\SumIF[0]{|a_nx^n|}$
+    \begin{equation*}
+        \SumIF[0]{|a_nx^n|}=|a_0|+|a_1x|+|a_2x^2|+\cdots+|a_nx^n|+\cdots
+    \end{equation*}
+    1. 如果有$\mathlarger{\LimS{\abs{\frac{a_{n}}{a_{n+1}}}}=R}$成立且$R\neq 0$，根据\Refx{定理}{比值审敛法}，其判别式$\ell$
+    \begin{Equation}
+        \ell=\LimS{\frac{|a_{n+1}x^{n+1}|}{|a_nx^n|}}=\LimS{\abs{\frac{a_{n+1}}{a_n}}|x|}=R^{-1}|x|
+    \end{Equation}
+    这里的判别式$\ell$与$x$的取值有关，因此其敛散性需要根据$x$的取值讨论。
+
+    当$|x|<R$时有$\ell<1$，故$\SumIN{|a_{n}x^n|}$收敛，从而$\SumIN{a_nx^n}$绝对收敛。
+
+    当$|x|>R$时有$\ell>1$，故$\SumIN{|a_{n}x^n|}$发散，从而$\SumIN{a_nx^n}$发散。
+
+    根据\Refx{推论}{阿贝尔定理的推论}，这就可以说明$R$是$\SumIF[0]{a_nx^n}$的收敛半径。\vspace{5pt}
+
+    2. 若有$\mathlarger{\LimS{\abs{\frac{a_{n}}{a_{n+1}}}}=0}$，此时$\ell=+\infty$与$x$无关，因此$x\neq 0$时级数$\SumIF[0]{|a_n x^n|}$总是发散。
+    
+    结合$x=0$时$\SumIF[0]{a_n x^n}$绝对收敛，这就可以说明$\SumIF[0]{a_n x^n}$仅在$x=0$处绝对收敛，那么根据\Refx{推论}{阿贝尔定理的推论}，此时的收敛半径记为$R=0$，与极限一致。\vspace{8pt}
+
+    3. 若有$\mathlarger{\LimS{\abs{\frac{a_{n}}{a_{n+1}}}}=+\infty}$，此时$\ell=0$与$x$无关，因此$x\neq 0$时级数$\SumIF[0]{|a_n x^n|}$总是收敛。
+
+    结合$x=0$时$\SumIF[0]{a_n x^n}$绝对收敛，这就可以说明$\SumIF[0]{a_n x^n}$对于$x\in\R$均绝对收敛，那么根据\Refx{推论}{阿贝尔定理的推论}，此时的收敛半径记为$R=+\infty$，与极限一致。
+\end{Proof}
+\Refx{定理}{收敛半径的极限求法}可以求解出幂级数的收敛半径，这就可以确定幂级数的收敛区间，但是如果要得出收敛域，那么还需要另行判断端点处的情况。
+
+下面我们通过几个示例来实践这一求解过程。
+
+\begin{Example}[幂级数的收敛域示例一]
+    讨论以下幂级数的收敛域
+    \begin{Equation}
+        \SumIF[1]{\frac{1}{n}x^n}=x+\frac{1}{2}x^2+\frac{1}{3}x^3+\cdots+\frac{1}{n}x^n+\cdots
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    根据\Refx{定理}{收敛半径的极限求法}
+    \begin{equation*}
+        R=\LimS{\abs{\frac{a_n}{a_{n+1}}}}
+        =\LimS{\abs{\frac{n+1}{n}}}=1
+    \end{equation*}
+    当$x=+1$时，对应的常数项级数为$\SumIF[0]{\frac{1}{n}}$，这是正项调和级数，发散。
+
+    当$x=-1$时，对应的常数项级数为$\SumIF[0]{(-1)^n\frac{1}{n}}$，这是交错调和级数，条件收敛。
+
+    因此幂级数$\SumIF[0]{\frac{1}{n}x^n}$的收敛域是$[-1,1)$，其中端点$x=-1$处为条件收敛。
+\end{Solution}
+
+\begin{Example}[幂级数的收敛域示例二]
+    讨论以下幂级数的收敛域
+    \begin{Equation}
+        \SumIF[1]{\frac{1}{n^2}x^n}=x+\frac{1}{2^2}x^2+\frac{1}{3^2}x^3+\cdots+\frac{1}{n^2}x^n+\cdots
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    根据\Refx{定理}{收敛半径的极限求法}
+    \begin{equation*}
+        R=\LimS{\abs{\frac{a_n}{a_{n+1}}}}
+        =\LimS{\abs{\frac{(n+1)^2}{n^2}}}=1
+    \end{equation*}
+    当$x=+1$时，对应的常数项级数为$\SumIF[0]{\frac{1}{n^2}}$，这是$p=2$的正项$p$级数，绝对收敛。
+
+    当$x=-1$时，对应的常数项级数为$\SumIF[0]{(-1)^n\frac{1}{n^2}}$，这是$p=2$的交错$p$级数，绝对收敛。
+
+    因此幂级数$\SumIF[0]{\frac{1}{n^2}x^n}$的收敛域是$[-1,1]$，其中端点$x=\pm 1$处为绝对收敛。
+\end{Solution}
+
+以上两个示例中，\Refx{例}{幂级数的收敛域示例一}中的幂级数在端点$x=1,x=-1$处分别为发散和条件收敛，\Refx{例}{幂级数的收敛域示例二}中的幂级数在端点$x=\pm 1$处均为绝对收敛。这就验证了幂级数在$\pm R$处，可能发散，可能条件收敛，可能绝对收敛。
+
+\begin{Example}[幂级数的收敛域示例三]
+    讨论以下幂级数的收敛域
+    \begin{Equation}
+        \SumIF[0]{\frac{1}{e^n}x^n}=1+\frac{1}{e}x+\frac{1}{e^2}x^2+\frac{1}{e^3}x^3+\cdots+\frac{1}{e^n}x^n+\cdots
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    根据\Refx{定理}{收敛半径的极限求法}
+    \begin{equation*}
+        R=\LimS{\abs{\frac{a_n}{a_{n+1}}}}
+        =\LimS{\abs{\frac{e^{n+1}}{e}}}=e
+    \end{equation*}
+    当$x=+e$时，对应的常数项级数为$\SumIF[0]{\frac{1}{e^n}}$，这是公比$|q|<1$的等比级数，绝对收敛。
+
+    当$x=-e$时，对应的常数项级数为$\SumIF[0]{(-1)^n\frac{1}{e^n}}$，这是$|q|<q$的等比级数，绝对收敛。
+
+    因此幂级数$\SumIF[0]{\frac{1}{e^n}x^n}$的收敛域是$(-e,e)$。
+\end{Solution}
+以上的示例说明幂级数的收敛半径除了$R=1$之外还有很多的可能性，如果我们需要构造一个收敛半径$R=a$的幂级数，那么$\SumIF[0]{\frac{1}{a^n}}$就是一个符合要求的幂级数。
+
+\begin{Example}[幂级数的收敛域示例四]
+    讨论以下幂级数的收敛域
+    \begin{Equation}
+        \SumIF[0]{\frac{1}{n!}x^n}=1+\frac{1}{1!}x+\frac{1}{2!}x^2+\frac{1}{3!}x^3+\cdots+\frac{1}{n!}x^n+\cdots
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    根据\Refx{定理}{收敛半径的极限求法}
+    \begin{equation*}
+        R=\LimS{\abs{\frac{a_n}{a_{n+1}}}}
+        =\LimS{\abs{\frac{(n+1)!}{n!}}}=\LimS{n+1}=+\infty
+    \end{equation*}
+    即$R=+\infty$，这就说明该级数对于$x\in\R$均是绝对收敛的。
+\end{Solution}
+
+\begin{Example}[幂级数的收敛域示例五]
+    讨论以下幂级数的收敛域
+    \begin{Equation}
+        \SumIF[0]{n!x^n}=1+x+2!x^2+3!x^3+\cdots+n!x^n+\cdots
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    根据\Refx{定理}{收敛半径的极限求法}
+    \begin{equation*}
+        R=\LimS{\abs{\frac{a_n}{a_{n+1}}}}
+        =\LimS{\abs{\frac{n!}{(n+1)!}}}=\LimS{\frac{1}{n+1}}=0
+    \end{equation*}
+    即$R=0$，这就说明该级数仅在$x=0$处是绝对收敛的。
+\end{Solution}
+以上两个示例表明，$R=+\infty$和$R=0$规定的两种特殊情况都是确实存在的。
+
+\Refx{定理}{收敛半径的极限求法}尽管可以解决相当一部分的幂级数的收敛半径求解问题，就像上面的五个例子所示的那样，但这仅限于极限$\LimS{\abs{\frac{a_n}{a_{n+1}}}}$存在或为正无穷的情况，如果该极限不存在，那么定理不能使用的，例如设$a_n=1,2,1,2,\cdots$，那么$\SumIF[0]{a_nx^n}$的收敛半径就不能用该定理求解。这是一个较为极端的例子，但是实践中经常碰到的一种情况是缺项的幂级数，尤其是仅有奇数项和偶数项的幂级数，这类缺项的会使得部分$a_{n+1}=0$从而使得表达式$\abs{\frac{a_n}{a_{n+1}}}$的分母为零而无意义，这时就要退回到常数项级数的审敛法。
+
+下面将我们给出一个缺项的幂级数的示例。
+
+\begin{Theorem}[幂级数的收敛域示例六]
+    讨论以下幂级数的收敛域
+    \begin{Equation}
+        \SumIF[0]{\frac{(-1)^n}{(2n)!}x^{2n}}=1-\frac{1}{2!}x^2-\frac{1}{4!}x^4+\frac{1}{6!}x^6+\cdots+\frac{(-1)^n}{(2n)!}x^{2n}+\cdots
+    \end{Equation}
+\end{Theorem}
+\begin{Solution}
+    这是一个缺项的幂级数，因此不能使用\Refx{定理}{收敛半径的极限求法}。
+
+    当$x=0$时，该级数显然收敛。
+
+    当$x\neq 0$时，关注到
+    \begin{equation*}
+        a_n=\frac{(-1)^n}{(2n)!}\qquad a_{n+1}=\frac{(-1)^{n+1}}{(2n+2)!}
+    \end{equation*}
+    从而根据\Refx{定理}{比值审敛法}
+    \begin{equation*}
+        \LimS{\frac{|a_{n+1}x^{2n+2}|}{|a_nx^{2n}|}}=\LimS{\frac{(2n+2)!|x^{2n+2}|}{(2n)!|x^{2n}|}}=\LimS{\frac{1}{(2n+1)(2n+2)}|x^2|}=0
+    \end{equation*}
+    这就说明在$x\neq 0$时无论$x$的取值，该级数总是收敛，综上，该级数的收敛域是$\R$。
+\end{Solution}
+
+
+\subsection{幂级数的运算律}
+在上一小节中，我们已经对幂级数的收敛域的求解具有了较为系统的认知，在这一小节中，我们将给出幂级数具有的运算法则，并以此为基础初步探索幂级数和函数的求法。
+
+幂级数的运算律主要可以分为\uwave{代数性质}和\uwave{分析性质}两类
+\begin{itemize}
+    \item 幂级数的代数性质，研究和函数的加减法和乘法，与幂级数的逐项和、逐项差、柯西乘积间的关系，其本质是将幂级数对于每一取定的$x$视为一个常数项级数。
+    \item 幂级数的分析性质，研究和函数的导数与积分，与幂级数逐项的导数与积分间的关系。
+\end{itemize}
+\begin{Theorem}[幂级数的加减法]
+    设幂级数$\SumIF[0]{a_nx^n}$和$\SumIF[0]{b_nx^n}$，其收敛域为$I_a,I_b$。
+
+    那么两个幂级数和函数的相加，等于其逐项相加构成的新级数
+    \begin{Equation}
+        \SumIF[0]{a_nx^n}+\SumIF[0]{b_nx^n}=\SumIF[0]{(a_n+b_n)x^n}
+    \end{Equation}
+    那么两个幂级数和函数的相减，等于其逐项相减构成的新级数
+    \begin{Equation}
+        \SumIF[0]{a_nx^n}-\SumIF[0]{b_nx^n}=\SumIF[0]{(a_n-b_n)x^n}
+    \end{Equation}
+    以上两个公式在$I_a,I_b$两个收敛域中较小的集合内成立，即$x\in I_a\cap I_b$。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{收敛级数的可加性}我们可以知道，两个收敛常数项级数的和，等于其逐项和构成的级数，因此只有$x$能同时使得$\SumIF[0]{a_nx^n}$和$\SumIF[0]{b_nx^n}$收敛时，该定理才能适用，而$\SumIF[0]{a_nx^n}$和$\SumIF[0]{b_nx^n}$分别在其收敛域$I_a,I_b$内收敛，因此这里的$x\in I_a\cap I_b$。
+
+    以上论证了相加的情况，对于相减的情况，可以视为在$\SumIF[0]{b_n x^n}$上乘$-1$变为$\SumIF[0]{-b_n x^n}$，根据\Refx{定理}{收敛级数的数乘性}，这不改变敛散性，故$\SumIF[0]{-b_n x^n}$的收敛域也为$I_b$。
+    
+    这就将相减$\SumIF[0]{a_nx^n}-\SumIF[0]{b_nx^n}$化归到了相加$\SumIF[0]{a_nx^n}+\SumIF[0]{-b_nx^n}$的情形。
+\end{Proof}
+\Refx{定理}{幂级数的加减法}的公式适用于$I_a\cap I_b$，但这并不能代表逐项相加和逐项相减的级数$\SumIF{(a_n\pm b_n)x^n}$的收敛域为$I_a\cap I_b$，因为在$I_a,I_b$之外当两个幂级数同时发散时，其逐项和与逐项差的级数却是有可能收敛的，例如$\SumIF[0]{x^n}$和$\SumIF[0]{-x^n}$的收敛域均为$(-1,1)$，但是其逐项和的级数$\SumIF[0]{(x^n-x^n)}=\SumIF[0]{0}$的收敛域却是$\R$。故$\SumIF[0]{(a_n\pm b_n)}$在$I_a,I_b$之外是有可能收敛的，只不过此时$\SumIF[0]{(a_n\pm b_n)}$就与$\SumIF[0]{a_nx^n}\pm\SumIF[0]{b_n x^n}$就毫无关系了。
+
+\begin{Theorem}[幂级数的乘法]
+    设幂级数$\SumIF[0]{a_nx^n}$和$\SumIF[0]{b_nx^n}$，其收敛半径为$R_a,R_b$。
+
+    那么两个幂级数和函数的相乘，等于两者的柯西乘积
+    \begin{Equation}
+        \SumIF[0]{a_nx^n}\SumIF[0]{b_nx^n}=\SumIF[0]{\Sum{x=0}{n}{a_nb_{n-x}x^n}}
+    \end{Equation}
+    以上公式在$(-R_a,R_a)$和$(-R_b,R_b)$中较小的收敛区间内成立。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{绝对收敛级数的乘法分配律}我们可以知道，两个绝对收敛常数项级数的积，等于两者的柯西乘积，因此只有$x$能同时使得$\SumIF[0]{a_nx^n}$和$\SumIF[0]{b_nx^n}$绝对收敛时，该定理才能适用，而根据\Refx{推论}{阿贝尔定理的推论}可知$\SumIF[0]{a_nx^n}$和$\SumIF[0]{b_n x^n}$在其收敛区间$(-R_a,R_a)$和$(-R_b,R_b)$内绝对收敛，因此这里取较小的收敛区间。
+\end{Proof}
+\Refx{定理}{幂级数的乘法}定义在收敛区间的子集而不是收敛域的子集上，这就是因为\Refx{定理}{绝对收敛级数的乘法分配律}要求参与乘积的级数是绝对收敛的，收敛区间内幂级数总是绝对收敛的，收敛域引入的端点处虽然收敛，但同时可能为绝对收敛或条件收敛。
+
+\Refx{定理}{幂级数的乘法}也解释了为何\Refx{定义}{柯西乘积}要选取\Refx{定义}{对角线法乘积}而不是证明上更便利的\Refx{定义}{正方形法乘积}作为级数乘积的定义，这就是因为在同一对角线上两个幂级数项的乘积具有相同的幂次，而正方形法没有这样的性质。
+
+\begin{Theorem}[幂级数的连续性]
+    设幂级数$\SumIF[0]{a_nx^n}$的收敛域为$I$。
+
+    那么幂级数$\SumIF[0]{a_nx^n}$的和函数$f(x)$在收敛域$I$上连续。
+\end{Theorem}
+
+\begin{Theorem}[幂级数的积分]
+    设幂级数$\SumIF[0]{a_nx^n}$的收敛区间为$(-R,R)$。
+
+    那么幂级数$\SumIF[0]{a_nx^n}$的和函数$f(x)$在收敛区间$(-R,R)$可积，并有\uwave{逐项积分公式}\footnote{以$0$为积分下限是因为此处是$x=0$处的幂级数$\SumIF[0]{a_nx^n}$，这可以使得在逐项积分时，各项的幂函数的原函数在积分下限处为零，从而简化定积分的运算。因此，一般的$x=x_0$处的幂级数$\SumIF[0]{a_n(x-x_0)^n}$就应以$x_0$为积分下限。}
+    \begin{Equation}
+        \Int[0][x]{f(x)\dx}=\SumIF[0]{\Int[0][x]{a_nx^n\dx}}=\SumIF[0]{\frac{a_n}{n+1}x^{n+1}}
+    \end{Equation}
+    且逐项积分后得到的幂级数与原级数具有相同的收敛半径$R$。
+\end{Theorem}
+
+\begin{Theorem}[幂级数的求导]
+    设幂级数$\SumIF[0]{a_nx^n}$的收敛区间为$(-R,R)$。
+
+    那么幂级数$\SumIF[0]{a_nx^n}$的和函数$f(x)$在收敛区间$(-R,R)$可导，并有\uwave{逐项求导公式}
+    \begin{Equation}
+        \Fdif{x}f(x)=\SumIF[0]{\Fdif{x}a_nx^n}=\SumIF[0]{na_{n}x^{n-1}}
+    \end{Equation}
+    且逐项求导后得到的幂级数与原级数具有相同的收敛半径$R$。
+\end{Theorem}
+以上三条定理的证明需要应用幂级数的一致收敛性，此处我们先不加证明的承认。
+
+% 下面我们来研究如何通过幂级数的运算律求解幂级数的和函数。
+\begin{Example}[幂级数的和函数求解示例]
+    求出幂级数$\SumIF[0]{nx^n}$的和函数$f(x)$。
+\end{Example}
+\begin{Proof}
+    根据\Refx{定理}{收敛半径的极限求法}
+    \begin{equation*}
+        R=\LimS{\abs{\frac{n}{n+1}}}=1
+    \end{equation*}
+    因此$\SumIF[0]{nx^n}$的收敛区间为$(-1,1)$，根据\Refx{定理}{幂级数的求导}
+    \begin{equation*}
+        f(x)=\SumIF[0]{nx^n}=x\SumIF[0]{nx^{n-1}}=x\SumIF[0]{(x^n)'}=x\Fdif{x}\SumIF[0]{(x^n)}
+    \end{equation*}
+    由此$\SumIF[0]{nx^n}$被表示为$\SumIF[0]{x^n}$的导数，而后者的和函数已在\Refx{例}{等比幂级数}求出
+    \begin{equation*}
+        f(x)=x\Fdif{x}\qty(\frac{1}{1-x})=\frac{x}{(1-x)^2}
+    \end{equation*}
+    这就求出了幂级数$\SumIF[0]{nx^n}$的和函数$f(x)$，其中$x\in(-1,1)$。
+\end{Proof}
+\Refx{例}{幂级数的和函数求解示例}指出，幂级数求和函数的方式主要是将\textbf{待求和函数的幂级数}，设法表示为\textbf{已知和函数的幂级数}的导数或积分，从而将问题转化为函数的导数运算和积分运算。但是目前我们面临的一个问题是，我们已知和函数的幂级数实际上是极为有限的。为此，在下一节中，我们将会通过另一种方式获得一些常用幂级数的和函数。

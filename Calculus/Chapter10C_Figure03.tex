@@ -1,0 +1,26 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.2]
+    \lPoint{O}{0,0}[below][0]
+    \lPoint{X1}{-3.5,0}
+    \lPoint{X2}{3.5,0}[above][x]
+    \draw[red!50!white,->](X1)--(X2);
+    \fill[blue!50!white] (O) circle (0.04);
+    \node[above,blue!50!white] at (0,0) {\tiny 收敛};
+    \node[above,red!50!white] at (-2,0) {\tiny 发散};
+    \node[above,red!50!white] at (2,0) {\tiny 发散};
+
+    \node[below] at (1.5,0){$R=0$};
+    \draw[thin,->] (1.05,-0.2)--(0.08,-0.08);
+\end{tikzpicture}
+\end{document}
