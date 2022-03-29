@@ -1,0 +1,121 @@
+\section{傅里叶级数}
+在前两节中，我们研究了幂级数和将函数展开为幂级数的泰勒展开，既然我们可以用一系列幂函数的和表示一个函数，那么自然会想，我们能否用其他的函数完成这一点？
+
+在本节中，我们将讨论由三角函数组成的函数项级数，即所谓三角级数，并着重讨论将周期函数展开为三角级数的方法，即所谓的傅里叶展开，最终将这种展开方式推广到一般函数。
+
+\subsection{三角级数的定义和性质}
+在第一章的\Refx{定义}{周期函数}中，我们曾介绍过周期函数的概念，周期函数反映了客观世界中的周期性运动，例如正弦函数作为最简单的周期函数就描述了最常见的简谐振动
+\begin{equation*}
+    y=A\sin(\omega t+\varphi)
+\end{equation*}
+这就是一个周期为$T=\dfrac{2\pi}{\omega}$的正弦函数，其中，$A$称为\uwave{振幅}，$\omega$称为\uwave{角频率}，$\varphi$称为初相。
+
+但在实际问题，除了正弦函数之外，还会遇到许多非正弦函数的周期函数，它们反映了较为复杂的周期运动，例如电子技术和信号处理中常用的矩形波和三角波等。
+
+那么如何深入的研究非正弦周期函数呢？效仿幂级数的例子，我们自然的会想到将复杂的周期函数展开成由简单的三角周期函数组成的级数，具体而言，是将角频率为$\omega$的周期函数，用一系列角频率为$\omega,2\omega,3\omega,\cdots,n\omega,\cdots$的正弦函数组成的级数表示，即
+\begin{Equation}[谐波分析]
+    f(t)=A_0+\SumIF{A_n\sin(n\omega t+\varphi_n)}
+\end{Equation}
+其中$A_0,A_1,A_2,\cdots,A_n,\cdots$以及各不相同的初相$\varphi_1,\varphi_2,\cdots,\varphi_n,\cdots$均为常数。
+
+将周期函数按照上述方式展开，其物理意义是明确的，即将一个复杂的周期运动看作许多不同频的简谐振动的叠加，从直观上来看，对于周期为$T$的复杂周期函数，可以视为在周期为$T$的正弦的基础上，通过更精细的周期为$T/2,T/3,\cdots,T/n,\cdots$的正弦“雕琢”而来。
+
+在电工学中，这种展开方式称为\uwave{谐波分析}，在式\ref{式:谐波分析}中
+\begin{itemize}
+    \item 常数项$A_0$称为$f(t)$的\uwave{直流分量}。
+    \item 正弦函数$A_1\sin{(\omega t+\varphi_1)}$称为\uwave{一次谐波}，也称为\uwave{基波}。
+    \item 正弦函数$A_2\sin{(2\omega t+\varphi_2)}$称为\uwave{二次谐波}。
+    \item 正弦函数$A_3\sin{(3\omega t+\varphi_3)}$称为\uwave{三次谐波}。
+\end{itemize}
+由于具有初相的正弦函数较为复杂，为了方便起见，我们运用正弦和差公式，使得
+\begin{Equation}[谐波分析正弦和差公式]
+    A_n\sin(n\omega t+\varphi_n)=A_n\qty[\sin\varphi_n\cos(n\omega t)+\cos\varphi_n\sin(n\omega t)]
+\end{Equation}
+同时令$a_0=2A_0,~a_n=A_n\sin\varphi_n,~b_n=A_n\cos\varphi_n$，且假定周期$T=2l$，即有$\omega=\dfrac{\pi}{l}$。
+
+式\ref{式:谐波分析}右端的级数就可以改写为
+\begin{Equation}[三角级数1]
+    \frac{a_0}{2}+\SumIF{\qty(a_n\cos\frac{n\pi}{l}t+b_n\sin\frac{n\pi}{l}t)}
+\end{Equation}
+如果再令$x=\dfrac{\pi t}{l}$，则上式变为
+\begin{Equation}[三角级数2]
+    \frac{a_0}{2}+\SumIF{\qty(a_n\cos nx+b_n\sin nx)}
+\end{Equation}
+式\ref{式:三角级数1}和式\ref{式:三角级数2}均可以称为三角级数，其中，前者是以$T=2l$为周期的三角级数，后者是通过换元得到的以$T=2\pi$为周期的较为特殊的三角级数，这两者的关系就像$x=x_0$处的幂级数和$x=0$的幂级数一样，总是可以相互转化的。因此，下面我们将先就$2\pi$周期的三角级数展开研究，在本节的最后再阐述如何转换的问题，正式的，给出以下定义。
+\begin{Definition}[三角级数]
+    定义\uwave{三角级数}
+    \begin{Equation}[三角级数]
+        \frac{a_0}{2}+\SumIF{\qty(a_n\cos nx+b_n\sin nx)}=\frac{a_0}{2}+(a_1\cos x+b_1\sin x)+(a_2\cos 2x+b_2\sin 2x)+\cdots
+    \end{Equation}
+    其中$a_0$，余弦前的$a_1,a_2,\cdots,a_n$，正弦前的$b_1,b_2,\cdots,b_n$，均为三角级数的参数。
+\end{Definition}
+\Refx{定义}{三角级数}中的直流分量使用$\dfrac{a_0}{2}$表示，下一小节将解释这样做的原因。
+
+\Refx{定义}{三角级数}中的一系列三角函数具有一些特征，下面的定理将揭示这种特征。
+\begin{Theorem}[三角函数系的正交性]
+    三角级数中由全体三角函数构成的集合，称为\uwave{三角函数系}
+    \begin{Equation}[三角函数系的正交性]
+        \qty{1,\cos x,\sin x,\cos 2x,\sin 2x,\cdots,\cos nx,\sin nx,\cdots}
+    \end{Equation}
+    而这一三角函数系在闭区间$[-\pi,\pi]$上\uwave{正交}。这就是说，对于该三角函数系中任意两个不同的函数，其乘积在$[-\pi,\pi]$上的积分恒为零，但两个相同函数的乘积的定积分则未必为零。
+
+    函数$\cos(nx)$与$1$乘积的定积分为零
+    \begin{Equation}[正交性1]
+        \Int[-\pi][\pi]{\cos(nx)\dx}=0
+    \end{Equation}
+    函数$\sin(nx)$\hspace{5pt}与$1$乘积的定积分为零
+    \begin{Equation}[正交性2]
+        \Int[-\pi][\pi]{\sin(nx)\dx}=0
+    \end{Equation}
+    函数$1$与自身乘积的定积分非零
+    \begin{Equation}[正交性3]
+        \Int[-\pi][\pi]{1\dx}=2\pi
+    \end{Equation}
+    函数$\cos(n_1x)$与$\cos(n_2x)$的乘积的定积分在$n_1\neq n_2$时为零
+    \begin{Equation}[正交性4]
+        \Int[-\pi][\pi]{\cos(n_1x)\cos(n_2x)\dx}=\begin{cases}
+            0,&n_1\neq n_2\\
+            \pi,&n_1=n_2
+        \end{cases}
+    \end{Equation}
+    函数$\sin(n_1x)$\hspace{5pt}与$\sin(n_2x)$\hspace{5pt}的乘积的定积分在$n_1\neq n_2$时为零
+    \begin{Equation}[正交性5]
+        \Int[-\pi][\pi]{\sin(n_1x)\sin(n_2x)\dx}=\begin{cases}
+            0,&n_1\neq n_2\\
+            \pi,&n_1=n_2
+        \end{cases}
+    \end{Equation}
+    函数$\cos(n_1x)$与$\sin(n_2x)$\hspace{5pt}的乘积的定积分为零
+    \begin{Equation}[正交性6]
+        \Int[-\pi][\pi]{\cos(n_1x)\sin(n_2x)\dx}=0
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    式\ref{式:正交性3}的成立是显然的。
+
+    式\ref{式:正交性1}证明如下，其中$\sin(\pm nx)$恒为$0$
+    \begin{equation*}
+        \Int[-\pi][\pi]{\cos(nx)\dx}=\eval{\frac{\sin (nx)}{n}}_{-\pi}^{\pi}=0
+    \end{equation*}
+    式\ref{式:正交性2}证明如下，其中$\cos(\pm nx)$在$n$为偶数和奇数时分别为$\pm 1$
+    \begin{equation*}
+        \Int[-\pi][\pi]{\sin(nx)\dx}=\eval{-\frac{\cos (nx)}{n}}_{-\pi}^{\pi}=0
+    \end{equation*}
+    当$n_1\neq n_2$时，式\ref{式:正交性4},式\ref{式:正交性5}均可以通过积化和差公式求出
+    \begin{align*}
+        \Int[-\pi][\pi]{\cos(n_1x)\cos(n_2x)\dx}=&\frac{1}{2}\Int[-\pi][\pi]{\qty[\cos(n_1+n_2)x+\cos(n_1-n_2)x]\dx}\\
+        \xlongequal{\text{若}n_1\neq n_2}&\frac{1}{2}\eval{\qty[\frac{\sin(n_1+n_2)x}{n_1+n_2}+\frac{\sin(n_1-n_2)x}{n_1-n_2}]}_{-\pi}^{\pi}=0\\[3mm]
+        \Int[-\pi][\pi]{\sin(n_1x)\sin(n_2x)\dx}=&\frac{1}{2}\Int[-\pi][\pi]{\qty[\cos(n_1-n_2)x-\cos(n_1+n_2)x]\dx}\\
+        \xlongequal{\text{若}n_1\neq n_2}&\frac{1}{2}\eval{\qty[\frac{\sin(n_1-n_2)x}{n_1-n_2}+\frac{\sin(n_1+n_2)x}{n_1+n_2}]}_{-\pi}^{\pi}=0
+    \end{align*}
+    当$n_1=n_2$时，两者的积分可以由式\ref{正弦函数平方的不定积分}和式\ref{余弦函数平方的不定积分}关于$\sin^2x$和$\cos^2x$的公式得出。
+
+    式\ref{式:正交性6}也可以通过积化和差公式得出，这里$n_1=n_2$是无妨的，上面两个公式需要就此单独讨论是因为$\cos(n_1-n_2)x$非零，而这里第二项的$\sin(n_1-n_2)x$恒为零，故不影响结论
+    \begin{align*}
+        \Int[-\pi][\pi]{\cos(n_1x)\sin(n_2x)\dx}=&\frac{1}{2}\Int[-\pi][\pi]{\qty[\sin(n_1+n_2)x-\sin(n_1-n_2)x]\dx}\\
+        \xlongequal{\text{若}n_1\neq n_2}&-\frac{1}{2}\eval{\qty[\frac{\cos(n_1+n_2)x}{n_1+n_2}+\frac{\cos(n_1-n_2)x}{n_1-n_2}]}_{-\pi}^{\pi}=0\\
+        \xlongequal{\text{若}n_1=n_2}&-\frac{1}{2}\eval{\qty[\frac{\cos(n_1+n_2)x}{n_1+n_2}+0]}_{-\pi}^{\pi}=0
+    \end{align*}
+    这就证明了正交性定理。
+\end{Proof}
+\Refx{定理}{三角函数系的正交性}的主要意义是明确了与三角级数密切相关的一些定积分，这些定积分在接下来的研究中是十分常用的，这些已有结论可以加快我们的推导。
