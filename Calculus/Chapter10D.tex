@@ -1,17 +1,70 @@
 \section{泰勒级数}
 在上一节中我们讨论了“如何求出幂级数的和函数”，但是在现实中，我们常常会遇到相反的问题，即“如何将某一函数以幂级数表示”或者说“如何将函数展开为幂级数”。
 
-在本小节，我们就将研究将函数展开为幂级数的问题。
+% 在本小节，我们就将研究将函数展开为幂级数的问题。
 
 根据\Refx{定理}{带有拉格朗日余项的泰勒公式}，当$f(x)$在$x_0$的某个邻域内$n+1$阶可导时
 \begin{equation*}
     f(x)=\Sum{k=0}{n}{\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k}+R_n(x)
 \end{equation*}
-% 其中余项$R_n(x)$的表达式为
-% \begin{equation*}
-%     R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\qquad \xi\in(x_0,x)
-% \end{equation*}
-那么我们当$f(x)$在$x_0$的某个邻域内任意阶可导时，我们就可以仿照的构造以下的级数。
+其中余项$R_n(x)$的表达式为
+\begin{equation*}
+    R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\qquad \xi\in(x_0,x)
+\end{equation*}
+那么我们当$f(x)$在$x_0$的某个邻域内任意阶可导时，我们就可以仿照的构造以下的幂级数。
+\begin{Equation}[泰勒级数引出]
+    \SumIF{\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n}
+\end{Equation}
+那么，式\ref{式:泰勒级数引出}中由$f(x)$在$x_0$处的各阶导数作为参数构成的幂级数，与函数$f(x)$是否存在某种关系？事实上，如果函数可以通过幂级数表示，那么这一幂级数一定是形如式\ref{式:泰勒级数引出}的。
+
+\subsection{泰勒级数展开}
+\begin{Theorem}[泰勒级数展开]
+    设$f(x)$在$x_0$的某一邻域内$U(x_0)$任意阶可导。
+
+    若$f(x)$是某个$x_0$处的幂级数的和函数，那么就称$f(x)$在$x_0$处能\uwave{展开为幂级数}\footnote{该定理指出，如果函数能展开为幂级数，那么其必为泰勒级数，故“能展开为幂级数”也称为“\uwave{能展开为泰勒级数}”。}
+    \begin{Equation}
+        f(x)=\SumIF{a_n(x-x_0)^n}
+    \end{Equation}
+    同时，这一幂级数的系数必然满足
+    \begin{Equation}
+        a_n=\frac{f^{(n)}(x_0)}{n!}
+    \end{Equation}
+    我们将这一幂级数称为$f(x)$在$x_0$的\uwave{泰勒级数}，当$x_0=0$时特称为\uwave{麦克劳林级数}。
+
+    我们将函数$f(x)$以其在$x_0$处的泰勒级数表示的方式，称为$f(x)$在$x_0$处的\uwave{泰勒级数展开}。
+\end{Theorem}
+\begin{Proof}
+    根据条件，函数$f(x)$可以表示为某个$x_0$处的幂级数
+    \begin{equation*}
+        f(x)=a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots+a_n(x-x_0)^n+\cdots
+    \end{equation*}
+    由于$f(x)$在$x_0$的邻域内任意阶可导，且根据\Refx{定理}{幂级数的求导}
+    \begin{equation*}
+        f'(x)=1 a_1+2a_2(x-x_0)^1+3a_3(x-x_0)^2+\cdots+na_n(x-x_0)^{n-1}+\cdots
+    \end{equation*}
+    \begin{equation*}
+        f''(x)=2\cdot 1a_2+3\cdot 2a_3(x-x_0)^1+4\cdot 3a_4(x-x_0)^2+\cdots+n(n-1)a_n(x-x_0)^{n-2}+\cdots
+    \end{equation*}
+    容易看出，当$x=x_0$，有
+    \begin{equation*}
+        a_0=f(x_0)\qquad a_1=\frac{f'(x_0)}{1!}\qquad a_2=\frac{f''(x_0)}{2!}q\qquad a_3=\frac{f'''(x_0)}{3!}\qquad\cdots
+    \end{equation*}
+    因此，较为一般的
+    \begin{equation*}
+        a_n=\frac{f^{(n)}(x)}{n!}
+    \end{equation*}
+    这就证明了幂级数的系数条件。
+\end{Proof}
+\Refx{定理}{泰勒级数展开}指出，如果函数$f(x)$在某个区间内能用幂级数表示，那么该幂级数一定是泰勒级数。但是，实际问题中，我们很难先验的得知$f(x)$在哪一区间可以用幂级数表示，我们只知道$f(x)$任意阶可导的区间，但问题在于，在$f(x)$任意阶可导的区间内我们都可以形式的写出其泰勒级数，然而这些泰勒级数的和函数未必都是$f(x)$
+\begin{enumerate}
+    \item 在$x$处的泰勒级数可能是发散的。
+    \item 在$x$处的泰勒级数可能是收敛的，但是并不收敛于$f(x)$。
+    \item 在$x$处的泰勒级数可能是收敛的，同时确实收敛于$f(x)$。
+\end{enumerate}
+只有在那些使得第3种情况成立的$x$构成的集合上，函数$f(x)$才可以展开为泰勒级数，那么现在的问题就是，我们如何找到使得$f(x)$可以展开为泰勒级数的集合？
+
+
+\newpage
 \begin{Definition}[泰勒级数]
     设函数$f(x)$在$x_0$的某个邻域$U(x_0)$内任意阶可导。
     
@@ -21,6 +74,8 @@
     \end{Equation}
     特别的，当泰勒级数在$U(x_0)$内收敛且和函数为$f(x)$时，我们称之为\uwave{泰勒展开式}。
 \end{Definition}
+
+
 \Refx{定义}{泰勒级数}指出，对于任意在$U(x_0)$内任意阶可导的函数$f(x)$，其都可以形式化的定义并写出式\ref{式:泰勒级数}的泰勒级数，但这一泰勒级数未必能称为泰勒展开式。
 
 因为泰勒级数的形式虽然是从泰勒公式而来，但是两者并没有直接的联系。

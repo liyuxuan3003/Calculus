@@ -119,3 +119,20 @@
     这就证明了正交性定理。
 \end{Proof}
 \Refx{定理}{三角函数系的正交性}的主要意义是明确了与三角级数密切相关的一些定积分，这些定积分在接下来的研究中是十分常用的，这些已有结论可以加快我们的推导。
+
+\subsection{傅里叶展开}
+\begin{Theorem}[傅里叶展开]
+    设$f(x)$是周期为$2\pi$的周期函数，且在$[-\pi,\pi]$上可积。
+
+    若$f(x)$能用某个三角级数表示，或者说$f(x)$能展开为三角级数，即
+    \begin{equation*}
+        f(x)=\frac{a_0}{2}+\SumIF{a_n\cos{nx}+b_n\sin{nx}}
+    \end{equation*}
+    那么这一三角级数的系数必然满足
+    \begin{Equation}[傅里叶级数]
+        \begin{cases}
+            \mathlarger{a_n=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\cos nx\dx}},&n=0,1,2,\cdots\\[4mm]
+            \mathlarger{b_n=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\sin nx\dx}},&n=1,2,3,\cdots
+        \end{cases}
+    \end{Equation}
+\end{Theorem}
