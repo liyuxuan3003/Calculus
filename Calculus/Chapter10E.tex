@@ -120,19 +120,438 @@
 \end{Proof}
 \Refx{定理}{三角函数系的正交性}的主要意义是明确了与三角级数密切相关的一些定积分，这些定积分在接下来的研究中是十分常用的，这些已有结论可以加快我们的推导。
 
-\subsection{傅里叶展开}
-\begin{Theorem}[傅里叶展开]
+\subsection{傅里叶级数展开}
+\begin{Theorem}[傅里叶级数展开]
     设$f(x)$是周期为$2\pi$的周期函数，且在$[-\pi,\pi]$上可积。
 
-    若$f(x)$能用某个三角级数表示，或者说$f(x)$能展开为三角级数，即
-    \begin{equation*}
-        f(x)=\frac{a_0}{2}+\SumIF{a_n\cos{nx}+b_n\sin{nx}}
-    \end{equation*}
-    那么这一三角级数的系数必然满足
+    若$f(x)$是某个三角级数的和函数，那么就称$f(x)$能\uwave{展开为三角级数}\footnote{该定理指出，如果函数能展开为三角级数，那么其必为傅里叶级数，故“能展开为三角级数”也称为“\uwave{能展开为傅里叶级数}”。}
     \begin{Equation}[傅里叶级数]
+        f(x)=\frac{a_0}{2}+\SumIF{a_n\cos{nx}+b_n\sin{nx}}
+    \end{Equation}
+    那么这一三角级数的系数必然满足
+    \begin{Equation}[傅里叶系数]
         \begin{cases}
             \mathlarger{a_n=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\cos nx\dx}},&n=0,1,2,\cdots\\[4mm]
             \mathlarger{b_n=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\sin nx\dx}},&n=1,2,3,\cdots
         \end{cases}
     \end{Equation}
+    我们将这一三角级数称为$f(x)$的\uwave{傅里叶级数}，上式定出的系数称为\uwave{傅里叶系数}。
+
+    我们将函数$f(x)$以其傅里叶级数表示的方式，称为$f(x)$的\uwave{傅里叶展开}。
 \end{Theorem}
+\begin{Proof}
+    根据条件，函数$f(x)$可以表示为某个三角级数
+    \begin{equation*}
+        f(x)=\frac{a_0}{2}+\SumIF{a_n\cos{nx}+b_n\sin{nx}}
+    \end{equation*}
+    由于$f(x)$在$[-\pi,\pi]$是可积的，但这里进行积分会遇到的一个问题是，我们已知幂级数是可以逐项积分，那么三角级数是否也可以逐项积分？答案是肯定的，但其证明同样也需要用到级数的一致收敛性，在此我们也不加证明的承认这一结论。从而积分得
+    \begin{equation*}
+        \Int[-\pi][\pi]{f(x)\dx}=\frac{a_0}{2}\Int[-\pi][\pi]{\dx}+\SumIF{\qty[a_n\Int[-\pi][\pi]{\cos nx\dx}+b_n\Int[-\pi][\pi]{\sin nx\dx}]}
+    \end{equation*}
+    根据\Refx{定理}{三角函数系的正交性}的式\ref{式:正交性3}和式\ref{式:正交性1},\ref{式:正交性2}，只有等式右端的级数中的第一项的定积分为$2\pi$，其余位于级数中的项的定积分的结果均为零。
+
+    所以就得到
+    \begin{equation*}
+        \Int[-\pi][\pi]{f(x)\dx}=\frac{a_0}{2}2\pi
+    \end{equation*}
+    于是解得$a_0$
+    \begin{Equation}[傅里叶展开1]
+        a_0=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\dx}
+    \end{Equation}
+    仿照这一思路，我们也可以求得$a_k$和$b_k$。
+
+    1. 下面我们求$a_k$，为此，我们用$\cos kx$乘以式\ref{式:傅里叶级数}
+    \begin{equation*}
+        f(x)\cos{kx}=\frac{a_0}{2}\cos{kx}+\SumIF{a_n\cos nx\cos kx+b_n\sin nx\sin kx}
+    \end{equation*}
+
+    上式两端对$[-\pi,\pi]$求定积分
+    \begin{align*}
+        \Int[-\pi][\pi]{f(x)\cos{kx}\dx}
+        &=\frac{a_0}{2}\Int[-\pi][\pi]{\cos{kx}}
+        +\SumIF{\qty[a_n\Int[-\pi][\pi]{\cos nx\cos kx\dx}+b_n\Int[-\pi][\pi]{\sin nx\cos kx}]}
+    \end{align*}
+
+    根据\Refx{定理}{三角函数系的正交性}的式\ref{式:正交性4}和式\ref{式:正交性1},\ref{式:正交性6}，只有等式右端级数中的第一项在$n=k$时的定积分为$\pi$，其余一切项的定积分的结果均为零，故
+    \begin{equation*}
+        \Int[-\pi][\pi]{f(x)\cos{kx}\dx}=a_k\pi
+    \end{equation*}
+
+    这就解得了$a_k$
+    \begin{Equation}[傅里叶展开2]
+        a_k=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\cos{kx}\dx}\qquad k=1,2,3,\cdots
+    \end{Equation}
+
+    2. 下面我们求$b_k$，为此，我们用$\sin kx$乘以式\ref{式:傅里叶级数}
+    \begin{equation*}
+        f(x)\sin{kx}=\frac{a_0}{2}\sin{kx}+\SumIF{a_n\cos nx\sin kx+b_n\sin nx\sin kx}
+    \end{equation*}
+
+    上式两端对$[-\pi,\pi]$求定积分
+    \begin{align*}
+        \Int[-\pi][\pi]{f(x)\sin{kx}\dx}
+        &=\frac{a_0}{2}\Int[-\pi][\pi]{\sin{kx}}
+        +\SumIF{\qty[a_n\Int[-\pi][\pi]{\cos nx\sin kx\dx}+b_n\Int[-\pi][\pi]{\sin nx\sin kx}]}
+    \end{align*}
+
+    根据\Refx{定理}{三角函数系的正交性}的式\ref{式:正交性4}和式\ref{式:正交性1},\ref{式:正交性6}，只有等式右端级数中的第二项在$n=k$时的定积分为$\pi$，其余一切项的定积分的结果均为零，故
+    \begin{equation*}
+        \Int[-\pi][\pi]{f(x)\sin{kx}\dx}=b_k\pi
+    \end{equation*}
+
+    这就解得了$b_k$
+    \begin{Equation}[傅里叶展开3]
+        b_k=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\sin{kx}\dx}\qquad k=1,2,3,\cdots
+    \end{Equation}
+    同时，由于$\cos(0x)=1$，因此式\ref{式:傅里叶展开1}可以视为式\ref{式:傅里叶展开2}在$k=0$时的特殊情况，从而可以将$a_0$的公式整合至$a_k$。最后将$a_k,b_k$更换为$a_n,b_n$，这就证明了三角级数的系数条件。
+\end{Proof}
+\Refx{定理}{傅里叶级数展开}解释了为何我们用$\dfrac{a_0}{2}$表示直流分量，因为只有这样$a_0$的系数公式才能视为$a_n$在$n=0$时的特殊情况。本质原因是$\Int[-\pi][\pi]{1\dx}=2\pi$但$\Int[-\pi][\pi]{\cos(nx)\dx}=\pi$。
+
+\Refx{定理}{傅里叶级数展开}和先前的\Refx{定理}{泰勒级数展开}的地位是相仿的，两者分别描述了函数可以展开为“三角级数”和“幂级数”的情况下，系数应满足的公式。因此这里的傅里叶级数也会面临和先前泰勒级数相同的问题，任何可积的$2\pi$周期函数$f(x)$都可以形式的写出傅里叶级数，那么，该级数是否是收敛？该级若收敛是否收敛于$f(x)$？
+
+与泰勒级数一样，这里的傅里叶级数对于这两个问题的回答也不总是肯定的。因此就像先前我们在\Refx{定理}{泰勒展开的充要条件}所做的那样，现在就要研究$f(x)$在什么情况下其傅里叶级数收敛至$f(x)$，或者说研究$f(x)$在满足什么条件时可以展开为傅里叶级数。
+
+\begin{Theorem}[狄利克雷充分条件]
+    设$f(x)$是周期为$2\pi$的周期函数，如果其满足以下条件
+    \begin{enumerate}
+        \item 在一个周期内连续，或只有有限个第一类间断点。
+        \item 在一个周期内至多只有有限个极值点，即函数不作无限次振动。
+    \end{enumerate}
+    那么$f(x)$的傅里叶级数对于任意的$x$均收敛，同时
+
+    当$x_0$是$f(x)$的间断点时，级数收敛于$x_0$处左右极限的平均值，即
+    \begin{Equation}
+        \frac{1}{2}\qty[\Lim{x}{x_0^{-}}{f(x)+\Lim{x}{x_0^{+}}{f(x)}}]
+    \end{Equation}
+    当$x_0$是$f(x)$的连续点时，级数收敛于$f(x_0)$。
+\end{Theorem}
+\begin{Proof}
+    不予证明，该证明超出高等数学的知识范围。
+\end{Proof}
+\Refx{定理}{狄利克雷充分条件}的第二项条件中的无限次振动指的是形如$\sin\frac{1}{x}$在$x=0$附近的情况，当然$\sin\frac{1}{x}$并不是周期函数，但是如果我们截取包含其无限振动部分的$[-\pi,\pi)$内的函数值并做周期延拓，那么所构成的周期函数就不满足狄利克雷充分条件的要求。
+
+\Refx{定理}{狄利克雷充分条件}指出，函数展开为傅里叶级数的条件比泰勒级数低的多\begin{itemize}
+    \item 展开为傅里叶级数的条件是十分明确的，只要函数$f(x)$在一个周期内，仅有有限个跳跃间断点，同时不做无限振动，那么在所有连续点处傅里叶级数都将收敛于$f(x)$。
+    \item 展开为泰勒级数的条件$\LimS{R_n(x)}=0$相比之下则是十分模糊的，简单的函数也可能具有非常复杂的$R_n(x)$，因此判断泰勒级数是否收敛至$f(x)$有时会很困难，同时许多定义良好的初等函数的泰勒级数也仅在一个很小的区间内收敛至$f(x)$。
+\end{itemize}
+这仅是就收敛条件而言，对于函数本身，傅里叶级数仅要求函数可积，而由\Refx{定理}{可积的第一充分条件}，可积是比连续还弱的条件，泰勒级数则甚至要求函数是任意阶可导。
+
+这一现象背后的本质原因，可以从傅里叶级数和泰勒级数的参数来源体现
+\begin{itemize}
+    \item 傅里叶级数的参数，是由函数在\textbf{一个区间}上的积分构成的。
+    \item 泰勒级数的参数，是由函数在\textbf{一个点}上的各阶导数构成的。
+\end{itemize}
+即，傅里叶级数是在一段区间上表示函数，泰勒级数仅在函数的解析点附近表示函数。
+
+当然，泰勒级数确实存在一些能在整个$\R$上收敛至$f(x)$的情况，例如$e^x,\sin x,\cos x$，但这是一些性质极好的函数，对于一般的初等函数，以及更一般的非初等函数，泰勒级数可能只能在解析点附近的一个很小的区间或仅在解析点上收敛至$f(x)$，这才是泰勒级数的常态。
+
+当然，傅里叶级数目前也具有一定的局限性，其只能适用$T=2\pi$的周期函数，但是，在下一小节中我们就将介绍如何将$T=2l$的一般周期函数转化为$T=2\pi$，在本小节稍后我们还将介绍如何对非周期函数进行周期延拓，因此傅里叶级数是适用于一般函数的。
+
+下面我们来看一些傅里叶级数展开的实例。
+\begin{Example}[矩形波]
+    设$f(x)$是周期为$2\pi$的周期函数，它在$[-\pi,\pi)$上的表达式
+    \begin{Equation}
+        f(x)=
+        \begin{cases}
+            -1,&x\in[-\pi,0)\\
+            1,&x\in[0,\pi)
+        \end{cases}
+    \end{Equation}
+    试将$f(x)$展开为傅里叶级数。
+\end{Example}
+\begin{Proof}
+    根据\Refx{定理}{傅里叶级数展开}，首先求出$a_0$
+    \begin{equation*}
+        a_0=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\dx}=\frac{1}{\pi}\qty[\Int[-\pi][0]{-1\dx}+\Int[0][\pi]{1\dx}]=0
+    \end{equation*}
+    1. 计算余弦前的系数$a_n$
+    \begin{align*}
+        a_n=
+        \frac{1}{\pi}\Int[-\pi][\pi]{f(x)\cos nx\dx}
+        =&\frac{1}{\pi}\qty[\Int[-\pi][0]{-\cos nx\dx+\Int[0][\pi]{\cos nx\dx}}]\\
+        =&\frac{2}{\pi}\qty[\Int[0][\pi]{\cos nx\dx}]\\
+        =&\frac{2}{n\pi}\eval{\qty[\sin nx]}_0^{\pi}
+        =0
+    \end{align*}
+    2. 计算正弦前的系数$b_n$
+    \begin{align*}
+        b_n=
+        \frac{1}{\pi}\Int[-\pi][\pi]{f(x)\sin nx\dx}
+        =&\frac{1}{\pi}\qty[\Int[-\pi][0]{-\sin nx\dx}+\Int[0][\pi]{\sin nx\dx}]\\
+        =&\frac{2}{\pi}\qty[\Int[0][\pi]{\sin nx\dx}]\\
+        =&\frac{2}{n\pi}\eval{[-\cos{nx}]}_0^{\pi}=\frac{2}{\pi}\qty[1-(-1)^n]
+    \end{align*}
+    关注到
+    \begin{equation*}
+        b_n=\begin{cases}
+            \dfrac{4}{n\pi},&n=2k-1\\
+            0,&n=2k
+        \end{cases}
+    \end{equation*}
+    因此就有
+    \begin{Equation}[矩形波展开式1]
+        f(x)=
+        \SumIF{\frac{2}{n\pi}[1-(-1)^n]\sin nx}=\Sum{k=1}{\infty}{\frac{4\sin[(2k-1)\pi]}{(2k-1)\pi}}
+    \end{Equation}
+    或者记为
+    \begin{Equation}[矩形波展开式2]
+        f(x)=\frac{4}{\pi}\qty[\sin x+\frac{\sin 3x}{3}+\frac{\sin 5x}{5}+\frac{\sin 7x}{7}+\cdots]
+    \end{Equation}
+    根据\Refx{定理}{狄利克雷充分条件}，这里$x\neq\pm(2k-1)\pi$，这一周期函数称为\uwave{矩形波}。
+\end{Proof}
+\Refx{例}{矩形波}的傅里叶级数的和函数如下图所示
+\begin{Figure}{矩形波的图像}
+    \includegraphics[scale=0.75]{build/Chapter10E_Figure01.pdf}
+\end{Figure}
+\begin{Example}[傅里叶展开的实例]
+    设$f(x)$是周期为$2\pi$的周期函数，它在$[-\pi,\pi)$上的表达式
+    \begin{Equation}
+        f(x)=
+        \begin{cases}
+            x,&x\in[-\pi,0)\\
+            0,&x\in[0,\pi)\\
+        \end{cases}
+    \end{Equation}
+    试将$f(x)$展开为傅里叶级数。
+\end{Example}
+\begin{Proof}
+    根据\Refx{定理}{傅里叶级数展开}，首先求出$a_0$
+    \begin{equation*}
+        a_0=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\dx}=\frac{1}{\pi}\Int[-\pi][0]{x\dx}=\frac{1}{\pi}\eval{\frac{x^2}{2}}^0_{-\pi}=-\frac{\pi}{2}
+    \end{equation*}
+    1. 计算余弦前的系数$a_n$
+    \begin{equation*}
+        a_n=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\cos nx\dx}=\frac{1}{\pi}\Int[-\pi][0]{x\cos nx\dx}
+    \end{equation*}
+    根据\Refx{定理}{分部积分法}，将$x$视作$f(x)$而将$\cos nx$视作$g(x)$
+    \begin{Equation}[余弦和x的乘积积分]
+        \Int{x\cos nx\dx}=\frac{x\sin nx}{n}-\frac{1}{n}\Int{\sin nx\dx}=\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}
+    \end{Equation}
+    从而
+    \begin{equation*}
+        a_n=\frac{1}{\pi}\eval{\qty[\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}]}^0_{-\pi}=\frac{1}{n^2\pi}[1-(-1)^n]
+    \end{equation*}
+    2. 计算正弦前的系数$b_n$
+    \begin{equation*}
+        b_n=\frac{1}{\pi}\Int[-\pi][\pi]{f(x)\sin nx\dx}=\frac{1}{\pi}\Int[-\pi][0]{x\sin nx\dx}
+    \end{equation*}
+    根据\Refx{定理}{分部积分法}，将$x$视作$f(x)$而将$\sin nx$视作$g(x)$
+    \begin{Equation}[正弦和x的乘积积分]
+        \Int{x\sin nx\dx}=-\frac{x\cos nx}{n}+\frac{1}{n}\Int{\cos nx\dx}=-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}
+    \end{Equation}
+    从而
+    \begin{equation*}
+        a_n=\frac{1}{\pi}\eval{\qty[-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}]}^0_{-\pi}=-\frac{1}{n}(-1)^{n}
+    \end{equation*}
+    因此就有
+    \begin{Equation}
+        f(x)=-\frac{\pi}{2}+\SumIF{\frac{1}{n^2\pi}[1-(-1)^n]\cos nx-\frac{1}{n}(-1)^n\sin nx}
+    \end{Equation}
+    根据\Refx{定理}{狄利克雷充分条件}，这里$x\neq\pm(2k-1)\pi$。
+\end{Proof}
+\Refx{例}{傅里叶展开的实例}中的和函数如下图所示
+\begin{Figure}{傅里叶展开的实例的图像}
+    \includegraphics[scale=0.75]{build/Chapter10E_Figure02.pdf}
+\end{Figure}
+以上两个例子中处理的函数都是$T=2\pi$的周期函数，并且给出了其在$[-\pi,\pi)$的解析式，但是应当注意，即便函数$f(x)$本身仅在$[-\pi,\pi)$上有定义，我们也完全可以先将函数$f(x)$视作某个$T=2\pi$的周期函数的一部分，进行傅里叶展开，再将定义域限制到$[-\pi,\pi)$。
+
+以上这种拓广定义域的做法称为\uwave{周期延拓}，这就使得傅里叶展开也可以适用于非周期函数。\vspace{-20pt}
+
+\subsection{正弦级数与余弦级数}
+在上面的例子中，我们关注到\Refx{例}{傅里叶展开的实例}的傅里叶级数同时包含正弦项和余弦项，而\Refx{例}{矩形波}的傅里叶级数仅包含正弦项，这是什么原因导致的？
+
+% 这实际上并不是巧合，而是与所给函数$f(x)$的奇偶性密切相关。
+
+\begin{Theorem}[奇函数与正弦级数]
+    当$f(x)$为周期$T=2\pi$的奇函数时，其傅里叶系数满足
+    \begin{Equation}
+        a_n=0\qquad
+        b_n=\frac{2}{\pi}\Int[0][\pi]{f(x)\sin nx\dx}
+    \end{Equation}
+    这就是说，奇函数的傅里叶展开仅包含正弦项（即\uwave{奇次谐波}）
+    \begin{Equation}
+        \SumIF{b_n\sin nx}
+    \end{Equation}
+    这种仅包含正弦项的三角级数称为\uwave{正弦级数}。
+\end{Theorem}
+\begin{Proof}
+    由于$f(x)$为奇函数，$f(x)\cos nx$是奇函数，$f(x)\sin nx$是偶函数，根据\Refx{定理}{奇函数和偶函数的定积分}，$\Int[-\pi][\pi]{f(x)\cos nx}=0$，$\Int[-\pi][\pi]{f(x)\sin nx}=2\Int[0][\pi]{f(x)\sin nx\dx}$。
+\end{Proof}
+
+\begin{Theorem}[偶函数与余弦级数]
+    当$f(x)$为周期$T=2\pi$的偶函数时，其傅里叶系数满足
+    \begin{Equation}
+        a_n=\frac{2}{\pi}\Int[0][\pi]{f(x)\cos nx\dx}\qquad
+        b_n=0
+    \end{Equation}
+    这就是说，偶函数的傅里叶展开仅包含常数项和余弦项（即\uwave{偶次谐波}）
+    \begin{Equation}
+        \frac{a_0}{2}+\SumIF{a_n\cos nx}
+    \end{Equation}
+    这种仅包含常数项和余弦项的三角级数称为\uwave{余弦级数}。
+\end{Theorem}
+\begin{Proof}
+    由于$f(x)$为偶函数，$f(x)\cos nx$是偶函数，$f(x)\sin nx$是奇函数，根据\Refx{定理}{奇函数和偶函数的定积分}，$\Int[-\pi][\pi]{f(x)\cos nx}=2\Int[0][\pi]{f(x)\cos nx\dx}$，$\Int[-\pi][\pi]{f(x)\sin nx}=0$。
+\end{Proof}
+
+应当指出，通过以上两个定理，当我们已知某个函数是奇函数和偶函数时，在傅里叶展开时，我们就只需要计算正弦系数和余弦系数的积分，这可以减少一半的计算量，此外，这种奇偶性只需要对函数的连续点成立即可，在间断点不满足奇偶性的无关紧要的。
+
+应当注意的是，奇函数的傅里叶级数只包含正弦项，偶函数的傅里叶级数只包含余弦项，但反之则未必成立，正弦级数的和函数未必是奇函数，余弦级数的和函数未必是偶函数，这就是因为“奇函数的和为奇函数”以及“偶函数的和为偶函数”对于无限项相加未必成立。
+
+下面我们来看一些正弦级数和余弦级数的例子。
+\begin{Example}[三角波]
+    设$f(x)$是周期为$2\pi$的周期函数，它在$[-\pi,\pi)$上的表达式
+    \begin{Equation}
+        f(x)=|x|
+    \end{Equation}
+    试将$f(x)$展开为傅里叶级数。
+    \begin{Figure}{三角波的图像}
+        \includegraphics[scale=0.75]{build/Chapter10E_Figure03.pdf}
+    \end{Figure}
+\end{Example}
+\begin{Proof}
+    这是一个偶函数，根据\Refx{定理}{奇函数与正弦级数}，其傅里叶展开为余弦级数。
+
+    根据\Refx{定理}{偶函数与余弦级数}，计算$a_n$
+    \begin{equation*}
+        a_n=\frac{2}{\pi}\Int[0][\pi]{x\cos nx\dx}\xlongequal{\text{式\ref{式:余弦和x的乘积积分}}}\frac{2}{\pi}\eval{\qty[\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}]}_0^\pi=\frac{2}{n^2\pi}[(-1)^n-1]
+    \end{equation*}
+    较为特别的，对于$a_0$
+    \begin{equation*}
+        a_0=\frac{2}{\pi}\Int[0][\pi]{x\dx}=\frac{2}{\pi}\eval{\qty[\frac{x^2}{2}]}_0^\pi=\pi
+    \end{equation*}
+    关注到
+    \begin{equation*}
+        a_n=\begin{cases}
+            -\dfrac{4}{n^2\pi},&n=2k-1\\
+            0,&n=2k
+        \end{cases}
+    \end{equation*}
+    因此就有
+    \begin{Equation}[三角波展开式1]
+        \qquad\qquad f(x)=\frac{\pi}{2}+\SumIF{\frac{2}{n^2\pi}[(-1)^n-1]\cos nx}=\frac{\pi}{2}-\Sum{k=1}{\infty}{\frac{4\cos[(2k-1)\pi]}{(2k-1)^2\pi}}\qquad\qquad
+    \end{Equation}
+    或者记为
+    \begin{Equation}[三角波展开式2]
+        f(x)=\frac{\pi}{2}-\frac{4}{\pi}\qty[\cos x+\frac{\cos 3x}{3^2}+\frac{\cos 5x}{5^2}+\frac{\cos 7x}{7^2}+\cdots]
+    \end{Equation}
+    根据\Refx{定理}{狄利克雷充分条件}，这里应有$x\in\R$，这一周期函数称为\uwave{三角波}。
+\end{Proof}
+
+\begin{Example}[锯齿波]
+    设$f(x)$是周期为$2\pi$的周期函数，它在$[-\pi,\pi)$上的表达式
+    \begin{Equation}
+        f(x)=x
+    \end{Equation}
+    试将$f(x)$展开为傅里叶级数。
+    \begin{Figure}{锯齿波的图像}
+        \includegraphics[scale=0.75]{build/Chapter10E_Figure04.pdf}
+    \end{Figure}
+\end{Example}
+\begin{Proof}
+    这是一个奇函数，根据\Refx{定理}{奇函数与正弦级数}，其傅里叶展开为正弦级数。
+
+    根据\Refx{定理}{奇函数与正弦级数}，计算$b_n$
+    \begin{equation*}
+        b_n=\frac{2}{\pi}\Int[0][\pi]{x\sin nx\dx}\xlongequal{\text{式\ref{式:正弦和x的乘积积分}}}\frac{2}{\pi}\eval{\qty[-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}]}_0^\pi=-\frac{2}{n}(-1)^{n}
+    \end{equation*}
+    因此就有
+    \begin{Equation}[锯齿波展开式1]
+        f(x)=\SumIF{-\frac{2}{n}(-1)^{n}\sin nx}
+    \end{Equation}
+    或者记为
+    \begin{Equation}[锯齿波展开式2]
+        f(x)=2\qty[\sin x-\frac{\sin 2x}{2}+\frac{\sin 3x}{3}-\frac{\sin 4x}{4}+\cdots]
+    \end{Equation}
+    根据\Refx{定理}{狄利克雷充分条件}，这里$x\neq\pm(2k-1)\pi$，这一周期函数称为\uwave{锯齿波}。
+\end{Proof}
+\begin{table}[H]
+    \begin{center}
+        \includegraphics{build/Chapter10E_Figure05.pdf}
+    \end{center}
+    \label{表:傅里叶级数的逼近过程}
+    \caption{傅里叶级数的逼近过程}
+\end{table}
+\Refx{例}{矩形波}和此处的\Refx{例}{三角波}和\Refx{例}{锯齿波}是电子技术中十分常用的三类信号，在工程实践中，这样的信号的产生就是依照其傅里叶展开式，通过一系列频率不同的正弦信号叠加而成，上方的\Refx{表}{傅里叶级数的逼近过程}体现了这一叠加过程。
+
+\subsection{奇延拓与偶延拓}
+在实际应用中，有时我们还需要研究定义在区间$[0,\pi]$上的函数$f(x)$的傅里叶级数，尽管我们可以直接对$f(x)$进行周期延拓得到一个$T=\pi$的周期函数$F(x)$，但是我们的目的只是找到一个在$[0,\pi]$上的函数值与$f(x)$相符的周期函数$F(x)$，而这种周期函数并不唯一，如果能找到一个较为简单的$F(x)$，使得傅里叶展开为较为简单的正弦级数或余弦级数，那么就可以简化计算过程。下面我们将介绍，具体如何构造这样的$F(x)$。
+
+对于定义在区间$[0,\pi]$上的函数$f(x)$，对其做\uwave{奇延拓}和\uwave{偶延拓}
+\begin{Equation}[奇延拓与偶延拓]
+    \varphi_1(x)\xlongequal{\text{奇延拓}}
+    \begin{cases}
+        -f(-x),&x\in[-\pi,0)\\
+        0,&x=0\\
+        f(x),&x\in(0,\pi)
+    \end{cases}\qquad
+    \varphi_2(x)\xlongequal{\text{偶延拓}}
+    \begin{cases}
+        f(-x),&x\in[-\pi,0)\\
+        f(0),&x=0\\
+        f(x),&x\in(0,\pi)
+    \end{cases}
+\end{Equation}
+其中$\varphi_1(x),\varphi_2(x)$分别是定义在$[-\pi,\pi)$上的奇函数和偶函数，那么由$\varphi_1(x),\varphi_2(x)$周期延拓而来的函数$F_1(x),F_2(x)$就是周期为$T=2\pi$的奇函数和偶函数，根据\Refx{定理}{奇函数与正弦级数}和\Refx{定理}{偶函数与余弦级数}，$F_1(x),F_2(x)$将展开为正弦级数和余弦级数。
+
+给定一个定义在$[0,\pi]$上的函数$f(x)$，要求将$f(x)$分别展开为正弦级数和余弦级数是一类常见的问题，这就需要通过将$f(x)$分别奇延拓和偶延拓至$[-\pi,\pi)$实现，例如$$f(x)=x,~x\in[0,\pi]$$奇延拓后就化归至\Refx{例}{锯齿波}，偶延拓后就化归至\Refx{例}{三角波}。\vspace{-15pt}
+
+\subsection{一般周期的傅里叶级数}
+在本章的最后，我们将介绍如何将周期为$2l$的函数的傅里叶展开问题化归至$2\pi$的情形。
+\begin{Theorem}[一般周期的傅里叶级数]
+    设$f(x)$是周期为$2l$的函数，且在$[-l,l]$上可积。
+
+    若$f(x)$是某个三角级数的和函数，那么
+    \begin{Equation}[一般周期傅里叶级数]
+        f(x)=\frac{a_0}{2}+\SumIF{a_n\cos{\frac{n\pi}{l}x}+b_n\sin{\frac{n\pi}{l}x}}
+    \end{Equation}
+    同时这一三角级数的系数必然满足
+    \begin{Equation}[傅里叶系数]
+        \begin{cases}
+            \mathlarger{a_n=\frac{1}{l}\Int[-l][l]{f(x)\cos \frac{n\pi}{l}x\dx}},&n=0,1,2,\cdots\\[4mm]
+            \mathlarger{b_n=\frac{1}{l}\Int[-\pi][\pi]{f(x)\sin \frac{n\pi}{l}x\dx}},&n=1,2,3,\cdots
+        \end{cases}
+    \end{Equation}
+    特别的，如果$f(x)$为奇函数
+    \begin{Equation}
+        a_n=0\qquad
+        b_n=\frac{2}{\pi}\Int[0][\pi]{f(x)\sin nx\dx}
+    \end{Equation}
+    特别的，如果$f(x)$为偶函数
+    \begin{Equation}
+        a_n=\frac{2}{\pi}\Int[0][\pi]{f(x)\cos nx\dx}\qquad
+        b_n=0
+    \end{Equation}
+    这就是一般周期的傅里叶级数展开公式。
+\end{Theorem}
+\begin{Proof}
+    作变量代换$x=\dfrac{lz}{\pi}$，此时区间$x\in[-l,l]$变为$z\in[-\pi,\pi]$，且令
+    \begin{equation*}
+        F(z)=f\qty(\frac{lz}{\pi})=f(x)
+    \end{equation*}
+    这里的$F(z)$是周期为$2\pi$的函数，根据\Refx{定理}{傅里叶级数展开}
+    \begin{Equation}[一般周期傅里叶1]
+        F(z)=\frac{a_0}{2}+\SumIF{a_n\cos nz+b_n\sin nz}
+    \end{Equation}
+    其中上式的傅里叶系数满足
+    \begin{Equation}[一般周期傅里叶2]
+        a_n=\frac{1}{\pi}\Int[-\pi][\pi]{F(z)\cos nz\dif{z}}\qquad
+        b_n=\frac{1}{\pi}\Int[-\pi][\pi]{F(z)\sin nz\dif{z}}
+    \end{Equation}
+    在式\ref{式:一般周期傅里叶1}中代入$F(z)=f(x)$和$z=\dfrac{\pi x}{l}$
+    \begin{equation*}
+        f(x)=\frac{a_0}{2}+\SumIF{a_n\cos\frac{n\pi}{l}x+b_n\sin\frac{n\pi}{l}x}
+    \end{equation*}
+    在式\ref{式:一般周期傅里叶2}中代入$F(z)=f(x)$和$z=\dfrac{\pi x}{l}$，积分区间相应变为$[-l,l]$
+    \begin{equation*}
+        a_n=\frac{1}{\pi}\Int[-l][l]{f(x)\cos \frac{n\pi}{l}x\dif{\qty(\frac{\pi x}{l})}}\qquad
+        b_n=\frac{1}{\pi}\Int[-l][l]{f(x)\sin \frac{n\pi}{l}x\dif{\qty(\frac{\pi x}{l})}}
+    \end{equation*}
+    将$\dif{\qty(\dfrac{\pi x}{l})}$中的$\dfrac {\pi}{l}$提出得
+    \begin{equation*}
+        a_n=\frac{1}{l}\Int[-l][l]{f(x)\cos \frac{n\pi}{l}x\dif{x}}\qquad
+        b_n=\frac{1}{l}\Int[-l][l]{f(x)\sin \frac{n\pi}{l}x\dif{x}}
+    \end{equation*}
+    这就证明了一般周期的傅里叶级数展开公式。
+\end{Proof}
+

@@ -1,0 +1,183 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\newcommand{\PI}{3.1415}
+
+\newcommand{\ax}
+{
+    \lPoint{O}{0,0}
+    \lPoint{X1}{-17,0}
+    \lPoint{X2}{17,0}
+    \lPoint{Y1}{0,-3.9}
+    \lPoint{Y2}{0,3.9}
+    \draw[->,ultra thin,black!20!white] (X1)--(X2);
+    \draw[->,ultra thin,black!20!white] (Y1)--(Y2);
+    \clip (-17,-3.9) rectangle (17,4.2);
+}
+
+\NewDocumentCommand{\rw}{}
+{
+    \begin{tikzpicture}[scale=0.1]
+        \ax
+        \foreach \x in {-4,-2,...,4}
+        {
+            \lPoint{L}{\fpeval{\x*\PI},\PI}
+            \lPoint{R}{\fpeval{(\x+1)*\PI},\PI}
+            \lPoint{D}{\fpeval{\x*\PI},-\PI}
+            \lPoint{C}{\fpeval{(\x-1)*\PI},-\PI}
+            \draw[thin,blue!50!white] (L)--(R);
+            \draw[thin,blue!50!white] (C)--(D);
+        }
+        \foreach \x in {-5,-4,...,5}
+        {
+            \draw[thin,blue!50!white,dotted] (\fpeval{\x*\PI},\PI)--(\fpeval{\x*\PI},-\PI);
+        }
+    \end{tikzpicture}
+
+}
+\NewDocumentCommand{\tw}{}
+{
+    \begin{tikzpicture}[scale=0.1]
+        \ax
+        \foreach \x in {-4,-2,...,4}
+        {
+            \lPoint{A}{\fpeval{(\x-1)*\PI},\PI}
+            \lPoint{B}{\fpeval{\x*\PI},0}
+            \lPoint{C}{\fpeval{(\x+1)*\PI},\PI}
+            \draw[thin,blue!50!white] (A)--(B)--(C);
+        }        
+    \end{tikzpicture}
+}
+\NewDocumentCommand{\zw}{}
+{
+    \begin{tikzpicture}[scale=0.1]
+        \ax
+        \foreach \x in {-4,-2,...,4}
+        {
+            \lPoint{A}{\fpeval{(\x-1)*\PI},-\PI}
+            \lPoint{B}{\fpeval{\x*\PI},0}
+            \lPoint{C}{\fpeval{(\x+1)*\PI},\PI}
+            \draw[thin,blue!50!white] (A)--(C);
+        }
+        \foreach \x in {-7,-5,...,7}
+        {
+            \draw[thin,blue!50!white,dotted] (\fpeval{\x*\PI},\PI)--(\fpeval{\x*\PI},-\PI);
+        }
+    \end{tikzpicture}
+}
+
+\NewDocumentCommand{\rwave}{}
+{
+    \foreach \x in {-4,-2,...,4}
+    {
+        \lPoint{L}{\fpeval{\x*\PI},\PI}
+        \lPoint{R}{\fpeval{(\x+1)*\PI},\PI}
+        \lPoint{D}{\fpeval{\x*\PI},-\PI}
+        \lPoint{C}{\fpeval{(\x-1)*\PI},-\PI}
+        \draw[very thin,blue!20!white] (L)--(R);
+        \draw[very thin,blue!20!white] (C)--(D);
+    }
+}
+\NewDocumentCommand{\twave}{}
+{
+    \foreach \x in {-4,-2,...,4}
+    {
+        \lPoint{A}{\fpeval{(\x-1)*\PI},\PI}
+        \lPoint{B}{\fpeval{\x*\PI},0}
+        \lPoint{C}{\fpeval{(\x+1)*\PI},\PI}
+        \draw[very thin,blue!20!white] (A)--(B)--(C);
+    }
+}
+\NewDocumentCommand{\zwave}{}
+{
+    \foreach \x in {-4,-2,...,4}
+    {
+        \lPoint{A}{\fpeval{(\x-1)*\PI},-\PI}
+        \lPoint{B}{\fpeval{\x*\PI},0}
+        \lPoint{C}{\fpeval{(\x+1)*\PI},\PI}
+        \draw[very thin,blue!20!white] (A)--(C);
+    }
+}
+
+\NewDocumentCommand{\drawfig}{mm}
+{
+    \begin{tikzpicture}[scale=0.1]
+        \ax
+        #1
+        \draw[domain=-5*pi:5*pi,samples=3000,blue!50!white,thin] plot (\x,{#2});
+    \end{tikzpicture}
+}
+
+\newcommand{\twr}[1]
+{
+    \PI*(#1)
+}
+
+\newcommand{\twa}[1]
+{
+    \PI/2-4/\PI*(#1)
+}
+
+\newcommand{\twz}[1]
+{
+    2*(#1)
+}
+
+\begin{document}
+    \small
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        项数&矩形波&三角波&锯齿波\\ \hline
+        1
+        &\drawfig{\rwave}
+        {\twr{sin(\x r)}}
+        &\drawfig{\twave}
+        {\twa{cos(\x r)}}
+        &\drawfig{\zwave}
+        {\twz{sin(\x r)}}
+        \\ \hline
+        2
+        &\drawfig{\rwave}
+        {\twr{sin(\x r)+sin(3*\x r)/3}}
+        &\drawfig{\twave}
+        {\twa{cos(\x r)+cos(3*\x r)/(3*3)}}
+        &\drawfig{\zwave}
+        {\twz{sin(\x r)-sin(2*\x r)/2}}
+        \\\hline
+        3
+        &\drawfig{\rwave}
+        {\twr{sin(\x r)+sin(3*\x r)/3+sin(5*\x r)/5}}
+        &\drawfig{\twave}
+        {\twa{cos(\x r)+cos(3*\x r)/(3*3)}+cos(5*\x r)/(5*5)}
+        &\drawfig{\zwave}
+        {\twz{sin(\x r)-sin(2*\x r)/2+sin(3*\x r)/3}}
+        \\\hline
+        4
+        &\drawfig{\rwave}
+        {\twr{sin(\x r)+sin(3*\x r)/3+sin(5*\x r)/5+sin(7*\x r)/7}}
+        &\drawfig{\twave}
+        {\twa{cos(\x r)+cos(3*\x r)/(3*3)}+cos(5*\x r)/(5*5)+cos(7*\x r)/(7*7)}
+        &\drawfig{\zwave}
+        {\twz{sin(\x r)-sin(2*\x r)/2+sin(3*\x r)/3-sin(4*\x r)/4}}
+        \\\hline
+        5
+        &\drawfig{\rwave}
+        {\twr{sin(\x r)+sin(3*\x r)/3+sin(5*\x r)/5+sin(7*\x r)/7+sin(9*\x r)/9}}
+        &\drawfig{\twave}
+        {\twa{cos(\x r)+cos(3*\x r)/(3*3)}+cos(5*\x r)/(5*5)+cos(7*\x r)/(7*7)+cos(9*\x r)/(9*9)}
+        &\drawfig{\zwave}
+        {\twz{sin(\x r)-sin(2*\x r)/2+sin(3*\x r)/3-sin(4*\x r)/4+sin(5*\x r)/5}}
+        \\\hline
+        $\infty$
+        &\rw&\tw&\zw
+        \\ \hline
+    \end{tabular}
+\end{document}
