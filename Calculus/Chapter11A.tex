@@ -1,0 +1,242 @@
+\section{微分方程的基本概念}
+\begin{Definition}[微分方程]
+    将包含自变量、未知函数、未知函数的导数的等式，称为\uwave{微分方程}。
+
+    若微分方程中的未知函数均为一元函数，那么就称为\uwave{常微分方程}，简记为\uwave{ODE}\footnote{常微分方程，即\textbf{O}rdinary \textbf{D}ifferential \textbf{E}quation。}。
+
+    若微分方程中的未知函数包含多元函数，那么就称为\uwave{偏微分方程}，简记为\uwave{PDE}\footnote{偏微分方程，即\textbf{P}artial \textbf{D}ifferential \textbf{E}quation。}。
+\end{Definition}
+以下是一个常微分方程的例子，其中$x$为自变量而$y$为未知函数，$y=e^{-x}$是一个解
+\begin{Equation}[一阶常微分方程的例子]
+    \Fdif{y}{x}+y=0
+\end{Equation}
+以下是一个常微分方程的例子，其中$x$为自变量而$y$为未知函数，$y=\sin x$是一个解
+\begin{Equation}[二阶常微分方程的例子]
+    \Fdif{y}{x}^2+x=0
+\end{Equation}
+式\ref{式:一阶常微分方程的例子}由函数$y$和一阶导数$y'$构成，式\ref{式:二阶常微分方程的例子}由自变量$x$和二阶导数$y''$构成。
+
+以下是一个偏微分方程的例子
+\begin{Equation}[偏微分方程的例子]
+    \Fpif{y}{x}^2=\frac{1}{u^2}\Fpif{y}{t}^2
+\end{Equation}
+式\ref{式:偏微分方程的例子}是平面波的波动方程，该偏微分方程的解$y=(x,t)$就是平面波的波函数。
+
+在高等数学中我们的研究仅限于部分较为简单的常微分方程，因此接下来所说的微分方程均是指常微分方程。偏微分方程的研究和求解是更为困难的，偏微分方程与许多包括波动和热传导在内的物理过程有关，也称为\uwave{数学物理方程}，将会在\uwave{数学物理方法}的课程中学习。
+
+\begin{Definition}[微分方程的阶]
+    微分方程中未知函数的最高阶导数的阶数，称为\uwave{微分方程的阶}。
+    
+    一般的，以$x$为自变量，以$y$为未知函数的$n$阶微分方程具有以下形式
+    \begin{Equation}[微分方程的阶1]
+        F\qty(x,y,\Fdif{y}{x},\Fdif{y}{x}^2,\cdots,\Fdif{y}{x}^n)=0
+    \end{Equation}
+    在式\ref{式:微分方程的阶1}中，最高阶项$\Fdif{y}{x}^n$是必不可少的，其余项$\Fdif^{n-1},\cdots,\Fdif^{2},\Fdif,y,x$均可以省略。
+
+    特别的，如果$\Fdif{y}{x}^n$能从式\ref{式:微分方程的阶1}中解出，那么$n$阶微分方程也可以表示为式\ref{式:微分方程的阶2}
+    \begin{Equation}[微分方程的阶2]
+        \Fdif{y}{x}^n=f\qty(x,y,\Fdif{y}{x},\Fdif{y}{x}^2,\cdots,\Fdif{y}{x}^{n-1})
+    \end{Equation}
+    在高等数学中，我们考虑的总是这种已经解出或可以解出最高阶导数的微分方程。
+\end{Definition}
+根据\Refx{定义}{微分方程的阶}，式\ref{式:一阶常微分方程的例子}是一阶微分方程，式\ref{式:二阶常微分方程的例子}是二阶微分方程。
+
+\begin{Definition}[线性微分方程]
+    对于一个$n$阶微分方程
+    \begin{equation*}
+        \Fdif{y}{x}^n=f\qty(x,y,\Fdif{y}{x},\Fdif{y}{x}^2,\cdots,\Fdif{y}{x}^{n-1})
+    \end{equation*}
+    如果该微分方程可以表示为$y$的各阶导数的一次有理整式，即
+    \begin{Equation}[线性微分方程]
+        \quad\Fdif{y}{x}^n+P_1(x)\Fdif^{n-1}+P_2(x)\Fdif^{n-2}+\cdots+P_{n-2}(x)\Fdif^2+P_{n-1}(x)\Fdif+P_n(x)y=p(x)\quad
+    \end{Equation}
+    其中$P_1(x),P_2(x),\cdots P_n(x)$和$p(x)$均是关于$x$的函数。
+
+    那么我们就称该微分方程为$n$阶\uwave{线性微分方程}，否则就称为$n$阶\uwave{非线性微分方程}。
+\end{Definition}
+
+根据\Refx{定义}{线性微分方程}，式\ref{式:一阶常微分方程的例子}和式\ref{式:二阶常微分方程的例子}均为线性微分方程。
+
+应当注意的是，线性微分方程的“线性”是对于$y$和$y$的各阶导数而言的，线性微分方程只能由$y$的各阶导数乘以系数后的和构成，不能出现两个不同阶导数的积，不能对各阶导数再做幂运算、指数运算、三角运算等，但是其对各阶导数的系数则没有任何限制。
+
+线性代数方程看起来形如下式
+\begin{Equation}[线性代数方程的形式]
+    y^n+a_1y^{n-1}+a_2y^{n-2}+\cdots+a_{n-2}y^2+a_{n-1}y+a_n=0
+\end{Equation}
+线性微分方程则是将原先未知量的$n$次幂$y^n$变为未知函数的$n$阶导数$y^{(n)}$，同时对应的，原先的常数系数$a_1,a_2,\cdots,a_n$变为关于$x$的函数系数$P_1,P_2,\cdots P_n$，由于$y^0=1$但$y^{(0)}=y$，这就使得原先的$a_n$就变为了$P_ny$，所以线性微分方程中要另行补充一个常函数项$p=p(x)$。
+
+线性微分方程也可以写作
+\begin{Equation}[线性代数方程的形式]
+    y^{(n)}+P_1y^{(n-1)}+P_2y^{(n-2)}+\cdots+P_{n-2}y''+P_{n-1}y'+P_ny=p(x)
+\end{Equation}
+因此，此处的$P_1(x),P_2(x),\cdots,P_n(x)$以及$p(x)$是作为线性微分方程的系数出现，只不过系数本身也是一个函数罢了，所以方程的线性与这些作为系数的函数毫无关系，这些函数可以是任意的，例如下式包含了$\sin x$和$e^x$这样的“非线性函数”，但确实是线性微分方程
+\begin{Equation}[线性微分方程的例子1]
+    \Fdif^2+2x\Fdif{y}{x}+e^xy+\sin x=0
+\end{Equation}
+但是如果将式\ref{式:线性微分方程的例子1}中的$2x$更换为$2y$，由于出现了$yy'$，这就变为了非线性微分方程
+\begin{Equation}[非线性微分方程的例子1]
+    \Fdif^2+2y\Fdif{y}{x}+e^xy+\sin x=0
+\end{Equation}
+下面两个式子看起来都很简单，但都是非线性微分方程\footnote{左式出现了$yy'$，右式出现了$y^2$。}
+\begin{Equation}[非线性微分方程的例子2]
+    \Fdif^2+y\Fdif=0\qquad \Fdif^2+y^2=0
+\end{Equation}
+下面两个式子与上式形式相近，但都是线性微分方程
+\begin{Equation}[非线性微分方程的例子2]
+    \Fdif^2+x\Fdif=0\qquad \Fdif^2+x^2=0
+\end{Equation}
+通过以上例子，我们对微分方程的“线性”有了较为直观的认识，通常来说，非线性微分方程是更难求解的，本章主要将研究线性微分方程，以及部分形式特殊的非线性微分方程。
+\begin{Definition}[微分方程的解]
+    对于一个$n$阶微分方程
+    \begin{equation*}
+        \Fdif{y}{x}^n=f\qty(x,y,\Fdif{y}{x},\Fdif{y}{x}^2,\cdots,\Fdif{y}{x}^{n-1})
+    \end{equation*}
+    如果存在一个函数$\varphi(x)$能代替$y$使得方程在区间$I$上恒成立，即
+    \begin{equation*}
+        \Fdif{\varphi(x)}{x}^n=f\qty(x,\varphi(x),\Fdif{\varphi(x)}{x},\Fdif{\varphi(x)}{x}^2,\cdots,\Fdif{\varphi(x)}{x}^{n-1})\quad x\in I
+    \end{equation*}
+    那么就称函数$y=\varphi(x)$是微分方程在区间$I$上的\uwave{解}。
+
+    如果由关系式$\Phi(x,y)=0$确定的函数$y=\varphi(x)$是微分方程的解，那么就称$\Phi(x,y)=0$是微分方程的\uwave{隐式解}，对应的就称由$\Phi(x,y)=0$显化的$y=\varphi(x)$是微分方程的\uwave{显式解}。
+    
+    为了简单起见，我们通常不再区分显式解和隐式解，统称为\uwave{微分方程的解}。
+\end{Definition}
+无论是显式解还是隐式解，其均表示了一条$x,y$平面上的曲线，同时微分方程的求解往往要通过对等式两侧积分完成，因此微分方程的解也称为\uwave{微分方程的积分曲线}。
+
+在本章的章首语中我们提到，微分方程是以函数为未知量的方程，但事实上，通常的微分方程经过求解只能得到一个$y$与$x$的关系式，并不能显化为$y$关于$x$的函数，这种情况下我们也视为微分方程的求解已经完成了，这就是在\Refx{定义}{微分方程的解}中所谓不区分显式解和隐式解的含义，下面的两个示例的微分方程将分别展示显式解和隐式解的情况。
+
+\begin{Example}[微分方程示例1]
+    求解以下的微分方程，其中$a$为常数
+    \begin{Equation}[显式解的微分方程]
+        \Fdif{y}{x}^2=a
+    \end{Equation}
+    其中，当$x=0$时有$y=y_0$，当$x=0$时有$y'=y_1$。
+\end{Example}
+\begin{Solution}
+    ~
+
+    对式\ref{式:显式解的微分方程}两侧分别求不定积分，得到
+    \begin{equation*}
+        \Int{\Fdif^2\dx}=\Int{a\dx}
+    \end{equation*}
+    求出不定积分，其中$C_1$为任意常数
+    \begin{Equation}[显式解式1]
+        \Fdif{y}{x}=ax+C_1
+    \end{Equation}
+    对式\ref{式:显式解式1}两侧分别求不定积分，得到
+    \begin{equation*}
+        \Int{\Fdif\dx}=\Int{(ax+C_1)\dx}
+    \end{equation*}
+    求出不定积分，其中$C_2$为任意常数
+    \begin{Equation}[显式解式2]
+        y=\frac{1}{2}ax^2+C_1x+C_2
+    \end{Equation}
+    当$x=0$时，式\ref{式:显式解式1}代入$y'=y_1$解得$C_1=y_1$，式\ref{式:显式解式2}代入$y=y_0$解得$C_2=y_0$，故
+    \begin{Equation}[显式解式3]
+        y=\frac{1}{2}ax^2+y_1x+y_0
+    \end{Equation}
+    上式就是式\ref{式:显式解的微分方程}的解，根据\Refx{定义}{微分方程的解}，这是一个显式解。
+\end{Solution}
+
+\begin{Example}[微分方程示例2]
+    求解以下的微分方程，其中$a$为常数
+    \begin{Equation}[隐式解的微分方程]
+        \Fdif y=a
+    \end{Equation}
+    其中，当$x=x_0$时有$y=y_0$。
+\end{Example}
+\begin{Solution}
+    这是一个非线性微分方程，但求解是容易的，对式\ref{式:隐式解的微分方程}两侧分别乘以$\dx$
+    \begin{equation*}
+        y\dy=a\dx
+    \end{equation*}
+    对上式两侧分别求关于$y,x$的不定积分，得到
+    \begin{equation*}
+        \Int{y\dy}=\Int{a\dx}
+    \end{equation*}
+    求出不定积分，其中$C_1$为任意常数
+    \begin{Equation}[隐式解式1]
+        y^2=2ax+C_1
+    \end{Equation}
+    当$x=x_0$时，在式\ref{式:隐式解式1}中代入$y=y_0$解得$C_1=y_0^2-2ax_0$，从而
+    \begin{Equation}[隐式解式2]
+        y^2-y_0^2=2a(x-x_0)
+    \end{Equation}
+    上式就是式\ref{式:隐式解的微分方程}的解，根据\Refx{定义}{微分方程的解}，这是一个隐式解。
+\end{Solution}
+
+\Refx{例}{微分方程示例1}和\Refx{例}{微分方程示例2}均可以找到物理含义
+\begin{itemize}
+    \item 在\Refx{例}{微分方程示例1}中，若将$x$视作时间$t$，而将$y$视作位矢$r$。
+    
+    那么微分方程就写作$$\Fdif{r}{t}^2=a$$这就是匀变速直线运动，它的解就是运动方程$r=\dfrac{1}{2}at^2+v_0t+r_0$。
+    \item 在\Refx{例}{微分方程示例2}中，若将$x$视作位矢$r$，而将$y$视作速度$v$。
+    
+    那么微分方程就写作$$\Fdif{v}{r}v=a$$这也是匀变速直线运动\footnote{因为$a=\Fdif{r}{t}^2=\Fdif{v}{t}=\Fdif{v}{r}\Fdif{r}{t}=\Fdif{v}{r}v$。}，它的解就是速度位矢方程$v^2-v_0^2=2a(r-r_0)$。
+\end{itemize}
+这两个示例就初步体现了微分方程在物理上的应用和微分方程的抽象性。
+
+\begin{Definition}[通解与特解]
+    对于一个$n$阶微分方程
+    \begin{equation*}
+        \Fdif{y}{x}^n=f\qty(x,y,\Fdif{y}{x},\Fdif{y}{x}^2,\cdots,\Fdif{y}{x}^{n-1})
+    \end{equation*}
+    如果微分方程的解中包含与阶数$n$相同数量的任意常数$C_1,C_2,\cdots,C_n$，并且所含的任意常数不能相互合并（这也称为\uwave{相互独立}），那么这样的解称为\uwave{微分方程的通解}。
+
+    如果在特定条件下，能确定出通解中任意常数的取值，此时的解称为\uwave{微分方程的特解}。
+\end{Definition}
+
+\Refx{例}{微分方程示例1}中，式\ref{式:显式解式2}是二阶微分方程\ref{式:显式解的微分方程}的通解，其包含两个任意常数，式\ref{式:显式解式3}则是在例题给定的\textbf{两个}条件下定出的$C_1=y_1,~C_2=y_0$的特解。
+
+\Refx{例}{微分方程示例2}中，式\ref{式:隐式解式1}是一阶微分方程\ref{式:隐式解的微分方程}的通解，其包含一个任意常数，式\ref{式:隐式解式2}则是在例题给定的\textbf{一个}条件下定出的$C_1=y_0^2-2ax_0$的特解。
+
+应当注意的是，\textbf{通解包含了所有的特解}，但是，\textbf{通解不一定包含所有的解}，例如
+\begin{Equation}[带奇解通解]
+    (x-C)^2+y^2=1
+\end{Equation}
+上式可以视为一个微分方程的通解，现在我们通过求导找到其对应的微分方程
+\begin{align*}
+    &2(x-C)+2y\Fdif=0\quad\xlongrightarrow{\text{解出$C$}}\quad=x+y\Fdif    
+\end{align*}
+将$C$代回\ref{式:带奇解通解}，这就得到一个一阶非线性微分方程
+\begin{Equation}[带奇解微分方程]
+    \Fdif y^2+y^2=1
+\end{Equation}
+这里的微分方程式\ref{式:带奇解微分方程}的通解就是式\ref{式:带奇解通解}，但是我们关注到$y=\pm 1$实际上也是微分方程\ref{式:带奇解微分方程}的解\footnote{因为当$y=\pm 1$为常数时$y'=0$}，但是很明显$y=\pm 1$并不符合通解的形式，这就是一个通解之外的解。
+
+这是什么原因导致的？我们知道，微分方程的通解事实上是一系列的特解构成的全体，或者说，通解是微分方程的解簇，因此从几何上看，通解就对应了一个积分曲线簇。
+
+我们知道，在积分曲线簇内的每条曲线都代表微分方程的一个特解。但是对于某些较为特殊的一阶微分方程，如果存在这样一条曲线，它并不属于该积分曲线簇，但是在该曲线上的每一点均与积分曲线簇内的某条曲线相切，那么该曲线也将对应微分方程的一个解。\footnote{因为对于一阶微分方程而言，如果某条曲线上的任意一点处的$x,y,y'$均满足方程，那么这条曲线就是微分方程的解。而对于此处的包络线，由于包络线总是与某条积分曲线相切，因此对于包络线上任意一点$(x,y)$和该点处的导数$y'$，在该点$(x,y)$处与包络线相切的那条积分曲线，在此处就必然具有与包络线相同的$(x,y)$和导数$y'$，而积分曲线上的$x,y,y'$总是满足微分方程的，因此包络线就是微分方程的解（形象的说，包络线上的每个点都可以在一阶导数内“伪装为”与之相切的那条积分曲线）。}
+
+我们将这条曲线称为积分曲线簇的\uwave{包络线}，将包络线对应的解称为\uwave{微分方程的奇解}。
+
+例如在上面的例子中，微分方程\ref{式:带奇解微分方程}对应的通解\ref{式:带奇解通解}代表的积分曲线簇是一系列圆心位于$x$轴半径为$1$的圆，通过下图不难看出，该积分曲线簇存在包络线$y=\pm 1$。
+\begin{Figure}{通解与奇解}
+    \includegraphics{build/Chapter11A_Figure01.pdf}
+\end{Figure}
+
+因此$y=\pm 1$就是该微分方程\ref{式:带奇解微分方程}的一组奇解。
+
+奇解在更高阶的微分方程中也是可能存在的，不过这就更加复杂了，但可以明确的是
+\begin{itemize}
+    \item 对于线性微分方程，其不存在奇解。
+    
+    例如先前的二阶线性微分方程\ref{式:显式解的微分方程}的通解\ref{式:显式解式2}就是其所有的解，不存在奇解。
+
+    \item 对于非线性微分方程，其可能存在奇解，但也并不总是存在奇解。
+    
+    例如先前的一阶非线性微分方程\ref{式:隐式解的微分方程}的通解\ref{式:隐式解式2}的积分曲线簇是一系列开口向右焦距相同顶点位于$x$轴的抛物线，该积分曲线簇并不存在包络线，这就没有奇解了。
+\end{itemize}
+通解具有$n$个任意常数$C_1,C_2,\cdots,C_n$，因此$n$阶微分方程一般需要$n$个条件才能定出特解，这种条件称为\uwave{定解条件}，在\Refx{例}{微分方程示例1}和\Refx{例}{微分方程示例2}中的定解条件具有以下共性特征，即给出$x=x_0$时各阶导数的值，这一类条件称为初值条件。
+\begin{Definition}[微分方程的初值条件]
+    对于$n$阶微分方程，如果给出的$n$个定解条件形如
+    \begin{Equation}
+        \eval{y}_{x_0}=y_0\quad
+        \eval{\Fdif}_{x_0}=y_1\quad
+        \eval{\Fdif^2}_{x_0}=y_2\quad
+        \cdots\quad
+        \eval{\Fdif^{n-1}}_{x_0}=y_{n-1}
+    \end{Equation}
+    即定解条件为低于方程阶的各阶导数$y,y',y'',\cdots,y^{(n-1)}$在$x=x_0$时取值，那么将这种定解条件称为\uwave{初值条件}，求微分方程满足已知初值条件的特解的问题称为\uwave{初值问题}或\uwave{柯西问题}。
+\end{Definition}
+定解条件是多样的，除了初值条件外常见的还有\uwave{边值条件}等，本章仅讨论初值条件。

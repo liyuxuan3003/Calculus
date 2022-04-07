@@ -1,0 +1,34 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.2]
+    \lPoint{O}{0,0}
+    \lPoint{X1}{-3.5,0}
+    \lPoint{X2}{3.5,0}[above][x]
+    \lPoint{Y1}{0,-3.5}
+    \lPoint{Y2}{0,3.5}[right][y]
+    \draw[->,thin,gray] (X1)--(X2);
+    \draw[->,thin,gray] (Y1)--(Y2);
+
+    \foreach \x in {-2.2,-2.1,...,2.2}
+    {
+        \draw[blue!50!white] (\x,0) circle (1);
+    }
+    \draw[red!50!white] (-3.3,+1)--(3.3,+1);
+    \draw[red!50!white] (-3.3,-1)--(3.3,-1);
+
+    \node[above right,red!50!white] at (-3.3,+1) {\small $y=1$};
+    \node[below right,red!50!white] at (-3.3,-1) {\small $y=-1$};
+    \node[below left,blue!50!white] at (3.1,-2) {\small $(x-C)^2+y^2=1$};
+    \draw[->,blue!80!white] (2.5,-2)--(2.5,-0.2);
+\end{tikzpicture}
+\end{document}
