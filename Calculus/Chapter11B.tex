@@ -1,0 +1,279 @@
+\section{可分离变量的微分方程}
+在本节和接下来的两节，我们将分类讨论以下的一阶微分方程的解法。
+\begin{Definition}[一阶微分方程]
+    形如下式的微分方程，称为\uwave{一阶微分方程}
+    \begin{Equation}[一阶微分方程]
+        \Fdif=f(x,y)
+    \end{Equation}
+\end{Definition}
+对于一般形式的一阶微分方程，由于其复杂性，我们并没有通用的求解模式。下面我们将研究一些特定类型的一阶微分方程的解法，这种类型认知是学习微分方程的重要环节。
+
+一阶微分方程可以转化为以下对称的形式
+\begin{Equation}[一阶微分方程的对称形式]
+    P(x,y)\dx+Q(x,y)\dy=0
+\end{Equation}
+式\ref{式:一阶微分方程的对称形式}也可以视为以$x$为自变量以$y$为因变量的微分方程
+\begin{Equation}
+    \Fdif=-\frac{P(x,y)}{Q(x,y)}
+\end{Equation}
+式\ref{式:一阶微分方程的对称形式}既可以视为以$y$为自变量以$x$为因变量的微分方程
+\begin{Equation}
+    \Fdif{x}{y}=-\frac{Q(x,y)}{P(x,y)}
+\end{Equation}
+这就表明，一阶微分方程中变量$x,y$的地位是对等的，这就使得我们在求解一阶微分方程时可以根据求解需要自行选定自变量和因变量，这种性质在高阶微分方程中是不具备的。
+
+\subsection{可直接积分的微分方程}
+我们首先来考虑一阶微分方程中最简单的一种情形。
+\begin{Theorem}[可直接积分的微分方程]
+    形如下式的微分方程，称为\uwave{可直接积分的微分方程}
+    \begin{Equation}[可直接积分的微分方程]
+        \Fdif=f(x)
+    \end{Equation}
+    它的通解是\footnote{这里$\Int{f(x)}\dx$表示$f(x)$的某个特定的原函数，而不是表示$f(x)$的不定积分。}
+    \begin{Equation}[可直接积分的微分方程的解]
+        y=\Int{f(x)\dx}+C
+    \end{Equation}
+    它的求解过程是极为简单的，对式\ref{式:可直接积分的微分方程}两端积分就可以立即得到。
+\end{Theorem}
+
+\Refx{定理}{可直接积分的微分方程}中，我们借用不定积分的记号$\Int{f(x)\dx}$表示$f(x)$的某个特定原函数，这与我们在\Refx{定义}{不定积分}中的符号约定是不符的。但是这种表示法在微分方程中是极为通用的，因为微分方程求解的本质是将其转化为不定积分问题，因此微分方程中的通解中常常包含许多不定积分的式子，而通解的形式要求使得任意常数$C$必须被显式的写出，这就需要对应的写出原函数，这里$f(x)$的原函数可以记为$F(x)$，但是很多时候面临的原函数是一个复杂的表达式，没有合适的原函数记法，因此，\textbf{在微分方程中我们常用不定积分的记号代指某个特定的原函数}，这是在学习微分方程时需特别注意和适应的。
+
+\Refx{定理}{可直接积分的微分方程}只能求解最为简单的一阶微分方程
+\begin{equation*}
+    \Fdif=x\qquad\quad y=\Int{x\dx}+C=\frac{x^2}{2}+C
+\end{equation*}
+如果微分方程的形式稍复杂些，直接积分的方法就不适用了
+\begin{equation*}
+    \Fdif=y\qquad\quad y=\Int{y\dx}=?
+\end{equation*}
+这一微分方程的求解就需要运用下一小节介绍的分离变量法的技巧。
+
+\subsection{可分离变量的微分方程}
+\begin{Theorem}[可分离变量的微分方程]
+    形如下式的微分方程，称为\uwave{可分离变量的微分方程}
+    \begin{Equation}[可分离变量的微分方程]
+        \Fdif=f(x)g(y)
+    \end{Equation}
+    它的通解是
+    \begin{Equation}[可分离变量的微分方程的通解]
+        \Int{\frac{\dy}{g(y)}}=\Int{f(x)\dx}+C
+    \end{Equation}
+    其中设$f(x),g(y)$均为连续函数，且有$g(y)\neq 0$。
+\end{Theorem}
+\begin{Solution}
+    根据条件，由于$g(y)\neq 0$，式\ref{式:可分离变量的微分方程}可以转化为
+    \begin{equation*}
+        g(y)\dy=f(x)\dx
+    \end{equation*}
+    由此，方程的左端仅包含关于$y$的函数和$\dy$，方程的右端仅包含关于$x$的函数和$\dx$，这就是我们将这一类微分方程称为“可分离变量”的原因，这种技巧称为\uwave{分离变量法}。
+
+    经过这样的转化，我们就可以在等式两侧分别关于$\dy,\dx$做不定积分了
+    \begin{equation*}
+        \Int{\frac{\dy}{g(y)}}=\Int{f(x)\dx}+C
+    \end{equation*}
+    这里左式和右式的不定积分本应产生两个不同的任意常数$C_1,C_2$，但是这两个任意常数并不是相互独立的，故可以通过移项合并为一个任意常数$C=C_2-C_1$，之后对此不再赘述。
+
+    这就得到了式\ref{式:可分离变量的微分方程}，至此我们就认为微分方程的通解已经求解完毕了，尽管这看上去仍然是一些积分式，但实际上在完成积分后，该等式就变为简单的代数方程$\Phi(x,y,C)=0$，且
+    \begin{equation*}
+        \Fpif{\Phi(x,y,C)}{y}=\Fpif{y}\qty(\Int{\frac{\dy}{g(y)}})=\frac{1}{g(y)}\neq 0
+    \end{equation*}
+    根据\Refx{定理}{一元函数的隐函数存在定理}，方程$\Phi(x,y,C)=0$就总是可以确定一个满足微分方程\ref{式:可分离变量的微分方程}的函数$y=\phi(x,C)$，因此$\Phi(x,y,C)=0$是该微分方程的隐式通解。
+\end{Solution}
+
+现在让我们再来看上一小节最后提出的问题。
+\begin{Example}[可分离变量的微分方程的实例]
+    求解以下的微分方程
+    \begin{Equation}
+        \Fdif=y
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    当$y\neq 0$时，根据\Refx{定理}{可分离变量的微分方程}，得到
+    \begin{equation*}
+        \Int{\frac{\dy}{y}}=\Int{\dx}+C
+    \end{equation*}
+    求出等式两端的不定积分
+    \begin{equation*}
+        \ln|y|=x+C
+    \end{equation*}
+    上式可以转化为
+    \begin{equation*}
+        y=\pm e^Ce^x
+    \end{equation*}
+    这里的$\pm e^C$是一个非零的任意常数，我们仍然记为$C$，从而
+    \begin{Equation}
+        y=Ce^x
+    \end{Equation}
+    这里的任意常数$C\neq 0$，这是在分离变量$y\neq 0$的要求下求出的通解，但不难验证$y=0$也是微分方程的一个解，这就刚好对应$y=Ce^x$在$C=0$时的情况，因此实际上这里的通解表达式中的$C$可以取包含$0$在内的任意常数，这种情况在使用分离变量法求微分方程时会经常出现，之后的计算中不再就分母为零和任意常数的取值范围进行详细讨论。
+\end{Solution}
+\Refx{例}{可分离变量的微分方程的实例}也可以从几何意义上理解，即找这样一个函数，使得其函数值与函数的导数值处处相等的，如果添加上$y|_{x=0}=1$的初值条件，它的解就是指数函数$y=e^x$，这可以视为$e^x$的一种解析表示，即\textbf{用微分方程的解来表示指数函数}，先前的\Refx{例}{指数函数的麦克劳林展开}也可以视为\textbf{用无穷级数的和函数来表示指数函数}。
+
+\Refx{例}{可分离变量的微分方程的实例}的一些变形在物理中是十分常用的，例如在的RC电路中，电容的充电过程和放电过程对应的微分方程就分别可以表示为
+\begin{equation*}
+    RC\Fdif{U}{t}+U=E~(U|_{t=0}=0)\qquad RC\Fdif{U}{t}+U=0~(U|_{t=0}=E)
+\end{equation*}
+它们的解就分别是$U=E(1-e^{\frac{t}{RC}})$和$U=Ee^{-\frac{t}{RC}}$。
+
+另外一个例子是“降落伞问题”，即物体在重力和正比于速度的空气阻力下的下落过程
+\begin{equation*}
+    m\Fdif{v}{t}=mg-kv~(v|_{t=0}=0)
+\end{equation*}
+它的解就是$v=\frac{mg}{k}(1-e^{-\frac{kt}{m}})$，即跳伞后最初是加速运动，但逐渐趋向于匀速运动。
+
+\section{齐次微分方程}
+
+\subsection{齐次微分方程}
+我们常常会遇到这样一些微分方程，其形式上并不是可分离变量的，但经过适当的变量代换却可以转化为可分离变量的微分方程，本小节将介绍的齐次微分方程就是这样的情形。
+\begin{Definition}[齐次微分方程]
+    形如下式的微分方程，称为\uwave{齐次微分方程}
+    \begin{Equation}
+        \Fdif=h\qty(\frac{y}{x})
+    \end{Equation}
+    即方程右端的二元函数$f(x,y)$可以表示为关于$\dfrac{y}{x}$的函数。
+\end{Definition}
+齐次微分方程中的“齐次”两字与齐次函数的概念有关，给出以下定义。
+\begin{Definition}[齐次函数]
+    设函数$f(x,y)$，若对于任意的常数$\lambda$，其满足
+    \begin{Equation}
+        f(\lambda x,\lambda y)=\lambda^k f(x,y)
+    \end{Equation}
+    那么就称函数$f(x,y)$为\uwave{齐次函数}或$k$次齐次函数。
+
+    特别的，当$k=0$即为所谓的\uwave{零次齐次函数}时，有$f(\lambda x,\lambda y)=f(x,y)$成立。
+\end{Definition}
+根据\Refx{定义}{齐次函数}，若$f(x,y)$是一个零次齐次函数，那么此时取$\lambda=\dfrac{1}{x}$，就有
+\begin{equation*}
+    f(x,y)=f\qty(1,\frac{y}{x})=h\qty(\frac{y}{x})
+\end{equation*}
+由此可见，齐次微分方程的含义就是方程右端的二元函数是一个零次齐次函数。\footnote{这里的$h$就是代表“齐次”的英文homogeneous。}
+
+\begin{Theorem}[齐次微分方程]
+    对于齐次微分方程
+    \begin{Equation}[齐次微分方程]
+        \Fdif=h\qty(\frac{y}{x})
+    \end{Equation}
+    它的通解是
+    \begin{Equation}[齐次微分方程的通解]
+        \Int{\frac{\dif u}{h(u)-u}}=\ln|x|+C
+    \end{Equation}
+    其中$u$为代换变量满足$u=\dfrac{y}{x}$，同时假定$h(u)$为连续函数并且$h(u)-u\neq 0$。
+\end{Theorem}
+\begin{Solution}
+    为了求出齐次微分方程\ref{式:齐次微分方程}，引入代换变量$u$
+    \begin{Equation}[齐次微分方程1]
+        u=\frac{y}{x}
+    \end{Equation}
+    根据上式$y=ux$的关系，关注到$y'$可以表示为
+    \begin{Equation}[齐次微分方程2]
+        \Fdif=u+x\Fdif{u}{x}        
+    \end{Equation}
+    将\ref{式:齐次微分方程2}关于$y'$的代换式和$y=ux$的代换式一同代入式\ref{式:齐次微分方程}
+    \begin{equation*}
+        u+x\Fdif{u}{x}=h(u)
+    \end{equation*}
+    整理得到
+    \begin{equation*}
+        \Fdif{u}{x}=\frac{h(u)-u}{x}
+    \end{equation*}
+    这就转化为了以$u$为因变量以$x$为自变量的可分离变量的微分方程。
+
+    根据\Refx{定理}{可分离变量的微分方程}，对其分离变量并积分得到
+    \begin{equation*}
+        \Int{\frac{\dif u}{h(u)-u}}=\Int{\frac{\dx}{x}}+C
+    \end{equation*}
+    求出右端的积分
+    \begin{equation*}
+        \Int{\frac{\dif u}{h(u)-u}}=\ln|x|+C
+    \end{equation*}
+    这就得到了式\ref{式:齐次微分方程的通解}的通解表达式，在完成积分后，将$u$代回即可。
+\end{Solution}
+值得注意的是，并不是所有齐次微分方程都必须通过上述方法求解，例如
+\begin{equation*}
+    \Fdif=\qty(\frac{y}{x})^2\qquad\qquad\Fdif=e^\frac{y}{x}
+\end{equation*}
+左式可以直接通过可分离变量的微分方程求解
+\begin{equation*}
+    \Int{\frac{\dy}{y^2}}=\Int{\frac{\dx}{x^2}}+C
+\end{equation*}
+右式则只能通过齐次微分方程的方法求解
+\begin{equation*}
+    \Int{\frac{\dif u}{e^u-u}}=\ln|x|+C
+\end{equation*}
+值得注意的是，上式左侧的积分是积不出来的，即不能用初等函数表示，但是我们仍然认为微分方程的求解按照如下意义已经完成，\textbf{将求微分方程的问题转化为求不定积分的问题}。
+
+\subsection{可化为齐次的微分方程}
+我们现在已经知道齐次微分方程的解法了，因此如果某个微分方程可以通过代换变量转化为齐次微分方程，那么该微分方程的也就可以求解了，本小节就将研究这样的情形。
+\begin{Theorem}[可化为齐次的微分方程]
+    形如下式的微分方程，称为\uwave{可化为齐次的微分方程}
+    \begin{Equation}[可化为齐次的微分方程]
+        \Fdif=h\qty(\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2})
+    \end{Equation}
+    当$\dfrac{a_2}{a_1}\neq\dfrac{b_2}{b_1}$时，式\ref{式:可化为齐次的微分方程}可以转化为齐次微分方程
+    \begin{Equation}[可化为齐次的微分方程的转化1]
+        \Fdif{u}{v}=h\qty(\frac{a_1u+b_1v}{a_2u+b_2v})
+    \end{Equation}
+    其中代换变量满足$u=x-h$和$v=y-k$，这里出现的$h,k$是以下线性方程组的解
+    \begin{equation*}
+        \begin{cases}
+            a_1h+b_1k+c_1=0\\
+            a_2h+b_2k+c_2=0
+        \end{cases}
+    \end{equation*}
+    当$\dfrac{a_2}{a_1}=\dfrac{b_2}{b_1}$，式\ref{式:可化为齐次的微分方程}可以转化为可分离变量的微分方程
+    \begin{Equation}
+        \Fdif{u}{x}=a_1+b_1h\qty(\frac{u+c_1}{\lambda u+c_2})
+    \end{Equation}
+    其中代换变量满足$u=a_1x+b_1y$，而上式中的常数$\lambda=\dfrac{a_2}{a_1}=\dfrac{b_2}{b_1}$。
+\end{Theorem}
+\begin{Solution}
+    我们关注到当$c_1=c_2=0$式\ref{式:可化为齐次的微分方程}已经是齐次微分方程了，只需要将分母上下同除以$x$即可，因此当$c_1,c_2$不同时为零时，我们很自然的会想到通过变量代换将$c_1,c_2$消去。
+
+    为了消去$c_1,c_2$，我们就令
+    \begin{Equation}[可化为齐次的微分方程1]
+        u=x+h\qquad v=y+k
+    \end{Equation}
+    其中$h,k$是待定系数，关注到$\dif{u}=\dx$和$\dif{v}=\dy$，代入到式\ref{式:可化为齐次的微分方程}
+    \begin{Equation}[可化为齐次的微分方程2]
+        \Fdif{u}{v}=h\qty(\frac{a_1u+b_1v+(a_1h+b_1k+c_1)}{a_2u+b_2v+(a_2h+b_2k+c_2)})
+    \end{Equation}
+    为了达成我们的预定目的，这里的待定系数$h,k$应满足以下的方程组
+    \begin{Equation}[可化为齐次的微分方程3]
+        \begin{cases}
+            a_1h+b_1k+c_1=0\\
+            a_2h+b_2k+c_2=0
+        \end{cases}
+    \end{Equation}
+    1. 当方程组的$D\neq 0$即$\dfrac{a_2}{a_1}\neq\dfrac{b_2}{b_1}$时，这里的待定系数$h,k$具有唯一解
+    \begin{equation*}
+        h=\frac{D_h}{D}\qquad k=\frac{D_k}{D}
+    \end{equation*}
+    从而式\ref{式:可化为齐次的微分方程2}就可以化为
+    \begin{equation*}
+        \Fdif{u}{v}=\frac{a_1u+b_1v}{a_2u+b_2v}
+    \end{equation*}
+    这就转化为了齐次微分方程，在完成积分后，将$u=x+h$和$v=y+k$代回即可。\vspace{10pt}
+
+    2.当方程组的$D=0$即$\dfrac{a_2}{a_1}=\dfrac{b_2}{b_1}$时，这里的待定系数$h,k$无解，这就是说我们找不到$h,k$能同时使得$a_1h+b_1k+c_1=0$和$a_2h+b_2k+c_2=0$成立，上面的方法就不适用了。\vspace{5pt}
+
+    但是我们可以令$\lambda=\dfrac{a_2}{a_2}=\dfrac{b_2}{b_1}$，此时式\ref{式:可化为齐次的微分方程}被转化为
+    \begin{Equation}[可化为齐次的微分方程4]
+        \Fdif=h\qty(\frac{a_1x+b_1y+c_1}{\lambda(a_1x+b_1y)+c_2})
+    \end{Equation}
+    我们引入代换变量
+    \begin{equation*}
+        u=a_1x+b_1y
+    \end{equation*}
+
+    关注到$u$的导数$u'$可以表示为
+    \begin{equation*}
+        \Fdif{u}{x}=a_1+b_1\Fdif
+    \end{equation*}
+    
+    从而在上式中代入式\ref{式:可化为齐次的微分方程4}，并且将式\ref{式:可化为齐次的微分方程4}中的$a_1x+b_1y$以$u$代换
+    \begin{equation*}
+        \Fdif{u}{x}=a_1+b_1h\qty(\frac{u+c_1}{\lambda u+c_2})
+    \end{equation*}
+    这里右式就是仅关于$u$的函数了。
+
+    这就转化为了可分离变量的微分方程，在完成积分后，将$u=a_1x+b_1y$代回即可。
+\end{Solution}
