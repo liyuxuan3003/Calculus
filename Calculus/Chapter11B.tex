@@ -120,12 +120,12 @@
 \end{equation*}
 它的解就是$v=\frac{mg}{k}(1-e^{-\frac{kt}{m}})$，即跳伞后最初是加速运动，但逐渐趋向于匀速运动。
 
-\section{齐次微分方程}
+\section{一阶齐次微分方程}
 
-\subsection{齐次微分方程}
+\subsection{一阶齐次微分方程}
 我们常常会遇到这样一些微分方程，其形式上并不是可分离变量的，但经过适当的变量代换却可以转化为可分离变量的微分方程，本小节将介绍的齐次微分方程就是这样的情形。
-\begin{Definition}[齐次微分方程]
-    形如下式的微分方程，称为\uwave{齐次微分方程}
+\begin{Definition}[一阶齐次微分方程]
+    形如下式的微分方程，称为\uwave{一阶齐次微分方程}
     \begin{Equation}
         \Fdif=h\qty(\frac{y}{x})
     \end{Equation}
@@ -147,8 +147,8 @@
 \end{equation*}
 由此可见，齐次微分方程的含义就是方程右端的二元函数是一个零次齐次函数。\footnote{这里的$h$就是代表“齐次”的英文homogeneous。}
 
-\begin{Theorem}[齐次微分方程]
-    对于齐次微分方程
+\begin{Theorem}[一阶齐次微分方程]
+    对于一阶齐次微分方程
     \begin{Equation}[齐次微分方程]
         \Fdif=h\qty(\frac{y}{x})
     \end{Equation}
@@ -276,4 +276,170 @@
     这里右式就是仅关于$u$的函数了。
 
     这就转化为了可分离变量的微分方程，在完成积分后，将$u=a_1x+b_1y$代回即可。
+\end{Solution}
+
+\section{一阶线性微分方程}
+
+\subsection{一阶线性微分方程}
+\begin{Definition}[一阶线性微分方程]
+    形如下式的微分方程，称为\uwave{一阶线性微分方程}
+    \begin{Equation}[一阶线性非齐次微分方程]
+        \Fdif+P(x)y=Q(x)
+    \end{Equation}
+    特别的，当$Q(x)=0$时
+    \begin{Equation}[一阶线性齐次微分方程]
+        \Fdif+P(x)y=0
+    \end{Equation}
+    当$Q(x)=0$时称为\uwave{一阶线性齐次微分方程}，当$Q(x)\neq 0$时称为\uwave{一阶非线性齐次微分方程}。
+\end{Definition}
+应当指出的是，在\Refx{定义}{一阶线性微分方程}中的“线性齐次”是指线性微分方程右端的常数项$Q(x)$为零，先前\Refx{定义}{一阶齐次微分方程}中的“齐次”是指微分方程右端的函数是零次齐次函数，这两种性质虽然都称为齐次，但其意义是完全不同的。
+\begin{Theorem}[一阶线性微分方程]
+    对于一阶线性微分方程
+    \begin{Equation}[一阶线性微分方程]
+        \Fdif+P(x)y=Q(x)
+    \end{Equation}
+    当$Q(x)=0$，即\ref*{式:一阶线性微分方程}是线性齐次时，它的通解是
+    \begin{Equation}[一阶线性齐次微分方程的通解]
+        y=Ce^{-\Expint*{P(x)\dx}}
+    \end{Equation}
+    当$Q(x)\neq 0$，即\ref*{式:一阶线性微分方程}是线性非齐次时，它的通解是
+    \begin{Equation}[一阶线性非齐次微分方程的通解]
+        y=Ce^{-\Expint*{P(x)\dx}}+e^{-\Expint*{P(x)\dx}}\Int{Q(x)e^{\Expint{P(x)\dx}}\dx}
+    \end{Equation}
+\end{Theorem}
+\begin{Solution}
+    我们先研究线性齐次的情况，再以此为基础推出线性非齐次的情况。
+
+    1. 当$Q(x)=0$时式\ref{式:一阶线性微分方程}表示为
+    \begin{equation*}
+        \Fdif+P(x)y=0
+    \end{equation*}
+    这是一个可分离变量的微分方程，移项得
+    \begin{equation*}
+        \frac{\dy}{y}=-P(x)\dx
+    \end{equation*}
+    在等式两侧积分
+    \begin{equation*}
+        \Int{\frac{\dy}{y}}=-\Int{P(x)\dx}+C
+    \end{equation*}
+    求出左端的积分
+    \begin{equation*}
+        \ln|y|=-\Int{P(x)\dx}+C
+    \end{equation*}
+    这就有
+    \begin{equation*}
+        y=Ce^{-\Expint*{P(x)\dx}}
+    \end{equation*}
+    这就证明了线性齐次的情况下式\ref{式:一阶线性齐次微分方程的通解}的结论。
+
+    2. 当$Q(x)\neq 0$时式\ref{式:一阶线性微分方程}表示为
+    \begin{Equation}[一阶线性微分方程0]
+        \Fdif+P(x)y=Q(x)
+    \end{Equation}
+    这并不是可分离变量的微分方程，但尝试以类似的方式处理
+    \begin{equation*}
+        \frac{\dy}{y}=-P(x)\dx+\frac{Q(x)}{y}\dx
+    \end{equation*}
+    在等式两侧积分
+    \begin{equation*}
+        \Int{\frac{\dy}{y}}=-\Int{P(x)\dx}+\Int{\frac{Q(x)}{y}\dx}+C
+    \end{equation*}
+    求出左端的积分
+    \begin{equation*}
+        \ln|y|=-\Int{P(x)\dx}+\Int{\frac{Q(x)}{y}\dx}+C
+    \end{equation*}
+    这就有
+    \begin{Equation}[一阶线性非齐次微分方程的中间结论]
+        y=Ce^{-\Expint*{P(x)\dx}}e^{\Expint{\frac{Q(x)}{y}}\dx}
+    \end{Equation}
+    这里式\ref{式:一阶线性非齐次微分方程的中间结论}存在一个明显的问题，即$y$的表达式中还包含关于$y$的积分式$e^{\Expint{\frac{Q(x)}{y}}\dx}$，是不能作为结论的。但观察到这里线性非齐次的式\ref{式:一阶线性非齐次微分方程的中间结论}相较于先前线性齐次时的式\ref{式:一阶线性齐次微分方程的通解}，差别仅在于$C$变为了$Ce^{\Expint{\frac{Q(x)}{y}}\dx}$，后者整体可以视为一个关于$x$的待定函数$C(x)$，即
+    \begin{Equation}[一阶线性微分方程1]
+        y=C(x)e^{-\Expint*{P(x)\dx}}
+    \end{Equation}
+    那么现在的我们的目标就是，解出这个未知的待定函数$C(x)$。
+
+    对式\ref{式:一阶线性微分方程1}的两侧求导得
+    \begin{Equation}[一阶线性微分方程2]
+        \Fdif=\Fdif{C(x)}{x}e^{-\Expint*{P(x)\dx}}-C(x)P(x)e^{-\Expint*{P(x)\dx}}
+    \end{Equation}
+    现在将式\ref{式:一阶线性微分方程1}和式\ref{式:一阶线性微分方程2}有关$y,y'$的表达式代入式\ref{式:一阶线性微分方程0}
+    \begin{equation*}
+        \Fdif{C(x)}{x}e^{-\Expint*{P(x)\dx}}-C(x)P(x)e^{-\Expint*{P(x)\dx}}+P(x)C(x)e^{-\Expint*{P(x)\dx}}=Q(x)
+    \end{equation*}
+    关注到上式第二项和第三项实际上是可以约去的
+    \begin{equation*}
+        \Fdif{C(x)}{x}e^{-\Expint*{P(x)\dx}}=Q(x)
+    \end{equation*}
+    将上式两侧同时乘以$e^{\Expint{P(x)\dx}}$
+    \begin{equation*}
+        \Fdif{C(x)}{x}=Q(x)e^{\Expint{P(x)\dx}}
+    \end{equation*}
+
+    这就得到了$C'(x)$的表达式，积分即得待定函数$C(x)$
+    \begin{Equation}[一阶线性微分方程3]
+        C(x)=\Int{Q(x)e^{\Expint{P(x)\dx}}\dx}+C
+    \end{Equation}
+    将上式\ref{式:一阶线性微分方程3}代入式\ref{式:一阶线性微分方程1}，展开得到
+    \begin{equation*}
+        y=Ce^{-\Expint*{P(x)\dx}}+e^{-\Expint*{P(x)\dx}}\Int{Q(x)e^{\Expint{P(x)\dx}}\dx}
+    \end{equation*}
+    这就证明了线性非齐次的情况下式\ref{式:一阶线性非齐次微分方程的通解}的结论。
+\end{Solution}
+\Refx{定理}{一阶线性微分方程}中，将线性齐次微分方程通解中的常数$C$变更为一个待定函数$C(x)$，使其满足线性非齐次微分方程，通过确定待定函数$C(x)$得到线性非齐次微分方程通解的方法，称为\uwave{常数变易法}，实际上其也适用于更高阶的线性非齐次微分方程。
+
+\Refx{定理}{一阶线性微分方程}指出，\textbf{线性非齐次微分方程的通解，可以视为由它所对应的线性齐次微分方程的通解与线性非齐次微分方程的一个特解叠加而成}，这是线性微分方程非常重要的一个性质，我们会在之后讨论更高阶的线性微分方程时对此做进一步研究。
+
+另外，一阶线性微分方程并不是前两节的“集大成者”，实际上
+\begin{equation*}
+    \Fdif=\frac{1}{y}\qquad\qquad\Fdif=\qty(\frac{y}{x})^2
+\end{equation*}
+这两个微分方程分别为可分离变量的微分方程和一阶齐次微分方程，它们的求解方法都十分简单，但是两者都是非线性的微分方程，因此本节的内容并不是前两节的一般情况。
+
+\subsection{伯努利方程}
+\begin{Definition}[伯努利方程]
+    形如下式的微分方程，称为\uwave{伯努利方程}
+    \begin{Equation}
+        \Fdif+P(x)y=Q(x)y^n
+    \end{Equation}
+    其中$n$为常数且满足$n\neq 0,1$。
+\end{Definition}
+\Refx{定义}{伯努利方程}在$n=0$和$n=1$时就分别退化至线性非齐次和线性齐次微分方程，而当$n\neq 0,1$时，伯努利方程并不是线性微分方程，但是可以通过变量代换转化为线性微分方程，就像我们之前在\Refx{定理}{可化为齐次的微分方程}中所做的变量代换那样。
+
+\begin{Theorem}[伯努利方程]
+    对于伯努利方程
+    \begin{Equation}[伯努利方程]
+        \Fdif+P(x)y=Q(x)y^n
+    \end{Equation}
+    它可以转化为线性微分方程
+    \begin{Equation}[伯努利方程的转化]
+        \Fdif{z}{x}+(1-n)P(x)z=(1-n)Q(x)
+    \end{Equation}
+    其中代换变量满足$z=y^{1-n}$。
+\end{Theorem}
+\begin{Solution}
+    在式\ref{式:伯努利方程}两侧同除以$y^n$，得到
+    \begin{Equation}[伯努利方程1]
+        \Fdif y^{-n}+P(x)y^{1-n}=Q(x)
+    \end{Equation}
+    引入新的代换变量$z$
+    \begin{Equation}[伯努利方程2]
+        z=y^{1-n}
+    \end{Equation}
+    求出代换变量$z$的导数$z'$
+    \begin{Equation}[伯努利方程3]
+        \Fdif{z}{x}=(1-n)y^{-n}\Fdif
+    \end{Equation}
+    关注到式\ref{式:伯努利方程3}与式\ref{式:伯努利方程1}左式第一项的相似性，为此将式\ref{式:伯努利方程1}两侧同乘$(1-n)$。
+
+    这就得到
+    \begin{equation*}
+        (1-n)\Fdif y^{-n}+(1-n)P(x)y^{1-n}=(1-n)Q(x)
+    \end{equation*}
+
+    这就可以在上式中代入式\ref{式:伯努利方程3}和式\ref{式:伯努利方程2}
+    \begin{equation*}
+        \Fdif{z}{x}+(1-n)P(x)z=(1-n)Q(x)
+    \end{equation*}
+
+    这就将伯努利方程转化为了一阶线性微分方程。
 \end{Solution}

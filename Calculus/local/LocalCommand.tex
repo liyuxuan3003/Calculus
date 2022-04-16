@@ -119,3 +119,12 @@
 {
     \Sum{n=#1}{\infty}{#2}
 }
+
+\NewDocumentCommand{\Expint}{sm}
+{
+    \IfBooleanT{#1}
+    {
+        \hspace{-3pt}
+    }
+    \mathop{\int}\hspace{-1.2pt}#2
+}
