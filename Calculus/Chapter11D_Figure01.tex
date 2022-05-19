@@ -1,0 +1,57 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\input{local/LocalPackage.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+    \lPoint{O}{0,0}
+    \lPoint{X1}{-4,0}
+    \lPoint{X2}{4,0}[above][x]
+    \lPoint{Y1}{0,-0.5}
+    \lPoint{Y2}{0,5.5}[right][y]
+    \draw[->,thin,gray] (X1)--(X2);
+    \draw[->,thin,gray] (Y1)--(Y2);
+
+    \draw[domain=-3.5:3.5,samples=200,thin,blue!50!white,dashed] plot (\x,{0.25*cosh(\x)+0.75});
+    \draw[domain=0:2.5,samples=200,thin,blue!50!white,ultra thick] plot (\x,{0.25*cosh(\x)+0.75});
+
+    \lPoint{M}{2.5,2.28}
+    \node[below right] at (M) {$M(x,y)$};
+    \lShift{T}{M}{1,1.51}[above right][\vb*{T}]
+    \lShift{Tx}{M}{1,0}[above right][\vb*{T}\sin\alpha]
+    \lShift{Ty}{M}{0,1.51}[above][\vb*{T}\cos\alpha]
+    \draw[-latex] (M)--(T);
+    \draw[-latex] (M)--(Tx);
+    \draw[-latex] (M)--(Ty);
+    \draw[dotted,gray] (Tx)--(T)--(Ty);
+
+    \lAngle[\alpha]{Tx}{M}{T}
+
+    \lPoint{s}{1.25,1.22}[above left][s(x)]
+    \lShift{sx}{s}{0,-0.9}[right][\rho gs(x)]
+    \draw[-latex] (s)--(sx);
+
+    \lPoint{H}{0,1}[above left][A]
+    \lShift{Hx}{H}{-1.5,0}[below][\vb*{H}]
+    \draw[-latex] (H)--(Hx);
+    \lShift{Hx1}{H}{-3,0}
+    \lShift{Hx2}{H}{+3,0}
+    \draw[dotted,gray] (Hx1)--(Hx2);
+    \lRatio{a}{H}{O}{0.5}[left][a_0]
+
+    \draw[fill=white] (0,0) circle (0.03);
+    \draw[fill=white] (0,1) circle (0.03);
+    \draw[fill=white] (M) circle (0.03);
+    \draw[fill=white] (s) circle (0.03);
+
+
+\end{tikzpicture}
+\end{document}

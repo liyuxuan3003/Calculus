@@ -1,0 +1,566 @@
+\section{高阶线性微分方程解的结构}
+\begin{Definition}[二阶线性微分方程]
+    形如下式的微分方程，称为\uwave{二阶线性微分方程}
+    \begin{Equation}[二阶线性齐次微分方程]
+        \Fdif^2+P(x)\Fdif+Q(x)y=f(x)
+    \end{Equation}
+    特别的，当$f(x)=0$时
+    \begin{Equation}[二阶线性非齐次微分方程]
+        \Fdif^2+P(x)\Fdif+Q(x)y=0
+    \end{Equation}
+    这里的$P(x),Q(x)$称为\uwave{方程的系数}，而$f(x)$称为\uwave{方程的自由项}。如果方程的系数$P(x),Q(x)$均为常数，那么就称为\uwave{二阶常系数线性微分方程}，否则称为\uwave{二阶变系数线性微分方程}。
+
+    如果自由项$f(x)=0$，那么就称为\uwave{二阶线性齐次微分方程}。
+
+    如果自由项$f(x)\neq 0$，那么就称为\uwave{二阶线性非齐次微分方程}。
+\end{Definition}
+
+% \Refx{定义}{二阶线性微分方程}中，我们定义了“常系数”和“变系数”的情形，这是因为所有一阶线性微分方程，无论是常系数还是变系数，都可以通过相同方法求出通解，这是容易的。但是到二阶线性微分方程就不是如此了，其只有在常系数的情形下才具有比较简单的通解，对于变系数的情形，没有通用的求解方法，因此在本课程中我们仅研究常系数的情况。
+
+% 而在下面的两节中，我们将具体研究二阶线性常系数微分方程在齐次和非齐次情形下的通解。
+
+在这一节中我们将着重讨论二阶线性微分方程\uwave{解的结构}，这一部分内容并不涉及任何具体的微分方程的求解，而是研究二阶线性微分方程的通解和特解之间满足的普适关系。
+
+\subsection{二阶线性齐次微分方程解的结构}
+线性非齐次的问题往往是以线性齐次为基础的，因此我们先来研究线性齐次的情形。
+
+\begin{Theorem}[二阶线性齐次微分方程的叠加原理]
+    对于二阶线性齐次微分方程
+    \begin{equation*}
+        \Fdif^2+P(x)\Fdif+Q(x)y=0
+    \end{equation*}
+    如果$y_1(x)$和$y_2(x)$均为二阶线性齐次微分方程\ref{式:二阶线性齐次微分方程}的解，那么
+    \begin{Equation}[二阶线性齐次微分方程的叠加原理]
+        y=C_1y_1(x)+C_2y_2(x)
+    \end{Equation}
+    也是二阶线性齐次微分方程\ref{式:二阶线性齐次微分方程}的解，其中$C_1,C_2$是任意常数。
+\end{Theorem}
+\begin{Proof}
+    证明是容易的。
+
+    由于$y_1(x)$是线性齐次微分方程\ref{式:二阶线性齐次微分方程}的解
+    \begin{equation*}
+        y_1''(x)+P(x)y_1'(x)+Q(x)y_1(x)=0
+    \end{equation*}
+    由于$y_2(x)$是线性齐次微分方程\ref{式:二阶线性齐次微分方程}的解
+    \begin{equation*}
+        y_2''(x)+P(x)y_2'(x)+Q(x)y_2(x)=0
+    \end{equation*}
+    将上两式分别乘以$C_1,C_2$相加，即有
+    \begin{equation*}
+        \qty[C_1y_1''(x)+C_2y_2''(x)]+
+        P(x)\qty[C_1y_1'(x)+C_2y_2'(x)]+
+        Q(x)\qty[C_1y_1(x)+C_2y_2(x)]=0
+    \end{equation*}
+    由于这里的$C_1,C_2$均为常数，根据\Refx{定理}{导数的四则运算法则}
+    \begin{equation*}
+        \qty[C_1y_1(x)+C_2y_2(x)]''+
+        P(x)\qty[C_1y_1(x)+C_2y_2(x)]'+
+        Q(x)\qty[C_1y_1(x)+C_2y_2(x)]=0
+    \end{equation*}
+    因此$y=C_1y_1(x)+C_2y_2(x)$也是线性齐次微分方程\ref{式:二阶线性齐次微分方程}的解。
+\end{Proof}
+
+\Refx{定理}{二阶线性齐次微分方程的叠加原理}表明
+\begin{center}
+    线性齐次微分方程的解满足叠加原理。
+\end{center}
+这是线性齐次具有的很好的性质，不难看出这对于线性非齐次的情形就不成立了。\footnote{因为线性非齐次的自由项在叠加时会变为$C_1f(x)+C_2f(x)$，这就不是原来的方程了。}
+
+\Refx{定理}{二阶线性齐次微分方程的叠加原理}中的式\ref{式:二阶线性齐次微分方程的叠加原理}尽管在形式上看起来包含两个任意常数，但是式\ref{式:二阶线性齐次微分方程的叠加原理}未必是\ref{式:二阶线性齐次微分方程}的通解，假定$y=y_0(x)$是一个解，那么$y=ky_0(x)$也是一个解，但两者叠加$y=(C_1+kC_2)y_0(x)=Cy_0(x)$时任意常数被合并了，这就不符合通解的定义了，因此如果我们要找到线性齐次微分方程的通解，那么我们选取的函数一定要在线性叠加时不会使得任意常数不被合并，这就需要引入线性代数中线性相关性的概念了。
+
+\begin{Definition}[线性相关性]
+    设$y_1(x),y_2(x),\cdots,y_n(x)$是定义在区间$I$上的$n$个函数。
+
+    如果存在$n$个不全为零的常数$k_1,k_2,\cdots,k_n$，使得
+    \begin{equation*}
+        k_1y_1(x)+k_2y_2(x)+\cdots+k_ny_n(x)=0,~ x\in I
+    \end{equation*}
+    那么就称这$n$个函数在区间$I$上\uwave{线性相关}，否则就称其\uwave{线性无关}。
+\end{Definition}
+
+例如函数$1,\cos^2x,\sin^2x$在$\R$上是线性相关的，因为存在$k_1=1,k_2=k_3=-1$，使得
+\begin{equation*}
+    1-\cos^2x-\sin^2x=0
+\end{equation*}
+例如函数$1,x,x^2$在$\R$上是线性无关的，因为
+\begin{equation*}
+    k_1+k_2x+k_3x^2=0
+\end{equation*}
+对于每一组取定的非零的$k_1,k_2,k_3$，由于上式可以视为一个关于$x$的一元二次方程，因此这里至多只存在两个不同的$x$能使得上式为零，而线性相关要求存在这样一组$k_1,k_2,k_3$能使得对于每一个$x$上式都能成立，而这显然是不可能的，所以$1,x,x^2$便是线性无关的了。
+
+\Refx{定义}{线性相关性}对于多个函数的情形是复杂的，但是对于两个函数的情形，不难看出，\textbf{其是否线性相关等价于其是否成比例}。因此如果两个函数是线性无关的，那么它们一定是不成比例的，那么它们在线性叠加时任意常数自然也不会被抵消了，因此有以下定理。
+\begin{Theorem}[二阶线性齐次微分方程的通解]
+    对于二阶线性齐次微分方程
+    \begin{equation*}
+        \Fdif^2+P(x)\Fdif+Q(x)y=0
+    \end{equation*}
+
+    如果$y_1(x)$和$y_2(x)$是二阶线性齐次微分方程\ref{式:二阶线性齐次微分方程}一组线性无关的解，那么
+    \begin{Equation}[二阶线性齐次微分方程的叠加原理]
+        y=C_1y_1(x)+C_2y_2(x)
+    \end{Equation}
+    就是二阶线性齐次微分方程\ref{式:二阶线性齐次微分方程}的通解，其中$C_1,C_2$是任意常数。
+\end{Theorem}
+\Refx{定理}{二阶线性齐次微分方程的通解}的结论告诉我们，如果我们需要求解一个二阶线性齐次微分方程的\textbf{通解}，我们只需要找到它的两个\textbf{线性无关的特解}就可以了。
+
+\subsection{朗斯基行列式}
+现在我们来研究高阶线性齐次微分方程的情况，不难理解，这时叠加原理仍然是成立的。
+\begin{Theorem}[线性齐次微分方程的叠加原理]
+    对于线性齐次微分方程
+    \begin{Equation}[线性齐次微分方程]
+        y^{(n)}+P_1(x)y^{(n-1)}+\cdots+P_{n-2}(x)y''+P_{n-1}(x)y'+P_n(x)y=0
+    \end{Equation}
+    如果$y_1(x),y_2(x),\cdots,y_n(x)$均为线性齐次微分方程\ref{式:线性齐次微分方程}的解，那么
+    \begin{Equation}[线性齐次微分方程的叠加]
+        y=\SumIN{C_iy_i(x)}=C_1y_1(x)+C_2y_2(x)+\cdots C_ny_n(x)
+    \end{Equation}
+    也是线性齐次微分方程\ref{式:线性齐次微分方程}的解，其中$C_1,C_2,\cdots,C_m$是任意常数。
+\end{Theorem}
+在这里，虽然实际上如果$y_1(x),y_2(x),\cdots,y_n(x)$是线性无关的，那么它们的线性叠加\ref{式:线性齐次微分方程的叠加}也就是通解了，但是这种关系在二阶以上就不那么容易看出了，为何线性无关就可以保证任意常数不会被合并呢？为了解答这个问题，我们需要引入下面的朗斯基行列式的概念。
+\begin{Definition}[朗斯基行列式]
+    对于$n-1$阶可微的函数组$y_1(x),y_2(x),\cdots,y_n(x)$，定义
+    \begin{Equation}
+        W=W(x,y_1,y_2,\cdots,y_n)=
+        \begin{vmatrix}
+            y_1&y_2&y_3&\cdots&y_n\\
+            y_1'&y_2'&y_3'&\cdots&y_n'\\
+            y_1''&y_2''&y_3''&\cdots&y_n''\\
+            \vdots&\vdots&\vdots&\ddots&\vdots\\
+            y_1^{(n-1)}&y_2^{(n-1)}&y_3^{(n-1)}&\cdots&y_n^{(n-1)}\\
+        \end{vmatrix}
+    \end{Equation}
+    特别的，当$n=2$时
+    \begin{Equation}
+        W=W(x,y_1,y_2)=
+        \begin{vmatrix}
+            y_1&y_2\\
+            y_1'&y_2'\\
+        \end{vmatrix}
+    \end{Equation}
+    称为函数组$y_1(x),y_2(x),\cdots,y_n(x)$的\uwave{朗斯基行列式}。
+\end{Definition}
+\Refx{定义}{朗斯基行列式}在这里的引入虽然是为了证明$n$阶线性齐次微分方程的$n$个线性无关的特解的线性叠加即是方程的通解，但是朗斯基行列式概念和稍后推出的几个有关朗斯基行列式的结论，在后续我们对二阶线性微分方程的研究中仍然是有用的。
+
+第一步，我们将建立起朗斯基行列式与函数组的线性相关性的关系。
+\begin{Theorem}[线性相关的必要条件]
+    设$n$个定义在区间$I$上的函数组$y_1(x),y_2(x),\cdots,y_n(x)$。
+
+    若$y_1(x),y_2(x),\cdots,y_n(x)$在区间$I$上线性相关，那么它们的朗斯基行列式恒等于零，即
+    \begin{Equation}[线性相关的必要条件]
+        \forall x\in I\qquad W(x)=0
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{线性相关性}，存在不全为零的$k_1,k_2,\cdots,k_n$，使得
+    \begin{equation*}
+        k_1y_1(x)+k_2y_2(x)+\cdots+k_ny_n(x)=0\quad x\in I
+    \end{equation*}
+    对此恒等式依次求$n-1$次导数，建立线性方程组
+    \begin{equation*}
+        \begin{cases}
+            k_1y_1(x)+k_2y_2(x)+\cdots+k_ny_n(x)=0\\
+            k_1y_1'(x)+k_2y_2'(x)+\cdots+k_ny_n'(x)=0\\
+            k_1y_1''(x)+k_2y_2''(x)+\cdots+k_ny_n''(x)=0\\
+            \vdots\\
+            k_1y_1^{(n-1)}(x)+k_2y_2^{(n-1)}(x)+\cdots+k_ny_n^{(n-1)}(x)=0\\
+        \end{cases}
+    \end{equation*}
+    不难看出，这个线性方程组的系数行列式即为朗斯基行列式$W$，根据函数组的线性无关的条件，这里的$k_1,k_2,\cdots,k_n$对于$\forall x\in I$都存在非零解，因此$\forall x\in I$都有$W(x)=0$。
+\end{Proof}
+\Refx{定理}{线性相关的必要条件}指出，线性无关可以推出朗斯基行列式恒等于零，但是相反的方向是不成立的，朗斯基行列式恒等于零未必代表线性无关，这一点看上去可能很奇怪，因为我们知道系数行列式为零与未知量存在非零解之间是充要的，即若$\forall x\in I,W(x)=0$那么$k_1,k_2,\cdots,k_n$对于$\forall x\in I$也都具有非零解，问题在于，这样非零的$k_1,k_2,\cdots,k_n$虽然总是存在的，但可能对于不同的$x$有不同的取值，这是不满足线性无关的定义的。\footnote{因为线性无关要求系数必须是无关$x$的常数，否则$1,x,x^2$也就是线性相关的了，只要取$k_1=x^2,k_2=x,k_3=-2$就可以。}
+
+\Refx{定理}{线性相关的必要条件}的逆否命题可以表述为以下的推论。
+\begin{Corollary}[线性无关的充分条件]
+    设$n$个定义在区间$I$上的函数组$y_1(x),y_2(x),\cdots,y_n(x)$。
+
+    若$y_1(x),y_2(x),\cdots,y_n(x)$在区间$I$上存在$x$使得朗斯基行列式不为零，即
+    \begin{Equation}[线性无关的充分条件]
+        \exists x\in I\qquad W(x)\neq 0
+    \end{Equation}
+    那么此时$y_1(x),y_2(x),\cdots,y_n(x)$就是线性无关的。
+\end{Corollary}
+
+\begin{Figure}{一般的函数组的线性相关性与朗斯基行列式的导出关系}
+    \includegraphics[scale=0.60]{build/Chapter11E_Figure01.pdf}
+\end{Figure}
+
+到这里，实际上线性相关性与朗斯基行列式之间的关系仍然是非常混乱的，这不利于我们的进一步的研究，但是关注到我们实际要研究的对象并不是一般的函数组，而是线性齐次微分方程的特解构成的函数组，这就会多出一些条件，从而我们可以将两者的关系进一步厘清。
+
+\begin{Theorem}[线性无关的必要条件]
+    设$n$个定义在区间$I$上的函数组$y_1(x),y_2(x),\cdots,y_n(x)$。
+
+    若$y_1(x),y_2(x),\cdots,y_n(x)$是线性齐次微分方程\ref{式:线性齐次微分方程}的特解构成的函数组
+    \begin{equation*}
+        y^{(n)}+P_1(x)y^{(n-1)}+\cdots+P_{n-2}(x)y''+P_{n-1}(x)y'+P_n(x)y=0
+    \end{equation*}
+    且$y_1(x),y_2(x),\cdots,y_n(x)$在区间$I$上线性无关，那么它们的朗斯基行列式恒不等零，即
+    \begin{Equation}[线性无关的必要条件]
+        \forall x\in I\qquad W(x)\neq 0
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    使用反证法，假设$\exists x_0\in I$，使得$W(x_0)=0$。
+
+    现在考虑$k_1,k_2,\cdots,k_n$以$y_1,y_2,\cdots,y_n$在$x_0$处的朗斯基行列式为系数行列式的方程组
+    \begin{equation*}
+        \begin{cases}
+            k_1y_1(x_0)+k_2y_2(x_0)+\cdots+k_ny_n(x_0)=0\\
+            k_1y_1'(x_0)+k_2y_2'(x_0)+\cdots+k_ny_n'(x_0)=0\\
+            k_1y_1''(x_0)+k_2y_2''(x_0)+\cdots+k_ny_n''(x_0)=0\\
+            \vdots\\
+            k_1y_1^{(n-1)}(x_0)+k_2y_2^{(n-1)}(x_0)+\cdots+k_ny_n^{(n-1)}(x_0)=0\\
+        \end{cases}
+    \end{equation*}
+    根据反证假设，这里的系数行列式$W(x_0)=0$，因此$k_1,k_2,\cdots,k_n$必然具有非零解。
+
+    根据\Refx{定理}{线性齐次微分方程的叠加原理}，下式也是微分方程\ref{式:线性齐次微分方程}的解
+    \begin{Equation}
+        y=\SumIN{k_iy_i(x)}\quad x\in I
+    \end{Equation}
+    注意这里的$k_1,k_2,\cdots,k_n$并不是任意常数，而是一组由上方构造的线性方程组确定的非零解，因此这实际上是微分方程\ref{式:线性齐次微分方程}的一个特解，那么这个特解对应的初值条件是什么呢？
+
+    通过上方的线性方程组，我们不难看出
+    \begin{align*}
+        &y(x_0)=k_1y_1(x_0)+k_2y_2(x_0)+\cdots+k_ny_n(x_0)=0\\[1mm]
+        &y'(x_0)=k_1y_1'(x_0)+k_2y_2'(x_0)+\cdots+k_ny_n'(x_0)=0\\[1mm]
+        &y''(x_0)=k_1y_1''(x_0)+k_2y_2''(x_0)+\cdots+k_ny_n''(x_0)=0\\[1mm]
+        &\vdots\\[1mm]
+        &y^{(n-1)}(x_0)=k_1y_1^{(n-1)}(x_0)+k_2y_2^{(n-1)}(x_0)+\cdots+k_ny_n^{(n-1)}(x_0)=0
+    \end{align*}
+
+    这样初值条件就应表示为
+    \begin{equation*}
+        y,y',y'',\cdots,y^{(n-1)}|_{x=x_0}=0
+    \end{equation*}
+    即函数和其各阶导数在$x_0$处的值均为零，但在这样的初值条件下，显然下式也是一个特解
+    \begin{Equation}
+        y=0\quad x\in I
+    \end{Equation}
+    而微分方程在同一个初值条件下只可能有一个特解，因而我们就有
+    \begin{equation*}
+        \SumIN{k_iy_i(x)}=k_1y_1(x)+k_2y_2(x)+\cdots+k_ny_n(x)=0\quad x\in I
+    \end{equation*}
+    上式中的$k_1,k_2,\cdots,k_n$是不全为零的，这就可以说明$y_1(x),y_2(x),\cdots,y_n(x)$在$I$上是线性相关的，然而在本定理的条件中又有$y_1(x),y_2(x),\cdots,y_n(x)$在$I$上是线性无关的，矛盾。
+
+    因此有关$\exists x_0\in I,~W(x_0)=0$的假设是不成立的，因而有$\forall x\in I,~W(x)\neq 0$成立。
+\end{Proof}
+\Refx{定理}{线性相关的必要条件}的逆否命题可以表述为以下的推论。
+
+\begin{Corollary}[线性相关的充分条件]
+    设$n$个定义在区间$I$上的函数组$y_1(x),y_2(x),\cdots,y_n(x)$。
+
+    若$y_1(x),y_2(x),\cdots,y_n(x)$是线性齐次微分方程\ref{式:线性齐次微分方程}的特解构成的函数组
+    \begin{equation*}
+        y^{(n)}+P_1(x)y^{(n-1)}+\cdots+P_{n-2}(x)y''+P_{n-1}(x)y'+P_n(x)y=0
+    \end{equation*}
+    且$y_1(x),y_2(x),\cdots,y_n(x)$在区间$I$存在$x$使得朗斯基行列式等于零，即
+    \begin{Equation}[线性相关的充分条件]
+        \exists x\in I\qquad W(x)=0
+    \end{Equation}
+    那么此时$y_1(x),y_2(x),\cdots,y_n(x)$就是线性相关的。
+\end{Corollary}
+\begin{Figure}{线性齐次解组的线性相关性与朗斯基行列式的导出关系}
+    \includegraphics[scale=0.60]{build/Chapter11E_Figure02.pdf}
+\end{Figure}
+这里如果我们将图\ref{图:一般的函数组的线性相关性与朗斯基行列式的导出关系}与图\ref{图:线性齐次解组的线性相关性与朗斯基行列式的导出关系}进行对比，我们会发现
+\begin{itemize}
+    \item 对于情况(3)，其在图\ref{图:线性齐次解组的线性相关性与朗斯基行列式的导出关系}中可以推出线性无关，而在图\ref{图:一般的函数组的线性相关性与朗斯基行列式的导出关系}中可以推出线性相关，这就导致了矛盾，因此如果函数组由线性齐次微分方程的特解构成，情况(3)就不存在。
+    \item 对于情况(2)，其在图\ref{图:线性齐次解组的线性相关性与朗斯基行列式的导出关系}中可以推出线性相关，但\Refx{定理}{线性相关的必要条件}后的论述指出这是不可能的，因此对于线性齐次微分方程的解组，情况(2)就不存在。
+\end{itemize}
+这样，对于我们要研究的线性齐次微分方程的解组，在排除了情况(2),(3)之后，线性相关性和朗斯基行列式之间就可以建立较为明确的简单对应关系了，这可以叙述为以下的定理。
+
+\begin{Figure}{线性齐次解组的线性相关性与朗斯基行列式的导出关系}
+    \includegraphics[scale=0.60]{build/Chapter11E_Figure03.pdf}
+\end{Figure}
+\begin{Theorem}[线性齐次微分方程与朗斯基行列式]
+    ~
+
+    若定义在$I$上的$y_1(x),y_2(x),\cdots,y_n(x)$是线性齐次微分方程\ref{式:线性齐次微分方程}的特解构成的函数组
+    \begin{equation*}
+        y^{(n)}+P_1(x)y^{(n-1)}+\cdots+P_{n-2}(x)y''+P_{n-1}(x)y'+P_n(x)y=0
+    \end{equation*}
+    此时，$y_1(x),y_2(x),\cdots,y_n(x)$线性无关的充要条件是其朗斯基行列$\forall x\in I,~W\neq 0$。
+
+    同时，$y_1(x),y_2(x),\cdots,y_n(x)$线性相关的充要条件是其朗斯基行列$\forall x\in I,~W=0$。
+\end{Theorem}
+
+第二步，我们将通过朗斯基行列式证明线性无关的特解的线性叠加即为通解。
+
+这里的证明思路实际上并不是试图去说明任意常数不会被合并，而是先假设线性无关的特解线性叠加后的结果是通解，再证明任意初值条件的特解都能在该通解中找到。
+
+\begin{Theorem}[线性齐次微分方程的通解]
+    对于线性齐次微分方程
+    \begin{equation*}
+        y^{(n)}+P_1(x)y^{(n-1)}+\cdots+P_{n-2}(x)y''+P_{n-1}(x)y'+P_n(x)y=0
+    \end{equation*}
+    如果$y_1(x),y_2(x),\cdots,y_n(x)$是线性齐次微分方程\ref{式:线性齐次微分方程}一组线性无关的解，那么
+    \begin{Equation}[线性齐次微分方程的通解]
+        y=\SumIN{C_iy_i(x)}=C_1y_1(x)+C_2y_2(x)+\cdots C_ny_n(x)
+    \end{Equation}
+    就是线性齐次微分方程\ref{式:线性齐次微分方程}的通解，其中$C_1,C_2,\cdots,C_m$是任意常数。
+\end{Theorem}
+
+\begin{Proof}
+    根据\Refx{定理}{线性齐次微分方程的叠加原理}可知式\ref{式:线性齐次微分方程的通解}是微分方程\ref{式:线性齐次微分方程}的解。
+
+    如果我们要证明式\ref{式:线性齐次微分方程的通解}是通解，这就是说对于任意给定的一组初值条件
+    \begin{equation*}
+        y(x_0)=y_0~,~ y'(x_0)=y_0'~,~ y''(x_0)=y_0''~,~\cdots~,~y^{(n-1)}(x_0)=y_0^{(n-1)}
+    \end{equation*}
+    都可以从式\ref{式:线性齐次微分方程的通解}定出一组满足该初值条件的$C_1,C_2,\cdots,C_n$，这就可以说明一切特解都包含在式\ref{式:线性齐次微分方程的通解}中，那么式\ref{式:线性齐次微分方程的通解}就是通解。为此，我们将式\ref{式:线性齐次微分方程的通解}代入以上的初值条件
+    \begin{equation*}
+        \begin{cases}
+            C_1y_1(x_0)+C_2y_2(x_0)+\cdots+C_ny_n(x_0)=0\\
+            C_1y_1'(x_0)+C_2y_2'(x_0)+\cdots+C_ny_n'(x_0)=0\\
+            C_1y_1''(x_0)+C_2y_2''(x_0)+\cdots+C_ny_n''(x_0)=0\\
+            \vdots\\
+            C_1y_1^{(n-1)}(x_0)+C_2y_2^{(n-1)}(x_0)+\cdots+C_ny_n^{(n-1)}(x_0)=0\\
+        \end{cases}
+    \end{equation*}
+    这里得到了一个关于$C_1,C_2,\cdots,C_n$的线性非齐次方程组，由于是$y_1,y_2,\cdots,y_n$线性无关的，根据\Refx{定理}{线性齐次微分方程与朗斯基行列式}，这里的$W(x_0)\neq 0$，因此方程组具有唯一解$C_1,C_2,\cdots,C_n$，因而$y=C_1y_1(x)+C_2y_2(x)+\cdots+C_ny_n(x)$就是方程的通解。
+\end{Proof}
+
+\subsection{二阶线性非齐次微分方程解的结构}
+在本章第四节中我们看到，一阶线性非齐次微分方程的通解可以表示为两部分的和，一部分是对应\textbf{线性齐次微分方程的通解}，一部分是该\textbf{线性非齐次微分方程的特解}，这种特性实际上并不是一阶时的特殊情形，对于二阶及以上的线性非齐次微分方程，其也具有这种结构。
+
+\begin{Theorem}[二阶线性非齐次微分方程的通解]
+    对于二阶线性非齐次微分方程
+    \begin{equation*}
+        \Fdif^2+P(x)\Fdif+Q(x)y=f(x)
+    \end{equation*}
+    如果$y_{*}(x)$为二阶线性非齐次微分方程\ref{式:二阶线性非齐次微分方程}的特解，那么
+    \begin{Equation}[二阶线性非齐次微分方程的通解]
+        y=y_0(x)+y_{*}(x)
+    \end{Equation}
+    就是二阶线性非齐次微分方程\ref{式:二阶线性非齐次微分方程}的通解，其中$y_0(x)$是对应线性齐次方程\ref{式:二阶线性齐次微分方程}的通解。
+\end{Theorem}
+\begin{Proof}
+    证明是容易的。
+
+    由于$y_{*}(x)$为二阶线性非齐次微分方程\ref{式:二阶线性非齐次微分方程}的特解
+    \begin{equation*}
+        y_{*}''(x)+P(x)y_{*}'(x)+Q(x)y_{*}(x)=f(x)
+    \end{equation*}
+    由于$y_0(x)$为二阶线性齐次微分方程\ref{式:二阶线性齐次微分方程}的通解
+    \begin{equation*}
+        y_0''(x)+P(x)y_0'(x)+Q(x)y_0(x)=0
+    \end{equation*}
+    将上两式相加，即有
+    \begin{equation*}
+        [y_{*}''(x)+y_0''(x)]+P(x)[y_{*}'(x)+y_0'(x)]+Q(x)[y_{*}(x)+y_0(x)]=f(x)
+    \end{equation*}
+    根据\Refx{定理}{导数的四则运算法则}
+    \begin{equation*}
+        [y_{*}(x)+y_0(x)]''+P(x)[y_{*}(x)+y_0(x)]'+Q(x)[y_{*}(x)+y_0(x)]=f(x)
+    \end{equation*}
+    因此$y=y_0(x)+y_{*}(x)$也是线性非齐次微分方程\ref{式:二阶线性非齐次微分方程}的解。
+
+    由于$y_0(x)$是一个通解，已经包含了两个任意常数，因而$y_0(x)+y_{*}$即\ref{式:二阶线性非齐次微分方程}的通解。
+\end{Proof}
+
+在本节第一小节中，我们提到过，线性非齐次微分方程不适用叠加原理，但有以下结论。
+\begin{Theorem}[二阶线性非齐次微分方程的叠加原理]
+    对于二阶线性非齐次微分方程
+    \begin{equation*}
+        \Fdif^2+P(x)\Fdif+Q(x)y=f(x)
+    \end{equation*}
+    若$y_{1*}(x)$是以下方程的特解
+    \begin{equation*}
+        \Fdif^2+P(x)\Fdif+Q(x)y=f_1(x)
+    \end{equation*}
+    且$y_{2*}(x)$是以下方程的特解
+    \begin{equation*}
+        \Fdif^2+P(x)\Fdif+Q(x)y=f_2(x)
+    \end{equation*}
+    如果这里有$f(x)=f_1(x)+f_2(x)$，那么
+    \begin{Equation}[二阶线性非齐次微分方程的通解]
+        y_{*}=y_{1*}(x)+y_{2*}(x)
+    \end{Equation}
+    就是二阶线性非齐次微分方程\ref{式:二阶线性非齐次微分方程}的一个特解。
+\end{Theorem}
+\begin{Proof}
+    根据条件
+    \begin{align*}
+        y_{*1}''(x)+P(x)y_{*1}'(x)+Q(x)y_{*1}(x)=f_1(x)\\
+        y_{*1}''(x)+P(x)y_{*1}'(x)+Q(x)y_{*1}(x)=f_2(x)
+    \end{align*}
+    将上两式相加，即有
+    \begin{equation*}
+        [y_{1*}''(x)+y_{2*}''(x)]+P(x)[y_{1*}'(x)+y_{2*}'(x)]+Q(x)[y_{1*}(x)+y_{2*}(x)]=f_1(x)+f_2(x)
+    \end{equation*}
+    根据\Refx{定理}{导数的四则运算法则}，代入$f(x)=f_1(x)+f_2(x)$
+    \begin{equation*}
+        [y_{1*}(x)+y_{2*}(x)]''+P(x)[y_{1*}(x)+y_{2*}(x)]'+Q(x)[y_{1*}(x)+y_{2*}(x)]=f(x)
+    \end{equation*}
+    因此$y_{*}=y_{1*}(x)+y_{2*}(x)$也是线性非齐次微分方程\ref{式:二阶线性非齐次微分方程}的解。
+\end{Proof}
+
+以上两个定理可以完全相似的推广至更高阶的线性非齐次微分方程，这里不再赘述。
+
+\subsection{常数变易法}
+根据本节前序内容的讨论，我们知道
+\begin{itemize}
+    \item 求解线性齐次微分方程的通解，只需要找到两个线性无关的特解。
+    \item 求解线性非齐次微分方程的通解，只需要找到一个特解和对应齐次方程的通解。
+\end{itemize}
+但以上的条件实际并不容易满足，很多时候我们只有线性齐次微分的一个特解，为此我们将解决两个问题，第一个是如何在已知线性齐次微分方程一个特解的情况下找出另一个线性无关的特解，第二个是如何在已知齐次方程通解的情况下找到对应非齐次方程的一个特解。
+
+\begin{Theorem}[二阶线性齐次微分方程的常数变易法]
+    对于二阶线性齐次微分方程
+    \begin{equation*}
+        \Fdif^2+P(x)\Fdif+Q(x)y=0
+    \end{equation*}
+    如果$y_1(x)$是它的一个特解，那么它的另外一个线性无关的特解$y_2(x)$是
+    \begin{Equation}[二阶线性齐次微分方程的常数变易法]
+        y_2(x)=y_1(x)\Int{\frac{1}{y_1(x)^2}e^{-\Expint{P(x)\dx}}}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    我们知道，如果$y_2(x)$满足下式，那它一定是一个解
+    \begin{equation*}
+        y_2(x)=Cy_1(x)
+    \end{equation*}
+    但是这里$y_2(x)$应为一个与$y_1(x)$线性无关的解，即两者间的比例应为非常数
+    \begin{equation*}
+        y_2(x)=C(x)y_1(x)
+    \end{equation*}
+    这里出现了将常数$C$改换为待定函数$C(x)$的步骤，这也可以视为一种常数变易法。
+
+    求$y_2(x)$的一阶导数
+    \begin{equation*}
+        y_2'(x)=[C(x)y_1(x)]'=C'(x)y_1(x)+C(x)y_1'(x)
+    \end{equation*}
+    求$y_2(x)$的二阶导数
+    \begin{equation*}
+        y_2''(x)=[C(x)y_1(x)]''=C''(x)y_1(x)+2C'(x)y_1'(x)+C(x)y_1''(x)
+    \end{equation*}
+    将上两式以及$y_2(x)$自身代入微分方程，依照$C(x)$的阶整理
+    \begin{equation*}
+        y_1C''(x)+[2y_1'+Py_1]C'(x)+[y_1''+Py_1'+Q]C(x)=0
+    \end{equation*}
+    但由于$y_1(x)$是该线性齐次微分方程的解，因而第三项$y_1''+Py_1'+Q=0$
+    \begin{equation*}
+        y_1C''(x)+[2y_1'+Py_1]C'(x)=0
+    \end{equation*}
+    在等式两侧同除$y_1(x)$，得到
+    \begin{equation*}
+        C''(x)+\qty(\frac{2y_1'+Py_1}{y_1})C'(x)=0
+    \end{equation*}
+    这里如果$C'(x)$视为未知函数，那么这就是\Refx{定义}{一阶线性微分方程}的情形了。
+
+    根据\Refx{定理}{一阶线性微分方程}，这里$C'(x)$的解是\footnote{由于这里我们所需要的只是一个与$y_1(x)$线性无关的特解$y_2(x)$，而与$y_1(x)$线性无关的特解$y_2(x)$有无穷多个，同时这里也并不关心$y_2(x)$的初值特征，因此为了$C'(x)$形式上的简单就可以取$C_2=1$，下面出于相同的原因在$C(x)$中取$C_1=0$。}
+    \begin{Equation}[二阶线性齐次微分方程的常数变易法1]
+        C'(x)=C_2e^{-\Expint*{\frac{2y_1'+Py_1}{y_1}}\dx}\xlongequal{\text{令$C_2=1$}}e^{-\Expint*{\frac{2y_1'+Py_1}{y_1}}\dx}=e^{-\Expint*{\frac{2y_1'}{y_1}}\dx-\Expint{P\dx}}
+    \end{Equation}
+    其中我们关注到
+    \begin{equation*}
+        \Int{\frac{2y_1'}{y_1}\dx}=\Int{\frac{1}{y_1}\dif{y_1}}=2\ln y_1=\ln y_1^2
+    \end{equation*}
+    因此式\ref{式:二阶线性齐次微分方程的常数变易法1}就可以化简为
+    \begin{Equation}[二阶线性齐次微分方程的常数变易法1]
+        C'(x)=e^{-\Expint*{\frac{2y_1'}{y_1}}\dx-\Expint{P\dx}}=
+        e^{-\ln y_1^2-\Expint{P\dx}}=
+        \frac{1}{y_1(x)^2}e^{-\Expint*{P(x)\dx}}
+    \end{Equation}
+    将上式两侧对$x$积分得
+    \begin{equation}
+        C(x)=\Int{C'(x)\dx}+C_1\xlongequal{\text{令$C_1=0$}}\Int{\frac{1}{y_1(x)^2}e^{-\Expint*{P(x)\dx}}}
+    \end{equation}
+    这就证明了式\ref{式:二阶线性齐次微分方程的常数变易法}的结论。
+\end{Proof}\vspace{10pt}
+
+\begin{Theorem}[二阶线性非齐次微分方程的常数变易法]
+    对于二阶线性非齐次微分方程
+    \begin{equation*}
+        \Fdif^2+P(x)\Fdif+Q(x)y=f(x)
+    \end{equation*}
+    如果$y_1(x),y_2(x)$是对应齐次方程的两个线性无关的特解，那么该非齐次方程的一个特解是
+    \begin{Equation}[二阶线性非齐次微分方程的常数变易法]
+        y_{*}(x)=y_2\Int{\frac{y_1f(x)}{W}\dx}-y_1\Int{\frac{y_2f(x)}{W}\dx}
+    \end{Equation}
+    其中$W$是由$y_1(x),y_2(x)$构成的朗斯基行列式。
+\end{Theorem}
+\begin{Proof}
+    我们知道，下式的$y(x)$显然满足对应的线性齐次微分方程
+    \begin{equation*}
+        y(x)=C_1y_1(x)+C_2y_2(x)
+    \end{equation*}
+    运用常数变易法，我们假设这里的线性非齐次微分方程的解$y_{*}(x)$具有以下的形式
+    \begin{equation*}
+        y_{*}(x)=C_1(x)y_1(x)+C_2(x)y_2(x)
+    \end{equation*}
+    实际上我们将解$y_{*}(x)$设做什么形式并不重要，解就是一个未知的待求的函数，解的表达式中只要包含待定函数，例如这里的$C_1(x),C_2(x)$，它就可以满足任何可能的解函数，而之所以我们将解设做这种包含$C_1(x),C_2(x)$的形式，是因为过去的经验告诉我们这样很可能会使得求解变得简单，另外值得注意的是，这里只有$y_{*}(x)$一个待定函数，但是它的表达式中包含了两个待定函数$C_1(x),C_2(x)$，这是欠定的，因此稍后可以根据需要添加一个约束。
+
+    试着对$y_{*}(x)$求一阶导数
+    \begin{equation*}
+        y_{*}'(x)=C_1'(x)y_1(x)+C_1(x)y_1'(x)+C_2'(x)y_2(x)+C_2(x)y_2'(x)
+    \end{equation*}
+    这里出现了$C_1',C_2'$，其会在$y_{*}(x)$的二阶导数中演变为$C_1'',C_2''$，这会使得问题变得复杂。
+
+    为了避免$y_1'',y_2''$在$y_{*}(x)$的二阶导数中的出现了，添加以下的约束条件
+    \begin{Equation}[二阶线性非齐次微分方程的常数变易法1]
+        y_1(x)C_1'(x)+y_2(x)C_2'(x)=0
+    \end{Equation}
+    这样$y_{*}(x)$的一阶导数就为
+    \begin{equation*}
+        y_{*}'(x)=C_1(x)y_1'(x)+C_2(x)y_2'(x)
+    \end{equation*}
+    从而$y_{*}(x)$的二阶导数即为
+    \begin{equation*}
+        y_{*}''(x)=C_1'(x)y_1'(x)+C_1(x)y_1''(x)+C_2'(x)y_2'(x)+C_2(x)y_2''(x)
+    \end{equation*}
+    将上两式以及$y_{*}(x)$自身代入微分方程，依照$C_1(x),C_2(x)$的阶整理
+    \begin{equation*}
+        y_1'C_1'(x)+y_2C_2'(x)+[y_1''+Py_1'+Qy_1]C_1(x)+[y_2''+Py_2'+Qy_2]C_2(x)=f(x)
+    \end{equation*}
+    但由于$y_1(x),y_2(x)$是对应线性齐次微分方程的解，因而
+    \begin{equation*}
+        y_1''+Py_1'+Q=0\qquad y_2''+Py_2'+Q=0
+    \end{equation*}
+    这就有
+    \begin{Equation}[二阶线性非齐次微分方程的常数变易法2]
+        y_1'C_1'(x)+y_2C_2'(x)=f(x)
+    \end{Equation}
+    现在将上式\ref{式:二阶线性非齐次微分方程的常数变易法2}与式\ref{式:二阶线性非齐次微分方程的常数变易法1}联立为关于$C_1'(x),C_2'(x)$的线性方程组
+    \begin{equation*}
+        \begin{cases}
+            y_1C_1'(x)+y_2C_2'(x)=0\\
+            y_1'C_1'(x)+y_2'C_2'(x)=f(x)
+        \end{cases}
+    \end{equation*}
+    这一方程组的系数行列式即为$y_1,y_2$的朗斯基行列式
+    \begin{equation*}
+        W=\begin{vmatrix}
+            y_1&y_2\\
+            y_1'&y_2'
+        \end{vmatrix}
+    \end{equation*}
+    同时
+    \begin{align*}
+        D_1=
+        \begin{vmatrix}
+            0&y_2\\
+            f(x)&y_2'
+        \end{vmatrix}=-y_2f(x)\qquad
+        D_2=
+        \begin{vmatrix}
+            y_1&0\\
+            y_1'&f(x)
+        \end{vmatrix}=y_1f(x)
+    \end{align*}
+
+    因此
+    \begin{equation*}
+        C_1'(x)=-\frac{y_2f(x)}{W}\qquad C_2'(x)=\frac{y_1f(x)}{W}
+    \end{equation*}
+
+    将上式代入$y_{*}(x)=C_1(x)y_1(x)+C_2(x)y_2(x)$，并令积分后的常数为零
+    \begin{align*}
+        y_{*}(x)
+        &=y_2C_2(x)+y_1C_1(x)\\
+        &=y_2\Int{C_2'(x)\dx}+y_1\Int{C_1'(x)\dx}\\[3mm]
+        &=y_2\Int{\frac{y_1f(x)}{W}\dx}-y_1\Int{\frac{y_2f(x)}{W}\dx}
+    \end{align*}
+    这就证明了式\ref{式:二阶线性非齐次微分方程的常数变易法}的结论。
+\end{Proof}

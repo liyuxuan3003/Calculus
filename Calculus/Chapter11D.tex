@@ -1,0 +1,223 @@
+\section{可降阶的高阶微分方程}
+在先前的五节中，我们较为系统的研究了一阶微分方程的求解，从本节开算我们将研究高阶微分方程的求解，并主要以其中的二阶微分方程为研究对象，即
+\begin{Equation}[二阶微分方程]
+    \Fdif^2=f\qty(x,y,\Fdif)
+\end{Equation}
+在先前的学习中我们已经知道一阶微分方程没有通用的解法，那么更为复杂的高阶微分方程自然也没有通用的解法，这一节中我们将首先研究那些可以降阶的高阶微分方程，我们将看到，当式\ref{式:二阶微分方程}右端具有本节将介绍的三种特殊形式时，其可以转化为一阶微分方程。
+
+\subsection{第一类可降阶的微分方程}
+\begin{Theorem}[第一类可降阶的微分方程]
+    对于一个形如下式的二阶微分方程
+    \begin{Equation}[第一类可降阶的微分方程]
+        \Fdif^2=f(x)
+    \end{Equation}
+    它的特征是右端仅关于自变量$x$，称为\uwave{第一类可降阶的微分方程}。
+
+    它的通解可以表示为
+    \begin{Equation}[第一类可降阶的微分方程的通解]
+        y=\Int\qty(\Int{f(x)\dx})\dx+C_1x+C_2
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    为了将式\ref{式:第一类可降阶的微分方程}转化为一阶微分方程，我们令$p=\Fdif$
+    \begin{Equation}[第一类可降阶的微分方程的转化]
+        \Fdif{p}{x}=f(x)
+    \end{Equation}
+    上式可以通过直接积分解出$p$
+    \begin{equation*}
+        p=\Fdif=\Int{f(x)\dx}+C_1
+    \end{equation*}
+    上式再次积分即得$y$
+    \begin{equation*}
+        y=\Int{p\dx}+C_2=\Int{\qty(\Int{f(x)\dx}+C_1)\dx}+C_2
+    \end{equation*}
+    即
+    \begin{equation*}
+        y=\Int\qty(\Int{f(x)\dx})\dx+C_1x+C_2
+    \end{equation*}
+    这就证明了式\ref{式:第一类可降阶的微分方程的通解}的结论。
+\end{Proof}
+\Refx{定理}{第一类可降阶的微分方程}是对二阶微分方程来说的，它的一般形式是
+\begin{Equation}
+    \Fdif^n=f(x)
+\end{Equation}
+即特征仍为右端仅关于自变量$x$，其通解的求解方法是直接积分$n$次即可。
+
+\subsection{第二类可降阶的微分方程}
+\begin{Theorem}[第二类可降阶的微分方程]
+    对于一个形如下式的二阶微分方程
+    \begin{Equation}[第二类可降阶的微分方程]
+        \Fdif^2=f\qty(x,\Fdif)
+    \end{Equation}
+    它的特征是右端仅关于自变量$x$和一阶导数$y'$，称为\uwave{第二类可降阶的微分方程}。
+
+    它的通解可以表示为
+    \begin{Equation}[第二类可降阶的微分方程的通解]
+        y=\Int{\varphi(x,C_1)\dx}+C_2
+    \end{Equation}
+    其中$\varphi(x,C_1)$的具体意义参见以下的证明。
+\end{Theorem}
+
+\begin{Proof}
+    式\ref{式:第一类可降阶的微分方程}的右端不含未知函数$y$。
+    
+    因此如果令$p=\Fdif$，那么方程就转化为了关于$x,p$的一阶微分方程
+    \begin{Equation}[第二类可降阶的微分方程的转化]
+        \Fdif{p}{x}=f(x,p)
+    \end{Equation}
+    我们假定式\ref{式:第二类可降阶的微分方程的转化}的通解为$\varphi(x,C_1)$，即
+    \begin{equation*}
+        p=\Fdif=\varphi(x,C_1)
+    \end{equation*}
+    上式两侧积分得到
+    \begin{equation*}
+        y=\Int{\varphi(x,C_1)\dx}+C_2
+    \end{equation*}
+    这就证明了式\ref{式:第二类可降阶的微分方程的通解}的结论。
+\end{Proof}
+\Refx{定理}{第二类可降阶的微分方程}中，我们可能会困惑，为何可以肯定\ref{式:第二类可降阶的微分方程的转化}一定可以求出通解？事实上未必可以，在这里我们的主要目的是研究如何将二阶微分方程降解，在完成降阶后，从化归的意义上看我们的求解就已经完成了，至于化归得到的一阶微分方程是否可以求解就是前几节所研究的问题了，如果它不能被解出，那么这里我们就求不出通解。
+
+\Refx{定理}{第二类可降阶的微分方程}是对二阶微分方程来说的，它的一般形式是
+\begin{Equation}
+    \Fdif^n=f\qty(x,\Fdif^{n-1})
+\end{Equation}
+其特征是右端仅关于自变量$x$和次高阶导数$y^{(n-1)}$。
+
+其通解的求解方法是令$p=y^{(n-1)}$为次高阶导数，就像先前$p=y'$那样，这样方程也会转化为\ref{式:第二类可降阶的微分方程的转化}，只不过此时的通解$p=y^{(n-1)}=\varphi(x,C_1)$需要积分$n-1$次才能得到$y$。
+
+\begin{Example}[悬链线]
+    设有一根两端固定质量均匀的柔软细线，试求它在重力作用下的形状。
+    \begin{Figure}{悬链线}
+        \includegraphics{build/Chapter11D_Figure01.pdf}
+    \end{Figure}
+\end{Example}
+\begin{Solution}
+    如图\Refx{图}{悬链线}取坐标系，其中$OA=a_0$为待定值，设描述细绳形状的曲线方程为$y(x)$，记$M(x,y)$为细绳上任意一点，用$s(x)$表示从最低点$A$到$M$的弧$\wideparen{AM}$的长度。
+
+    假定细绳的线密度是$\rho$，那么弧$\wideparen{AM}$所受的重力便为$\rho gs(x)$。
+
+    由于细绳是柔软的，因此弧$\wideparen{AM}$在其两端仅受到沿切向方向的李，其中在定点$A$处的张力是水平向左的恒力，其大小记为$H$，而在动点$M(x,y)$处的张力则记为$T(x)$。
+    
+    将$M(x,y)$处的张力与$x$轴的夹角记为$\alpha(x)$，根据静力平衡条件
+    \begin{equation*}
+        \begin{cases}
+            T(x)\sin\alpha=\rho gs(x)\\
+            T(x)\cos\alpha=H
+        \end{cases}
+    \end{equation*}
+    将两式相除得到
+    \begin{equation*}
+        \tan\alpha=\frac{\rho gs(x)}{H}=\frac{s(x)}{a}\qquad\qty(a=\frac{H}{\rho g})
+    \end{equation*}
+    由于$\tan\alpha$即切线斜率，即$\tan\alpha=\Fdif$，同时代入\Refx{定理}{光滑曲线的弧长公式}
+    \begin{equation*}
+        \Fdif=\frac{1}{a}\Int[0][x]{\sqrt{1+\qty(\Fdif)^2}\dx}
+    \end{equation*}
+    将上式两端同时对$x$求导，便得到了$y=y(x)$满足的微分方程
+    \begin{Equation}[悬链线1]
+        \Fdif^2=\frac{1}{a}\sqrt{1+\qty(\Fdif)^2}
+    \end{Equation}
+    同时不难看出，这里的$y=y(x)$应满足以下初值条件
+    \begin{Equation}[悬链线2]
+        y|_{x=0}=a_0\qquad y'|_{x=0}=0
+    \end{Equation}
+    观察到式\ref{式:悬链线1}符合\Refx{定理}{第二类可降阶的微分方程}，故令$p=\Fdif$
+    \begin{equation*}
+        \Fdif{p}{x}=\frac{1}{a}\sqrt{1+p^2}
+    \end{equation*}
+
+    这是\Refx{定理}{可分离变量的微分方程}
+    \begin{equation*}
+        \frac{\dif p}{\sqrt{1+p^2}}=\frac{\dx}{a}
+    \end{equation*}
+
+    上式两端积分，根据\Refx{表}{换元积分公式}中的结论
+    \begin{equation*}
+        \frac{x}{a}+C_1=\Int{\frac{\dif p}{\sqrt{1+p^2}}}=\ln\qty[\sqrt{p^2+1}+p]=\arcsinh{p}
+    \end{equation*}
+
+    上式可以转化为关于$p$的显函数，考虑到$p=\Fdif$
+    \begin{equation*}
+        y'=\sinh(\frac{x}{a}+C_1)
+    \end{equation*}
+    上式根据$y'|_{x=0}=0$的初值条件，以及$\sinh(0)=0$，这里可以定出$C_1=0$。
+
+    两端积分，得到
+    \begin{equation*}
+        y=a\cosh(\frac{x}{a})+C_2
+    \end{equation*}
+    上式根据$y|_{x=0}=a_0$的初值条件，以及$\cosh(0)=1$，这里可以定出$C_2=a_0-a$。
+
+    如果我们选取的坐标系刚好可以使得$a_0=a=\dfrac{H}{\rho g}$，那么这时方程就可以表示为
+    \begin{Equation}
+        y=a\cosh{\frac{x}{a}}
+    \end{Equation}
+    这就是描述细绳在自身重力作用下的曲线方程，该曲线就是著名的\uwave{悬链线}。
+\end{Solution}
+
+悬链线方程在历史上是一个很难的数学问题，伽利略最初认为是抛物线，但后来被证明是错误的，直到近两百年后，约翰·伯努利才最终证明了悬链线实际是双曲余弦函数。
+
+\subsection{第三类可降阶的微分方程}
+\begin{Theorem}[第三类可降阶的微分方程]
+    对于一个形如下式的二阶微分方程
+    \begin{Equation}[第三类可降阶的微分方程]
+        \Fdif^2=f\qty(y,\Fdif)
+    \end{Equation}
+    它的特征是右端仅关于未知函数$y$和一阶导数$y'$，称为\uwave{第三类可降阶的微分方程}。
+
+    它的通解可以表示为
+    \begin{Equation}[第三类可降阶的微分方程的通解]
+        \Int{\frac{\dif{y}}{\varphi(y,C_1)}}=x+C_2
+    \end{Equation}
+    其中$\varphi(y,C_1)$的具体意义参见以下的证明。
+\end{Theorem}
+\begin{Proof}
+    式\ref{式:第三类可降阶的微分方程}右端不含自变量$x$。
+
+    因此我们可以令$p=\Fdif{y}{x}$，并将$p$视作新的函数，而原先的$y$则视为自变量
+    \begin{Equation}[第三类可降阶的微分方程1]
+        \Fdif{p}{x}=f\qty(y,p)
+    \end{Equation}
+    这里我们希望将$x$从方程中移除，但是上式左端还包含对$x$的导数，关注到
+    \begin{equation*}
+        \Fdif{p}{x}=\Fdif{p}{y}\Fdif{y}{x}=p\Fdif{p}{y}
+    \end{equation*}
+    这里是运用了\Refx{定理}{复合函数的求导法则}，从而
+    \begin{Equation}[第三类可降阶的微分方程2]
+        p\Fdif{p}{y}=f\qty(y,p)
+    \end{Equation}
+    我们假定式\ref{式:第三类可降阶的微分方程2}的通解为$\varphi(y,C_1)$，即
+    \begin{equation*}
+        p=\Fdif=\varphi(y,C_1)
+    \end{equation*}
+    这是一个关于$x,y$的\Refx{定理}{可分离变量的微分方程}，移项积分得
+    \begin{equation*}
+        \Int{\frac{\dif{y}}{\varphi(y,C_1)}}=x+C_2
+    \end{equation*}
+    这就证明了式\ref{式:第二类可降阶的微分方程的通解}的结论。
+\end{Proof}
+
+\Refx{定理}{第三类可降阶的微分方程}的技巧在物理的运动学问题中是很常用的。
+
+例如已知加速度随时间的函数$a(t)$，那么可以建立微分方程
+\begin{equation*}
+    \Fdif{r}{t}^2=a(t)
+\end{equation*}
+
+这时如果我们要求解出速度$v$关于位矢$r$的函数$v(r)$，那么
+\begin{equation*}
+    \Fdif{r}{t}^2=\Fdif{v}{t}=\Fdif{v}{r}\Fdif{r}{t}=v\Fdif{v}{r}
+\end{equation*}
+
+这样就将微分方程转化为关于$v$与$r$的形式了
+\begin{equation*}
+    v\Fdif{v}{r}=a(t)
+\end{equation*}
+
+\Refx{定理}{第三类可降阶的微分方程}是对二阶微分方程来说的，它的一般形式是
+\begin{Equation}
+    \Fdif^n=f\qty(\Fdif^{n-1},\Fdif^{n-2})
+\end{Equation}
+其特征是右端仅关于次次高阶导数$y^{n-2}$和次高阶导数$y^{(n-1)}$。
+
+其通解的求解方法是令$z=y^{(n-2)}$为次次高阶导数，这时方程就被转化为了$z''=f(z,z')$，这就化归到了式\ref{式:第三类可降阶的微分方程}的二阶情形，解出$z$后再积分$n-2$次就可以求到原方程的通解。

@@ -1,0 +1,123 @@
+\section{全微分方程}
+在式\ref{式:一阶微分方程的对称形式}中我们看到，对于一阶微分方程，当我们可以平等的看待$x,y$时，方程可以写作
+\begin{equation*}
+    P(x,y)\dx+Q(x,y)\dy=0
+\end{equation*}
+上式在这里是作为微分方程进行研究，但是，上式也可以视作某个二元函数的全微分，当然这样的二元函数未必总是存在，但是如果我们确实可以找到一个二元函数$u(x,y)$使得其全微分$\dif{u}$刚好为$P(x,y)\dx+Q(x,y)\dy$，那么这个微分方程也就可以求解出来了。
+
+\subsection{全微分方程}
+\begin{Theorem}[全微分方程]
+    对于一个一阶微分方程
+    \begin{Equation}[全微分方程1]
+        P(x,y)\dx+Q(x,y)\dy=0
+    \end{Equation}
+    如果$P(x,y),Q(x,y)$满足
+    \begin{Equation}[全微分方程2]
+        \Fpif{P}{y}=\Fpif{Q}{x}
+    \end{Equation}
+    那么我们就将这个一阶微分方程称为\uwave{全微分方程}，而对于全微分方程的情况，这时就必然存在一个二元函数$u(x,y)$使得其全微分$\dif{u}=P(x,y)\dx+Q(x,y)\dif{y}$，且这个二元函数满足
+    \begin{Equation}[全微分方程3]
+        u(x,y)=\Int[(x_0,y_0)][(x,y)]{P(x,y)\dx+Q(x,y)\dy}
+    \end{Equation}
+    其中$x_0,y_0$是任意选定的点，此时方程的通解为
+    \begin{Equation}[全微分方程4]
+        u(x,y)=C
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{构成全微分的充要条件}，如果式\ref{式:全微分方程1}$P(x,y)$和$Q(x,y)$满足式\ref{式:全微分方程2}的条件，那么就一定存在满足式\ref{式:全微分方程3}的二元函数$u(x,y)$使得其全微分
+    \begin{equation*}
+        \dif{u(x,y)}=P(x,y)\dx+Q(x,y)\dy
+    \end{equation*}
+    将上式代入\ref{式:全微分方程1}，此时微分方程化为
+    \begin{equation*}
+        \dif{u(x,y)}=0
+    \end{equation*}
+    将上式两侧同时积分
+    \begin{equation*}
+        u(x,y)=C
+    \end{equation*}
+    这就证明了式\ref{式:全微分方程4}的通解结论。
+\end{Proof}
+
+\subsection{凑全微分法}
+在\Refx{定理}{全微分方程}中我们看到，如果$P(x,y)\dx+Q(x,y)\dy$是全微分方程，那么其通解$u(x,y)=C$中的$u(x,y)$需要通过积分求出，这是比较麻烦的，在有些情况下，我们可以通过观察，直接看出$P(x,y)\dx+Q(x,y)\dy$是哪一函数$u(x,y)$的全微分，这样就可以直接得到通解，这种技巧称为\uwave{凑全微分法}，为此我们需要熟悉一些基本的全微分公式。
+\begin{align}
+    &y\dx+x\dy=\dif(xy)\\[6mm]
+    &\frac{y\dx-x\dy}{y^2}=\dif\qty(\frac{x}{y})\\[6mm]
+    &\frac{y\dx-x\dy}{xy}=\dif\qty(\ln\abs{\frac{x}{y}})\\[6mm]
+    &\frac{y\dx-x\dy}{x^2+y^2}=\dif\qty(\arctan\frac{x}{y})
+\end{align}
+为了充分理解凑全微分法的技巧，我们来看下面的一道例题。
+\begin{Example}[全微分方程的示例]
+    求微分方程的通解
+    \begin{Equation}[全微分方程的示例]
+        (ye^x-e^{-y})\dx+(xe^{-y}+e^x)\dy=0
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    这里$P(x,y)=ye^x-e^{-y},~Q(x,y)=xe^{-y}+e^x$，容易验证
+    \begin{equation*}
+        \Fpif{P}{y}=e^x+e^{-y}=\Fpif{Q}{x}
+    \end{equation*}
+    1. 通过直接积分的方式求解$u(x,y)$，为了求解方便，我们取$x_0,y_0=0$
+    \begin{align*}
+        u(x,y)
+        &=
+        \Int[(0,0)][(x,y)]
+        {(ye^x-e^{-y})\dx+(xe^{-y}+e^x)\dy}\\[1mm]
+        &=
+        \Int[0][y]{(0e^{-y}+e^0)\dy}+
+        \Int[0][x]{(ye^x-e^{-y})\dx}\\[1mm]
+        &=
+        y+y(e^x-1)-xe^{-y}\\[1mm]
+        &=
+        ye^x-xe^{-y}
+    \end{align*}
+    2. 通过凑全微分的方式求解，将式\ref{式:全微分方程的示例}重新组合
+    \begin{equation*}
+        (ye^x\dx+e^x\dy)-(e^{-y}\dx-xe^{-y}\dy)=0
+    \end{equation*}
+    上式中考虑到$e^x\dx=\dif{e^x}$和$e^{-y}\dif{y}=-\dif{e^{-y}}$
+    \begin{equation*}
+        (y\dif{e^x}+e^x\dy)-(e^{-y}\dx+x\dif{e^{-y}})=0
+    \end{equation*}
+    上式中第一项即$\dif{(ye^x)}$，而第二项即为$\dif{(xe^{-y})}$
+    \begin{equation*}
+        \dif{(ye^x)}-\dif{(xe^{-y})}=
+        \dif{(ye^x-xe^{-y})}=0
+    \end{equation*}
+    这也就证明了$u(x,y)=ye^x-xe^{-y}$，可以看出凑微分法是更简便的，但是技巧性较强。
+\end{Solution}
+
+\subsection{积分因子法}
+有时，我们遇到的$P(x,y)\dx+Q(x,y)\dy$并满足式\ref{式:全微分方程2}的条件，
+
+但如果在其两式同乘可微函数$\mu(x,y)\neq 0$能使其转化为全微分方程
+\begin{Equation}
+    \mu(x,y)P(x,y)\dx+\mu(x,y)Q(x,y)\dy=0
+\end{Equation}
+这时我们就可以使用全微分方程的方法了，上式的通解就是$P(x,y)\dx+Q(x,y)\dy$的通解。
+
+这种技巧称为\uwave{积分因子法}，上式中的$\mu(x,y)$称为$P(x,y)\dx+Q(x,y)\dy$的\uwave{积分因子}。
+
+例如，以下方程并不是全微分方程
+\begin{equation*}
+    x\dy-y\dx=0\qquad\Fpif{P}{y}=1\quad\Fpif{Q}{x}=-1
+\end{equation*}
+如果在其两侧同乘$\dfrac{1}{x^2}$，这就转化为了全微分方程
+\begin{equation*}
+    \frac{x\dy-y\dx}{xy}=\dif\qty(\ln\abs{\frac{x}{y}})
+\end{equation*}
+如果在其两侧同乘$\dfrac{1}{x^2+y^2}$，这也就转化为了全微分方程
+\begin{equation*}
+    \frac{x\dy-y\dx}{x^2+y^2}=\dif\qty(\arctan{\frac{x}{y}})
+\end{equation*}
+这里的$\dfrac{1}{x^2}$和$\dfrac{1}{x^2+y^2}$就都是$x\dy-y\dx$的积分因子，由此可以看出，积分因子并不是唯一的，而且有时不同的积分因子会导致求出的方程通解具有完全不同的形式，例如这里
+\begin{equation*}
+    \ln{\abs{\frac{x}{y}}}=C\qquad
+    \arctan{\frac{x}{y}}=C
+\end{equation*}
+两者都是$x\dy-y\dx$的通解，虽然形式差异很大，但两者表示的确实是同一曲线簇。
+
+需要说明的是，积分因子的寻找是具有很强的技巧性，并不是总是那么容易的。

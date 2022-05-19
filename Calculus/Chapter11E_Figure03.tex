@@ -1,0 +1,50 @@
+\documentclass{standalone}
+
+\usepackage{ctex}
+\usepackage{mathpazo}
+
+\input{lib/ExtensionFigure.tex}
+\input{lib/ExtensionMathSymb.tex}
+\input{local/LocalCommand.tex}
+\input{local/LocalPackage.tex}
+\usepackage{xfp}
+\usepackage{ifthen}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.5]
+    \draw[thick] (0,0) rectangle (4,6);
+    \draw[thick] (8,0) rectangle (12,6);
+
+    \draw (0,4)--(4,4);
+    \draw (8,5)--(12,5);
+    \draw[dotted,gray] (0,2)--(4,2) (2,4)--(2,6) (2,5)--(4,5);
+
+    \fill[red,fill opacity=0.1] (0,6) rectangle (4,4);
+    \fill[red,fill opacity=0.1] (8,6) rectangle (12,5);
+    \fill[blue,fill opacity=0.1] (0,0) rectangle (4,4);
+    \fill[blue,fill opacity=0.1] (8,0) rectangle (12,5);
+
+    \draw[fill=gray] (0,2) rectangle (4,4);
+    \draw[fill=gray] (2,4) rectangle (4,5);
+
+    \node at (1,5) {$\forall x\in I,~ W=0$};
+    \node at (1,1) {$\forall x\in I,~ W\neq 0$};
+    
+    \node at(3,5.5) {\small 相同的解};
+    \node at(10,5.5) {\LARGE\textbf{线性相关}};
+    \node at(10,2.5) {\LARGE\textbf{线性无关}};
+
+    \draw[-latex] (4,5.6)--(8,5.6);
+    \draw[-latex] (8,5.4)--(4,5.4);
+    \node[above] at (6,5.6) {\scriptsize 推论\ 线性相关的充分条件};
+    \node[below] at (6,5.4) {\scriptsize 定理\ 线性相关的必要条件};
+
+    \draw[-latex] (4,1.6)--(8,1.6);
+    \draw[-latex] (8,1.4)--(4,1.4);
+    \node[above] at (6,1.6) {\scriptsize 推论\ 线性无关的充分条件};
+    \node[below] at (6,1.4) {\scriptsize 定理\ 线性无关的必要条件};
+
+    \node[below] at (3.75,6) {\small (1)};
+    \node[below] at (3.75,2) {\small (4)};
+\end{tikzpicture}
+\end{document}
