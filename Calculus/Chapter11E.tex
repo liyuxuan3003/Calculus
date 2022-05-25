@@ -413,7 +413,7 @@
     \end{equation*}
     如果$y_1(x)$是它的一个特解，那么它的另外一个线性无关的特解$y_2(x)$是
     \begin{Equation}[二阶线性齐次微分方程的常数变易法]
-        y_2(x)=y_1(x)\Int{\frac{1}{y_1(x)^2}e^{-\Expint{P(x)\dx}}}
+        y_2(x)=y_1(x)\Int{\frac{1}{y_1(x)^2}e^{-\Expint{P(x)\dx}}\dx}
     \end{Equation}
 \end{Theorem}
 \begin{Proof}
@@ -465,7 +465,7 @@
     \end{Equation}
     将上式两侧对$x$积分得
     \begin{equation}
-        C(x)=\Int{C'(x)\dx}+C_1\xlongequal{\text{令$C_1=0$}}\Int{\frac{1}{y_1(x)^2}e^{-\Expint*{P(x)\dx}}}
+        C(x)=\Int{C'(x)\dx}+C_1\xlongequal{\text{令$C_1=0$}}\Int{\frac{1}{y_1(x)^2}e^{-\Expint*{P(x)\dx}}\dx}
     \end{equation}
     这就证明了式\ref{式:二阶线性齐次微分方程的常数变易法}的结论。
 \end{Proof}\vspace{10pt}

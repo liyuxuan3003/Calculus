@@ -1,0 +1,173 @@
+\section{常系数线性非齐次微分方程}
+在本节我们主要以二阶常系数线性非齐次微分方程为例进行研究
+\begin{Equation}[二阶常系数线性非齐次微分方程]
+    y''+py'+qy=f(x)
+\end{Equation}
+虽然从理论上，式\ref{式:二阶常系数线性非齐次微分方程}的通解问题已经解决了，其对应齐次方程的通解已经由\Refx{定理}{二阶常系数齐次线性微分方程}给出，其特解可以由\Refx{定理}{二阶线性非齐次微分方程的常数变易法}给出，但问题在于后者结论中的式\ref{式:二阶线性非齐次微分方程的常数变易法}中的积分并不总是容易积出。
+
+在本节中，我们将研究$f(x)$取两种特定形式时式\ref{式:二阶常系数线性非齐次微分方程}的特解$y_{*}$的求解方法，这种求解方法的特点是不需要繁琐的积分就可以求出特解$y_{*}$的表达式，我们称之为\uwave{待定系数法}。
+
+\subsection{第一型常系数线性非齐次微分方程}
+\begin{Theorem}[第一型常系数线性非齐次微分方程]
+    对于以下微分方程
+    \begin{Equation}[第一型常系数线性非齐次微分方程]
+        y''+py'+qy=e^{\lambda x}P_m(x)
+    \end{Equation}
+    其中$P_m(x)$是一个$m$阶多项式，它的一个特解是
+    \begin{Equation}[第一型常系数线性非齐次微分方程通解]
+        y_{*}=e^{\lambda x}x^kR_m(x)
+    \end{Equation}
+    其中$R_m(x)$是一个$m$阶待定多项式，而$k=0,1,2$在这里分别代表$\lambda$不是式\ref{式:第一型常系数线性非齐次微分方程}对应齐次方程的特征方程$r^2+pr+q$的根、$\lambda$是特征方程的单根，$\lambda$是特征方程的重根。
+
+    这里的待定多项式$R_m(x)$可以通过以下方式确定，如果令$R(x)=x^kR_m(x)$，那么
+    \begin{Equation}[第一型常系数线性非齐次微分方程参数]
+        R''(x)+(2\lambda+p)R'(x)+(\lambda^2+p\lambda+q)R(x)=P_m(x)
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    我们知道，微分方程\ref{式:第一型常系数线性非齐次微分方程}的特解是使得式\ref{式:第一型常系数线性非齐次微分方程}成为恒等式的函数，我们关注到其右端的自由项$f(x)$为指数函数与多项式的乘积，而指数函数与多项式乘积的导数仍然为指数函数与多项式的乘积，我们因此可以推测特解可能具有$y_{*}=e^{\lambda x}R(x)$的形式。
+
+    这里的$R(x)$为次数未定的待定多项式，现在我们来研究其应满足什么条件，由于
+    \begin{equation*}
+        y_{*}=e^{\lambda x}R(x)
+    \end{equation*}
+
+    对其求一阶导数
+    \begin{equation*}
+        y_{*}'=e^{\lambda x}\qty[\lambda R(x)+R'(x)]
+    \end{equation*}
+
+    对其求二阶导数
+    \begin{equation*}
+        y_{*}''=e^{\lambda x}\qty[\lambda^2R(x)+2\lambda R'(x)+R''(x)]
+    \end{equation*}
+
+    将以上三式代入\ref{式:第一型常系数线性非齐次微分方程}，得到
+    \begin{equation*}
+        e^{\lambda x}\qty[R''(x)+(2\lambda+p)R'(x)+(\lambda^2+p\lambda+q)R(x)]=e^{\lambda x}P_m(x)
+    \end{equation*}
+    将上式两端的$e^{\lambda x}$消去
+    \begin{equation*}
+        R''(x)+(2\lambda+p)R'(x)+(\lambda^2+p\lambda+q)R(x)=P_m(x)
+    \end{equation*}
+    至此待定多项式$R(x)$满足的关系确定了，但是尚且还无法确定$R(x)$的最高幂次。
+
+    我们知道，如果$\lambda$不是特征方程的根，那么$\lambda^2+p\lambda+q\neq 0$，否则$\lambda^2+p\lambda+q=0$。
+    
+    我们知道，如果$\lambda$是一个根，那只有当$\lambda$为重根时其值才能满足
+    \begin{equation*}
+        \lambda=-\frac{p}{2}
+    \end{equation*}
+    这也就是说，当$\lambda$为单根时$2\lambda+p\neq 0$，当$\lambda$为重根时才有$2\lambda+p=0$。
+
+    1. 若$\lambda$不是特征方程的根，则$\lambda^2+p\lambda+q\neq 0$，而$2\lambda+p\neq 0$，由于式\ref{式:第一型常系数线性非齐次微分方程参数}右端的$P_m(x)$为一个$m$次多项式，为了使得式\ref{式:第一型常系数线性非齐次微分方程参数}恒等，这里的$R(x)$必须也为一个$m$次多项式
+    \begin{equation*}
+        R_m(x)=a_mx^m+\cdots a_2x^2+a_1x+a_0
+    \end{equation*}
+    即令$R(x)=R_m(x)$，此时只要比较\ref{式:第一型常系数线性非齐次微分方程参数}两端$x$的同次幂的系数，就能定出$a_0,a_1,a_2,\cdots,a_{m}$的取值，从而得到所求的特解$y_{*}=e^{\lambda x}R(x)$，此时这个特解也可以记为$y_{*}=e^{\lambda x}R_m(x)$。
+
+    2. 若$\lambda$是特征方程的单根，则$\lambda^2+p\lambda+q=0$，而$2\lambda+p\neq 0$，这时的$R'(x)$应为$m$次多项式，因此可以令$R(x)=xR_m(x)$\hspace{5pt}从而相似的定出系数，这时的特解即为$y_{*}=e^{\lambda x}xR_m(x)$。
+
+    3. 若$\lambda$是特征方程的复根，则$\lambda^2+p\lambda+q=0$，而$2\lambda+p=0$，这时的$R''(x)$应为$m$次多项式，因此可以令$R(x)=x^2R_m(x)$从而相似的定出系数，这时的特解即为$y_{*}=e^{\lambda x}x^2R_m(x)$。
+
+    如果令$k$在以上三种情况时分别为$k=0,1,2$，那么特解可以统一的记为
+    $$y_{*}=e^{\lambda x}x^kR_m(x)$$
+    这就证明了式\ref{式:第一型常系数线性非齐次微分方程通解}的结论。
+\end{Proof}
+
+\Refx{定理}{第一型常系数线性非齐次微分方程}也适用于$n$阶的微分方程
+\begin{Equation}
+    y^{(n)}+p_1y^{(n-1)}+\cdots+p_{n-2}y''+p_{n-1}y'+p_ny=e^{\lambda x}P_m(x)
+\end{Equation}
+这时特解仍为$y_{*}=e^{\lambda x}x^kR_m(x)$，其中$k=0,1,2,\cdots,n$代表$\lambda$为特征方程的$k$重根。
+
+\Refx{定理}{第一型常系数线性非齐次微分方程}的结论实际上对复指数的情况也是成立的。
+
+\subsection{第二型常系数线性非齐次微分方程}
+\begin{Theorem}[第二型常系数线性非齐次微分方程]
+    对于以下微分方程
+    \begin{Equation}[第二型常系数线性非齐次微分方程]
+        y''+py'+qy=e^{\lambda x}[P_r(x)\cos\omega x+Q_s(x)\sin\omega x]
+    \end{Equation}
+    其中$P_r(x),Q_s(x)$分别为$r$阶和$s$阶多项式，它的一个特解是
+    \begin{Equation}[第二型常系数线性非齐次微分方程通解]
+        y_{*}=e^{\lambda x}x^k[A_m(x)\cos\omega x+B_m(x)\sin\omega x]
+    \end{Equation}
+    其中$A_m(x),B_m(x)$均为$m$阶待定多项式，而$m=\cmax{r,s}$。这里$k=0,1$分别代表复数值$\lambda+\omega\i$是否为特征方程$r^2+px+q=0$的根，如果不是则取$k=0$，如果是则取$k=1$。
+
+    上式$A_m(x),B_m(x)$可以用一个统一的$m$阶复系数待定多项式$R_m(x)$的实部和虚部表示
+    \begin{Equation}
+        y_{*}=e^{\lambda x}x^k[\Re R_m(x)\cos\omega x+\Im R_m(x)\sin\omega x]
+    \end{Equation}
+    这里的待定复值多项式$R_m(x)$可以通过以下方式确定，如果令$R(x)=x^kR_m(x)$，那么
+    \begin{Equation}[第二型常系数线性非齐次微分方程系数]
+        \qquad
+        R''(x)+\qty[2(\lambda+\omega\i)+p]R'(x)+\qty[(\lambda+\omega\i)^2+p(\lambda+\omega\i)+q]R(x)=P_r(x)-Q_s(x)\i
+        \qquad
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    我们可以运用\Refx{定理}{欧拉公式}推出的式\ref{式:三角的复指数展开}将式\ref{式:第二型常系数线性非齐次微分方程}转换为复指数的形式
+    \begin{align*}
+        f(x)
+        &=e^{\lambda x}[P_r(x)\cos\omega x+Q_s(x)\sin\omega x]\\[2mm]
+        &=e^{\lambda x}\qty[P_r(x)\frac{e^{\i\omega x}+e^{-\i\omega x}}{2}+Q_s(x)\frac{e^{\i\omega x}-e^{-\i\omega x}}{2\i}]\\[2mm]
+        &=e^{\lambda x}\qty[\frac{P_r(x)}{2}e^{\i\omega x}+\frac{Q_s(x)}{2\i}e^{\i\omega x}]+e^{\lambda x}\qty[\frac{P_r(x)}{2}-\frac{Q_s(x)}{2\i}e^{-\i\omega x}]\\[2mm]
+        &=\qty[\frac{P_r(x)}{2}+\frac{Q_s(x)}{2\i}]e^{(\lambda+\i\omega)x}+\qty[\frac{P_r(x)}{2}-\frac{Q_s(x)}{2\i}]e^{(\lambda-\i\omega)x}\\[2mm]
+        &=\qty[\frac{P_r(x)}{2}-\frac{Q_s(x)}{2}\i]e^{(\lambda+\i\omega)x}+\qty[\frac{P_r(x)}{2}+\frac{Q_s(x)}{2}\i]e^{(\lambda-\i\omega)x}
+    \end{align*}
+    如果我们令
+    \begin{equation*}
+        H_m(x)=P_r(x)-Q_s(x)\i
+    \end{equation*}
+    那么就有
+    \begin{equation*}
+        \bar{H}_m(x)=P_r(x)+Q_s(x)\i
+    \end{equation*}
+    这里的$\bar{H}(x)$表示函数$H(x)$的共轭，其中$m=\max{r,s}$。
+
+    这样$f(x)$就可以被表示为
+    \begin{equation*}
+        f(x)=\frac{H_m(x)}{2}e^{(\lambda+\i\omega)x}+\frac{\bar{H}_m(x)}{2}e^{(\lambda-\i\omega)}
+    \end{equation*}
+    由此我们可以将微分方程\ref{式:第二型常系数线性非齐次微分方程}的右端拆分为两部分
+    \begin{Equation}[第二型常系数线性非齐次微分方程1]
+        y''+py'+qy=\frac{H_m(x)}{2}e^{(\lambda+\i\omega)x}
+    \end{Equation}\vspace{-8pt}
+    \begin{Equation}[第二型常系数线性非齐次微分方程2]
+        y''+py'+qy=\frac{\bar{H}_m(x)}{2}e^{(\lambda-\i\omega)x}
+    \end{Equation}
+    对于\ref{式:第二型常系数线性非齐次微分方程1}，依照$\lambda+\i\omega$为$r^2+pr+q=0$的$k$重根定$k=0,1$，即如果$\lambda+\i\omega$不是特征方程的根，那么$k=0$，否则$k=1$，根据\Refx{定理}{第一型常系数线性非齐次微分方程}
+    \begin{Equation}
+        u_{*}=\frac{1}{2}x^kR_m(x)e^{(\lambda+\i\omega)x}
+    \end{Equation}
+    这里的$u_{*}$是\ref{式:第二型常系数线性非齐次微分方程1}的一个特解，而$R(x)=x^kR_m(x)$满足
+    \begin{equation*}
+        R''(x)+\qty[2(\lambda+\omega\i)+p]R'(x)+\qty[(\lambda+\omega\i)^2+p(\lambda+\omega\i)+q]R(x)=P_r(x)-Q_s(x)\i
+    \end{equation*}
+    对于\ref{式:第二型常系数线性非齐次微分方程2}，由于$u_{*}$是\ref{式:第二型常系数线性非齐次微分方程1}的特解，因此
+    \begin{equation*}
+        u_{*}''+pu_{*}'+qu_{*}=\frac{1}{2}H_m(x)e^{(\lambda+\i\omega)x}
+    \end{equation*}
+    如果我们在等式两侧取共轭，右侧的$H_m(x)e^{(\lambda+\i\omega)x}$变为$\bar{H}_m(x)e^{(\lambda-\i\omega)x}$，左侧中，由于共轭即是对虚部取负，因此对求导而言是线性的，因而可以先求共轭再求导，即
+    \begin{equation*}
+        \bar{u}_{*}''+p\bar{u}_{*}'+q\bar{u}_{*}=\frac{1}{2}\bar{H}_m(x)e^{(\lambda-\i\omega)x}
+    \end{equation*}
+    这就说明$\bar{u}_{*}$是\ref{式:第二型常系数线性非齐次微分方程1}的一个特解，即
+    \begin{Equation}
+        \bar{u}_{*}=\frac{1}{2}x^k\bar{R}_m(x)e^{(\lambda-\i\omega)x}
+    \end{Equation}
+    根据\Refx{定理}{二阶线性非齐次微分方程的叠加原理}
+    \begin{equation*}
+        y_{*}=u_{*}+\bar{u}_{*}=x^ke^{\lambda x}\qty[\frac{R_m(x)}{2}e^{\i\omega x}+\frac{\bar{R}_m(x)}{2}e^{-\i\omega x}]
+    \end{equation*}
+    根据\Refx{定理}{欧拉公式}
+    \begin{align*}
+        y_{*}=x^ke^{\lambda x}\qty[\qty(\Re\frac{R_m}{2}\vspace{-1.5pt}+\vspace{-1.5pt}\i\Im\frac{R_m}{2})\qty(\cos\omega x\vspace{-1.5pt}+\vspace{-1.5pt}\i\sin\omega x)\vspace{-1.5pt}+\vspace{-1.5pt}\qty(\Re\frac{R_m}{2}\vspace{-1.5pt}+\vspace{-1.5pt}\i\Im\frac{R_m}{2})\qty(\cos\omega x\vspace{-1.5pt}-\vspace{-1.5pt}\i\sin\omega x)]
+    \end{align*}
+    关注到所有包含虚数的项都会被抵消，即
+    \begin{equation*}
+        y_{*}=e^{\lambda x}x^k[\Re R_m(x)\cos\omega x+\Im R_m(x)\sin\omega x]
+    \end{equation*}
+    如果令$A_m(x)=\Re R_m(x)$并且令$B_m(x)=\Im R_m(x)$，那么就可以得到式\ref{式:第二型常系数线性非齐次微分方程通解}的结论。
+\end{Proof}
