@@ -171,3 +171,52 @@
     \end{equation*}
     如果令$A_m(x)=\Re R_m(x)$并且令$B_m(x)=\Im R_m(x)$，那么就可以得到式\ref{式:第二型常系数线性非齐次微分方程通解}的结论。
 \end{Proof}
+
+\section{欧拉方程}
+通常来说，变系数的线性微分方程都是不容易求解的，但是对于有些形式较为特殊的变系数线性微分方程，其可以通过变量代换化为常系数线性微分方程，从而得到求解。
+
+\begin{Theorem}[欧拉方程]
+    形如以下形式的微分方程
+    \begin{Equation}[欧拉方程]
+        \qquad\qquad\qquad
+        x^ny^{(n)}+p_1x^{n-1}y^{n-1}+\cdots+p_{n-2}x^2y''+p_{n-1}xy'+p_ny=f(x)
+        \qquad\qquad\qquad
+    \end{Equation}
+    称为\uwave{欧拉方程}，它的特征是在$y$的$k$阶导数前的变系数为$x$的$k$次幂函数。
+
+    通过变量代换$x=e^t$，上式中的变系数项$x^ky^{(k)}$可以变为关于$t$的常系数项
+    \begin{Equation}[欧拉方程的常系数化]
+        x^ky^{(k)}=D(D-1)(D-2)\cdots(D-k+1)y
+    \end{Equation}
+    其中$D$代表对$t$求导的\uwave{微分算子}
+    \begin{Equation}
+        D=\Fdif{t}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    作变换$x=e^t$，这相当于$t=\ln x$，此时一阶导数可以表示为
+    \begin{equation*}
+        y'=\Fdif=\Fdif{y}{t}\Fdif{t}{x}=\frac{1}{x}\Fdif{y}{t}
+    \end{equation*}
+    二阶导数可以表示为
+    \begin{equation*}
+        y''=\Fdif^2=\frac{1}{x^2}\qty(\Fdif{y}{t}^2-\Fdif{y}{t})
+    \end{equation*}
+    三阶导数可以表示为
+    \begin{equation*}
+        y'''=\Fdif^3=\frac{1}{x^3}\qty(\Fdif{y}{t}^3-3\Fdif{y}{t}^2+2\Fdif{y}{t})
+    \end{equation*}
+    关注到$k$阶导数$y^{(k)}$前即有$x^{-k}$，这样在$x^ky^{(k)}$中变系数$x^k$就被消去了。
+
+    如果我们采用\ref{式:欧拉方程的常系数化}的微分算子记号
+    \begin{align*}
+        &xy'=Dy\\
+        &x^2y''=(D^2-D)y=D(D-1)y\\
+        &x^3y'''=(D^3-3D^2+2D)y=D(D-1)(D-2)y
+    \end{align*}
+    一般的
+    \begin{equation*}
+        x^ky^{(k)}=D(D-1)(D-2)\cdots(D-k+1)y
+    \end{equation*}
+    这样微分方程\ref{式:欧拉方程}就可以化为以$y$为因变量以$t$为自变量的常系数线性微分方程了。
+\end{Proof}
