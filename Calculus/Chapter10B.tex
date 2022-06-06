@@ -25,7 +25,7 @@
 
     根据\Refx{定义}{常数项级数}关于部分和的定义和\Refx{定义}{正项级数}
     \begin{equation*}
-        A_{n+1}-A_{n}=A_n\geq 0
+        A_{n+1}-A_{n}=a_n\geq 0
     \end{equation*}
     根据\Refx{定义}{单调数列}，部分和数列$\qty{A_n}$是单调增加数列。
 \end{Proof}
@@ -115,7 +115,7 @@
     \end{equation*}
     从而根据\Refx{定理}{积分区间的可加性}，部分和$A_n$可以表达为\footnote{此处将第一项$1$单独列出，这是因为如果不这么做，积分区间会变为$[0,n]$，而$\frac{1}{x^p}$在$x=0$时无定义，积分变为瑕积分。}
     \begin{equation*}
-        A_n=1+\Sum{i=2}{\infty}{\frac{1}{i^p}}\leq 1+\Sum{i=2}{\infty}{\Int[i-1][i]{\frac{1}{x^p}\dx}}=1+\Int[1][n]{\frac{1}{x^p}\dx}
+        A_n=1+\Sum{i=2}{n}{\frac{1}{i^p}}\leq 1+\Sum{i=2}{n}{\Int[i-1][i]{\frac{1}{x^p}\dx}}=1+\Int[1][n]{\frac{1}{x^p}\dx}
     \end{equation*}
     这就将级数问题转化为了定积分问题。
 
@@ -398,7 +398,7 @@
     \begin{Equation}[莱布尼兹定理0]
         \LimS{a_n}=0
     \end{Equation}
-    那么级数$\SumIF{(-1)^{n-1}a_n}$收敛，级数和$A_n\leq u_1$，级数的余项的绝对值$|r_n|\leq u_{n+1}$。
+    那么级数$\SumIF{(-1)^{n-1}a_n}$收敛，级数和$A_n\leq a_1$，级数的余项的绝对值$|r_n|\leq a_{n+1}$。
 \end{Theorem}
 \begin{Proof}
     首先证明前$2n$项的部分和$A_{2n}$的极限存在，关注到
@@ -490,7 +490,7 @@
 \begin{Definition}[条件收敛]
     设级数$\SumIF{a_n}$是\textbf{收敛的}任意级数。
 
-    若其各项的绝对值构成的正项级数$\SumIF{|a_n|}$收敛，那么称级数$\SumIF{a_n}$\uwave{条件收敛}。
+    若其各项的绝对值构成的正项级数$\SumIF{|a_n|}$发散，那么称级数$\SumIF{a_n}$\uwave{条件收敛}。
 \end{Definition}
 根据\Refx{定义}{条件收敛}，若$\SumIF{a_n}$条件收敛，那么$\SumIF{|a_n|}$发散，但$\SumIF{a_n}$收敛。
 
@@ -573,7 +573,7 @@
     \begin{equation*}
         \abs{\frac{\sin n}{n}}\leq\abs{\frac{1}{n}}=\frac{1}{n}
     \end{equation*}
-    然而我们知道$\mathlarger{\SumIF{\frac{1}{n^2}}}$是发散的，这就使得\Refx{定理}{比较审敛法}无法被使用。
+    然而我们知道$\mathlarger{\SumIF{\frac{1}{n}}}$是发散的，这就使得\Refx{定理}{比较审敛法}无法被使用。
     
     当然这有可能是因为我们放缩过度造成的，但事实上无论如何构造放缩都无法得到收敛的结构，因为其实该级数并不绝对收敛，因此在这个例子中\Refx{定理}{绝对收敛与收敛}的方法是走不通的，该任意级数的敛散性判断超出了高等数学的范畴。
 

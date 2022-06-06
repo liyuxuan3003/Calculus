@@ -210,7 +210,7 @@
     \end{Equation}
     当$\dfrac{a_2}{a_1}\neq\dfrac{b_2}{b_1}$时，式\ref{式:可化为齐次的微分方程}可以转化为齐次微分方程
     \begin{Equation}[可化为齐次的微分方程的转化1]
-        \Fdif{u}{v}=h\qty(\frac{a_1u+b_1v}{a_2u+b_2v})
+        \Fdif{v}{u}=h\qty(\frac{a_1u+b_1v}{a_2u+b_2v})
     \end{Equation}
     其中代换变量满足$u=x-h$和$v=y-k$，这里出现的$h,k$是以下线性方程组的解
     \begin{equation*}
@@ -234,7 +234,7 @@
     \end{Equation}
     其中$h,k$是待定系数，关注到$\dif{u}=\dx$和$\dif{v}=\dy$，代入到式\ref{式:可化为齐次的微分方程}
     \begin{Equation}[可化为齐次的微分方程2]
-        \Fdif{u}{v}=h\qty(\frac{a_1u+b_1v+(a_1h+b_1k+c_1)}{a_2u+b_2v+(a_2h+b_2k+c_2)})
+        \Fdif{v}{u}=h\qty(\frac{a_1u+b_1v+(a_1h+b_1k+c_1)}{a_2u+b_2v+(a_2h+b_2k+c_2)})
     \end{Equation}
     为了达成我们的预定目的，这里的待定系数$h,k$应满足以下的方程组
     \begin{Equation}[可化为齐次的微分方程3]
@@ -249,7 +249,7 @@
     \end{equation*}
     从而式\ref{式:可化为齐次的微分方程2}就可以化为
     \begin{equation*}
-        \Fdif{u}{v}=\frac{a_1u+b_1v}{a_2u+b_2v}
+        \Fdif{v}{u}=\frac{a_1u+b_1v}{a_2u+b_2v}
     \end{equation*}
     这就转化为了齐次微分方程，在完成积分后，将$u=x+h$和$v=y+k$代回即可。\vspace{10pt}
 

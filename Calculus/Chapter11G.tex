@@ -95,9 +95,9 @@
     \end{Equation}
     其中$A_m(x),B_m(x)$均为$m$阶待定多项式，而$m=\cmax{r,s}$。这里$k=0,1$分别代表复数值$\lambda+\omega\i$是否为特征方程$r^2+px+q=0$的根，如果不是则取$k=0$，如果是则取$k=1$。
 
-    上式$A_m(x),B_m(x)$可以用一个统一的$m$阶复系数待定多项式$R_m(x)$的实部和虚部表示
+    上式$A_m(x),B_m(x)$可以用一个统一的$m$阶复系数待定多项式$R_m(x)$的实部和\textbf{负}虚部表示
     \begin{Equation}
-        y_{*}=e^{\lambda x}x^k[\Re R_m(x)\cos\omega x+\Im R_m(x)\sin\omega x]
+        y_{*}=e^{\lambda x}x^k[\Re R_m(x)\cos\omega x-\Im R_m(x)\sin\omega x]
     \end{Equation}
     这里的待定复值多项式$R_m(x)$可以通过以下方式确定，如果令$R(x)=x^kR_m(x)$，那么
     \begin{Equation}[第二型常系数线性非齐次微分方程系数]
@@ -112,7 +112,7 @@
         f(x)
         &=e^{\lambda x}[P_r(x)\cos\omega x+Q_s(x)\sin\omega x]\\[2mm]
         &=e^{\lambda x}\qty[P_r(x)\frac{e^{\i\omega x}+e^{-\i\omega x}}{2}+Q_s(x)\frac{e^{\i\omega x}-e^{-\i\omega x}}{2\i}]\\[2mm]
-        &=e^{\lambda x}\qty[\frac{P_r(x)}{2}e^{\i\omega x}+\frac{Q_s(x)}{2\i}e^{\i\omega x}]+e^{\lambda x}\qty[\frac{P_r(x)}{2}-\frac{Q_s(x)}{2\i}e^{-\i\omega x}]\\[2mm]
+        &=e^{\lambda x}\qty[\frac{P_r(x)}{2}e^{\i\omega x}+\frac{Q_s(x)}{2\i}e^{\i\omega x}]+e^{\lambda x}\qty[\frac{P_r(x)}{2}e^{-\i\omega x}-\frac{Q_s(x)}{2\i}e^{-\i\omega x}]\\[2mm]
         &=\qty[\frac{P_r(x)}{2}+\frac{Q_s(x)}{2\i}]e^{(\lambda+\i\omega)x}+\qty[\frac{P_r(x)}{2}-\frac{Q_s(x)}{2\i}]e^{(\lambda-\i\omega)x}\\[2mm]
         &=\qty[\frac{P_r(x)}{2}-\frac{Q_s(x)}{2}\i]e^{(\lambda+\i\omega)x}+\qty[\frac{P_r(x)}{2}+\frac{Q_s(x)}{2}\i]e^{(\lambda-\i\omega)x}
     \end{align*}
@@ -124,7 +124,7 @@
     \begin{equation*}
         \bar{H}_m(x)=P_r(x)+Q_s(x)\i
     \end{equation*}
-    这里的$\bar{H}(x)$表示函数$H(x)$的共轭，其中$m=\max{r,s}$。
+    这里的$\bar{H}(x)$表示函数$H(x)$的共轭，其中$m=\cmax{r,s}$。
 
     这样$f(x)$就可以被表示为
     \begin{equation*}
@@ -163,13 +163,13 @@
     \end{equation*}
     根据\Refx{定理}{欧拉公式}
     \begin{align*}
-        y_{*}=x^ke^{\lambda x}\qty[\qty(\Re\frac{R_m}{2}\vspace{-1.5pt}+\vspace{-1.5pt}\i\Im\frac{R_m}{2})\qty(\cos\omega x\vspace{-1.5pt}+\vspace{-1.5pt}\i\sin\omega x)\vspace{-1.5pt}+\vspace{-1.5pt}\qty(\Re\frac{R_m}{2}\vspace{-1.5pt}+\vspace{-1.5pt}\i\Im\frac{R_m}{2})\qty(\cos\omega x\vspace{-1.5pt}-\vspace{-1.5pt}\i\sin\omega x)]
+        y_{*}=x^ke^{\lambda x}\qty[\qty(\Re\frac{R_m}{2}\vspace{-1.5pt}+\vspace{-1.5pt}\i\Im\frac{R_m}{2})\qty(\cos\omega x\vspace{-1.5pt}+\vspace{-1.5pt}\i\sin\omega x)\vspace{-1.5pt}+\vspace{-1.5pt}\qty(\Re\frac{R_m}{2}\vspace{-1.5pt}-\vspace{-1.5pt}\i\Im\frac{R_m}{2})\qty(\cos\omega x\vspace{-1.5pt}-\vspace{-1.5pt}\i\sin\omega x)]
     \end{align*}
     关注到所有包含虚数的项都会被抵消，即
     \begin{equation*}
-        y_{*}=e^{\lambda x}x^k[\Re R_m(x)\cos\omega x+\Im R_m(x)\sin\omega x]
+        y_{*}=e^{\lambda x}x^k[\Re R_m(x)\cos\omega x-\Im R_m(x)\sin\omega x]
     \end{equation*}
-    如果令$A_m(x)=\Re R_m(x)$并且令$B_m(x)=\Im R_m(x)$，那么就可以得到式\ref{式:第二型常系数线性非齐次微分方程通解}的结论。
+    如果令$A_m(x)=\Re R_m(x)$并且令$B_m(x)=-\Im R_m(x)$，那么就可以得到式\ref{式:第二型常系数线性非齐次微分方程通解}的结论。
 \end{Proof}
 
 \section{欧拉方程}
