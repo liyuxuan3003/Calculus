@@ -46,7 +46,25 @@ TEXS:=\
 	Chapter08A.tex \
 	Chapter08B.tex \
 	Chapter09.tex \
-	Chapter09A.tex
+	Chapter09A.tex \
+	Chapter09B.tex \
+	Chapter09C.tex \
+	Chapter09D.tex \
+	Chapter09E.tex \
+	Chapter10.tex \
+	Chapter10A.tex \
+	Chapter10B.tex \
+	Chapter10C.tex \
+	Chapter10D.tex \
+	Chapter10E.tex \
+	Chapter11.tex \
+	Chapter11A.tex \
+	Chapter11B.tex \
+	Chapter11C.tex \
+	Chapter11D.tex \
+	Chapter11E.tex \
+	Chapter11F.tex \
+	Chapter11G.tex
 
 FIGS:=\
 	build/Chapter06C_Figure01.pdf \
@@ -67,7 +85,33 @@ FIGS:=\
 	build/Chapter08A_Figure05.pdf \
 	build/Chapter08A_Figure06.pdf \
 	build/Chapter08A_Figure07.pdf \
-	build/Chapter08A_Figure08.pdf
+	build/Chapter08A_Figure08.pdf \
+	build/Chapter08C_Figure01.pdf \
+	build/Chapter09B_Figure01.pdf \
+	build/Chapter09B_Figure02.pdf \
+	build/Chapter09B_Figure03.pdf \
+	build/Chapter09B_Figure04.pdf \
+	build/Chapter09B_Figure05.pdf \
+	build/Chapter09E_Figure01.pdf \
+	build/Chapter09E_Figure02.pdf \
+	build/Chapter10B_Figure01.pdf \
+	build/Chapter10B_Figure02.pdf \
+	build/Chapter10B_Figure03.pdf \
+	build/Chapter10C_Figure01.pdf \
+	build/Chapter10C_Figure02.pdf \
+	build/Chapter10C_Figure03.pdf \
+	build/Chapter10D_Figure01.pdf \
+	build/Chapter10D_Figure02.pdf \
+	build/Chapter10E_Figure01.pdf \
+	build/Chapter10E_Figure02.pdf \
+	build/Chapter10E_Figure03.pdf \
+	build/Chapter10E_Figure04.pdf \
+	build/Chapter10E_Figure05.pdf \
+	build/Chapter11A_Figure01.pdf \
+	build/Chapter11D_Figure01.pdf \
+	build/Chapter11E_Figure01.pdf \
+	build/Chapter11E_Figure02.pdf \
+	build/Chapter11E_Figure03.pdf
 
 default: ${BUILD_DIR} ${OUTPUT}
 	@echo Makefile: Done!

@@ -458,7 +458,7 @@
 \begin{Solution}
     关注到这是$\uii$型的未定式，但是容易发现，如果我们反复的使用洛必达法则，式子会循环的在$\dfrac{\sinh x}{\cosh x}$和$\dfrac{\cosh x}{\sinh x}$间跳动，永远无法求出极限，但事实上极限是存在的
     \begin{equation*}
-        \Lim{x}{+\infty}{\frac{\sinh x}{\cosh x}}=\Lim{x}{+\infty}{\frac{e^x-e^{-x}}{e^x}+e^{-x}}=\Lim{x}{+\infty}{\frac{1-e^{-2x}}{1+e^{-2x}}}=1
+        \Lim{x}{+\infty}{\frac{\sinh x}{\cosh x}}=\Lim{x}{+\infty}{\frac{e^x-e^{-x}}{e^x+e^{-x}}}=\Lim{x}{+\infty}{\frac{1-e^{-2x}}{1+e^{-2x}}}=1
     \end{equation*}
 \end{Solution}
 因此洛必达法则不是万能的，一旦无法求解，必须更换其他方法。
