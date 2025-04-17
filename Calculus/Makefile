@@ -2,6 +2,9 @@ PROJECT:=Calculus
 
 BUILD_DIR:=build
 
+OCTAVE_DIR:=Octave
+OCTAVE_BUILD_DIR:=${OCTAVE_DIR}/build
+
 OUTPUT:=${BUILD_DIR}/${PROJECT}.pdf
 
 FLAGS:=-xelatex -synctex=1 -interaction=nonstopmode -file-line-error -output-directory=${BUILD_DIR}
@@ -113,17 +116,29 @@ FIGS:=\
 	build/Chapter11E_Figure02.pdf \
 	build/Chapter11E_Figure03.pdf
 
-default: ${BUILD_DIR} ${OUTPUT}
+OCTS:=\
+	${OCTAVE_BUILD_DIR}/Chapter09D_Octave01.pdf \
+	${OCTAVE_BUILD_DIR}/Chapter09D_Octave02.pdf \
+	${OCTAVE_BUILD_DIR}/Chapter09E_Octave01.pdf \
+	${OCTAVE_BUILD_DIR}/Chapter09E_Octave02.pdf
+
+default: ${BUILD_DIR} ${OCTAVE_BUILD_DIR} ${OUTPUT}
 	@echo Makefile: Done!
 
-${OUTPUT}: ${TEXS} ${FIGS}
+${OUTPUT}: ${TEXS} ${FIGS} ${OCTS}
 	latexmk ${FLAGS} ${PROJECT}.tex 
 
 ${BUILD_DIR}/%.pdf:%.tex
 	latexmk ${FLAGS} $<
 
+${OCTAVE_BUILD_DIR}/%.pdf: ${OCTAVE_DIR}/%.m ${OCTS_DEP}
+	cd ${OCTAVE_DIR} ; octave-cli $(notdir $<)
+
 ${BUILD_DIR}:
 	mkdir -p ${BUILD_DIR}
+
+${OCTAVE_BUILD_DIR}:
+	mkdir -p ${OCTAVE_BUILD_DIR}
 
 run:default
 	start ${OUTPUT}
