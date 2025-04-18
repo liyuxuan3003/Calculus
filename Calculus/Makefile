@@ -128,7 +128,7 @@ default: ${BUILD_DIR} ${OCTAVE_BUILD_DIR} ${OUTPUT}
 ${OUTPUT}: ${TEXS} ${FIGS} ${OCTS}
 	latexmk ${FLAGS} ${PROJECT}.tex 
 
-${BUILD_DIR}/%.pdf:%.tex
+${BUILD_DIR}/%.pdf: %.tex
 	latexmk ${FLAGS} $<
 
 ${OCTAVE_BUILD_DIR}/%.pdf: ${OCTAVE_DIR}/%.m ${OCTS_DEP}
